@@ -30,6 +30,8 @@ const {
   notifyDeadlineChanged,
   validateDependencies,
   checkPredecessorsForCompletion,
+  validateSubtaskWithinParent,
+  validateParentCoversSubtasks,
 } = require('./shared');
 
 /**
@@ -414,6 +416,14 @@ const demoteToSubtask = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Không thể tạo quan hệ cha con vòng tròn' });
     }
 
+    const parentRangeErr = validateSubtaskWithinParent(targetParent, {
+      startDate: task.startDate,
+      endDate: task.endDate,
+    });
+    if (parentRangeErr) {
+      return res.status(400).json({ success: false, message: parentRangeErr });
+    }
+
     const oldParentId = task.parentTask;
     task.parentTask = targetParentTaskId;
     if (targetParent.taskGroup) {
@@ -633,6 +643,25 @@ const updateDeadline = async (req, res, next) => {
         success: false,
         message: 'Thời hạn mới không được nhỏ hơn ngày bắt đầu công việc',
       });
+    }
+
+    if (task.parentTask) {
+      const parentTaskDoc = await Task.findById(task.parentTask).select('title startDate endDate');
+      const parentRangeErr = validateSubtaskWithinParent(parentTaskDoc, {
+        startDate: task.startDate,
+        endDate: newEndDate,
+      });
+      if (parentRangeErr) {
+        return res.status(400).json({ success: false, message: parentRangeErr });
+      }
+    } else {
+      const childRangeErr = await validateParentCoversSubtasks(task._id, {
+        startDate: task.startDate,
+        endDate: newEndDate,
+      });
+      if (childRangeErr) {
+        return res.status(400).json({ success: false, message: childRangeErr });
+      }
     }
 
     task.deadlineHistory = task.deadlineHistory || [];

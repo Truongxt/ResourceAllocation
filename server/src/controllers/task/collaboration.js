@@ -16,6 +16,7 @@ const {
   recalculateParentTaskProgress,
   recalculateProjectProgress,
   belongsToCompany,
+  validateSubtaskWithinParent,
 } = require('./shared');
 
 /**
@@ -378,6 +379,11 @@ const createSubtask = async (req, res, next) => {
         success: false,
         message: 'Ngày kết thúc (hạn chót) không được nhỏ hơn ngày bắt đầu',
       });
+    }
+
+    const parentRangeErr = validateSubtaskWithinParent(parent, { startDate, endDate });
+    if (parentRangeErr) {
+      return res.status(400).json({ success: false, message: parentRangeErr });
     }
 
     const refError = await usersError([assignee, ...(Array.isArray(followers) ? followers : [])], companyOf(req.user));

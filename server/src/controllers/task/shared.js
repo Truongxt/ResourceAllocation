@@ -93,6 +93,96 @@ const formatDay = (value) => {
   return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
 };
 
+/** `dd/mm/yyyy HH:mm` theo múi giờ Việt Nam — dùng trong thông báo lỗi ràng buộc ngày giờ. */
+const formatDateTimeVN = (value) => {
+  if (!value) return 'chưa có';
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return 'chưa có';
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Ho_Chi_Minh',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    })
+      .formatToParts(d)
+      .map((p) => [p.type, p.value])
+  );
+  return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`;
+};
+
+/**
+ * Ràng buộc thời gian công việc con phải nằm gọn trong khung [startDate, endDate] của công việc cha.
+ * Trả về thông báo lỗi tiếng Việt hoặc `null` nếu hợp lệ.
+ */
+const validateSubtaskWithinParent = (parentTask, { startDate, endDate }) => {
+  if (!parentTask) return null;
+  const pStart = parentTask.startDate ? new Date(parentTask.startDate) : null;
+  const pEnd = parentTask.endDate ? new Date(parentTask.endDate) : null;
+  const cStart = startDate ? new Date(startDate) : null;
+  const cEnd = endDate ? new Date(endDate) : null;
+
+  if (pStart && !Number.isNaN(pStart.getTime())) {
+    if (cStart && !Number.isNaN(cStart.getTime()) && cStart < pStart) {
+      return `Ngày bắt đầu công việc con (${formatDateTimeVN(cStart)}) không được sớm hơn ngày bắt đầu công việc cha (${formatDateTimeVN(pStart)})`;
+    }
+    if (cEnd && !Number.isNaN(cEnd.getTime()) && cEnd < pStart) {
+      return `Hạn chót công việc con (${formatDateTimeVN(cEnd)}) không được sớm hơn ngày bắt đầu công việc cha (${formatDateTimeVN(pStart)})`;
+    }
+  }
+
+  if (pEnd && !Number.isNaN(pEnd.getTime())) {
+    if (cEnd && !Number.isNaN(cEnd.getTime()) && cEnd > pEnd) {
+      return `Hạn chót công việc con (${formatDateTimeVN(cEnd)}) không được vượt quá hạn chót công việc cha (${formatDateTimeVN(pEnd)})`;
+    }
+    if (cStart && !Number.isNaN(cStart.getTime()) && cStart > pEnd) {
+      return `Ngày bắt đầu công việc con (${formatDateTimeVN(cStart)}) không được vượt quá hạn chót công việc cha (${formatDateTimeVN(pEnd)})`;
+    }
+  }
+
+  return null;
+};
+
+/**
+ * Khi thu hẹp hoặc dời lịch công việc cha, mọi công việc con hiện có phải vẫn nằm trong khung mới.
+ */
+const validateParentCoversSubtasks = async (parentId, { startDate, endDate }) => {
+  if (!parentId) return null;
+  const subtasks = await Task.find({ parentTask: parentId }).select('title startDate endDate');
+  if (!subtasks.length) return null;
+
+  const pStart = startDate ? new Date(startDate) : null;
+  const pEnd = endDate ? new Date(endDate) : null;
+
+  for (const sub of subtasks) {
+    const sStart = sub.startDate ? new Date(sub.startDate) : null;
+    const sEnd = sub.endDate ? new Date(sub.endDate) : null;
+
+    if (pStart && !Number.isNaN(pStart.getTime())) {
+      if (sStart && !Number.isNaN(sStart.getTime()) && sStart < pStart) {
+        return `Ngày bắt đầu công việc cha (${formatDateTimeVN(pStart)}) không thể muộn hơn ngày bắt đầu của công việc con "${sub.title}" (${formatDateTimeVN(sStart)})`;
+      }
+      if (sEnd && !Number.isNaN(sEnd.getTime()) && sEnd < pStart) {
+        return `Ngày bắt đầu công việc cha (${formatDateTimeVN(pStart)}) không thể muộn hơn hạn chót của công việc con "${sub.title}" (${formatDateTimeVN(sEnd)})`;
+      }
+    }
+
+    if (pEnd && !Number.isNaN(pEnd.getTime())) {
+      if (sEnd && !Number.isNaN(sEnd.getTime()) && sEnd > pEnd) {
+        return `Hạn chót công việc cha (${formatDateTimeVN(pEnd)}) không thể sớm hơn hạn chót của công việc con "${sub.title}" (${formatDateTimeVN(sEnd)})`;
+      }
+      if (sStart && !Number.isNaN(sStart.getTime()) && sStart > pEnd) {
+        return `Hạn chót công việc cha (${formatDateTimeVN(pEnd)}) không thể sớm hơn ngày bắt đầu của công việc con "${sub.title}" (${formatDateTimeVN(sStart)})`;
+      }
+    }
+  }
+
+  return null;
+};
+
 /**
  * Báo cho người thực hiện và người theo dõi của một công việc, trừ chính người thao tác.
  * `followers`/`assignee` có thể là id hoặc object đã populate.
@@ -277,4 +367,6 @@ module.exports = {
   validateDependencies,
   canApproveReview,
   checkPredecessorsForCompletion,
+  validateSubtaskWithinParent,
+  validateParentCoversSubtasks,
 };

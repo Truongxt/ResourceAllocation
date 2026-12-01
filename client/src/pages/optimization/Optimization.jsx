@@ -247,7 +247,8 @@ export default function Optimization() {
     setBenchmarkLoading(true);
     try {
       const res = await optimizationService.compare(selectedIds);
-      setBenchmark(res.data.data);
+      const comparison = res.data?.data?.comparison || res.data?.data || null;
+      setBenchmark(comparison);
       setActiveTab('benchmark');
     } catch (err) {
       message.error(err.response?.data?.message || t('optimization.compareFailed') || 'Lỗi khi so sánh đối sánh');

@@ -29,7 +29,19 @@ const { Text } = Typography;
 export default function OptimizationCompareView({ benchmark, loading = false, t }) {
   const [onlyDiff, setOnlyDiff] = useState(false);
 
-  if (!benchmark) {
+  const comparison = benchmark?.comparison || benchmark;
+  const resultColumns = comparison?.results || [];
+  const metricsData = comparison?.metrics || [];
+  const warnings = comparison?.warnings || [];
+  const assignments = comparison?.assignments || {
+    rows: [],
+    total: 0,
+    comparable: 0,
+    agreed: 0,
+    agreementRate: null,
+  };
+
+  if (!comparison || resultColumns.length === 0) {
     return (
       <Spin spinning={loading}>
         <Card>
@@ -44,8 +56,6 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
       </Spin>
     );
   }
-
-  const resultColumns = benchmark.results || [];
 
   // Cấu hình các cột cho bảng so sánh chỉ số định lượng
   const metricColumns = [
@@ -81,7 +91,7 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
             strong={isBest}
             style={{ fontSize: 13, color: isBest ? '#10b981' : undefined }}
           >
-            {formatMetric(row.values[index], row, t)}
+            {formatMetric((row.values || [])[index], row, t)}
             {isBest && ' (Tốt nhất)'}
           </Text>
         );
@@ -91,8 +101,8 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
 
   // Lọc danh sách phân công khác biệt nếu người dùng bật "Chỉ xem khác biệt"
   const diffRows = onlyDiff
-    ? (benchmark.assignments.rows || []).filter((row) => !row.agreed)
-    : benchmark.assignments.rows || [];
+    ? (assignments.rows || []).filter((row) => !row.agreed)
+    : assignments.rows || [];
 
   // Cấu hình các cột cho bảng so sánh chi tiết phân công từng công việc
   const diffColumns = [
@@ -128,7 +138,7 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
         ),
         key: `${result._id}-assignment`,
         render: (_, row) => {
-          const cell = row.cells[index];
+          const cell = (row.cells || [])[index];
           if (!cell) {
             return (
               <Text type="secondary" style={{ fontSize: 12 }}>
@@ -161,7 +171,7 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
     <Spin spinning={loading}>
       <Space orientation="vertical" style={{ width: '100%' }} size="middle">
         {/* Cảnh báo nếu so sánh giữa các dự án khác nhau hoặc số task không đồng nhất */}
-        {benchmark.warnings.map((warning, idx) => (
+        {warnings.map((warning, idx) => (
           <Alert
             key={idx}
             type="warning"
@@ -179,7 +189,7 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
         <Card title={t('optimization.metricsTable') || 'Bảng so sánh chỉ số hiệu năng'} styles={{ body: { padding: 0 } }}>
           <Table
             columns={metricColumns}
-            dataSource={benchmark.metrics}
+            dataSource={metricsData}
             rowKey="key"
             pagination={false}
             size="small"
@@ -201,23 +211,23 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
           styles={{ body: { padding: 0 } }}
         >
           <div style={{ padding: '12px 16px' }}>
-            {benchmark.assignments.agreementRate === null ? (
+            {assignments.agreementRate === null ? (
               <Text type="secondary" style={{ fontSize: 13 }}>
-                {t('optimization.noAgreement', { count: benchmark.results.length }) ||
+                {t('optimization.noAgreement', { count: resultColumns.length }) ||
                   'Không có công việc chung nào giữa các phương án'}
               </Text>
             ) : (
               <Text style={{ fontSize: 13 }}>
                 {t('optimization.agreement', {
-                  agreed: benchmark.assignments.agreed,
-                  comparable: benchmark.assignments.comparable,
-                  rate: benchmark.assignments.agreementRate,
+                  agreed: assignments.agreed,
+                  comparable: assignments.comparable,
+                  rate: assignments.agreementRate,
                 }) ||
-                  `Mức độ đồng thuận: ${benchmark.assignments.agreementRate}% (${benchmark.assignments.agreed}/${benchmark.assignments.comparable} công việc trùng khớp phân công)`}
-                {benchmark.assignments.total > benchmark.assignments.comparable && (
+                  `Mức độ đồng thuận: ${assignments.agreementRate}% (${assignments.agreed}/${assignments.comparable} công việc trùng khớp phân công)`}
+                {assignments.total > assignments.comparable && (
                   <Text type="secondary">
                     {' '}
-                    (Đã loại trừ {benchmark.assignments.total - benchmark.assignments.comparable} công việc không đồng nhất phạm vi)
+                    (Đã loại trừ {assignments.total - assignments.comparable} công việc không đồng nhất phạm vi)
                   </Text>
                 )}
               </Text>

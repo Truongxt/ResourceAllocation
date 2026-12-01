@@ -31,6 +31,8 @@ const {
   validateDependencies,
   canApproveReview,
   checkPredecessorsForCompletion,
+  validateSubtaskWithinParent,
+  validateParentCoversSubtasks,
 } = require('./shared');
 
 /**
@@ -204,7 +206,7 @@ const getTasks = async (req, res, next) => {
         .populate('dependencies.task', 'title status')
         .populate('taskGroup', 'name color order')
         .populate('followers', 'name email avatar')
-        .populate('parentTask', 'title status')
+        .populate('parentTask', 'title status startDate endDate')
         .populate('resultReport.submittedBy', 'name email avatar')
         .populate('resultReport.approvedBy', 'name email avatar')
       .populate('reviewedBy', 'name email avatar')
@@ -242,7 +244,7 @@ const getTaskById = async (req, res, next) => {
       .populate('dependencies.task', 'title status priority startDate endDate progress')
       .populate('taskGroup', 'name color order')
       .populate('followers', 'name email avatar')
-      .populate('parentTask', 'title status priority')
+      .populate('parentTask', 'title status priority startDate endDate')
       .populate('comments.user', 'name email avatar')
       .populate('resultReport.submittedBy', 'name email avatar')
       .populate('resultReport.approvedBy', 'name email avatar')
@@ -320,6 +322,17 @@ const createTask = async (req, res, next) => {
     const refError = await taskRefsError(req.body, { projectId: project._id, company: companyOf(project) });
     if (refError) {
       return res.status(400).json({ success: false, message: refError });
+    }
+
+    if (req.body.parentTask) {
+      const parentTaskDoc = await Task.findById(req.body.parentTask).select('title startDate endDate');
+      const parentRangeErr = validateSubtaskWithinParent(parentTaskDoc, {
+        startDate: req.body.startDate,
+        endDate: req.body.endDate,
+      });
+      if (parentRangeErr) {
+        return res.status(400).json({ success: false, message: parentRangeErr });
+      }
     }
 
     const depError = await validateDependencies(req.body.dependencies, {
@@ -531,6 +544,32 @@ const updateTask = async (req, res, next) => {
       return res.status(400).json({ success: false, message: refError });
     }
 
+    const nextParentId = req.body.parentTask !== undefined ? req.body.parentTask : task.parentTask;
+    const datesOrParentTouched =
+      req.body.startDate !== undefined ||
+      req.body.endDate !== undefined ||
+      req.body.parentTask !== undefined;
+    if (datesOrParentTouched) {
+      if (nextParentId) {
+        const parentTaskDoc = await Task.findById(nextParentId).select('title startDate endDate');
+        const parentRangeErr = validateSubtaskWithinParent(parentTaskDoc, {
+          startDate: nextStart,
+          endDate: nextEnd,
+        });
+        if (parentRangeErr) {
+          return res.status(400).json({ success: false, message: parentRangeErr });
+        }
+      } else {
+        const childRangeErr = await validateParentCoversSubtasks(task._id, {
+          startDate: nextStart,
+          endDate: nextEnd,
+        });
+        if (childRangeErr) {
+          return res.status(400).json({ success: false, message: childRangeErr });
+        }
+      }
+    }
+
     if (req.body.dependencies !== undefined) {
       const depError = await validateDependencies(req.body.dependencies, {
         taskId: task._id,
@@ -614,7 +653,7 @@ const updateTask = async (req, res, next) => {
       .populate('dependencies.task', 'title status')
       .populate('taskGroup', 'name color order')
       .populate('followers', 'name email avatar')
-      .populate('parentTask', 'title status')
+      .populate('parentTask', 'title status startDate endDate')
       .populate('deadlineHistory.changedBy', 'name email avatar');
 
     // Auto add assignee to project members if not present

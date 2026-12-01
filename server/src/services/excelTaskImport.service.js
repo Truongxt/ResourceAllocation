@@ -246,6 +246,7 @@ async function importTasksFromExcel({ buffer, projectId, companyName, createdBy,
 
   // 3. Tiến hành tạo Task và Subtask
   const createdTasksMap = new Map(); // Map parentTitle -> taskId
+  const createdTaskDatesMap = new Map(); // Map taskId -> { startDate, endDate }
   const createdTasks = [];
   const assignedUserIds = new Set();
   let lastRootTaskId = null;
@@ -266,9 +267,17 @@ async function importTasksFromExcel({ buffer, projectId, companyName, createdBy,
       parentTaskId = lastRootTaskId || (item.parentTitle ? createdTasksMap.get(item.parentTitle) || null : null);
     }
 
-    const startDate = item.startDate || new Date();
+    let startDate = item.startDate || new Date();
     const rawEndDate = item.endDate || new Date(startDate.getTime() + 7 * 24 * 3600 * 1000);
-    const endDate = rawEndDate < startDate ? new Date(startDate.getTime() + 24 * 3600 * 1000) : rawEndDate;
+    let endDate = rawEndDate < startDate ? new Date(startDate.getTime() + 24 * 3600 * 1000) : rawEndDate;
+
+    const parentBounds = parentTaskId ? createdTaskDatesMap.get(String(parentTaskId)) : null;
+    if (parentBounds) {
+      if (startDate < parentBounds.startDate) startDate = new Date(parentBounds.startDate);
+      if (startDate > parentBounds.endDate) startDate = new Date(parentBounds.endDate);
+      if (endDate > parentBounds.endDate) endDate = new Date(parentBounds.endDate);
+      if (endDate < startDate) endDate = new Date(startDate);
+    }
 
     const newTask = await Task.create({
       title: item.title,
@@ -296,6 +305,7 @@ async function importTasksFromExcel({ buffer, projectId, companyName, createdBy,
     if (!item.isSubtask) {
       lastRootTaskId = newTask._id;
       createdTasksMap.set(item.title, newTask._id);
+      createdTaskDatesMap.set(String(newTask._id), { startDate, endDate });
     }
     createdTasks.push(newTask);
   }

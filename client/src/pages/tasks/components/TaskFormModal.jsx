@@ -42,6 +42,11 @@ import {
 import { getTaskPermissions } from '../../../utils/taskPermissions';
 import { canCreateTaskIn } from '../../../utils/projectAccess';
 import CustomFieldInputs from '../../../components/tasks/CustomFieldInputs';
+import {
+  isDateOutsideParent,
+  parentDateBoundsHint,
+  validateSubtaskDateRange,
+} from '../../../utils/taskDates';
 import './TaskFormModal.css';
 
 const { TextArea } = Input;
@@ -72,6 +77,7 @@ export default function TaskFormModal({
   knownSkillOptions = [],
   dependencyOptions = [],
   selectedProject,
+  projectTasks = [],
   taskGroups = [],
   onManageTaskGroups,
   onSubmit,
@@ -81,8 +87,20 @@ export default function TaskFormModal({
   const selectedAssigneeId = Form.useWatch('assignee', form);
   const selectedDifficulty = Form.useWatch('difficulty', form) || 'medium';
   const selectedRequiredSkills = Form.useWatch('requiredSkills', form) || [];
+  const selectedParentTaskId = Form.useWatch('parentTask', form);
   const [isMultiAssign, setIsMultiAssign] = useState(false);
   const advancedRef = useRef(null);
+
+  const selectedParentTask = useMemo(() => {
+    if (!selectedParentTaskId) return null;
+    const fromProject = (projectTasks || []).find((item) => item._id === selectedParentTaskId);
+    if (fromProject) return fromProject;
+    const editingParent = editingTask?.parentTask;
+    if (editingParent && (editingParent._id || editingParent) === selectedParentTaskId && typeof editingParent === 'object') {
+      return editingParent;
+    }
+    return null;
+  }, [selectedParentTaskId, projectTasks, editingTask]);
 
   const currentProj = useMemo(() => {
     const projId = selectedProject || editingTask?.project?._id || editingTask?.project;
@@ -351,12 +369,26 @@ export default function TaskFormModal({
         </Form.Item>
         <CustomFieldInputs project={currentProj} disabled={!canEditTitleDesc} />
 
-        <Form.Item name="dateRange" label={t('projects.form.dateRange') || 'Thời gian thực hiện'}>
+        <Form.Item
+          name="dateRange"
+          label={t('projects.form.dateRange') || 'Thời gian thực hiện'}
+          dependencies={['parentTask']}
+          extra={parentDateBoundsHint(selectedParentTask)}
+          rules={[
+            {
+              validator: (_, value) => {
+                const err = validateSubtaskDateRange(selectedParentTask, value);
+                return err ? Promise.reject(new Error(err)) : Promise.resolve();
+              },
+            },
+          ]}
+        >
           <DatePicker.RangePicker
             showTime={{ format: 'HH:mm' }}
             format="DD/MM/YYYY HH:mm"
             style={{ width: '100%' }}
             disabled={!canEditDeadline}
+            disabledDate={(current) => isDateOutsideParent(current, selectedParentTask)}
             placeholder={['Ngày & giờ bắt đầu', 'Hạn chót & giờ hoàn thành']}
           />
         </Form.Item>

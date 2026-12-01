@@ -32,6 +32,11 @@ import TaskWorkflowActions from './TaskWorkflowActions';
 import TaskAttachments from './TaskAttachments';
 import { sortedFields, formatCustomValue } from '../../utils/customFields';
 import { getTaskPermissions } from '../../utils/taskPermissions';
+import {
+  isDateOutsideParent,
+  parentDateBoundsHint,
+  validateSubtaskDeadline,
+} from '../../utils/taskDates';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/vi';
@@ -304,6 +309,11 @@ export default function TaskDetailDrawer({
       message.warning('Vui lòng chọn thời hạn mới');
       return;
     }
+    const parentBoundsError = validateSubtaskDeadline(task.parentTask, newDeadlineDate, task.startDate);
+    if (parentBoundsError) {
+      message.error(parentBoundsError);
+      return;
+    }
     setUpdatingDeadline(true);
     try {
       await taskService.updateDeadline(task._id, {
@@ -316,8 +326,8 @@ export default function TaskDetailDrawer({
       setDeadlineReason('');
       loadTask();
       if (onTaskUpdated) onTaskUpdated();
-    } catch {
-      message.error('Lỗi khi gia hạn thời hạn');
+    } catch (err) {
+      message.error(err.response?.data?.message || 'Lỗi khi gia hạn thời hạn');
     } finally {
       setUpdatingDeadline(false);
     }
@@ -434,7 +444,7 @@ export default function TaskDetailDrawer({
         message.success('Đã tạo công việc con thành công');
       }
       setSubtaskModalOpen(false);
-      await loadSubtasks();
+      await Promise.all([loadSubtasks(), loadTask()]);
       if (onTaskUpdated) onTaskUpdated();
     } catch (err) {
       console.error(err);
@@ -1670,6 +1680,11 @@ export default function TaskDetailDrawer({
           <Text type="secondary" style={{ display: 'block', marginBottom: 4 }}>
             Thời hạn hiện tại: {task?.endDate ? dayjs(task.endDate).format('DD/MM/YYYY HH:mm') : 'Chưa có'}
           </Text>
+          {parentDateBoundsHint(task?.parentTask) && (
+            <Text type="secondary" style={{ display: 'block', fontSize: 12 }}>
+              {parentDateBoundsHint(task?.parentTask)}
+            </Text>
+          )}
         </div>
         <div style={{ marginBottom: 12 }}>
           <Text strong style={{ display: 'block', marginBottom: 6 }}>
@@ -1681,6 +1696,7 @@ export default function TaskDetailDrawer({
             style={{ width: '100%' }}
             value={newDeadlineDate}
             onChange={setNewDeadlineDate}
+            disabledDate={(current) => isDateOutsideParent(current, task?.parentTask)}
             placeholder="Chọn thời hạn & giờ mới"
           />
         </div>

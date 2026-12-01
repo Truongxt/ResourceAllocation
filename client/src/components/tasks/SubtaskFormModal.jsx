@@ -40,6 +40,11 @@ import {
   priorityOptions,
   requiredSkillLevelOptions,
 } from '../../i18n/enums';
+import {
+  isDateOutsideParent,
+  parentDateBoundsHint,
+  validateSubtaskDateRange,
+} from '../../utils/taskDates';
 
 const { TextArea } = Input;
 const { Text } = Typography;
@@ -216,11 +221,24 @@ export default function SubtaskFormModal({
         </Row>
 
         {/* Khoảng ngày thực hiện kèm giờ */}
-        <Form.Item name="dateRange" label="Thời gian thực hiện">
+        <Form.Item
+          name="dateRange"
+          label="Thời gian thực hiện"
+          extra={parentDateBoundsHint(parentTask)}
+          rules={[
+            {
+              validator: (_, value) => {
+                const err = validateSubtaskDateRange(parentTask, value);
+                return err ? Promise.reject(new Error(err)) : Promise.resolve();
+              },
+            },
+          ]}
+        >
           <DatePicker.RangePicker
             showTime={{ format: 'HH:mm' }}
             format="DD/MM/YYYY HH:mm"
             style={{ width: '100%' }}
+            disabledDate={(current) => isDateOutsideParent(current, parentTask)}
             placeholder={['Bắt đầu (ngày & giờ)', 'Hạn chót (ngày & giờ)']}
           />
         </Form.Item>

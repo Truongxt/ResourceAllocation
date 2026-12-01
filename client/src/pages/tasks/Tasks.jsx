@@ -853,6 +853,7 @@ export default function Tasks() {
         knownSkillOptions={knownSkillOptions}
         dependencyOptions={dependencyOptions}
         selectedProject={selectedProject}
+        projectTasks={projectTasks}
         taskGroups={taskGroups}
         // Nhóm công việc chỉ Admin/Owner hoặc PM của dự án đang chọn quản lý được.
         onManageTaskGroups={canManageProject(user, projects.find((p) => p._id === selectedProject))
