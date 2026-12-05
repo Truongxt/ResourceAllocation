@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Card, DatePicker, Segmented, Space, Spin, Table, Typography } from 'antd';
 import dayjs from 'dayjs';
 import MetricStrip from '../common/MetricStrip';
+import { CheckSquare, Target, Clock, AlertTriangle, XCircle } from 'lucide-react';
 import analyticsService from '../../services/analyticsService';
 import { useAuth } from '../../context/AuthContext';
 
@@ -112,11 +113,11 @@ export default function PerformanceReport() {
 
         {totals && (
           <MetricStrip items={[
-            { label: t('reports.performance.columns.total'), value: totals.total },
-            { label: t('reports.performance.columns.onTimeRate'), value: rate(totals.onTimeRate) },
-            { label: t('reports.performance.columns.late'), value: totals.late, danger: totals.late > 0 },
-            { label: t('reports.performance.columns.overdue'), value: totals.overdue, danger: totals.overdue > 0 },
-            { label: t('reports.performance.columns.failed'), value: totals.failed, danger: totals.failed > 0 },
+            { label: t('reports.performance.columns.total'), value: totals.total, icon: CheckSquare, tone: 'info' },
+            { label: t('reports.performance.columns.onTimeRate'), value: rate(totals.onTimeRate), icon: Target, tone: 'success' },
+            { label: t('reports.performance.columns.late'), value: totals.late, danger: totals.late > 0, icon: Clock, tone: 'danger' },
+            { label: t('reports.performance.columns.overdue'), value: totals.overdue, danger: totals.overdue > 0, icon: AlertTriangle, tone: 'danger' },
+            { label: t('reports.performance.columns.failed'), value: totals.failed, danger: totals.failed > 0, icon: XCircle, tone: 'danger' },
           ]} />
         )}
 

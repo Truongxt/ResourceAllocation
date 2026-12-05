@@ -1,22 +1,21 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Layout, Menu, Typography, Tooltip } from 'antd';
 import {
-  DashboardOutlined,
-  ProjectOutlined,
-  UnorderedListOutlined,
-  TeamOutlined,
-  ThunderboltOutlined,
-  BarChartOutlined,
-  FileTextOutlined,
-  ExperimentOutlined,
-  HistoryOutlined,
-  GlobalOutlined,
-  MenuFoldOutlined,
-  MenuUnfoldOutlined,
-  CalendarOutlined,
-  SafetyCertificateOutlined,
-  StarOutlined
-} from '@ant-design/icons';
+  LayoutDashboard,
+  FolderKanban,
+  CheckSquare,
+  CalendarDays,
+  Users,
+  Zap,
+  FlaskConical,
+  GanttChart,
+  BarChart3,
+  Star,
+  ShieldCheck,
+  History,
+  PanelLeftClose,
+  PanelLeftOpen,
+} from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
@@ -64,7 +63,7 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
         </span>
       ) : null,
       children: [
-        { key: '/dashboard', icon: <DashboardOutlined style={{ fontSize: 15 }} />, label: t('nav.dashboard') || 'Tổng quan điều phối' },
+        { key: '/dashboard', icon: <LayoutDashboard size={16} strokeWidth={1.85} />, label: t('nav.dashboard') || 'Tổng quan điều phối' },
       ],
     },
     {
@@ -76,11 +75,11 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
         </span>
       ) : null,
       children: [
-        { key: '/projects', icon: <ProjectOutlined style={{ fontSize: 15 }} />, label: t('nav.projects') },
-        { key: '/tasks', icon: <UnorderedListOutlined style={{ fontSize: 15 }} />, label: t('nav.tasks') },
-        { key: '/calendar', icon: <CalendarOutlined style={{ fontSize: 15 }} />, label: t('nav.calendar') || 'Lịch công việc' },
+        { key: '/projects', icon: <FolderKanban size={16} strokeWidth={1.85} />, label: t('nav.projects') },
+        { key: '/tasks', icon: <CheckSquare size={16} strokeWidth={1.85} />, label: t('nav.tasks') },
+        { key: '/calendar', icon: <CalendarDays size={16} strokeWidth={1.85} />, label: t('nav.calendar') || 'Lịch công việc' },
         ...(canAccessResource
-          ? [{ key: '/resources', icon: <TeamOutlined style={{ fontSize: 15 }} />, label: t('nav.resources') }]
+          ? [{ key: '/resources', icon: <Users size={16} strokeWidth={1.85} />, label: t('nav.resources') }]
           : []),
       ],
     },
@@ -95,12 +94,12 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
       children: [
         ...(canAccessOptimize
           ? [
-              { key: '/optimization', icon: <ThunderboltOutlined style={{ fontSize: 15 }} />, label: t('nav.optimization') },
-              { key: '/benchmark', icon: <ExperimentOutlined style={{ fontSize: 15 }} />, label: 'Benchmark Studio' },
+              { key: '/optimization', icon: <Zap size={16} strokeWidth={1.85} />, label: t('nav.optimization') },
+              { key: '/benchmark', icon: <FlaskConical size={16} strokeWidth={1.85} />, label: 'Benchmark Studio' },
             ]
           : []),
-        { key: '/gantt', icon: <BarChartOutlined style={{ fontSize: 15 }} />, label: t('nav.gantt') },
-        { key: '/reports', icon: <FileTextOutlined style={{ fontSize: 15 }} />, label: t('nav.reports') },
+        { key: '/gantt', icon: <GanttChart size={16} strokeWidth={1.85} />, label: t('nav.gantt') },
+        { key: '/reports', icon: <BarChart3 size={16} strokeWidth={1.85} />, label: t('nav.reports') },
       ],
     },
     {
@@ -112,9 +111,9 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
         </span>
       ) : null,
       children: [
-        { key: '/account?tab=skills', icon: <StarOutlined style={{ fontSize: 15 }} />, label: 'Tự đánh giá năng lực' },
-        { key: '/account', icon: <SafetyCertificateOutlined style={{ fontSize: 15 }} />, label: 'Tài khoản & Phân quyền' },
-        { key: '/activity-logs', icon: <HistoryOutlined style={{ fontSize: 15 }} />, label: t('nav.activityLogs') },
+        { key: '/account?tab=skills', icon: <Star size={16} strokeWidth={1.85} />, label: 'Tự đánh giá năng lực' },
+        { key: '/account', icon: <ShieldCheck size={16} strokeWidth={1.85} />, label: 'Tài khoản & Phân quyền' },
+        { key: '/activity-logs', icon: <History size={16} strokeWidth={1.85} />, label: t('nav.activityLogs') },
       ],
     },
   ];
@@ -235,7 +234,7 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
               border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #e2e8f0',
             }}
           >
-            {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+            {collapsed ? <PanelLeftOpen size={16} strokeWidth={1.85} /> : <PanelLeftClose size={16} strokeWidth={1.85} />}
           </div>
         </Tooltip>
       </button>}

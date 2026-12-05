@@ -1,4 +1,17 @@
 import MetricStrip from '../../components/common/MetricStrip';
+import PageGuideButton from '../../components/common/PageGuideButton';
+import { Users, Gauge, Flame, AlertTriangle } from 'lucide-react';
+import {
+  ComposedChart,
+  Bar,
+  Line,
+  Cell,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip as RechartsTooltip,
+  ResponsiveContainer,
+} from 'recharts';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -272,7 +285,16 @@ export default function Reports() {
           <Title level={3} style={{ marginBottom: 4 }}>{t('reports.title')}</Title>
           <Text type="secondary">{t('reports.subtitle')}</Text>
         </div>
-        <Space>
+        <Space wrap>
+          <PageGuideButton
+            title="Hướng dẫn phân tích báo cáo"
+            lead="Đọc báo cáo công suất, xu hướng tải theo thời gian và xuất hồ sơ điều hành:"
+            steps={[
+              { title: 'Đánh giá rủi ro quá tải', desc: 'Tab hiệu suất phân loại mức nguy cơ quá tải (Thấp / Trung bình / Cao) dựa trên giờ việc đang mở.' },
+              { title: 'Xu hướng & Dải nhiệt', desc: 'Chuyển sang tab Xu hướng để đối chiếu biểu đồ theo từng tuần/ngày và phát hiện giao việc trùng ngày nghỉ.' },
+              { title: 'Xuất báo cáo', desc: 'Bấm Xuất CSV lấy dữ liệu thô hoặc Báo Cáo Tổng Hợp để in biểu mẫu chuẩn A4.' },
+            ]}
+          />
           <Button icon={<DownloadOutlined />} onClick={() => exportCSV(activeTab)}>
             {t('reports.exportCsv')}
           </Button>
@@ -295,35 +317,12 @@ export default function Reports() {
         {/* Summary Stats */}
         {utilData?.summary && (
           <MetricStrip items={[
-            { label: t('reports.stats.totalResources'), value: utilData.summary.totalResources },
-            { label: t('workspace.capacityUsed'), value: Math.round(utilData.summary.avgUtilization || 0) + '%' },
-            { label: t('resources.overloaded'), value: utilData.summary.overloaded || 0, danger: utilData.summary.overloaded > 0 },
-            { label: t('workspace.highLoad'), value: utilData.summary.highBurnout || 0, danger: utilData.summary.highBurnout > 0 },
+            { label: t('reports.stats.totalResources'), value: utilData.summary.totalResources, icon: Users, tone: 'info' },
+            { label: t('workspace.capacityUsed'), value: Math.round(utilData.summary.avgUtilization || 0) + '%', icon: Gauge, tone: (utilData.summary.avgUtilization || 0) > 100 ? 'danger' : (utilData.summary.avgUtilization || 0) >= 75 ? 'warning' : 'success' },
+            { label: t('resources.overloaded'), value: utilData.summary.overloaded || 0, danger: utilData.summary.overloaded > 0, icon: AlertTriangle, tone: 'danger' },
+            { label: t('workspace.highLoad'), value: utilData.summary.highBurnout || 0, danger: utilData.summary.highBurnout > 0, icon: Flame, tone: 'danger' },
           ]} />
         )}
-
-        <div className="workspace-guide-banner">
-          <div className="workspace-guide-content">
-            <div className="workspace-guide-header">
-              <span className="workspace-guide-badge">Hướng dẫn phân tích</span>
-              <span className="workspace-guide-title">Đọc báo cáo công suất, xu hướng tải theo thời gian và xuất hồ sơ điều hành</span>
-            </div>
-            <ul className="workspace-guide-steps">
-              <li>
-                <span className="workspace-guide-step-num">1</span>
-                <span><strong>Đánh giá rủi ro quá tải:</strong> Tab <strong>Hiệu suất sử dụng</strong> phân loại mức nguy cơ quá tải (Thấp / Trung bình / Cao) dựa trên tỷ lệ giờ việc đang mở.</span>
-              </li>
-              <li>
-                <span className="workspace-guide-step-num">2</span>
-                <span><strong>Xu hướng &amp; Dải nhiệt:</strong> Chuyển sang tab <strong>Xu hướng tải</strong> để đối chiếu dải nhiệt theo từng tuần/ngày và phát hiện ngày nghỉ vẫn bị giao việc.</span>
-              </li>
-              <li>
-                <span className="workspace-guide-step-num">3</span>
-                <span><strong>Xuất báo cáo:</strong> Bấm <strong>Xuất CSV</strong> để lấy dữ liệu thô hoặc <strong>Báo Cáo Tổng Hợp (In/PDF)</strong> để in biểu mẫu báo cáo chuẩn A4.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
 
         <Tabs
           activeKey={activeTab}
@@ -498,86 +497,76 @@ export default function Reports() {
                         >
                           {(() => {
                             const totals = trend.totals || [];
-                            const peak = Math.max(
-                              1,
-                              ...totals.map((point) => Math.max(point.load || 0, point.capacity || 0))
-                            );
-                            // Nhiều mốc quá thì nhãn chồng lên nhau, chỉ in thưa ra.
-                            const labelEvery = Math.max(1, Math.ceil(trend.buckets.length / 12));
+                            const chartPoints = totals.map((point, index) => {
+                              const bucket = trend.buckets[index];
+                              const load = Math.round((point.load || 0) * 10) / 10;
+                              const capacity = Math.round((point.capacity || 0) * 10) / 10;
+                              return {
+                                key: bucket?.key || index,
+                                label: bucketLabel(bucket, trend.granularity, t, { bare: true }),
+                                fullLabel: bucketLabel(bucket, trend.granularity, t),
+                                load,
+                                capacity,
+                                over: capacity > 0 ? load > capacity : load > 0,
+                              };
+                            });
 
                             return (
-                              <>
-                                <div style={{ display: 'flex', alignItems: 'flex-end', gap: 2, height: 200 }}>
-                                  {totals.map((point, index) => {
-                                    const bucket = trend.buckets[index];
-                                    if (!bucket) return null;
-                                    const over =
-                                      point.capacity > 0 ? point.load > point.capacity : point.load > 0;
-                                    return (
-                                      <Tooltip
-                                        key={bucket.key || index}
-                                        title={heatTitle(
-                                          bucketLabel(bucket, trend.granularity, t),
-                                          point.load,
-                                          point.capacity,
-                                          t
-                                        )}
-                                      >
-                                        <div
-                                          style={{
-                                            flex: 1,
-                                            minWidth: 4,
-                                            height: '100%',
-                                            position: 'relative',
-                                            display: 'flex',
-                                            alignItems: 'flex-end',
-                                          }}
-                                        >
+                              <div style={{ width: '100%', height: 240 }}>
+                                <ResponsiveContainer width="100%" height={240} initialDimension={{ width: 640, height: 240 }}>
+                                  <ComposedChart data={chartPoints} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
+                                    <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-subtle)" />
+                                    <XAxis
+                                      dataKey="label"
+                                      tick={{ fontSize: 11, fill: 'var(--text-tertiary)' }}
+                                      axisLine={false}
+                                      tickLine={false}
+                                      minTickGap={16}
+                                    />
+                                    <YAxis
+                                      tickFormatter={(v) => `${v}h`}
+                                      tick={{ fontSize: 11, fill: 'var(--text-tertiary)' }}
+                                      axisLine={false}
+                                      tickLine={false}
+                                    />
+                                    <RechartsTooltip
+                                      content={({ active, payload }) => {
+                                        if (!active || !payload || !payload.length) return null;
+                                        const pt = payload[0].payload;
+                                        return (
                                           <div
                                             style={{
-                                              width: '100%',
-                                              height: `${(point.load / peak) * 100}%`,
-                                              background: over ? '#ef4444' : '#0284c7',
-                                              borderRadius: '2px 2px 0 0',
+                                              background: 'var(--surface-card)',
+                                              border: '1px solid var(--border-highlight)',
+                                              borderRadius: 8,
+                                              padding: '8px 11px',
+                                              boxShadow: 'var(--shadow-card-hover)',
+                                              fontSize: 12,
+                                              color: 'var(--text-primary)',
                                             }}
-                                          />
-                                          {point.capacity > 0 && (
-                                            <div
-                                              style={{
-                                                position: 'absolute',
-                                                left: 0,
-                                                right: 0,
-                                                bottom: `${(point.capacity / peak) * 100}%`,
-                                                borderTop: '2px dashed #94a3b8',
-                                              }}
-                                            />
-                                          )}
-                                        </div>
-                                      </Tooltip>
-                                    );
-                                  })}
-                                </div>
-                                <div style={{ display: 'flex', gap: 2, marginTop: 6 }}>
-                                  {trend.buckets.map((bucket, index) => (
-                                    <div
-                                      key={bucket.key}
-                                      style={{
-                                        flex: 1,
-                                        minWidth: 4,
-                                        fontSize: 10,
-                                        color: '#94a3b8',
-                                        textAlign: 'center',
-                                        whiteSpace: 'nowrap',
-                                        overflow: 'hidden',
+                                          >
+                                            {heatTitle(pt.fullLabel, pt.load, pt.capacity, t)}
+                                          </div>
+                                        );
                                       }}
-                                    >
-                                      {index % labelEvery === 0
-                                        ? bucketLabel(bucket, trend.granularity, t, { bare: true })
-                                        : ''}
-                                    </div>
-                                  ))}
-                                </div>
-                              </>
+                                      cursor={{ fill: 'var(--surface-hover)' }}
+                                    />
+                                    <Bar dataKey="load" radius={[4, 4, 0, 0]} maxBarSize={32}>
+                                      {chartPoints.map((entry) => (
+                                        <Cell key={entry.key} fill={entry.over ? '#dc2626' : '#2563eb'} />
+                                      ))}
+                                    </Bar>
+                                    <Line
+                                      type="monotone"
+                                      dataKey="capacity"
+                                      stroke="#64748b"
+                                      strokeWidth={2}
+                                      strokeDasharray="4 4"
+                                      dot={false}
+                                    />
+                                  </ComposedChart>
+                                </ResponsiveContainer>
+                              </div>
                             );
                           })()}
                         </Card>

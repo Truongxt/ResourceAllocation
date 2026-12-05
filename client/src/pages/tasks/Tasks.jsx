@@ -43,6 +43,7 @@ import taskGroupService from '../../services/taskGroupService';
 import { TASK_STATUSES as STATUS_COLS, ROLES } from '../../constants';
 import { depId, invalidPredecessors } from '../../utils/gantt';
 import { getTaskPermissions } from '../../utils/taskPermissions';
+import PageGuideButton from '../../components/common/PageGuideButton';
 import { downloadCsv } from '../../utils/csv';
 import { taskStatusLabel, priorityLabel, priorityOptions } from '../../i18n/enums';
 import { useAuth } from '../../context/AuthContext';
@@ -601,6 +602,15 @@ export default function Tasks() {
         </div>
 
         <Space className="task-page-actions" size="small" wrap>
+          <PageGuideButton
+            title="Hướng dẫn thao tác công việc"
+            lead="Điều phối, cập nhật tiến độ và nghiệm thu kết quả công việc:"
+            steps={[
+              { title: 'Kéo thả Kanban', desc: 'Kéo thẻ giữa các cột để chuyển trạng thái tức thời; hệ thống tự đồng bộ lại giờ tải nhân sự.' },
+              { title: 'Chi tiết & Nghiệm thu', desc: 'Bấm vào Tiêu đề công việc để mở ngăn chi tiết (Checklist, Subtasks, Bình luận, Đính kèm và Báo cáo).' },
+              { title: 'Kỹ năng cho tối ưu hóa', desc: 'Khai báo Kỹ năng yêu cầu trong biểu mẫu công việc để giải thuật CSP/GA tự gợi ý đúng người.' },
+            ]}
+          />
           <Button icon={<DownloadOutlined />} loading={exporting} onClick={exportTasks}>
             {t('tasks.exportCsv')}
           </Button>
@@ -700,30 +710,6 @@ export default function Tasks() {
               : []),
           ]}
         />
-      </div>
-
-      {/* Hướng dẫn thao tác nhanh trên bảng Công việc */}
-      <div className="workspace-guide-banner">
-        <div className="workspace-guide-content">
-          <div className="workspace-guide-header">
-            <span className="workspace-guide-badge">Hướng dẫn thao tác</span>
-            <span className="workspace-guide-title">Điều phối, cập nhật tiến độ và nghiệm thu kết quả công việc</span>
-          </div>
-          <ul className="workspace-guide-steps">
-            <li>
-              <span className="workspace-guide-step-num">1</span>
-              <span><strong>Kéo thả Kanban:</strong> Kéo thẻ giữa các cột để chuyển trạng thái tức thời; hệ thống tự động đồng bộ lại giờ tải của nhân sự.</span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">2</span>
-              <span><strong>Chi tiết &amp; Nghiệm thu:</strong> Bấm vào <strong>Tiêu đề công việc</strong> để mở ngăn chi tiết (Checklist, Subtasks, Bình luận, Đính kèm và Báo cáo kết quả).</span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">3</span>
-              <span><strong>Kỹ năng cho AI/OR:</strong> Khai báo <strong>Kỹ năng yêu cầu</strong> trong biểu mẫu công việc để giải thuật CSP/GA tự động gợi ý đúng người.</span>
-            </li>
-          </ul>
-        </div>
       </div>
 
       {/* Base Wework: Thanh lọc thời gian nhanh (Time filter tags) */}

@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Alert, Button, Popover, Skeleton, Space, Typography } from 'antd';
-import { HelpCircle, RefreshCw, Zap } from 'lucide-react';
+import { Alert, Button, Skeleton, Space, Typography } from 'antd';
+import { RefreshCw, Zap } from 'lucide-react';
+import PageGuideButton from '../../components/common/PageGuideButton';
 import analyticsService from '../../services/analyticsService';
 import resourceService from '../../services/resourceService';
 import { taskStatusLabel } from '../../i18n/enums';
@@ -15,24 +16,11 @@ import DashboardTaskAndHours from './components/DashboardTaskAndHours';
 import ManagementOverview from './components/ManagementOverview';
 import './Dashboard.css';
 
-const DAILY_GUIDE_CONTENT = (
-  <div className="dashboard-guide-popover">
-    <p className="dashboard-guide-popover-lead">
-      Quy trình rà soát tiến độ và xử lý điểm nghẽn nguồn lực hàng ngày:
-    </p>
-    <ol className="dashboard-guide-popover-list">
-      <li>
-        <strong>Rà soát cảnh báo:</strong> Kiểm tra khối <strong>Cần xử lý</strong> để phát hiện việc trễ hạn, bị chặn hoặc nhân sự vượt 100% định mức.
-      </li>
-      <li>
-        <strong>Xử lý trực tiếp:</strong> Bấm vào từng dòng cảnh báo hoặc tên dự án để mở thẳng danh sách đã lọc sẵn.
-      </li>
-      <li>
-        <strong>Tối ưu phân bổ:</strong> Khi nhiều việc chưa giao hoặc lệch tải giữa phòng ban, bấm <strong>Lập phương án phân bổ</strong>.
-      </li>
-    </ol>
-  </div>
-);
+const DAILY_GUIDE_STEPS = [
+  { title: 'Rà soát cảnh báo', desc: 'Kiểm tra khối Cần xử lý để phát hiện việc trễ hạn, bị chặn hoặc nhân sự vượt 100% định mức.' },
+  { title: 'Xử lý trực tiếp', desc: 'Bấm vào từng dòng cảnh báo hoặc tên dự án để mở thẳng danh sách đã lọc sẵn.' },
+  { title: 'Tối ưu phân bổ', desc: 'Khi nhiều việc chưa giao hoặc lệch tải giữa phòng ban, bấm Lập phương án phân bổ.' },
+];
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -106,19 +94,11 @@ export default function Dashboard() {
           </p>
         </div>
         <Space wrap className="dashboard-header-actions">
-          <Popover
-            trigger="click"
-            placement="bottomRight"
+          <PageGuideButton
             title="Hướng dẫn điều hành nhanh"
-            content={DAILY_GUIDE_CONTENT}
-          >
-            <Button
-              icon={<HelpCircle size={15} strokeWidth={1.85} />}
-              className="btn-dashboard-guide"
-            >
-              Hướng dẫn
-            </Button>
-          </Popover>
+            lead="Quy trình rà soát tiến độ và xử lý điểm nghẽn nguồn lực hàng ngày:"
+            steps={DAILY_GUIDE_STEPS}
+          />
           <Button
             icon={<RefreshCw size={15} strokeWidth={1.85} className={loading ? 'spin-icon' : ''} />}
             onClick={() => { load(); if (isManager) loadProductivity(); }}

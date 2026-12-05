@@ -22,6 +22,7 @@ import {
   UserOutlined,
 } from '@ant-design/icons';
 import WorkloadBreakdown from './WorkloadBreakdown';
+import PageGuideButton from '../common/PageGuideButton';
 
 const { Text, Paragraph } = Typography;
 
@@ -108,41 +109,7 @@ export default function WorkloadProductivityChart({
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-      {/* 1. HƯỚNG DẪN ĐỌC & ĐIỀU PHỐI TẢI (Criterion 2: Đẩy nội dung hướng dẫn rõ ràng) */}
-      <div className="workspace-guide-banner">
-        <div className="workspace-guide-content">
-          <div className="workspace-guide-header">
-            <span className="workspace-guide-badge">Hướng dẫn điều phối</span>
-            <span className="workspace-guide-title">
-              {period
-                ? `Kỳ tính tải đang chọn: ${period.from} → ${period.to}`
-                : 'Quy tắc tính tải & cân bằng công suất đội ngũ'}
-            </span>
-          </div>
-          <ul className="workspace-guide-steps">
-            <li>
-              <span className="workspace-guide-step-num">1</span>
-              <span>
-                <strong>Phạm vi giờ tải:</strong> Chỉ cộng giờ kế hoạch của việc đang mở trong kỳ (trừ lịch nghỉ & nhân hệ số FTE); việc đã hoàn thành không còn chiếm tải.
-              </span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">2</span>
-              <span>
-                <strong>Xem công thức chi tiết:</strong> Bấm vào liên kết <strong>Số giờ / Định mức · Chi tiết</strong> trên từng dòng để mở bảng giải trình từng công việc.
-              </span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">3</span>
-              <span>
-                <strong>San tải tức thời:</strong> Nhân sự vượt vạch chuẩn <strong>100%</strong> sẽ hiển thị cảnh báo đỏ — bấm <strong>San tải việc / Chuyển việc</strong> để bàn giao bớt.
-              </span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      {/* 2. DẢI CHỈ SỐ TỔNG HỢP (Unified Ledger Strip — Không dùng 4 thẻ cầu vồng lòe loẹt) */}
+      {/* 1. DẢI CHỈ SỐ TỔNG HỢP (Unified Ledger Strip) */}
       <section className="metric-strip" aria-label="Tổng hợp trạng thái tải nguồn lực">
         <div className="metric-cell">
           <span>Tổng quy mô nguồn lực</span>
@@ -197,6 +164,16 @@ export default function WorkloadProductivityChart({
           }}
         >
           <Space wrap size={12}>
+            <PageGuideButton
+              size="small"
+              buttonLabel="Quy tắc tính tải"
+              title={period ? `Kỳ tính tải: ${period.from} → ${period.to}` : 'Quy tắc tính tải & cân bằng'}
+              steps={[
+                { title: 'Phạm vi giờ tải', desc: 'Chỉ cộng giờ kế hoạch của việc đang mở trong kỳ (trừ lịch nghỉ & nhân FTE); việc đã hoàn thành không còn chiếm tải.' },
+                { title: 'Xem công thức chi tiết', desc: 'Bấm Số giờ / Định mức · Chi tiết trên từng dòng để mở bảng giải trình từng công việc.' },
+                { title: 'San tải tức thời', desc: 'Nhân sự vượt 100% có cảnh báo đỏ — bấm Chuyển việc để bàn giao bớt.' },
+              ]}
+            />
             <Segmented
               value={viewMode}
               onChange={setViewMode}

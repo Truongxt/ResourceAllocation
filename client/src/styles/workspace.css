@@ -36,14 +36,14 @@
 
 /* ==========================================================================
    KPI METRIC STRIP CARDS (Projects, Tasks, Resources, Workload, Reports)
-   Substantial, well-proportioned cards with clear typographic hierarchy
+   Matches Dashboard KPI rhythm: crisp borders, optional semantic icon tile
    ========================================================================== */
 .metric-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 14px;
   padding: 0;
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   border: 0;
   background: transparent;
   box-shadow: none;
@@ -51,25 +51,83 @@
 
 .metric-strip-item,
 .metric-cell {
-  padding: 18px 22px;
+  padding: 16px 18px;
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--brand-primary);
-  border-radius: var(--radius-lg);
+  border-radius: 10px;
   box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  row-gap: 6px;
+  column-gap: 10px;
   position: relative;
   transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.metric-strip-item dt {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.metric-strip-item dd {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.metric-strip-item .metric-icon-tile {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.metric-strip-item .metric-detail {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.metric-cell > div {
+  grid-column: 1 / -1;
+}
+
+.metric-icon-tile {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metric-icon-tile.tone-info {
+  background: var(--status-info-bg);
+  color: var(--status-info);
+}
+
+.metric-icon-tile.tone-success {
+  background: var(--status-success-bg);
+  color: var(--status-success);
+}
+
+.metric-icon-tile.tone-warning {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.metric-icon-tile.tone-danger {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+.metric-icon-tile.tone-neutral {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .metric-strip-item:hover,
   .metric-cell:hover {
     border-color: var(--border-highlight);
-    border-left-color: var(--brand-primary);
     box-shadow: var(--shadow-card-hover);
     transform: translateY(-1px);
   }
@@ -78,8 +136,8 @@
 .metric-strip dt,
 .metric-cell > span {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--text-secondary);
   margin: 0;
   letter-spacing: -0.01em;
@@ -87,19 +145,19 @@
 
 .metric-strip dd,
 .metric-cell strong {
-  font-size: 28px;
+  font-size: 27px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.12;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
 .metric-strip-item-danger,
 .metric-strip-item:has(.metric-danger),
 .metric-cell-danger {
-  border-left-color: var(--status-danger) !important;
+  border-color: rgba(220, 38, 38, 0.28) !important;
   background: var(--status-danger-bg);
 }
 
@@ -112,12 +170,41 @@
   display: block;
   font-size: 12px;
   color: var(--text-tertiary);
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 /* Keep TaskKpiChips (.metric-strip-compact) equally substantial and clear */
 .metric-strip-compact .metric-strip {
   margin-bottom: 16px;
+}
+
+/* Shared Guide Popover & Button */
+.btn-page-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.page-guide-popover {
+  max-width: 340px;
+}
+
+.page-guide-popover-lead {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.page-guide-popover-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -300,7 +387,8 @@
 .workspace-sidebar.ant-layout-sider { background: var(--surface-ground) !important; border-right: 1px solid var(--border-subtle) !important; }
 .workspace-sidebar .ant-menu { background: transparent !important; }
 .workspace-sidebar .ant-menu-item-group-title span { color: var(--text-tertiary) !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
-.workspace-sidebar .ant-menu-item .anticon { color: inherit !important; }
+.workspace-sidebar .ant-menu-item .anticon,
+.workspace-sidebar .ant-menu-item svg { color: inherit !important; flex-shrink: 0; }
 .workspace-sidebar .ant-menu-item { margin-block: 3px !important; border-radius: 8px !important; }
 .workspace-sidebar .ant-menu-item-selected { background: var(--surface-active) !important; color: var(--brand-primary) !important; }
 

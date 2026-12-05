@@ -1,5 +1,7 @@
 import MetricStrip from '../../components/common/MetricStrip';
+import PageGuideButton from '../../components/common/PageGuideButton';
 import { ProjectsOverview } from '../../components/common/OverviewPanel';
+import { FolderKanban, PlayCircle, CheckCircle2 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -795,6 +797,15 @@ export default function Projects() {
         </div>
 
         <Space size="small" wrap>
+          <PageGuideButton
+            title="Hướng dẫn quản lý dự án"
+            lead="Tổ chức danh mục Dự án, Nhóm vận hành và Phòng ban:"
+            steps={[
+              { title: 'Cấu hình chuyên sâu', desc: 'Bấm trực tiếp vào Tên dự án để mở không gian chi tiết, thiết lập thành viên, WBS và trường tùy chỉnh.' },
+              { title: 'Vòng đời & Mẫu', desc: 'Dùng bộ chuyển đổi Đang chạy / Lưu trữ / Mẫu để tái sử dụng cấu trúc dự án chuẩn.' },
+              { title: 'Báo cáo phân bổ', desc: 'Bấm Mở tổng quan khi cần xem biểu đồ tỷ trọng trạng thái và 5 dự án có tiến độ thấp nhất.' },
+            ]}
+          />
           {activeTab === 'projects' && (
             <>
               <Segmented
@@ -887,32 +898,10 @@ export default function Projects() {
       {activeTab === 'projects' && (
         <>
           <MetricStrip items={[
-            { label: t('projects.stats.total'), value: projectStats.total },
-            { label: t('enums.projectStatus.in_progress'), value: projectStats.active },
-            { label: t('enums.projectStatus.completed'), value: projectStats.completed },
+            { label: t('projects.stats.total'), value: projectStats.total, icon: FolderKanban, tone: 'info' },
+            { label: t('enums.projectStatus.in_progress'), value: projectStats.active, icon: PlayCircle, tone: 'warning' },
+            { label: t('enums.projectStatus.completed'), value: projectStats.completed, icon: CheckCircle2, tone: 'success' },
           ]} />
-          <div className="workspace-guide-banner">
-            <div className="workspace-guide-content">
-              <div className="workspace-guide-header">
-                <span className="workspace-guide-badge">Hướng dẫn quản lý</span>
-                <span className="workspace-guide-title">Tổ chức danh mục Dự án, Nhóm vận hành và Phòng ban</span>
-              </div>
-              <ul className="workspace-guide-steps">
-                <li>
-                  <span className="workspace-guide-step-num">1</span>
-                  <span><strong>Cấu hình chuyên sâu:</strong> Bấm trực tiếp vào <strong>Tên dự án</strong> để mở không gian chi tiết, thiết lập thành viên, nhóm công việc (WBS) và trường tùy chỉnh.</span>
-                </li>
-                <li>
-                  <span className="workspace-guide-step-num">2</span>
-                  <span><strong>Vòng đời &amp; Mẫu:</strong> Dùng bộ chuyển đổi <strong>Đang chạy / Lưu trữ / Mẫu</strong> ở góc phải để tái sử dụng cấu trúc dự án chuẩn.</span>
-                </li>
-                <li>
-                  <span className="workspace-guide-step-num">3</span>
-                  <span><strong>Báo cáo phân bổ:</strong> Bấm <strong>Mở tổng quan</strong> bên dưới khi cần xem biểu đồ tỷ trọng trạng thái và 5 dự án có tiến độ thấp nhất.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
           <ProjectsOverview projects={projects} total={projectTotal} loading={loading} error={overviewError}
             initialExpanded={false}
             onProject={(id) => navigate(`/projects/${id}`)} />

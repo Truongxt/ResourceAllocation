@@ -1,6 +1,8 @@
 import { useSearchParams } from 'react-router-dom';
 import MetricStrip from '../../components/common/MetricStrip';
+import PageGuideButton from '../../components/common/PageGuideButton';
 import { ResourcesOverview } from '../../components/common/OverviewPanel';
+import { Users, UserCheck, Gauge, AlertTriangle } from 'lucide-react';
 import './Resources.css';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -703,6 +705,15 @@ export default function Resources() {
           <Text type="secondary">{t('resources.subtitle')}</Text>
         </div>
         <Space wrap>
+          <PageGuideButton
+            title="Hướng dẫn vận hành nhân sự"
+            lead="Quản lý hồ sơ năng lực, định mức giờ và lịch nghỉ nhân sự:"
+            steps={[
+              { title: 'Định mức & Lịch nghỉ', desc: 'Cập nhật hệ số FTE, giờ tối đa/tuần và Lịch nghỉ để hệ thống trừ ngày vắng khi tính tải.' },
+              { title: 'Thẩm định kỹ năng', desc: 'Bấm Đánh giá kỹ năng để phê duyệt hồ sơ tự đánh giá trước khi chạy giải thuật phân bổ CSP/GA.' },
+              { title: 'Lọc điều phối', desc: 'Dùng bộ lọc nhanh để tách riêng nhóm Đang quá tải hoặc Còn khả năng nhận việc.' },
+            ]}
+          />
           {activeTab === 'resources' && (
             <>
               <Button icon={<UploadOutlined />} onClick={() => setCsvModalOpen(true)}>
@@ -732,33 +743,11 @@ export default function Resources() {
             children: (
               <>
       <MetricStrip items={[
-        { label: t('reports.stats.totalResources'), value: stats.total },
-        { label: t('enums.availability.available'), value: stats.available },
-        { label: t('workspace.capacityUsed'), value: stats.avgUtil + '%' },
-        { label: t('resources.overloaded'), value: stats.overloaded, danger: stats.overloaded > 0 },
+        { label: t('reports.stats.totalResources'), value: stats.total, icon: Users, tone: 'info' },
+        { label: t('enums.availability.available'), value: stats.available, icon: UserCheck, tone: 'success' },
+        { label: t('workspace.capacityUsed'), value: stats.avgUtil + '%', icon: Gauge, tone: stats.avgUtil > 100 ? 'danger' : stats.avgUtil >= 75 ? 'warning' : 'info' },
+        { label: t('resources.overloaded'), value: stats.overloaded, danger: stats.overloaded > 0, icon: AlertTriangle, tone: 'danger' },
       ]} />
-      <div className="workspace-guide-banner">
-        <div className="workspace-guide-content">
-          <div className="workspace-guide-header">
-            <span className="workspace-guide-badge">Hướng dẫn vận hành</span>
-            <span className="workspace-guide-title">Quản lý hồ sơ năng lực, định mức giờ và lịch nghỉ nhân sự</span>
-          </div>
-          <ul className="workspace-guide-steps">
-            <li>
-              <span className="workspace-guide-step-num">1</span>
-              <span><strong>Định mức &amp; Lịch nghỉ:</strong> Cập nhật hệ số FTE, giờ tối đa/tuần và biểu tượng <strong>Lịch nghỉ</strong> để hệ thống trừ ngày vắng khi tính tải.</span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">2</span>
-              <span><strong>Thẩm định kỹ năng:</strong> Bấm <strong>Đánh giá kỹ năng</strong> để phê duyệt hồ sơ tự đánh giá trước khi chạy giải thuật phân bổ CSP/GA.</span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">3</span>
-              <span><strong>Lọc điều phối:</strong> Dùng bộ lọc nhanh bên phải để tách riêng nhóm <strong>Đang quá tải</strong> hoặc <strong>Còn khả năng nhận việc</strong>.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
       <ResourcesOverview resources={visibleResources} loading={loading} error={loadError} initialExpanded={false} />
       <div className="section-heading resource-view-heading">
         <div><h2>{t('workspace.teamCapacity')}</h2><p>{t('workspace.resourceScope')}</p></div>

@@ -37,6 +37,7 @@ import optimizationService from '../../services/optimizationService';
 import { formatCurrency } from '../../i18n/format';
 import { useAuth } from '../../context/AuthContext';
 import { optimizeScopeOf } from '../../utils/optimizeScope';
+import PageGuideButton from '../../components/common/PageGuideButton';
 import './BenchmarkStudio.css';
 
 const { Title, Text, Paragraph } = Typography;
@@ -321,29 +322,15 @@ export default function BenchmarkStudio() {
             Đánh giá định lượng 4 giải thuật phân bổ nguồn lực: Greedy Baseline, CSP Solver, Genetic Algorithm (GA) và Hybrid (CSP → GA)
           </Paragraph>
         </div>
-      </div>
-
-      <div className="workspace-guide-banner">
-        <div className="workspace-guide-content">
-          <div className="workspace-guide-header">
-            <span className="workspace-guide-badge">Hướng dẫn thực nghiệm</span>
-            <span className="workspace-guide-title">Quy trình chạy kiểm chứng khoa học và trích xuất bảng số liệu báo cáo</span>
-          </div>
-          <ul className="workspace-guide-steps">
-            <li>
-              <span className="workspace-guide-step-num">1</span>
-              <span><strong>Chọn quy mô dữ liệu:</strong> Chọn tập dữ liệu chuẩn (Nhỏ / Vừa / Lớn) hoặc <strong>Dữ liệu Thực tế (Live DB)</strong> để kiểm tra trên bài toán hiện hành.</span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">2</span>
-              <span><strong>Đối chiếu chỉ số:</strong> Bấm <strong>Chạy Thực Nghiệm</strong> để đo đồng thời Thời gian chạy (ms), Điểm Fitness, Độ khớp kỹ năng (%), Độ lệch chuẩn tải (StdDev) và Vi phạm ràng buộc.</span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">3</span>
-              <span><strong>Trích xuất học thuật:</strong> Sao chép trực tiếp bảng <strong>LaTeX Table</strong> hoặc tải <strong>File CSV</strong> để đưa vào báo cáo luận văn.</span>
-            </li>
-          </ul>
-        </div>
+        <PageGuideButton
+          title="Hướng dẫn thực nghiệm"
+          lead="Quy trình chạy kiểm chứng khoa học và trích xuất bảng số liệu báo cáo:"
+          steps={[
+            { title: 'Chọn quy mô dữ liệu', desc: 'Chọn tập dữ liệu chuẩn (Nhỏ / Vừa / Lớn) hoặc Dữ liệu Thực tế (Live DB).' },
+            { title: 'Đối chiếu chỉ số', desc: 'Bấm Chạy Thực Nghiệm để đo Thời gian chạy (ms), Fitness, Skill Match, Độ lệch tải và Vi phạm ràng buộc.' },
+            { title: 'Trích xuất học thuật', desc: 'Sao chép trực tiếp bảng LaTeX Table hoặc tải File CSV để đưa vào báo cáo luận văn.' },
+          ]}
+        />
       </div>
 
       {/* Dataset Selection Card */}

@@ -38,6 +38,7 @@ import {
 import { taskStatusLabel, priorityLabel } from '../../i18n/enums';
 import { currentLocale, formatDayMonth as formatDate } from '../../i18n/format';
 import { addDays, computeCriticalPath, daysBetween, depId, isMilestone } from '../../utils/gantt';
+import PageGuideButton from '../../components/common/PageGuideButton';
 import './GanttChart.css';
 
 const { Title, Text } = Typography;
@@ -526,7 +527,16 @@ export default function GanttChart() {
           <Title level={3} style={{ marginBottom: 4 }}>{t('gantt.title')}</Title>
           <Text type="secondary">{t('gantt.subtitle')}</Text>
         </div>
-        <Space>
+        <Space wrap>
+          <PageGuideButton
+            title="Hướng dẫn biểu đồ Gantt"
+            lead="Đọc đường găng (CPM), quan hệ phụ thuộc và kéo thả lịch trình:"
+            steps={[
+              { title: 'Điều chỉnh lịch trực tiếp', desc: 'Kéo thân thanh để dời ngày hoặc kéo 2 mép đầu/cuối của thanh công việc để đổi thời lượng.' },
+              { title: 'Phân tích Đường găng', desc: 'Tích chọn Đường găng (CPM) để làm nổi bật chuỗi công việc dài nhất quyết định ngày kết thúc dự án.' },
+              { title: 'Phát hiện xung đột', desc: 'Mũi tên phụ thuộc chuyển đỏ đứt nét khi công việc sau xếp bắt đầu trước khi việc trước kết thúc.' },
+            ]}
+          />
           <Segmented
             value={zoomKey}
             onChange={setZoomKey}
@@ -536,30 +546,6 @@ export default function GanttChart() {
             {t('gantt.print')}
           </Button>
         </Space>
-      </div>
-
-      {/* Hướng dẫn sử dụng biểu đồ Gantt */}
-      <div className="workspace-guide-banner">
-        <div className="workspace-guide-content">
-          <div className="workspace-guide-header">
-            <span className="workspace-guide-badge">Hướng dẫn tiến độ</span>
-            <span className="workspace-guide-title">Đọc đường găng (Critical Path), quan hệ phụ thuộc và kéo thả lịch trình</span>
-          </div>
-          <ul className="workspace-guide-steps">
-            <li>
-              <span className="workspace-guide-step-num">1</span>
-              <span><strong>Điều chỉnh lịch trực tiếp:</strong> Kéo thân thanh để dời ngày hoặc kéo 2 mép đầu/cuối của thanh công việc để thay đổi thời lượng thực hiện.</span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">2</span>
-              <span><strong>Phân tích Đường găng:</strong> Tích chọn <strong>Đường găng (Critical Path)</strong> để làm nổi bật chuỗi công việc dài nhất quyết định ngày kết thúc dự án.</span>
-            </li>
-            <li>
-              <span className="workspace-guide-step-num">3</span>
-              <span><strong>Phát hiện xung đột:</strong> Mũi tên phụ thuộc chuyển sang nét đứt màu đỏ khi công việc kế tiếp được xếp lịch bắt đầu trước khi việc tiền nhiệm hoàn tất.</span>
-            </li>
-          </ul>
-        </div>
       </div>
 
       {/* Toolbar */}
