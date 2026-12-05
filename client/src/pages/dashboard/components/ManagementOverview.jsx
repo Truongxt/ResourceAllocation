@@ -1,20 +1,22 @@
 import { useState } from 'react';
-import { Alert, Button, Card, Empty, Progress, Segmented, Space, Table, Tag, Typography } from 'antd';
+import { Alert, Avatar, Button, Card, Empty, Progress, Segmented, Space, Table, Tag, Tooltip, Typography } from 'antd';
 import { ArrowRight, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip as RechartsTooltip,
-  ReferenceLine,
-  ResponsiveContainer,
-  Cell,
-} from 'recharts';
 
-const workloadColor = { red: '#dc2626', yellow: '#d97706', green: '#059669' };
+const getDeptColor = (dept) => {
+  if (dept.utilizationRate > 100 || dept.statusCode === 'red') return '#dc2626';
+  if (dept.utilizationRate >= 86) return '#d97706';
+  if (dept.utilizationRate >= 60) return '#059669';
+  if (dept.utilizationRate > 0) return '#2563eb';
+  return '#cbd5e1';
+};
+
+const getInitials = (name) => {
+  if (!name) return '?';
+  const parts = name.trim().split(/\s+/);
+  if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  return name.slice(0, 2).toUpperCase();
+};
 
 const approvedSkills = (person) =>
   (person.skills || [])
@@ -22,31 +24,6 @@ const approvedSkills = (person) =>
     .slice(0, 2)
     .map((skill) => `${skill.name} L${skill.managerLevel || skill.level}`)
     .join(' · ') || 'Chưa có kỹ năng được duyệt';
-
-function DepartmentTooltip({ active, payload }) {
-  if (!active || !payload || !payload.length) return null;
-  const dept = payload[0].payload;
-  return (
-    <div className="dashboard-chart-tooltip">
-      <div className="chart-tooltip-title">{dept.name}</div>
-      <div className="chart-tooltip-row">
-        <span>Công suất tuần:</span>
-        <strong>{dept.utilizationRate}%</strong>
-      </div>
-      <div className="chart-tooltip-row">
-        <span>Giờ tải / Định mức:</span>
-        <strong>{dept.totalWorkload}/{dept.totalCapacity}h</strong>
-      </div>
-      <div className="chart-tooltip-row">
-        <span>Quy mô:</span>
-        <strong>
-          {dept.personnelCount} người
-          {dept.overloadedCount > 0 ? ` (${dept.overloadedCount} quá tải)` : ''}
-        </strong>
-      </div>
-    </div>
-  );
-}
 
 export default function ManagementOverview({ projects = [], productivity, loading, error }) {
   const navigate = useNavigate();
@@ -74,12 +51,6 @@ export default function ManagementOverview({ projects = [], productivity, loadin
   const visibleTab = overloadedPeople.length === 0 && peopleTab === 'overloaded'
     ? 'available'
     : peopleTab;
-
-  const chartData = departments.slice(0, 6).map((dept) => ({
-    ...dept,
-    shortName: dept.name.length > 14 ? `${dept.name.slice(0, 14)}…` : dept.name,
-  }));
-  const chartHeight = Math.max(156, chartData.length * 42);
 
   return (
     <section className="management-overview" aria-label="Tổng quan điều hành">
@@ -220,62 +191,54 @@ export default function ManagementOverview({ projects = [], productivity, loadin
           ) : null}
 
           {departments.length > 0 && (
-            <div className="department-chart-wrap">
-              <div style={{ width: '100%', height: chartHeight }}>
-                <ResponsiveContainer width="100%" height={chartHeight} initialDimension={{ width: 400, height: chartHeight }}>
-                  <BarChart
-                    data={chartData}
-                    layout="vertical"
-                    margin={{ top: 4, right: 20, left: 4, bottom: 4 }}
-                    barSize={14}
+            <div className="dept-meter-list">
+              {departments.slice(0, 6).map((dept) => {
+                const barColor = getDeptColor(dept);
+                const widthPct = dept.utilizationRate > 0 ? Math.max(Math.min(dept.utilizationRate, 100), 3) : 0;
+                return (
+                  <Tooltip
+                    key={dept.name}
+                    title={`${dept.name}: ${dept.totalWorkload}/${dept.totalCapacity} giờ/tuần (${dept.personnelCount} nhân sự)`}
                   >
-                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="var(--border-subtle)" />
-                    <XAxis
-                      type="number"
-                      domain={[0, (max) => Math.max(110, Math.ceil(max / 10) * 10)]}
-                      tickFormatter={(v) => `${v}%`}
-                      tick={{ fontSize: 11, fill: 'var(--text-tertiary)' }}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <YAxis
-                      type="category"
-                      dataKey="shortName"
-                      width={96}
-                      tick={{ fontSize: 12, fill: 'var(--text-primary)', fontWeight: 500 }}
-                      axisLine={false}
-                      tickLine={false}
-                    />
-                    <ReferenceLine
-                      x={100}
-                      stroke="#dc2626"
-                      strokeDasharray="3 3"
-                      strokeOpacity={0.6}
-                    />
-                    <RechartsTooltip content={<DepartmentTooltip />} cursor={{ fill: 'var(--surface-hover)' }} />
-                    <Bar dataKey="utilizationRate" radius={[0, 6, 6, 0]}>
-                      {chartData.map((entry) => (
-                        <Cell
-                          key={entry.name}
-                          fill={workloadColor[entry.statusCode] || '#1d4ed8'}
-                        />
-                      ))}
-                    </Bar>
-                  </BarChart>
-                </ResponsiveContainer>
-              </div>
-
-              <div className="department-summary-chips">
-                {departments.slice(0, 6).map((dept) => (
-                  <span key={dept.name} className="dept-chip-item">
-                    <i
-                      className="dept-chip-dot"
-                      style={{ backgroundColor: workloadColor[dept.statusCode] || '#1d4ed8' }}
-                    />
-                    <strong>{dept.name}</strong>
-                    <span>{dept.utilizationRate}% ({dept.totalWorkload}/{dept.totalCapacity}h)</span>
-                  </span>
-                ))}
+                    <div className="dept-meter-row">
+                      <div className="dept-meter-top">
+                        <div className="dept-meter-name">
+                          <span className="dept-chip-dot" style={{ backgroundColor: barColor }} />
+                          <strong>{dept.name}</strong>
+                          <span className="dept-meter-headcount">{dept.personnelCount} người</span>
+                        </div>
+                        <div className="dept-meter-values">
+                          <span className="dept-meter-hours">
+                            {dept.totalWorkload}/{dept.totalCapacity}h
+                          </span>
+                          <strong
+                            className="dept-meter-pct"
+                            style={{ color: dept.utilizationRate > 100 ? '#dc2626' : 'var(--text-primary)' }}
+                          >
+                            {dept.utilizationRate}%
+                          </strong>
+                        </div>
+                      </div>
+                      <div
+                        className="dept-meter-track"
+                        role="img"
+                        aria-label={`${dept.name}: ${dept.utilizationRate}% công suất`}
+                      >
+                        {widthPct > 0 && (
+                          <div
+                            className="dept-meter-fill"
+                            style={{ width: `${widthPct}%`, backgroundColor: barColor }}
+                          />
+                        )}
+                        <span className="dept-meter-target" title="Ngưỡng cân bằng 85%" />
+                      </div>
+                    </div>
+                  </Tooltip>
+                );
+              })}
+              <div className="dept-meter-legend">
+                <span>Đơn vị: giờ công tuần / định mức</span>
+                <span>Vạch mốc: 85% công suất tối ưu</span>
               </div>
             </div>
           )}
@@ -312,15 +275,20 @@ export default function ManagementOverview({ projects = [], productivity, loadin
               overloadedPeople.length ? (
                 overloadedPeople.slice(0, 3).map((person) => (
                   <div key={person._id} className="management-person-row">
-                    <span>
-                      <b>{person.name}</b>
-                      <small>
-                        {person.department} · {person.activeTasks} việc · Đúng hạn{' '}
-                        {person.productivityScore === null
-                          ? 'chưa đủ dữ liệu'
-                          : `${person.productivityScore}%`}
-                      </small>
-                    </span>
+                    <div className="management-person-identity">
+                      <Avatar size={28} className="management-person-avatar danger">
+                        {getInitials(person.name)}
+                      </Avatar>
+                      <span>
+                        <b>{person.name}</b>
+                        <small>
+                          {person.department} · {person.activeTasks} việc · Đúng hạn{' '}
+                          {person.productivityScore === null
+                            ? 'chưa đủ dữ liệu'
+                            : `${person.productivityScore}%`}
+                        </small>
+                      </span>
+                    </div>
                     <Tag color="error">{person.utilizationRate}% tải</Tag>
                   </div>
                 ))
@@ -332,13 +300,20 @@ export default function ManagementOverview({ projects = [], productivity, loadin
             ) : availablePeople.length ? (
               availablePeople.slice(0, 3).map((person) => (
                 <div key={person._id} className="management-person-row">
-                  <span>
-                    <b>{person.name}</b>
-                    <small>
-                      {person.department} · {approvedSkills(person)}
-                    </small>
-                  </span>
-                  <Tag color="gold">{person.utilizationRate}% tải</Tag>
+                  <div className="management-person-identity">
+                    <Avatar size={28} className="management-person-avatar">
+                      {getInitials(person.name)}
+                    </Avatar>
+                    <span>
+                      <b>{person.name}</b>
+                      <small>
+                        {person.department} · {approvedSkills(person)}
+                      </small>
+                    </span>
+                  </div>
+                  <Tag color={person.utilizationRate > 0 ? 'blue' : 'default'}>
+                    {person.utilizationRate}% tải
+                  </Tag>
                 </div>
               ))
             ) : (
