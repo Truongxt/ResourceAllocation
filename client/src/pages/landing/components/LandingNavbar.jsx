@@ -26,8 +26,14 @@ export default function LandingNavbar({
   isDark = false,
   toggleTheme,
   scrollToSection,
+  setActiveTab,
   navigate,
 }) {
+  const jumpToFeatureTab = (tabKey) => {
+    if (setActiveTab) setActiveTab(tabKey);
+    scrollToSection('features');
+  };
+
   return (
     <>
       {/* 1. Thanh thông báo toàn cục */}
@@ -37,13 +43,13 @@ export default function LandingNavbar({
             OptiWork v2.0
           </span>
           <span className="announcement-text">
-            OptiWork - Nền tảng Quản trị Dự án & Tối ưu hóa Phân bổ Nguồn lực Thông minh
+            OptiWork - Nền tảng Quản trị Dự án &amp; Tối ưu hóa Phân bổ Nguồn lực Thông minh
           </span>
           <a
-            href="#benchmark-section"
+            href="#features"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection('benchmark-section');
+              jumpToFeatureTab('benchmark');
             }}
             className="announcement-link"
           >
@@ -71,14 +77,14 @@ export default function LandingNavbar({
               Tính năng
             </a>
             <a
-              href="#algorithms"
+              href="#features"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToSection('algorithms');
+                jumpToFeatureTab('optimization');
               }}
               className="nav-link"
             >
-              Thuật toán AI
+              Thuật toán
             </a>
             <a
               href="#sandbox"

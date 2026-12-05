@@ -1,125 +1,128 @@
-import { useState } from 'react';
 import { Button } from 'antd';
-import { ArrowRightOutlined, CheckCircleOutlined, AlertOutlined } from '@ant-design/icons';
+import {
+  ArrowRightOutlined,
+  ApartmentOutlined,
+  SlidersOutlined,
+  SafetyCertificateOutlined,
+  LoginOutlined,
+} from '@ant-design/icons';
+
+const PLATFORM_PILLARS = [
+  { label: 'Động cơ giải thuật', value: 'GA · CSP · Hybrid' },
+  { label: 'Ràng buộc cứng', value: '4 điều kiện' },
+  { label: 'Mục tiêu tối ưu', value: '4 trọng số' },
+];
+
+const WORKFLOW_STEPS = [
+  {
+    step: '01',
+    title: 'Chuẩn hóa năng lực & định mức tuần',
+    desc: 'Quản lý ma trận kỹ năng (cấp 1–4), định mức giờ/tuần (FTE) và lịch nghỉ phép của từng phòng ban.',
+    tag: 'Dữ liệu đầu vào',
+    icon: ApartmentOutlined,
+  },
+  {
+    step: '02',
+    title: 'Sàng lọc ràng buộc & tối ưu đa mục tiêu',
+    desc: 'Kết hợp CSP Solver và Giải thuật Di truyền (GA) để cân bằng tải tuần, khớp kỹ năng và tiết kiệm chi phí.',
+    tag: 'CSP + GA',
+    icon: SlidersOutlined,
+  },
+  {
+    step: '03',
+    title: 'Xem trước, so sánh & áp dụng có kiểm soát',
+    desc: 'Đánh giá chỉ số Fitness, đối chiếu các phương án và chỉ cập nhật phân công khi quản lý xác nhận.',
+    tag: 'An toàn & hoàn tác',
+    icon: SafetyCertificateOutlined,
+  },
+];
 
 export default function LandingHero({ isAuthenticated, navigate, scrollToSection }) {
-  const [balanced, setBalanced] = useState(false);
-
-  const initialRows = [
-    { name: 'Minh Anh', task: 'Thiết kế giao diện thanh toán', hours: 32, percent: 80 },
-    { name: 'Hoàng Nam', task: 'Tích hợp cổng thanh toán & bảo mật', hours: 48, percent: 120 },
-    { name: 'Thu Hà', task: 'Kiểm thử hộp đen & bàn giao', hours: 28, percent: 70 },
-  ];
-
-  const balancedRows = [
-    { name: 'Minh Anh', task: 'Thiết kế giao diện thanh toán', hours: 36, percent: 90 },
-    { name: 'Hoàng Nam', task: 'Kiểm thử & bảo mật cổng thanh toán', hours: 36, percent: 90 },
-    { name: 'Thu Hà', task: 'Tích hợp API phụ & kiểm thử hộp đen', hours: 36, percent: 90 },
-  ];
-
-  const currentRows = balanced ? balancedRows : initialRows;
-
   return (
     <section className="product-intro">
       <div className="product-intro-copy">
+        <span className="product-intro-eyebrow">
+          Nền tảng Quản trị Dự án &amp; Nguồn lực
+        </span>
         <h1>Điều phối nguồn lực.<br />Chính xác từng dự án.</h1>
         <p>
-          Tự động cân bằng tải công việc theo thời gian thực. Phát hiện người quá tải,
-          khớp đúng kỹ năng và xem trước phương án phân công trước khi áp dụng.
+          Hỗ trợ lập kế hoạch dự án, cân bằng tải công việc theo từng tuần và gợi ý
+          phương án phân công phù hợp với năng lực đội ngũ trước khi áp dụng thực tế.
         </p>
         <div className="product-intro-actions">
           <Button
             type="primary"
             size="large"
-            onClick={() => navigate(isAuthenticated ? '/dashboard' : '/register')}
+            onClick={() => navigate(isAuthenticated ? '/dashboard' : '/login')}
           >
-            {isAuthenticated ? 'Mở không gian làm việc' : 'Bắt đầu sử dụng'} <ArrowRightOutlined />
+            {isAuthenticated ? 'Mở không gian làm việc' : 'Đăng nhập hệ thống'} <ArrowRightOutlined />
           </Button>
           <Button
             type="default"
             size="large"
-            onClick={() => scrollToSection('sandbox')}
+            onClick={() => scrollToSection('features')}
           >
-            Thử nghiệm phân bổ →
+            Khám phá tính năng →
           </Button>
         </div>
         <p className="product-intro-note">
-          Thuật toán tối ưu hóa đa mục tiêu · Tiến độ Gantt CPM · Ma trận năng lực
+          Quản lý WBS &amp; Gantt CPM · Ma trận kỹ năng · Tối ưu phân công GA / CSP · Benchmark Studio
         </p>
       </div>
 
-      <figure className="allocation-preview" data-ui>
-        <figcaption>
+      <figure className="intro-overview-card" aria-label="Tổng quan cơ chế hoạt động của OptiWork">
+        <figcaption className="intro-overview-header">
           <div>
-            <strong>Phân bổ nhân sự tuần hiện tại</strong>
-            <span>Đội ngũ kỹ thuật 3 thành viên</span>
+            <strong>Tổng quan cơ chế vận hành</strong>
+            <span>Giới thiệu quy trình tối ưu hóa nguồn lực trong hệ thống</span>
           </div>
-          <div className="allocation-preview-toggle">
-            <button
-              type="button"
-              className={`toggle-opt-btn ${!balanced ? 'is-active' : ''}`}
-              onClick={() => setBalanced(false)}
-            >
-              Chưa tối ưu
-            </button>
-            <button
-              type="button"
-              className={`toggle-opt-btn ${balanced ? 'is-active' : ''}`}
-              onClick={() => setBalanced(true)}
-            >
-              Đã cân bằng
-            </button>
-          </div>
+          <span className="intro-overview-badge">Giới thiệu</span>
         </figcaption>
 
-        <div className="allocation-preview-summary">
-          <span>Tổng số giờ công việc đã giao</span>
-          <strong>108 / 120 <small>giờ (90% công suất)</small></strong>
-        </div>
-
-        <div className="allocation-preview-columns">
-          <span>Nhân sự & Công việc giao</span>
-          <span>Tải tuần (chuẩn 40h)</span>
-        </div>
-
-        {currentRows.map((person) => (
-          <div className="allocation-person" key={person.name}>
-            <div>
-              <strong>{person.name}</strong>
-              <span>{person.task}</span>
+        <div className="intro-pillars-strip">
+          {PLATFORM_PILLARS.map((item) => (
+            <div className="intro-pillar-cell" key={item.label}>
+              <span>{item.label}</span>
+              <strong>{item.value}</strong>
             </div>
-            <div className={person.percent > 100 ? 'allocation-load is-overloaded' : 'allocation-load'}>
-              <span>{person.hours} / 40 giờ ({person.percent}%)</span>
-              <div className="allocation-track">
-                <i style={{ width: Math.min(person.percent, 100) + '%' }} />
+          ))}
+        </div>
+
+        <div className="intro-steps-list">
+          {WORKFLOW_STEPS.map((item) => {
+            const StepIcon = item.icon;
+            return (
+              <div className="intro-step-row" key={item.step}>
+                <div className="intro-step-index" aria-hidden="true">
+                  <StepIcon />
+                </div>
+                <div className="intro-step-body">
+                  <div className="intro-step-top">
+                    <strong>
+                      <span className="intro-step-num">Bước {item.step}</span>
+                      {item.title}
+                    </strong>
+                    <span className="intro-step-tag">{item.tag}</span>
+                  </div>
+                  <p>{item.desc}</p>
+                </div>
               </div>
-            </div>
-          </div>
-        ))}
-
-        <div className="allocation-preview-note">
-          {!balanced ? (
-            <>
-              <strong className="status-warning-text">
-                <AlertOutlined style={{ marginRight: 6 }} />
-                1 nhân sự quá tải 120% (Hoàng Nam)
-              </strong>
-              <p>Thuật toán phát hiện phân công vượt ngưỡng 40 giờ. Nhấn 'Đã cân bằng' để xem phương án san tải.</p>
-            </>
-          ) : (
-            <>
-              <strong className="status-success-text">
-                <CheckCircleOutlined style={{ marginRight: 6 }} />
-                Toàn bộ đội ngũ đạt tải cân bằng 90% (36h/người)
-              </strong>
-              <p>Công việc được điều chuyển hợp lý dựa trên độ khớp kỹ năng kiểm thử và thời gian trống.</p>
-            </>
-          )}
+            );
+          })}
         </div>
 
-        <div className="allocation-preview-footer">
-          <span>Mô hình phân bổ tự động dựa trên thuật toán tối ưu hóa đa mục tiêu</span>
-          <ArrowRightOutlined />
+        <div className="intro-overview-footer">
+          <span className="intro-footer-hint">
+            <LoginOutlined />
+            Dữ liệu nhân sự và dự án chỉ hiển thị sau khi đăng nhập tài khoản nội bộ.
+          </span>
+          <button
+            type="button"
+            className="intro-footer-link"
+            onClick={() => scrollToSection('sandbox')}
+          >
+            Xem mô phỏng →
+          </button>
         </div>
       </figure>
     </section>

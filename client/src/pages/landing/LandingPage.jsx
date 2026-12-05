@@ -96,6 +96,7 @@ export default function LandingPage() {
         isDark={isDark}
         toggleTheme={toggleTheme}
         scrollToSection={scrollToSection}
+        setActiveTab={setActiveTab}
         navigate={navigate}
       />
 
