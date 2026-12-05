@@ -50,7 +50,7 @@ const BURNOUT_COLORS = { high: 'error', medium: 'warning', low: 'success' };
  * lặp lại "Tuần" trên từng cột cũng không thêm thông tin gì.
  */
 const bucketLabel = (bucket, granularity, t, { bare = false } = {}) => {
-  const date = formatDayMonth(bucket.start);
+  const date = formatDayMonth(bucket?.start);
   if (granularity !== 'week' || bare) return date;
   return t('reports.weekOf', { date });
 };
@@ -452,14 +452,14 @@ export default function Reports() {
                             description={t('reports.truncated.body')}
                           />
                         )}
-                        {(trend.excluded.unscheduledHours > 0 || trend.excluded.unassignedHours > 0) && (
+                        {((trend.excluded?.unscheduledHours || 0) > 0 || (trend.excluded?.unassignedHours || 0) > 0) && (
                           <Alert
                             type="warning"
                             showIcon
-                            message={t('reports.excluded.title')}
+                            title={t('reports.excluded.title')}
                             description={
                               <>
-                                {trend.excluded.unscheduledHours > 0 && (
+                                {(trend.excluded?.unscheduledHours || 0) > 0 && (
                                   <div>
                                     {t('reports.excluded.unscheduled', {
                                       hours: trend.excluded.unscheduledHours,
@@ -467,7 +467,7 @@ export default function Reports() {
                                     })}
                                   </div>
                                 )}
-                                {trend.excluded.unassignedHours > 0 && (
+                                {(trend.excluded?.unassignedHours || 0) > 0 && (
                                   <div>
                                     {t('reports.excluded.unassigned', {
                                       hours: trend.excluded.unassignedHours,
@@ -497,24 +497,27 @@ export default function Reports() {
                           }
                         >
                           {(() => {
+                            const totals = trend.totals || [];
                             const peak = Math.max(
                               1,
-                              ...trend.totals.map((point) => Math.max(point.load, point.capacity))
+                              ...totals.map((point) => Math.max(point.load || 0, point.capacity || 0))
                             );
                             // Nhiều mốc quá thì nhãn chồng lên nhau, chỉ in thưa ra.
-                            const labelEvery = Math.ceil(trend.buckets.length / 12);
+                            const labelEvery = Math.max(1, Math.ceil(trend.buckets.length / 12));
 
                             return (
                               <>
                                 <div style={{ display: 'flex', alignItems: 'flex-end', gap: 2, height: 200 }}>
-                                  {trend.totals.map((point, index) => {
+                                  {totals.map((point, index) => {
+                                    const bucket = trend.buckets[index];
+                                    if (!bucket) return null;
                                     const over =
                                       point.capacity > 0 ? point.load > point.capacity : point.load > 0;
                                     return (
                                       <Tooltip
-                                        key={trend.buckets[index].key}
+                                        key={bucket.key || index}
                                         title={heatTitle(
-                                          bucketLabel(trend.buckets[index], trend.granularity, t),
+                                          bucketLabel(bucket, trend.granularity, t),
                                           point.load,
                                           point.capacity,
                                           t
@@ -619,13 +622,17 @@ export default function Reports() {
                                 key: 'strip',
                                 render: (_, row) => (
                                   <div style={{ display: 'flex', gap: 1 }}>
-                                    {row.load.map((load, index) => (
+                                    {(row.load || []).map((load, index) => {
+                                      const bucket = trend.buckets[index];
+                                      if (!bucket) return null;
+                                      const cap = (row.capacity || [])[index] ?? 0;
+                                      return (
                                       <Tooltip
-                                        key={trend.buckets[index].key}
+                                        key={bucket.key || index}
                                         title={heatTitle(
-                                          bucketLabel(trend.buckets[index], trend.granularity, t),
+                                          bucketLabel(bucket, trend.granularity, t),
                                           load,
-                                          row.capacity[index],
+                                          cap,
                                           t
                                         )}
                                       >
@@ -634,11 +641,12 @@ export default function Reports() {
                                             width: 10,
                                             height: 22,
                                             borderRadius: 2,
-                                            background: heatColor(load, row.capacity[index]),
+                                            background: heatColor(load, cap),
                                           }}
                                         />
                                       </Tooltip>
-                                    ))}
+                                      );
+                                    })}
                                   </div>
                                 ),
                               },

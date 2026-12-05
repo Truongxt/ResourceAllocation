@@ -164,8 +164,8 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
                   </tr>
                 </thead>
                 <tbody>
-                  {resources.map((r) => (
-                    <tr key={r._id}>
+                  {resources.map((r, idx) => (
+                    <tr key={r._id || r.id || idx}>
                       <td><strong>{r.name}</strong></td>
                       <td>{r.position || '—'}</td>
                       <td>{r.department || '—'}</td>
