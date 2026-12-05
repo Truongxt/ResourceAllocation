@@ -1,22 +1,62 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Empty, Progress, Tag, Tooltip } from 'antd';
+import { Empty } from 'antd';
 import {
-  PieChartOutlined,
-  FieldTimeOutlined,
-  ThunderboltOutlined,
-  CheckCircleOutlined,
-  InfoCircleOutlined,
-  ArrowRightOutlined,
-} from '@ant-design/icons';
+  PieChart as PieChartIcon,
+  Clock,
+  Zap,
+  ArrowRight,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
+import {
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  Tooltip as RechartsTooltip,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+} from 'recharts';
 
 const STATUS_COLOR_MAP = {
-  todo: { color: '#64748b', bg: '#f1f5f9', label: 'Cần làm' },
-  in_progress: { color: '#3b82f6', bg: '#eff6ff', label: 'Đang làm' },
-  review: { color: '#f59e0b', bg: '#fffbeb', label: 'Đánh giá' },
-  done: { color: '#10b981', bg: '#ecfdf5', label: 'Hoàn thành' },
-  blocked: { color: '#ef4444', bg: '#fef2f2', label: 'Bị chặn' },
+  todo: { color: '#64748b', label: 'Cần làm' },
+  in_progress: { color: '#2563eb', label: 'Đang làm' },
+  review: { color: '#d97706', label: 'Chờ duyệt' },
+  done: { color: '#059669', label: 'Hoàn thành' },
+  blocked: { color: '#dc2626', label: 'Bị chặn' },
 };
+
+function DistributionTooltip({ active, payload }) {
+  if (!active || !payload || !payload.length) return null;
+  const item = payload[0].payload;
+  return (
+    <div className="dashboard-chart-tooltip">
+      <div className="chart-tooltip-title">{item.label}</div>
+      <div className="chart-tooltip-row">
+        <span>Số lượng:</span>
+        <strong>{item.value} việc ({Math.round(item.percent)}%)</strong>
+      </div>
+    </div>
+  );
+}
+
+function HoursTooltip({ active, payload }) {
+  if (!active || !payload || !payload.length) return null;
+  const item = payload[0].payload;
+  return (
+    <div className="dashboard-chart-tooltip">
+      <div className="chart-tooltip-title">{item.name}</div>
+      <div className="chart-tooltip-row">
+        <span>Khối lượng:</span>
+        <strong>{item.hours} giờ</strong>
+      </div>
+    </div>
+  );
+}
 
 export default function DashboardTaskAndHours({
   task = {},
@@ -32,66 +72,74 @@ export default function DashboardTaskAndHours({
   const actualHours = Math.round(task.totalActualHours || 0);
   const avgUtilization = Math.round(res.avgUtilization || 0);
 
-  // Tính phần trăm phân bổ cho multi-segment bar
   const segments = taskDistribution.map((item) => {
     const percent = totalTasks > 0 ? (item.value / totalTasks) * 100 : 0;
     const cfg = STATUS_COLOR_MAP[item.key] || { color: '#94a3b8', label: item.label };
     return {
       key: item.key,
-      label: item.label,
+      label: item.label || cfg.label,
       value: item.value,
       percent,
       color: cfg.color,
     };
   });
 
+  const nonZeroSegments = segments.filter((s) => s.value > 0);
+  const hoursChartData = [
+    { name: 'Ước tính', hours: estimatedHours, fill: '#64748b' },
+    { name: 'Thực tế', hours: actualHours, fill: '#059669' },
+    { name: 'Đang giao', hours: totalWorkload, fill: avgUtilization > 100 ? '#dc2626' : '#1d4ed8' },
+    { name: 'Công suất', hours: totalCapacity, fill: '#cbd5e1' },
+  ];
+
   const latestOpt = recentOptimizations && recentOptimizations.length > 0 ? recentOptimizations[0] : null;
 
   return (
     <div className="dashboard-detail-grid">
-      {/* KHỐI 1: PHÂN BỔ TRẠNG THÁI CÔNG VIỆC */}
+      {/* KHỐI 1: PHÂN BỔ TRẠNG THÁI CÔNG VIỆC (DONUT CHART) */}
       <section className="dashboard-card distribution-card">
         <div className="dashboard-card-header">
           <div className="dashboard-card-header-left">
             <div className="dashboard-header-icon icon-distribution">
-              <PieChartOutlined />
+              <PieChartIcon size={16} strokeWidth={2} />
             </div>
             <div>
               <h2 className="dashboard-card-title">{t('dashboard.taskDistribution')}</h2>
-              <p className="dashboard-card-subtitle">
-                Tỷ trọng công việc theo từng giai đoạn xử lý
-              </p>
+              <p className="dashboard-card-subtitle">Tỷ trọng công việc theo giai đoạn</p>
             </div>
           </div>
-          <span className="distribution-total-badge">
-            {totalTasks} công việc
-          </span>
+          <span className="distribution-total-badge">{totalTasks} việc</span>
         </div>
 
         {totalTasks > 0 ? (
-          <div className="distribution-content">
-            {/* Multi-segment combined progress bar */}
-            <div className="distribution-multi-bar" title="Tổng hợp phân bổ trạng thái">
-              {segments.map((seg) => {
-                if (seg.percent <= 0) return null;
-                return (
-                  <Tooltip
-                    key={seg.key}
-                    title={`${seg.label}: ${seg.value} việc (${Math.round(seg.percent)}%)`}
+          <div className="distribution-donut-layout">
+            <div className="donut-canvas-box">
+              <ResponsiveContainer width="100%" height={190} initialDimension={{ width: 200, height: 190 }}>
+                <PieChart>
+                  <Pie
+                    data={nonZeroSegments}
+                    dataKey="value"
+                    nameKey="label"
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={56}
+                    outerRadius={80}
+                    paddingAngle={2}
+                    stroke="none"
                   >
-                    <div
-                      className="multi-bar-segment"
-                      style={{
-                        width: `${seg.percent}%`,
-                        backgroundColor: seg.color,
-                      }}
-                    />
-                  </Tooltip>
-                );
-              })}
+                    {nonZeroSegments.map((entry) => (
+                      <Cell key={entry.key} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <RechartsTooltip content={<DistributionTooltip />} />
+                </PieChart>
+              </ResponsiveContainer>
+              <div className="donut-center-label" aria-hidden="true">
+                <strong>{totalTasks}</strong>
+                <span>Công việc</span>
+              </div>
             </div>
 
-            {/* Chi tiết từng trạng thái */}
             <div className="distribution-rows-list">
               {segments.map((seg) => {
                 const percentInt = Math.round(seg.percent);
@@ -107,16 +155,6 @@ export default function DashboardTaskAndHours({
                         style={{ backgroundColor: seg.color }}
                       />
                       <span className="dist-label-text">{seg.label}</span>
-                    </div>
-
-                    <div className="dist-progress-side">
-                      <Progress
-                        percent={percentInt}
-                        showInfo={false}
-                        strokeColor={seg.color}
-                        railColor="var(--border-subtle)"
-                        size="small"
-                      />
                     </div>
 
                     <div className="dist-metrics-side">
@@ -137,18 +175,16 @@ export default function DashboardTaskAndHours({
         )}
       </section>
 
-      {/* KHỐI 2: CÂN ĐỐI GIỜ CÔNG & NĂNG LỰC */}
+      {/* KHỐI 2: CÂN ĐỐI GIỜ CÔNG & NĂNG LỰC (BAR CHART + COMPACT METRICS) */}
       <section className="dashboard-card hours-card">
         <div className="dashboard-card-header">
           <div className="dashboard-card-header-left">
             <div className="dashboard-header-icon icon-hours">
-              <FieldTimeOutlined />
+              <Clock size={16} strokeWidth={2} />
             </div>
             <div>
               <h2 className="dashboard-card-title">{t('dashboard.workHours')}</h2>
-              <p className="dashboard-card-subtitle">
-                So sánh khối lượng công việc thực tế và công suất đội ngũ
-              </p>
+              <p className="dashboard-card-subtitle">So sánh giờ công việc với công suất đội ngũ</p>
             </div>
           </div>
           <span
@@ -160,109 +196,90 @@ export default function DashboardTaskAndHours({
                 : 'normal'
             }`}
           >
-            {avgUtilization}% công suất
+            {avgUtilization}% tải
           </span>
         </div>
 
         <div className="hours-content">
-          {/* Thanh công suất tổng */}
-          <div className="hours-capacity-bar-box">
-            <div className="capacity-bar-header">
-              <span className="capacity-bar-label">Mức độ sử dụng tải đội ngũ</span>
-              <span className="capacity-bar-value">
-                {totalWorkload} / {totalCapacity} giờ
-              </span>
-            </div>
-            <Progress
-              percent={Math.min(avgUtilization, 100)}
-              showInfo={false}
-              strokeColor={
-                avgUtilization > 100
-                  ? '#ef4444'
-                  : avgUtilization >= 75
-                  ? '#f59e0b'
-                  : '#10b981'
-              }
-              railColor="var(--border-subtle)"
-            />
+          <div className="hours-bar-chart-box">
+            <ResponsiveContainer width="100%" height={148} initialDimension={{ width: 400, height: 148 }}>
+              <BarChart data={hoursChartData} margin={{ top: 8, right: 8, left: -16, bottom: 0 }} barSize={28}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border-subtle)" />
+                <XAxis
+                  dataKey="name"
+                  tick={{ fontSize: 11.5, fill: 'var(--text-secondary)' }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  tickFormatter={(v) => `${v}h`}
+                  tick={{ fontSize: 11, fill: 'var(--text-tertiary)' }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <RechartsTooltip content={<HoursTooltip />} cursor={{ fill: 'var(--surface-hover)' }} />
+                <Bar dataKey="hours" radius={[6, 6, 0, 0]}>
+                  {hoursChartData.map((entry) => (
+                    <Cell key={entry.name} fill={entry.fill} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
           </div>
 
-          {/* Lưới 4 chỉ số giờ công */}
-          <div className="hours-metrics-grid">
-            <div className="hours-metric-tile">
-              <span className="tile-label">{t('dashboard.estimated')}</span>
-              <span className="tile-number">{estimatedHours}h</span>
-              <span className="tile-hint">Dự kiến hoàn thành</span>
+          <div className="hours-metrics-strip">
+            <div className="hours-metric-mini">
+              <span>{t('dashboard.estimated')}</span>
+              <strong>{estimatedHours}h</strong>
             </div>
-
-            <div className="hours-metric-tile">
-              <span className="tile-label">{t('dashboard.actual')}</span>
-              <span className="tile-number">{actualHours}h</span>
-              <span className="tile-hint">Đã ghi nhận</span>
+            <div className="hours-metric-mini">
+              <span>{t('dashboard.actual')}</span>
+              <strong>{actualHours}h</strong>
             </div>
-
-            <div className="hours-metric-tile">
-              <span className="tile-label">{t('dashboard.totalCapacity')}</span>
-              <span className="tile-number">{totalCapacity}h</span>
-              <span className="tile-hint">Khả năng đáp ứng</span>
+            <div className="hours-metric-mini">
+              <span>{t('dashboard.currentWorkload')}</span>
+              <strong>{totalWorkload}h</strong>
             </div>
-
-            <div className="hours-metric-tile">
-              <span className="tile-label">{t('dashboard.currentWorkload')}</span>
-              <span className="tile-number">{totalWorkload}h</span>
-              <span className="tile-hint">Đang phân công</span>
+            <div className="hours-metric-mini">
+              <span>{t('dashboard.totalCapacity')}</span>
+              <strong>{totalCapacity}h</strong>
             </div>
           </div>
 
-          {/* Nhận định sức khỏe tải đội ngũ */}
           <div
             className={`hours-health-callout ${
-              avgUtilization > 100
-                ? 'danger'
-                : avgUtilization < 50
-                ? 'idle'
-                : 'healthy'
+              avgUtilization > 100 ? 'danger' : avgUtilization < 50 ? 'idle' : 'healthy'
             }`}
           >
             {avgUtilization > 100 ? (
               <>
-                <InfoCircleOutlined className="health-icon" />
-                <span>
-                  <strong>Cảnh báo quá tải ({avgUtilization}%):</strong> Đội ngũ đang
-                  gánh vượt công suất cho phép. Hãy cân nhắc phân bổ lại hoặc giảm tải.
-                </span>
+                <AlertCircle size={14} className="health-icon" />
+                <span>Vượt công suất tuần ({avgUtilization}%) — nên phân bổ lại bớt.</span>
               </>
             ) : avgUtilization < 50 ? (
               <>
-                <CheckCircleOutlined className="health-icon" />
-                <span>
-                  <strong>Nhiều dung lượng khả dụng ({100 - avgUtilization}% trống):</strong> Đội ngũ
-                  đang sẵn sàng để nhận thêm dự án và nhiệm vụ mới.
-                </span>
+                <CheckCircle2 size={14} className="health-icon" />
+                <span>Còn dư {100 - avgUtilization}% công suất sẵn sàng nhận thêm việc.</span>
               </>
             ) : (
               <>
-                <CheckCircleOutlined className="health-icon" />
-                <span>
-                  <strong>Mức tải cân bằng tối ưu ({avgUtilization}%):</strong> Tỷ lệ
-                  phân bổ đạt hiệu quả cao mà không gây kiệt sức nhân sự.
-                </span>
+                <CheckCircle2 size={14} className="health-icon" />
+                <span>Mức tải hợp lý ({avgUtilization}%) — cân bằng tốt, ít rủi ro kiệt sức.</span>
               </>
             )}
           </div>
 
-          {/* Nếu có lịch sử tối ưu hóa AI gần đây */}
           {latestOpt && (
             <div className="recent-opt-strip">
               <div className="recent-opt-left">
-                <ThunderboltOutlined style={{ color: '#0284c7', fontSize: 14 }} />
+                <Zap size={14} style={{ color: 'var(--brand-primary)' }} />
                 <span className="recent-opt-text">
-                  Tối ưu AI gần nhất: <strong>{latestOpt.algorithm || 'Di truyền (GA)'}</strong>
-                  {latestOpt.fitness != null && ` · Độ tối ưu ${Math.round(latestOpt.fitness * 100)}%`}
+                  Phương án gần nhất: <strong>{latestOpt.algorithm || 'GA'}</strong>
+                  {latestOpt.fitness != null && ` · Fitness ${Math.round(latestOpt.fitness * 100)}%`}
                 </span>
               </div>
               <Link to="/optimization" className="recent-opt-link">
-                Xem kế hoạch <ArrowRightOutlined />
+                Xem kế hoạch <ArrowRight size={13} />
               </Link>
             </div>
           )}

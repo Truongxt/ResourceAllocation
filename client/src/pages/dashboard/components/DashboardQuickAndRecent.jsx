@@ -1,27 +1,27 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Empty, Tag, Tooltip, Avatar } from 'antd';
+import { Empty, Tag, Avatar } from 'antd';
 import {
-  ArrowRightOutlined,
-  ClockCircleOutlined,
-  StopOutlined,
-  UserAddOutlined,
-  FireOutlined,
-  CheckCircleOutlined,
-  AlertOutlined,
-  HistoryOutlined,
-  FolderOutlined,
-  UserOutlined,
-} from '@ant-design/icons';
-import { taskStatusLabel, priorityLabel } from '../../../i18n/enums';
+  ArrowRight,
+  Clock,
+  Ban,
+  UserPlus,
+  Flame,
+  CheckCircle2,
+  AlertCircle,
+  History,
+  Folder,
+  User,
+} from 'lucide-react';
+import { taskStatusLabel } from '../../../i18n/enums';
 import { formatTimeAgo } from '../../../i18n/format';
 
 const STATUS_TAG_MAP = {
-  todo: { color: 'default', bg: '#f1f5f9', text: '#475569' },
-  in_progress: { color: 'processing', bg: '#eff6ff', text: '#2563eb' },
-  review: { color: 'warning', bg: '#fffbeb', text: '#d97706' },
-  done: { color: 'success', bg: '#ecfdf5', text: '#059669' },
-  blocked: { color: 'error', bg: '#fef2f2', text: '#dc2626' },
+  todo: { color: 'default' },
+  in_progress: { color: 'processing' },
+  review: { color: 'warning' },
+  done: { color: 'success' },
+  blocked: { color: 'error' },
 };
 
 function getInitials(name) {
@@ -31,10 +31,6 @@ function getInitials(name) {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
   return name.slice(0, 2).toUpperCase();
-}
-
-function getAvatarColor() {
-  return 'var(--surface-sunken)';
 }
 
 export default function DashboardQuickAndRecent({
@@ -51,10 +47,9 @@ export default function DashboardQuickAndRecent({
       hint: t('workspace.overdueHint'),
       count: task.overdue || 0,
       to: '/tasks?timeFilter=overdue',
-      icon: <ClockCircleOutlined />,
-      danger: true,
-      accentColor: '#ef4444',
-      bgActive: 'rgba(239, 68, 68, 0.06)',
+      icon: Clock,
+      accentColor: '#dc2626',
+      bgActive: 'rgba(220, 38, 38, 0.06)',
     },
     {
       key: 'blocked',
@@ -62,10 +57,9 @@ export default function DashboardQuickAndRecent({
       hint: t('workspace.blockedHint'),
       count: task.blocked || 0,
       to: '/tasks?status=blocked',
-      icon: <StopOutlined />,
-      danger: (task.blocked || 0) > 0,
-      accentColor: '#f59e0b',
-      bgActive: 'rgba(245, 158, 11, 0.06)',
+      icon: Ban,
+      accentColor: '#d97706',
+      bgActive: 'rgba(217, 119, 6, 0.06)',
     },
     {
       key: 'unassigned',
@@ -73,10 +67,9 @@ export default function DashboardQuickAndRecent({
       hint: t('workspace.unassignedHint'),
       count: task.unassigned || 0,
       to: '/tasks?unassigned=true',
-      icon: <UserAddOutlined />,
-      danger: false,
-      accentColor: '#3b82f6',
-      bgActive: 'rgba(59, 130, 246, 0.06)',
+      icon: UserPlus,
+      accentColor: '#1d4ed8',
+      bgActive: 'rgba(29, 78, 216, 0.06)',
     },
     ...(user?.role !== 'member'
       ? [
@@ -86,10 +79,9 @@ export default function DashboardQuickAndRecent({
             hint: t('workspace.overloadedHint'),
             count: res.overloaded || 0,
             to: '/resources?workload=overloaded',
-            icon: <FireOutlined />,
-            danger: (res.overloaded || 0) > 0,
-            accentColor: '#ef4444',
-            bgActive: 'rgba(239, 68, 68, 0.06)',
+            icon: Flame,
+            accentColor: '#dc2626',
+            bgActive: 'rgba(220, 38, 38, 0.06)',
           },
         ]
       : []),
@@ -108,7 +100,7 @@ export default function DashboardQuickAndRecent({
                 totalUrgent > 0 ? 'icon-alert-active' : 'icon-alert-clean'
               }`}
             >
-              <AlertOutlined />
+              <AlertCircle size={16} strokeWidth={2} />
             </div>
             <div>
               <h2 className="dashboard-card-title">{t('workspace.attention')}</h2>
@@ -118,11 +110,11 @@ export default function DashboardQuickAndRecent({
           <div className="dashboard-card-header-right">
             {totalUrgent > 0 ? (
               <span className="attention-summary-badge danger">
-                {totalUrgent} điểm cần lưu ý
+                {totalUrgent} cần xử lý
               </span>
             ) : (
               <span className="attention-summary-badge clean">
-                <CheckCircleOutlined style={{ marginRight: 4 }} />
+                <CheckCircle2 size={13} style={{ marginRight: 4 }} />
                 Tất cả ổn định
               </span>
             )}
@@ -132,6 +124,7 @@ export default function DashboardQuickAndRecent({
         <div className="attention-list">
           {triageItems.map((item) => {
             const hasIssue = item.count > 0;
+            const Icon = item.icon;
             return (
               <Link
                 key={item.key}
@@ -143,23 +136,17 @@ export default function DashboardQuickAndRecent({
                 }}
               >
                 <div className="attention-icon-wrapper">
-                  {item.icon}
+                  <Icon size={15} strokeWidth={2} />
                 </div>
                 <div className="attention-copy">
                   <strong className="attention-row-title">{item.title}</strong>
                   <span className="attention-row-desc">{item.hint}</span>
                 </div>
                 <div className="attention-action-side">
-                  {hasIssue ? (
-                    <span className="attention-count-badge danger">
-                      {item.count}
-                    </span>
-                  ) : (
-                    <span className="attention-count-badge zero">
-                      0
-                    </span>
-                  )}
-                  <ArrowRightOutlined className="attention-arrow" />
+                  <span className={`attention-count-badge ${hasIssue ? 'danger' : 'zero'}`}>
+                    {item.count}
+                  </span>
+                  <ArrowRight size={14} className="attention-arrow" />
                 </div>
               </Link>
             );
@@ -172,15 +159,15 @@ export default function DashboardQuickAndRecent({
         <div className="dashboard-card-header">
           <div className="dashboard-card-header-left">
             <div className="dashboard-header-icon icon-recent">
-              <HistoryOutlined />
+              <History size={16} strokeWidth={2} />
             </div>
             <div>
               <h2 className="dashboard-card-title">{t('workspace.recentTasks')}</h2>
-              <p className="dashboard-card-subtitle">Cập nhật trạng thái và chỉnh sửa gần nhất</p>
+              <p className="dashboard-card-subtitle">Cập nhật trạng thái gần nhất</p>
             </div>
           </div>
           <Link to="/tasks" className="dashboard-view-all-link">
-            {t('common.viewAll')} <ArrowRightOutlined />
+            {t('common.viewAll')} <ArrowRight size={13} />
           </Link>
         </div>
 
@@ -197,7 +184,7 @@ export default function DashboardQuickAndRecent({
                   <Avatar
                     size={30}
                     style={{
-                      backgroundColor: getAvatarColor(assigneeName),
+                      backgroundColor: 'var(--surface-sunken)',
                       color: 'var(--text-primary)',
                       border: '1px solid var(--border-subtle)',
                       flexShrink: 0,
@@ -205,7 +192,7 @@ export default function DashboardQuickAndRecent({
                       fontSize: 11.5,
                     }}
                   >
-                    {assigneeName ? getInitials(assigneeName) : <UserOutlined />}
+                    {assigneeName ? getInitials(assigneeName) : <User size={13} />}
                   </Avatar>
 
                   <div className="recent-task-main">
@@ -219,14 +206,15 @@ export default function DashboardQuickAndRecent({
                     <div className="recent-task-meta">
                       {projectName && (
                         <span className="project-chip">
-                          <FolderOutlined style={{ marginRight: 3, fontSize: 10 }} />
-                          {projectCode ? `[${projectCode}] ` : ''}{projectName}
+                          <Folder size={11} style={{ marginRight: 3 }} />
+                          {projectCode ? `[${projectCode}] ` : ''}
+                          {projectName}
                         </span>
                       )}
                       <span className="assignee-chip">
                         {assigneeName ? (
                           <>
-                            <UserOutlined style={{ marginRight: 3, fontSize: 10 }} />
+                            <User size={11} style={{ marginRight: 3 }} />
                             {assigneeName}
                           </>
                         ) : (
@@ -252,7 +240,7 @@ export default function DashboardQuickAndRecent({
                       {taskStatusLabel(taskItem.status)}
                     </Tag>
                     <span className="recent-task-time">
-                      <ClockCircleOutlined style={{ marginRight: 3, fontSize: 10 }} />
+                      <Clock size={10} style={{ marginRight: 3 }} />
                       {formatTimeAgo(taskItem.updatedAt, t)}
                     </span>
                   </div>
@@ -264,7 +252,7 @@ export default function DashboardQuickAndRecent({
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
             description={t('dashboard.noActivity')}
-            style={{ margin: '40px 0' }}
+            style={{ margin: '36px 0' }}
           />
         )}
       </section>

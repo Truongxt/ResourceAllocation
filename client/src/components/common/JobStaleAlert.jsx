@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert } from 'antd';
+import { Alert, Button, Popover } from 'antd';
+import { AlertTriangle } from 'lucide-react';
 import dayjs from 'dayjs';
 import jobService from '../../services/jobService';
 import { useAuth } from '../../context/AuthContext';
@@ -13,7 +14,7 @@ import { useAuth } from '../../context/AuthContext';
  *
  * Không tải được trạng thái thì im lặng: đây là thông tin phụ, không được chặn Dashboard.
  */
-export default function JobStaleAlert() {
+export default function JobStaleAlert({ compact = false }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const canSee = !!user && (user.isOwner || user.role === 'admin');
@@ -43,26 +44,55 @@ export default function JobStaleAlert() {
     return t('workspace.jobs.lastSuccess', { time: dayjs(job.lastSuccessAt).format('DD/MM/YYYY HH:mm') });
   };
 
+  const detailContent = (
+    <div style={{ maxWidth: 400 }}>
+      <ul style={{ margin: '4px 0 8px', paddingLeft: 18, fontSize: 12.5, lineHeight: 1.6 }}>
+        {staleJobs.map((job) => (
+          <li key={job.name}>
+            <strong>{t(`workspace.jobs.names.${job.name}`, { defaultValue: job.description || job.name })}</strong>
+            {': '}
+            {describe(job)}
+          </li>
+        ))}
+      </ul>
+      <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
+        {t('workspace.jobs.staleHint')}
+      </div>
+    </div>
+  );
+
+  if (compact) {
+    return (
+      <div className="dashboard-job-strip" role="status">
+        <div className="dashboard-job-strip-left">
+          <AlertTriangle size={15} strokeWidth={2} className="dashboard-job-strip-icon" />
+          <span className="dashboard-job-strip-text">
+            <strong>{t('workspace.jobs.staleTitle')}</strong>
+            {' — '}
+            {staleJobs.length} tác vụ nền cần kiểm tra lịch chạy
+          </span>
+        </div>
+        <Popover
+          trigger="click"
+          placement="bottomRight"
+          title={t('workspace.jobs.staleTitle')}
+          content={detailContent}
+        >
+          <Button size="small" type="text" className="dashboard-job-strip-btn">
+            Xem chi tiết
+          </Button>
+        </Popover>
+      </div>
+    );
+  }
+
   return (
     <Alert
       type="warning"
       showIcon
       className="dashboard-error"
       title={t('workspace.jobs.staleTitle')}
-      description={
-        <>
-          <ul style={{ margin: '4px 0', paddingLeft: 20 }}>
-            {staleJobs.map((job) => (
-              <li key={job.name}>
-                <strong>{t(`workspace.jobs.names.${job.name}`, { defaultValue: job.description || job.name })}</strong>
-                {': '}
-                {describe(job)}
-              </li>
-            ))}
-          </ul>
-          {t('workspace.jobs.staleHint')}
-        </>
-      }
+      description={detailContent}
     />
   );
 }

@@ -1,9 +1,13 @@
 import React from 'react';
 import { Progress } from 'antd';
 import {
-  CheckCircleOutlined,
-  ExclamationCircleOutlined,
-} from '@ant-design/icons';
+  FolderKanban,
+  CheckSquare,
+  Users,
+  Gauge,
+  AlertCircle,
+  CheckCircle2,
+} from 'lucide-react';
 
 export default function DashboardKpiCards({ proj = {}, task = {}, res = {}, t }) {
   const activeProjects = proj.active || 0;
@@ -28,87 +32,67 @@ export default function DashboardKpiCards({ proj = {}, task = {}, res = {}, t })
       id: 'projects',
       title: t('dashboard.activeProjects') || 'Dự án đang thực hiện',
       value: activeProjects,
-      suffix: '',
+      inlineMeta: `/ ${totalProjects}`,
+      icon: FolderKanban,
+      tone: 'info',
       badge: (
         <span className="kpi-chip kpi-chip-neutral">
           {totalProjects} {t('workspace.projectTotal', { count: totalProjects }).replace(/[0-9]/g, '').trim() || 'dự án'}
         </span>
       ),
-      subtext: (
-        <div className="kpi-subrow">
-          <span className="kpi-subtext-muted">Tiến độ trung bình <strong>{avgProgress}%</strong></span>
-          <Progress
-            percent={avgProgress}
-            showInfo={false}
-            size="small"
-            strokeColor="var(--brand-primary)"
-            railColor="var(--border-subtle)"
-            className="kpi-mini-bar"
-          />
-        </div>
-      ),
+      percent: avgProgress,
+      strokeColor: 'var(--brand-primary)',
+      subLabel: `Tiến độ TB`,
+      subValue: `${avgProgress}%`,
     },
     {
       id: 'tasks',
       title: t('dashboard.runningTasks') || 'Công việc đang xử lý',
       value: runningTasks,
-      suffix: '',
+      inlineMeta: `/ ${totalTasks}`,
+      icon: CheckSquare,
+      tone: 'success',
       badge: (
         <span className="kpi-chip kpi-chip-neutral">
           {doneTasks} {t('workspace.taskDone', { count: doneTasks }).replace(/[0-9]/g, '').trim() || 'hoàn tất'}
         </span>
       ),
-      subtext: (
-        <div className="kpi-subrow">
-          <span className="kpi-subtext-muted">Tỷ lệ xong <strong>{taskCompletionRate}%</strong></span>
-          <Progress
-            percent={taskCompletionRate}
-            showInfo={false}
-            size="small"
-            strokeColor="var(--status-success)"
-            railColor="var(--border-subtle)"
-            className="kpi-mini-bar"
-          />
-        </div>
-      ),
+      percent: taskCompletionRate,
+      strokeColor: 'var(--status-success)',
+      subLabel: 'Tỷ lệ hoàn tất',
+      subValue: `${taskCompletionRate}%`,
     },
     {
       id: 'resources',
       title: t('reports.stats.totalResources') || 'Nguồn lực nhân sự',
       value: totalResources,
-      suffix: '',
+      inlineMeta: '',
+      icon: Users,
+      tone: overloadedCount > 0 ? 'danger' : 'success',
       badge: overloadedCount > 0 ? (
         <span className="kpi-chip kpi-chip-danger">
-          <ExclamationCircleOutlined style={{ marginRight: 4 }} />
+          <AlertCircle size={12} style={{ marginRight: 4 }} />
           {overloadedCount} quá tải
         </span>
       ) : (
         <span className="kpi-chip kpi-chip-success">
-          <CheckCircleOutlined style={{ marginRight: 4 }} />
+          <CheckCircle2 size={12} style={{ marginRight: 4 }} />
           Tải ổn định
         </span>
       ),
-      subtext: (
-        <div className="kpi-subrow">
-          <span className="kpi-subtext-muted">
-            Sẵn sàng <strong>{availableResources}/{totalResources}</strong> nhân sự
-          </span>
-          <Progress
-            percent={totalResources > 0 ? Math.round((availableResources / totalResources) * 100) : 0}
-            showInfo={false}
-            size="small"
-            strokeColor="var(--status-success)"
-            railColor="var(--border-subtle)"
-            className="kpi-mini-bar"
-          />
-        </div>
-      ),
+      percent: totalResources > 0 ? Math.round((availableResources / totalResources) * 100) : 0,
+      strokeColor: overloadedCount > 0 ? 'var(--status-danger)' : 'var(--status-success)',
+      subLabel: 'Sẵn sàng',
+      subValue: `${availableResources}/${totalResources} người`,
     },
     {
       id: 'utilization',
       title: t('workspace.capacityUsed') || 'Công suất điều phối',
       value: avgUtilization,
       suffix: '%',
+      inlineMeta: '',
+      icon: Gauge,
+      tone: avgUtilization > 100 ? 'danger' : avgUtilization >= 75 ? 'warning' : 'info',
       badge: avgUtilization > 100 ? (
         <span className="kpi-chip kpi-chip-danger">Quá tải</span>
       ) : avgUtilization >= 75 ? (
@@ -116,43 +100,59 @@ export default function DashboardKpiCards({ proj = {}, task = {}, res = {}, t })
       ) : (
         <span className="kpi-chip kpi-chip-neutral">Cân bằng</span>
       ),
-      subtext: (
-        <div className="kpi-subrow">
-          <span className="kpi-subtext-muted">
-            Đã giao <strong>{totalWorkload}</strong> / {totalCapacity}h
-          </span>
-          <Progress
-            percent={Math.min(avgUtilization, 100)}
-            showInfo={false}
-            size="small"
-            strokeColor={avgUtilization > 100 ? 'var(--status-danger)' : avgUtilization >= 75 ? 'var(--status-warning)' : 'var(--brand-primary)'}
-            railColor="var(--border-subtle)"
-            className="kpi-mini-bar"
-          />
-        </div>
-      ),
+      percent: Math.min(avgUtilization, 100),
+      strokeColor:
+        avgUtilization > 100
+          ? 'var(--status-danger)'
+          : avgUtilization >= 75
+          ? 'var(--status-warning)'
+          : 'var(--brand-primary)',
+      subLabel: 'Đã phân công',
+      subValue: `${totalWorkload}/${totalCapacity}h`,
     },
   ];
 
   return (
     <div className="dashboard-kpi-grid">
-      {cards.map((card) => (
-        <div key={card.id} className="dashboard-kpi-card">
-          <div className="kpi-card-header">
-            <span className="kpi-card-title">{card.title}</span>
-            {card.badge}
-          </div>
-          <div className="kpi-card-body">
-            <div className="kpi-value-row">
-              <span className="kpi-number">
-                {card.value}
-                {card.suffix && <span className="kpi-suffix">{card.suffix}</span>}
-              </span>
+      {cards.map((card) => {
+        const Icon = card.icon;
+        return (
+          <div key={card.id} className="dashboard-kpi-card">
+            <div className="kpi-card-header">
+              <div className="kpi-title-group">
+                <span className={`kpi-icon-tile tone-${card.tone}`} aria-hidden="true">
+                  <Icon size={15} strokeWidth={2} />
+                </span>
+                <span className="kpi-card-title">{card.title}</span>
+              </div>
+              {card.badge}
             </div>
-            {card.subtext}
+            <div className="kpi-card-body">
+              <div className="kpi-value-row">
+                <span className="kpi-number">
+                  {card.value}
+                  {card.suffix && <span className="kpi-suffix">{card.suffix}</span>}
+                  {card.inlineMeta && <span className="kpi-inline-meta">{card.inlineMeta}</span>}
+                </span>
+              </div>
+              <div className="kpi-subrow">
+                <div className="kpi-subtext-line">
+                  <span className="kpi-subtext-muted">{card.subLabel}</span>
+                  <strong className="kpi-subtext-strong">{card.subValue}</strong>
+                </div>
+                <Progress
+                  percent={card.percent}
+                  showInfo={false}
+                  size="small"
+                  strokeColor={card.strokeColor}
+                  railColor="var(--border-subtle)"
+                  className="kpi-mini-bar"
+                />
+              </div>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
