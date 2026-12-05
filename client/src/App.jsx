@@ -6,6 +6,7 @@ import { useAuth } from './context/AuthContext';
 import Sidebar from './components/layout/Sidebar';
 import Header from './components/layout/Header';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 
 // Mỗi trang là một chunk riêng: mở /login không phải tải theo cả sơ đồ Gantt,
 // trang tối ưu hóa và báo cáo. Sidebar/Header vẫn nằm trong chunk chính vì
@@ -100,13 +101,15 @@ function AppLayout({ children }) {
             minHeight: 'calc(100vh - 104px)',
           }}
         >
-          {/* Ranh giới Suspense nằm trong Content nên khi đổi trang chỉ vùng nội
-              dung hiện spinner; sidebar và header không chớp mất rồi hiện lại. */}
-          <Suspense fallback={<ContentSpinner />}>
-            <div className="app-page-transition" key={`${location.pathname}${location.search}`}>
-              {children}
-            </div>
-          </Suspense>
+          {/* Ranh giới Suspense + ErrorBoundary nằm trong Content nên khi đổi trang
+              hoặc gặp lỗi chunk/dữ liệu thì sidebar và header vẫn giữ nguyên. */}
+          <RouteErrorBoundary key={`${location.pathname}${location.search}`}>
+            <Suspense fallback={<ContentSpinner />}>
+              <div className="app-page-transition">
+                {children}
+              </div>
+            </Suspense>
+          </RouteErrorBoundary>
         </Content>
       </Layout>
     </Layout>
@@ -122,8 +125,9 @@ export default function App() {
 
   return (
     // Ranh giới ngoài cùng lo cho Login/Register, hai trang không nằm trong AppLayout.
-    <Suspense fallback={<FullPageSpinner />}>
-      <Routes>
+    <RouteErrorBoundary>
+      <Suspense fallback={<FullPageSpinner />}>
+        <Routes>
         <Route path="/home" element={<LandingPage />} />
         <Route path="/landing" element={<LandingPage />} />
         <Route path="/login" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />} />
@@ -169,6 +173,7 @@ export default function App() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </Suspense>
+      </Suspense>
+    </RouteErrorBoundary>
   );
 }

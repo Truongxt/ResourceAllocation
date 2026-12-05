@@ -12,6 +12,14 @@ import { AuthProvider } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { darkTheme, lightTheme } from './styles/antdTheme';
+import { tryReloadOnceForStaleChunk } from './components/common/RouteErrorBoundary';
+
+// Khi deploy bản build mới lúc người dùng vẫn mở tab cũ, Vite báo vite:preloadError nếu
+// chunk cũ không còn trên server — tự reload 1 lần có giới hạn để lấy manifest mới nhất.
+window.addEventListener('vite:preloadError', (event) => {
+  event.preventDefault();
+  tryReloadOnceForStaleChunk();
+});
 
 // Locale của Ant Design phải đi kèm ngôn ngữ ứng dụng, nếu không thì nút "OK/Cancel"
 // của DatePicker, chữ "Không có dữ liệu" của Table và tên tháng vẫn ở ngôn ngữ cũ.

@@ -27,27 +27,40 @@ export const formatCurrency = (value) =>
     maximumFractionDigits: 0,
   }).format(value || 0);
 
-/** Ngày ngắn cho trục Gantt: chỉ ngày và tháng. */
-export const formatDayMonth = (date) =>
-  new Intl.DateTimeFormat(currentLocale(), { day: '2-digit', month: '2-digit' }).format(
-    new Date(date)
-  );
+const parseValidDate = (date) => {
+  if (date === null || date === undefined || date === '') return null;
+  const parsed = new Date(date);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+};
 
-export const formatDate = (date) =>
-  new Intl.DateTimeFormat(currentLocale(), {
+/** Ngày ngắn cho trục Gantt: chỉ ngày và tháng. */
+export const formatDayMonth = (date) => {
+  const parsed = parseValidDate(date);
+  if (!parsed) return '—';
+  return new Intl.DateTimeFormat(currentLocale(), { day: '2-digit', month: '2-digit' }).format(parsed);
+};
+
+export const formatDate = (date) => {
+  const parsed = parseValidDate(date);
+  if (!parsed) return '—';
+  return new Intl.DateTimeFormat(currentLocale(), {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
-  }).format(new Date(date));
+  }).format(parsed);
+};
 
-export const formatDateTime = (date) =>
-  new Intl.DateTimeFormat(currentLocale(), {
+export const formatDateTime = (date) => {
+  const parsed = parseValidDate(date);
+  if (!parsed) return '—';
+  return new Intl.DateTimeFormat(currentLocale(), {
     day: '2-digit',
     month: '2-digit',
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-  }).format(new Date(date));
+  }).format(parsed);
+};
 
 /**
  * Khoảng cách tới hiện tại, dạng "3 phút trước".

@@ -62,6 +62,12 @@ const UNGROUPED_KEY = '__ungrouped__';
 // Phải khớp với chiều cao hàng trong GanttChart.css (.gantt-timeline-row).
 const ROW_HEIGHT = 44;
 
+const isValidDate = (value) => {
+  if (!value) return false;
+  const parsed = new Date(value);
+  return !Number.isNaN(parsed.getTime());
+};
+
 /**
  * Ngày mới sau khi kéo: 'move' dời cả hai đầu, 'resize-start'/'resize-end' chỉ
  * dời một đầu và không cho phép đầu này vượt qua đầu kia.
@@ -119,8 +125,8 @@ export default function GanttChart() {
         taskService.getAllPages(params, SCREEN_MAX_PAGES),
         projectService.getAll({ limit: 100 }),
       ]);
-      setTasks(taskRes.tasks);
-      setProjects(projRes.data.data.projects || []);
+      setTasks(Array.isArray(taskRes?.tasks) ? taskRes.tasks : []);
+      setProjects(Array.isArray(projRes?.data?.data?.projects) ? projRes.data.data.projects : []);
     } catch {
       /* ignore */
     } finally {
@@ -135,18 +141,18 @@ export default function GanttChart() {
 
   // Compute timeline range
   const { timelineStart, totalDays } = useMemo(() => {
-    const valid = tasks.filter((item) => item.startDate && item.endDate);
+    const valid = tasks.filter((item) => isValidDate(item.startDate) && isValidDate(item.endDate));
     if (!valid.length) {
       const now = new Date();
       return { timelineStart: addDays(now, -7), totalDays: 52 };
     }
 
-    const minDate = new Date(Math.min(...valid.map((item) => new Date(item.startDate))));
-    const maxDate = new Date(Math.max(...valid.map((item) => new Date(item.endDate))));
+    const minDate = new Date(Math.min(...valid.map((item) => new Date(item.startDate).getTime())));
+    const maxDate = new Date(Math.max(...valid.map((item) => new Date(item.endDate).getTime())));
 
     const start = addDays(minDate, -4);
     const end = addDays(maxDate, 10);
-    return { timelineStart: start, totalDays: Math.max(daysBetween(start, end), 30) };
+    return { timelineStart: start, totalDays: Math.min(Math.max(daysBetween(start, end), 30), 1825) };
   }, [tasks]);
 
   // Days array for header
@@ -193,13 +199,17 @@ export default function GanttChart() {
 
     const list = [...map.values()];
     list.forEach((g) => {
-      g.tasks.sort((a, b) => new Date(a.startDate || 0) - new Date(b.startDate || 0));
+      g.tasks.sort((a, b) => {
+        const ta = isValidDate(a.startDate) ? new Date(a.startDate).getTime() : 0;
+        const tb = isValidDate(b.startDate) ? new Date(b.startDate).getTime() : 0;
+        return ta - tb;
+      });
 
-      const dated = g.tasks.filter((item) => item.startDate && item.endDate);
+      const dated = g.tasks.filter((item) => isValidDate(item.startDate) && isValidDate(item.endDate));
       g.span = dated.length
         ? {
-            start: new Date(Math.min(...dated.map((item) => new Date(item.startDate)))),
-            end: new Date(Math.max(...dated.map((item) => new Date(item.endDate)))),
+            start: new Date(Math.min(...dated.map((item) => new Date(item.startDate).getTime()))),
+            end: new Date(Math.max(...dated.map((item) => new Date(item.endDate).getTime()))),
           }
         : null;
       g.progress = g.tasks.length
@@ -284,7 +294,7 @@ export default function GanttChart() {
     rows.forEach((row, toIndex) => {
       if (row.type !== 'task') return;
       const to = row.task;
-      if (!to.startDate || !to.endDate) return;
+      if (!isValidDate(to.startDate) || !isValidDate(to.endDate)) return;
 
       (to.dependencies || []).forEach((dep) => {
         const fromId = depId(dep);
@@ -292,7 +302,7 @@ export default function GanttChart() {
         if (fromIndex === undefined) return;
 
         const from = rows[fromIndex].task;
-        if (!from.startDate || !from.endDate) return;
+        if (!isValidDate(from.startDate) || !isValidDate(from.endDate)) return;
 
         const x1 = barBox(from).right;
         const x2 = barBox(to).left;
@@ -413,7 +423,7 @@ export default function GanttChart() {
   );
 
   const renderBar = (original) => {
-    if (!original.startDate || !original.endDate) return null;
+    if (!isValidDate(original.startDate) || !isValidDate(original.endDate)) return null;
 
     const task = withPreview(original);
     const canReschedule = canRescheduleTask(original);
@@ -481,7 +491,7 @@ export default function GanttChart() {
   };
 
   const renderGroupBand = (group) => {
-    if (!group.span) return null;
+    if (!group.span || !isValidDate(group.span.start) || !isValidDate(group.span.end)) return null;
     const duration = Math.max(1, daysBetween(group.span.start, group.span.end));
     return (
       <Tooltip
