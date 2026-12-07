@@ -1,3 +1,4 @@
+# Phân tích Bảng I và II (HEAD da19f64). Chạy: python3 analyze.py trong thư mục chứa baselines-raw.json, theta.json
 import json, statistics as st
 from scipy.stats import wilcoxon
 D='./'
@@ -22,10 +23,6 @@ for sc in ['small','medium']:
     # vs CSP on solved sets only
     idx=[i for i,r in enumerate(rows) if r['csp']['solved']]
     print(f"  {sc} Hybrid vs CSP (n={len(idx)} bộ CSP giải được): fitness {wil([rows[i]['hybrid']['f'] for i in idx],[rows[i]['csp']['f'] for i in idx])}")
-G=json.load(open(D+'ga-vs-hybrid.json'))
-print('=== Bảng II (ga-vs-hybrid)')
-for sc in G:
-    print(sc,'fitness',wil([x['f'] for x in G[sc]['hy']],[x['f'] for x in G[sc]['ga']]),'cg',wil([x['cg'] for x in G[sc]['hy']],[x['cg'] for x in G[sc]['ga']]))
 try:
     T=json.load(open(D+'theta.json'))
 except Exception as e:

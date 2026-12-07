@@ -18,28 +18,41 @@
 \SetAlgorithmName{Thuật toán}{thuật toán}{Danh sách thuật toán}
 
 
-\markboth{STUDENT SCIENTIFIC RESEARCH COMMUNICATION, Volume II, 2026}
+\markboth{STUDENT SCIENTIFIC RESEARCH CONFERENCE, VOLUME II, 2026}
 {Trần Xuân Trường \MakeLowercase{\textit{et al.}}: Kết hợp thỏa mãn ràng buộc và giải thuật di truyền cho bài toán phân bổ nhân sự đa dự án}
 
 \begin{document}
 
 \title{Kết hợp thỏa mãn ràng buộc và giải thuật di truyền cho bài toán phân bổ nhân sự đa dự án}
 
-% TODO(tác giả): báo cáo Word không có email; điền email trước khi nộp.
-\author{Trần Xuân Trường, Lê Minh Tiến, và Bùi Đình Tiền
+\author{Trần Xuân Trường\textsuperscript{1}, Lê Minh Tiến\textsuperscript{1,*}, và Bùi Đình Tiền\textsuperscript{1}
 \thanks{Bài báo gửi Hội nghị khoa học cấp Khoa SSRC-II'2026 ngày 22/11/2026.}
-\thanks{Trần Xuân Trường và Lê Minh Tiến là sinh viên ngành Kỹ thuật phần mềm, Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh (e-mail: \underline{\hspace{3cm}}; \underline{\hspace{3cm}}).}
-\thanks{ThS. Bùi Đình Tiền, giảng viên hướng dẫn, công tác tại Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh (e-mail: \underline{\hspace{3cm}}).}}
+\thanks{\textsuperscript{(1)}Trần Xuân Trường (e-mail: truongxt2501@gmail.com) và \textsuperscript{(1,*)}Lê Minh Tiến (e-mail: leminhtien2892004@gmail.com) là sinh viên Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh. Lê Minh Tiến là tác giả liên hệ.}
+\thanks{\textsuperscript{(1)}Bùi Đình Tiền, giảng viên hướng dẫn, công tác tại Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh (e-mail: buidinhtien@iuh.edu.vn).}}
 
 \maketitle
 
+\renewcommand{\abstractname}{Tóm tắt}
 \begin{abstract}
-Phân công nhân sự cho nhiều dự án chạy song song là bài toán tổ hợp với các mục tiêu mâu thuẫn: giao việc đúng kỹ năng, cân bằng tải, kiểm soát chi phí và không để ai vượt năng lực làm việc mỗi tuần. Bài báo đề xuất một cách tiếp cận lai hai pha. Pha thứ nhất dùng mô hình thỏa mãn ràng buộc để lọc, với từng công việc, tập nhân sự đạt ngưỡng kỹ năng, còn rảnh và còn đủ năng lực tuần. Pha thứ hai chạy giải thuật di truyền chỉ trong các miền đã lọc. Bài báo cũng chỉ ra rằng năng lực phải được đo theo tải từng tuần thay vì tổng giờ cả kỳ, và phát biểu lại ràng buộc phụ thuộc giữa các công việc thành ràng buộc trên biến phân công. Phương pháp được cài đặt trong một hệ thống quản lý dự án trên nền web và được đánh giá trên dữ liệu sinh có thể tái lập, so với cách gán tham lam, bộ giải ràng buộc thuần và giải thuật di truyền thuần. Ở cỡ một trăm công việc và hai mươi nhân sự, cách tiếp cận lai đạt độ thích nghi cao hơn giải thuật di truyền thuần trên toàn bộ ba mươi bộ dữ liệu và cao hơn cách gán tham lam, đồng thời giảm mạnh số người quá tải. Phân tích độ nhạy cho thấy ngưỡng kỹ năng dùng để lọc miền nên tăng theo kích thước bài toán: ở cỡ nhỏ, lọc chặt lại làm độ thích nghi giảm.
+Phân công nhân sự cho nhiều dự án chạy song song là bài toán tổ hợp với các mục tiêu mâu thuẫn: giao việc đúng kỹ năng, cân bằng tải, kiểm soát chi phí và không để ai vượt năng lực làm việc mỗi tuần. Bài báo đề xuất một cách tiếp cận lai hai pha. Pha thứ nhất dùng mô hình thỏa mãn ràng buộc để lọc, với từng công việc, tập nhân sự đạt ngưỡng kỹ năng, còn rảnh và còn đủ năng lực tuần. Pha thứ hai chạy giải thuật di truyền chỉ trong các miền đã lọc. Bài báo cũng chỉ ra rằng năng lực phải được đo theo tải từng tuần thay vì tổng giờ cả kỳ, và phát biểu lại ràng buộc phụ thuộc giữa các công việc thành ràng buộc trên biến phân công. Phương pháp được cài đặt trong một hệ thống quản lý dự án trên nền web và được đánh giá trên dữ liệu sinh có thể tái lập, so với cách gán tham lam, bộ giải ràng buộc thuần và giải thuật di truyền thuần. Ở cỡ một trăm công việc và hai mươi nhân sự, cách tiếp cận lai đạt độ thích nghi cao hơn giải thuật di truyền thuần trên toàn bộ ba mươi bộ dữ liệu và là cách duy nhất giao đủ việc trên mọi bộ mà vẫn luôn thỏa ngưỡng kỹ năng (cách gán tham lam thỏa trên 6/30 bộ, giải thuật di truyền thuần trên 0/30 bộ). Đổi lại, cách gán tham lam có theo dõi tải tuần cho độ thích nghi cao hơn (0,862 so với 0,810), và ở cỡ nhỏ giải thuật di truyền thuần cho độ thích nghi cao hơn cách tiếp cận lai. Phân tích độ nhạy cho thấy ngưỡng kỹ năng dùng để lọc miền nên tăng theo kích thước bài toán: ở cỡ nhỏ, lọc chặt lại làm độ thích nghi giảm. Dữ liệu sinh chưa có lịch nghỉ và quan hệ phụ thuộc giữa các công việc, nên các ràng buộc tương ứng cùng bước lan truyền AC-3 mới được cài đặt mà chưa được kiểm chứng bằng thực nghiệm.
 \end{abstract}
 
+\begingroup
+\renewcommand{\IEEEkeywordsname}{Từ khóa}
 \begin{IEEEkeywords}
 Bài toán thỏa mãn ràng buộc, cân bằng tải công việc, giải thuật di truyền, phân bổ nguồn lực, quản lý dự án.
 \end{IEEEkeywords}
+
+\renewcommand{\abstractname}{Abstract}
+\renewcommand{\IEEEkeywordsname}{Index Terms}
+\begin{abstract}
+Assigning staff to several concurrent projects is a combinatorial problem with conflicting objectives: matching skills, balancing workload, controlling cost, and keeping everyone within weekly capacity. This paper proposes a two-phase hybrid approach. The first phase uses a constraint satisfaction model to filter, for each task, the staff who meet the skill threshold, are available, and have enough weekly capacity. The second phase runs a genetic algorithm only within the filtered domains. We also show that capacity must be measured against weekly load rather than total hours over the whole period, and we reformulate inter-task dependencies as constraints on the assignment variables. The method is implemented in a web-based project management system and evaluated on reproducible synthetic data against a greedy assignment, a pure constraint solver, and a pure genetic algorithm. At 100 tasks and 20 staff, the hybrid approach achieves higher fitness than the pure genetic algorithm on all 30 datasets and is the only method that assigns every task while always meeting the skill threshold (the greedy assignment meets it on 6 of 30 datasets, the pure genetic algorithm on none). In return, a greedy assignment that tracks weekly load reaches higher fitness (0.862 versus 0.810), and on small instances the pure genetic algorithm outperforms the hybrid. Sensitivity analysis shows that the skill threshold used for domain filtering should increase with problem size: on small instances, stricter filtering lowers fitness. The synthetic data contain neither leave periods nor task dependencies, so the corresponding constraints and the AC-3 propagation step are implemented but not yet validated experimentally.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Constraint satisfaction problem, workload balancing, genetic algorithm, resource allocation, project management.
+\end{IEEEkeywords}
+\endgroup
 
 %=====================================================================
 \section{Giới thiệu}
@@ -75,7 +88,7 @@ Bài báo này kết hợp hai cách tiếp cận theo hướng lai tiếp sức
 
 \subsection{Dữ liệu và biến quyết định}
 
-Cho tập công việc $T=\{t_1,\dots,t_n\}$ và tập nhân sự $R=\{r_1,\dots,r_m\}$. Mỗi công việc $t_j$ có số giờ ước lượng $e_j$, ngày bắt đầu $s_j$, ngày kết thúc $f_j$, dự án $p_j$, và tập kỹ năng yêu cầu $Q_j=\{(k, q_{jk}, \omega_{jk})\}$ với $q_{jk}\in\{1,\dots,4\}$ là cấp độ yêu cầu và $\omega_{jk}\ge 0$ là trọng số. Mỗi nhân sự $r_i$ có cấp độ kỹ năng $S_{ik}\in\{0,\dots,4\}$ (bằng 0 nếu không có kỹ năng $k$), năng lực tuần $C_i=\text{maxCapacity}_i\times\text{FTE}_i$ (giờ/tuần), đơn giá $c_i$, các khoảng nghỉ $U_i$, và tập việc đã cam kết ở các dự án khác. Biến quyết định là $x_j\in R$: người thực hiện công việc $t_j$. Một lời giải được biểu diễn bằng vectơ $\mathbf{x}=(x_1,\dots,x_n)$.
+Cho tập công việc $T=\{t_1,\dots,t_n\}$ và tập nhân sự $R=\{r_1,\dots,r_m\}$. Mỗi công việc $t_j$ có số giờ ước lượng $e_j$, ngày bắt đầu $s_j$, ngày kết thúc $f_j$, dự án $p_j$, và tập kỹ năng yêu cầu $Q_j=\{(k, q_{jk}, \omega_{jk})\}$ với $q_{jk}\in\{1,\dots,4\}$ là cấp độ yêu cầu và $\omega_{jk}\ge 0$ là trọng số. Mỗi nhân sự $r_i$ có cấp độ kỹ năng $S_{ik}\in\{0,\dots,4\}$ (bằng 0 nếu không có kỹ năng $k$; nếu quản lý đã đánh giá lại thì lấy cấp do quản lý xác nhận, còn kỹ năng nhân sự tự khai mà chưa được duyệt thì tính là 0), năng lực tuần $C_i=\text{maxCapacity}_i\times\text{FTE}_i$ (giờ/tuần), đơn giá $c_i$, các khoảng nghỉ $U_i$, và tập việc đã cam kết ở các dự án khác. Biến quyết định là $x_j\in R$: người thực hiện công việc $t_j$. Một lời giải được biểu diễn bằng vectơ $\mathbf{x}=(x_1,\dots,x_n)$.
 
 \subsection{Độ khớp kỹ năng}
 
@@ -105,11 +118,11 @@ Lý do đo theo tuần: $C_i$ là một \emph{tốc độ} (giờ mỗi tuần).
 \text{(H3)}\;& [s_j,f_j]\cap u=\varnothing, && \forall j,\ \forall u\in U_{x_j},\\
 \text{(H4)}\;& x_a\ne x_b, && \forall (a,b)\in D,\ [s_a,f_a]\cap[s_b,f_b]\ne\varnothing,
 \end{align}
-trong đó $\theta$ là ngưỡng kỹ năng (mặc định $0{,}5$) và $D$ là tập cặp công việc có quan hệ phụ thuộc. Ràng buộc H3 dùng biên đóng: kỳ nghỉ kết thúc đúng ngày công việc bắt đầu vẫn tính là bận.
+trong đó $\theta$ là ngưỡng kỹ năng (mặc định $0{,}5$) và $D$ là tập cặp công việc có quan hệ phụ thuộc. Ràng buộc H3 dùng biên đóng: kỳ nghỉ kết thúc đúng ngày công việc bắt đầu vẫn tính là bận; nhân sự đang ở trạng thái không khả dụng thì vi phạm H3 với mọi công việc.
 
 Cần lưu ý rằng H2 là ràng buộc ngưỡng trên điểm tổng hợp~\eqref{eq:skill}, không tương đương với yêu cầu $S_{ik}\ge q_{jk}$ cho mọi kỹ năng: một người thiếu hẳn một kỹ năng vẫn có thể được giao nếu điểm tổng đạt ngưỡng.
 
-\textit{Phát biểu lại ràng buộc phụ thuộc.} Dạng quen thuộc của ràng buộc phụ thuộc kết thúc--bắt đầu là $f_a\le s_b$. Trong bài toán này ngày tháng là dữ liệu đầu vào, không phải biến quyết định, nên đổi người thực hiện bao nhiêu lần cũng không làm điều kiện đó đúng lên; cài đặt nguyên văn sẽ làm mọi bộ dữ liệu có lịch chồng nhau trở nên vô nghiệm mà không nói được lý do. Vì vậy ràng buộc được tách làm hai phần. Phần thứ tự ngày ($f_a>s_b$) được coi là lỗi dữ liệu lịch và chỉ được báo cáo, kèm cặp công việc và số ngày lệch. Phần thuộc về phân công là H4: hai việc phụ thuộc nhau mà lịch chồng nhau thì không giao cho cùng một người. Hai việc nối tiếp đúng thứ tự ($f_a=s_b$) không bị coi là chồng lịch.
+\textit{Phát biểu lại ràng buộc phụ thuộc.} Dạng quen thuộc của ràng buộc phụ thuộc kết thúc--bắt đầu là $f_a\le s_b$. Trong bài toán này ngày tháng là dữ liệu đầu vào, không phải biến quyết định, nên đổi người thực hiện bao nhiêu lần cũng không làm điều kiện đó đúng lên; cài đặt nguyên văn sẽ làm mọi bộ dữ liệu có lịch chồng nhau trở nên vô nghiệm mà không nói được lý do. Vì vậy ràng buộc được tách làm hai phần. Phần thứ tự ngày ($f_a>s_b$) được coi là lỗi dữ liệu lịch và chỉ được báo cáo, kèm cặp công việc và số ngày lệch; hệ thống kiểm tra tương tự cho cả bốn loại quan hệ (kết thúc--bắt đầu, bắt đầu--bắt đầu, kết thúc--kết thúc, bắt đầu--kết thúc). Phần thuộc về phân công là H4: hai việc phụ thuộc nhau mà lịch chồng nhau thì không giao cho cùng một người. Hai việc nối tiếp đúng thứ tự ($f_a=s_b$) không bị coi là chồng lịch.
 
 \subsection{Hàm mục tiêu}
 
@@ -120,12 +133,12 @@ F(\mathbf{x})=w_1 f_W+w_2 f_S+w_3 f_C+w_4 f_O\in[0,1],
 \end{equation}
 với $w=(0{,}30;\,0{,}35;\,0{,}15;\,0{,}20)$ và:
 \begin{itemize}
-  \item $f_W=1-\sigma(H)/\max(H)$: cân bằng tải, trong đó $H_i$ là tổng giờ được giao cho $r_i$ và $\sigma$ là độ lệch chuẩn;
+  \item $f_W=1-\sigma(P)/\max(P)$: cân bằng tải, trong đó $P_i=\max_w L_i(w)$ là tải tuần cao điểm của $r_i$ (đã gồm tải cam kết $B_i(w)$) và $\sigma$ là độ lệch chuẩn;
   \item $f_S=\frac{1}{n}\sum_j \mu(j,x_j)$: độ khớp kỹ năng trung bình;
   \item $f_C=1-\sum_j c_{x_j}e_j\,/\,(\max_i c_i\sum_j e_j)$: chi phí đã chuẩn hóa;
-  \item $f_O=1-|\{i:\max_w L_i(w)>C_i\}|/m$: tỷ lệ nhân sự không quá tải theo tuần cao điểm.
+  \item $f_O=1-|\{i:\max_w L_i(w)>C_i\ \text{hoặc}\ \exists j:\,x_j=r_i,\ \text{vi phạm H3}\}|/m$: tỷ lệ nhân sự không quá tải theo tuần cao điểm và không bị giao việc trùng kỳ nghỉ.
 \end{itemize}
-Ngoài ra, số lần chuyển ngữ cảnh $\mathrm{CS}=\sum_i\max(0,|P_i|-1)$, với $P_i$ là tập dự án mà $r_i$ tham gia (kể cả việc đã cam kết), được dùng làm chỉ số đánh giá nhưng không đưa vào $F$.
+Ngoài ra, số lần chuyển ngữ cảnh $\mathrm{CS}=\sum_i\max(0,|\Pi_i|-1)$, với $\Pi_i$ là tập dự án mà $r_i$ tham gia (kể cả việc đã cam kết), được dùng làm chỉ số đánh giá nhưng không đưa vào $F$. Cột $\sigma$ ở mục~\ref{sec:exp} là độ lệch chuẩn của \emph{tổng giờ} giao cho mỗi người; nó chỉ để mô tả và không tham gia $F$.
 
 %=====================================================================
 \section{Phương pháp đề xuất}
@@ -159,31 +172,34 @@ Hình~\ref{fig:pipeline} tóm tắt quy trình hai pha. Pha CSP nhận toàn b�
 
 Thuật toán~\ref{alg:csp} mô tả bộ giải. Bước lọc miền chỉ giữ những nhân sự thỏa H2 và H3. Bước nhất quán nút loại những nhân sự mà riêng công việc đang xét đã vượt năng lực ở một tuần nào đó. Bước AC-3~\cite{mackworth1977} lan truyền ràng buộc nhị phân H4: với ràng buộc $x_a\ne x_b$, một giá trị $r\in D_a$ chỉ mất chỗ dựa khi $D_b=\{r\}$.
 
-AC-3 trên ràng buộc ``khác nhau'' không suy luận được kiểu chuồng bồ câu; muốn vậy cần bộ lọc của Régin~\cite{regin1994}. Tuy nhiên Régin chỉ lọc được nhiều hơn AC-3 khi đồ thị xung đột H4 có nhóm từ ba đỉnh trở lên đôi một nối nhau. Đo trên cơ sở dữ liệu phát triển của hệ thống, nhóm lớn nhất chỉ có hai đỉnh, đúng là ràng buộc nhị phân mà AC-3 đã lọc trọn vẹn. Với phụ thuộc kết thúc--bắt đầu, một nhóm ba đỉnh đòi hỏi ba lỗi lịch xảy ra cùng lúc, nên chúng tôi không cài đặt Régin.
+AC-3 trên ràng buộc ``khác nhau'' không suy luận được kiểu chuồng bồ câu; muốn vậy cần bộ lọc của Régin~\cite{regin1994}. Tuy nhiên Régin chỉ lọc được nhiều hơn AC-3 khi đồ thị xung đột H4 có nhóm từ ba đỉnh trở lên đôi một nối nhau. Đo trên cơ sở dữ liệu phát triển hiện tại của hệ thống, nhóm xung đột lớn nhất có ba đỉnh, nên về nguyên tắc Régin có thể lọc thêm so với AC-3 ở nhóm này; chúng tôi chưa cài đặt Régin và chưa đo mức lọc thêm đó, nên coi là hướng mở rộng.
 
 Khi dùng như một bộ giải độc lập, CSP tiếp tục quay lui với heuristic MRV~\cite{haralick1980}. Vì quay lui trả về lời giải đầu tiên, thứ tự thử ứng viên là nơi các mục tiêu mềm có tác dụng. Ứng viên $r_i$ cho công việc $t_j$ được xếp theo điểm
 \begin{equation}
-\phi(j,i)=0{,}35\,\mu(j,i)+0{,}30\,\rho_i+0{,}15\,\mathbb{1}[p_j\in P_i],
+\phi(j,i)=0{,}35\,\mu(j,i)+0{,}30\,\rho_i+0{,}15\,\mathbb{1}[p_j\in \Pi_i],
 \label{eq:order}
 \end{equation}
-trong đó $\rho_i=(C_i-\max_w L_i(w))/C_i$ là phần năng lực còn trống ở tuần nặng nhất của $r_i$ và $\mathbb{1}[p_j\in P_i]$ bằng 1 nếu $r_i$ đã có việc thuộc cùng dự án.
+trong đó $\rho_i=(C_i-\max_w L_i(w))/C_i$ là phần năng lực còn trống ở tuần nặng nhất của $r_i$ và $\mathbb{1}[p_j\in \Pi_i]$ bằng 1 nếu $r_i$ đã có việc thuộc cùng dự án.
 Hai trọng số đầu cùng tỷ lệ với $w_2$ và $w_1$ trong~\eqref{eq:fitness}, để CSP và GA cùng hiểu thế nào là phân công tốt. Trọng số $0{,}15$ của thành phần ``cùng dự án'' được chọn để thắng chênh lệch về chỗ trống mà một công việc thường gây ra ($8/40\times0{,}30=0{,}06$), nhưng thua chênh lệch kỹ năng rõ rệt ($0{,}5\times0{,}35\approx0{,}175$).
 
-Bộ giải có ngân sách $10\,000$ bước và $30$ giây. Kết quả thất bại phân biệt hai trường hợp: đã duyệt hết cây tìm kiếm (thật sự vô nghiệm) và hết ngân sách (bài toán có thể vẫn có nghiệm). Khi một miền rỗng, bộ giải trả về danh sách công việc không có ứng viên cùng lý do, giúp người quản lý biết cần nới ràng buộc nào.
+Bộ giải có ngân sách mặc định $10\,000$ bước và $30$ giây; trong mọi thí nghiệm ở mục~\ref{sec:exp}, hạn thời gian được đặt là $10$ giây, số bước giữ nguyên $10\,000$. Kết quả thất bại phân biệt hai trường hợp: đã duyệt hết cây tìm kiếm (thật sự vô nghiệm) và hết ngân sách (bài toán có thể vẫn có nghiệm). Khi một miền rỗng, bộ giải trả về danh sách công việc không có ứng viên cùng lý do, giúp người quản lý biết cần nới ràng buộc nào.
 
 \begin{algorithm}[t]
 \caption{Pha thỏa mãn ràng buộc}
 \label{alg:csp}
 \KwIn{$T$, $R$, ngưỡng $\theta$}
-\KwOut{Miền $D_j$; phân công $\mathbf{x}$ hoặc lý do thất bại}
+\KwOut{miền $D_j$; phân công $\mathbf{x}$ hoặc lý do thất bại}
+\SetKwFor{ForEach}{với mỗi}{thực hiện}{}
+\SetKwIF{If}{ElseIf}{Else}{nếu}{thì}{ngược lại nếu}{ngược lại}{}
+\SetKw{KwTraVe}{trả về}
 \ForEach{$t_j\in T$}{
   $D_j\leftarrow\{r_i : \mu(j,i)\ge\theta \wedge \text{H3}(i,j)\}$\;
   $D_j\leftarrow\{r_i\in D_j : \forall w,\ d_j(w)+B_i(w)\le C_i\}$\;
 }
-\lIf{$\exists j: D_j=\varnothing$}{\Return{lý do: việc không có ứng viên}}
-$\text{AC-3}(\{D_j\},\ \text{đồ thị H4})$\;
-\lIf{$\exists j: D_j=\varnothing$}{\Return{lý do: ràng buộc quá chặt}}
-\Return{$\{D_j\}$, $\textsc{QuayLui}(\varnothing)$ với MRV và thứ tự~\eqref{eq:order}, kiểm H1 và H4 ở mỗi bước}\;
+\lIf{$\exists j: D_j=\varnothing$}{\KwTraVe lý do ``việc không có ứng viên''}
+Chạy AC-3 trên $\{D_j\}$ và đồ thị H4\;
+\lIf{$\exists j: D_j=\varnothing$}{\KwTraVe lý do ``ràng buộc quá chặt''}
+\KwTraVe $\{D_j\}$ và kết quả quay lui với MRV và thứ tự~\eqref{eq:order}, kiểm H1 và H4 ở mỗi bước\;
 \end{algorithm}
 
 \subsection{Pha 2: giải thuật di truyền trên miền đã lọc}
@@ -194,34 +210,37 @@ Ràng buộc H1 và H4 phụ thuộc vào toàn bộ lời giải nên không đ
 
 \begin{table*}[!t]
 \centering
-\caption{So sánh bốn thuật toán, trung bình $\pm$ độ lệch chuẩn trên 30 bộ mỗi cỡ. Fitness theo~\eqref{eq:fitness}; $\sigma$ là độ lệch chuẩn tổng giờ giữa các nhân sự; ``Quá tải'' là số người có tuần cao điểm vượt năng lực; CS là số lần chuyển ngữ cảnh. Chữ đậm: tốt nhất trong cỡ.}
+\caption{So sánh các thuật toán, trung bình $\pm$ độ lệch chuẩn trên 30 bộ mỗi cỡ}
 \label{tab:main}
 \begin{tabular}{llrrrrrrr}
 \toprule
 Cỡ & Thuật toán & Fitness $\uparrow$ & Khớp KN (\%) $\uparrow$ & $\sigma$ (giờ) $\downarrow$ & Quá tải $\downarrow$ & CS $\downarrow$ & Thời gian (ms) & Số bộ giải được \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{Nhỏ\\20$\times$5}}
- & Tham lam & 0,767$\pm$0,051 & \textbf{94,8} & 16,8$\pm$8,4 & 1,07$\pm$0,93 & 4,0 & \textbf{1} & 30/30 \\
- & CSP      & 0,800$\pm$0,023 & 92,9 & 15,8$\pm$6,3 & \textbf{0,00}$\pm$0,00 & \textbf{2,5} & 2 & 23/30 \\
- & GA       & \textbf{0,824}$\pm$0,021 & 87,0 & \textbf{3,5}$\pm$1,7 & 0,03$\pm$0,18 & 4,3 & 562 & 30/30 \\
- & Hybrid   & 0,819$\pm$0,038 & 93,2 & 9,6$\pm$9,2 & 0,23$\pm$0,42 & 4,2 & 330 & 30/30 \\
+\multirow{5}{*}{\shortstack[l]{Nhỏ\\20$\times$5}}
+ & Tham lam & 0,792$\pm$0,025 & 90,1 & 16,4$\pm$5,0 & 0,03$\pm$0,18 & 4,2 & \textbf{1} & 30/30 \\
+ & CSP      & 0,802$\pm$0,025 & 94,5 & 19,7$\pm$7,7 & \textbf{0,00}$\pm$0,00 & \textbf{2,9} & 2 & 17/30 \\
+ & GA       & \textbf{0,821}$\pm$0,018 & 87,5 & \textbf{12,7}$\pm$4,4 & \textbf{0,00}$\pm$0,00 & 4,0 & 608 & 30/30 \\
+ & Hybrid   & 0,796$\pm$0,036 & 95,1 & 18,8$\pm$9,4 & 0,47$\pm$0,50 & 3,9 & 346 & 30/30 \\
+ & Hybrid*  & 0,796$\pm$0,036 & \textbf{95,3} & 19,4$\pm$9,1 & 0,47$\pm$0,50 & 4,0 & 369$^\dagger$ & 30/30 \\
 \midrule
-\multirow{4}{*}{\shortstack[l]{Vừa\\100$\times$20}}
- & Tham lam & 0,751$\pm$0,018 & \textbf{98,0} & 34,2$\pm$6,3 & 7,77$\pm$1,50 & 54,5 & \textbf{2} & 30/30 \\
- & CSP      & \textbf{0,828}$\pm$0,013 & 94,5 & \textbf{17,3}$\pm$3,6 & \textbf{0,07}$\pm$0,26 & \textbf{33,9} & 16 & 14/30 \\
- & GA       & 0,697$\pm$0,018 & 61,7 & 38,2$\pm$13,3 & 1,73$\pm$0,77 & 58,2 & 5\,983 & 30/30 \\
- & Hybrid   & 0,803$\pm$0,013 & 91,7 & 36,3$\pm$10,0 & 1,60$\pm$0,76 & 58,1 & 4\,938 & 30/30 \\
+\multirow{5}{*}{\shortstack[l]{Vừa\\100$\times$20}}
+ & Tham lam & \textbf{0,862}$\pm$0,014 & \textbf{95,6} & \textbf{16,6}$\pm$3,1 & 0,43$\pm$1,26 & 61,3 & \textbf{8} & 30/30 \\
+ & CSP      & 0,845$\pm$0,012 & 94,1 & \textbf{16,6}$\pm$3,0 & \textbf{0,00}$\pm$0,00 & \textbf{34,9} & 9 & 16/30 \\
+ & GA       & 0,697$\pm$0,022 & 60,6 & 34,8$\pm$13,4 & 1,90$\pm$0,98 & 58,9 & 5\,172 & 30/30 \\
+ & Hybrid   & 0,810$\pm$0,012 & 90,7 & 31,5$\pm$11,3 & 1,37$\pm$0,75 & 59,7 & 5\,154 & 30/30 \\
+ & Hybrid*  & 0,818$\pm$0,010 & 91,5 & 30,3$\pm$10,4 & 1,10$\pm$0,54 & 59,7 & 6\,220$^\dagger$ & 30/30 \\
 \bottomrule
 \end{tabular}
+\par\vspace{2pt}{\footnotesize\noindent Fitness theo~\eqref{eq:fitness}; $\sigma$ là độ lệch chuẩn tổng giờ giữa các nhân sự; ``Quá tải'' là số người có tuần cao điểm vượt năng lực; CS là số lần chuyển ngữ cảnh. Hybrid* là Hybrid chạy với đúng tham số di truyền của GA ($0{,}8$ và $0{,}1$), trên cùng các bộ dữ liệu (dòng Hybrid dùng $0{,}85$ và $0{,}12$ của công cụ benchmark). $^\dagger$Thời gian của Hybrid* đo trong một lần chạy riêng, khi hai tiến trình khác dùng chung máy, nên chỉ mang tính tham khảo. Chữ đậm: tốt nhất trong cỡ.\par}
 \end{table*}
 
 \subsection{Đường cơ sở: gán tham lam}
 
-Để có mốc so sánh gần với cách làm thủ công, chúng tôi cài đặt một thuật toán tham lam: xét công việc theo thứ tự số giờ giảm dần, giao mỗi việc cho người có điểm $0{,}6\,\mu(j,i)+0{,}4\,(1-\text{tải}_i/C_i)$ cao nhất. Đây chính là quy tắc ``người hợp kỹ năng nhất, đang rảnh nhất'' nêu ở mục~\ref{sec:intro}.
+Để có mốc so sánh gần với cách làm thủ công, chúng tôi cài đặt một thuật toán tham lam: xét công việc theo thứ tự số giờ giảm dần, giao mỗi việc cho người có điểm $0{,}6\,\mu(j,i)+0{,}4\,(1-\hat P_i/C_i)$ cao nhất, trong đó $\hat P_i$ là tải tuần cao điểm hiện tại của $r_i$ (kể cả $B_i(w)$); điểm bị trừ $0{,}5$ nếu việc này đẩy tuần cao điểm vượt $C_i$ và trừ $1$ nếu $r_i$ không rảnh theo H3. Đây là quy tắc ``người hợp kỹ năng nhất, đang rảnh nhất'' nêu ở mục~\ref{sec:intro}.
 
 \subsection{Tích hợp vào hệ thống}
 
-Phương pháp được cài đặt trong hệ thống \textit{Resource Allocation Optimization} (RAO), gồm máy chủ Node.js/Express với cơ sở dữ liệu MongoDB, ứng dụng web React và ứng dụng di động React Native dùng chung giao diện lập trình. Người quản lý chọn phạm vi (một dự án hoặc toàn công ty), chạy thuật toán và nhận một bản \emph{xem trước} liệt kê từng công việc đổi người, kèm tải tuần trước và sau. Chỉ khi bấm áp dụng thì phân công mới được ghi vào cơ sở dữ liệu, đồng thời lưu vết để có thể hoàn tác. Hệ thống từ chối áp dụng một phương án không đổi phân công nào, vì vết hoàn tác khi đó rỗng. Tải đã cam kết $B_i(w)$ được nạp từ các dự án nằm ngoài phạm vi đang tối ưu.
+Phương pháp được cài đặt trong hệ thống \textit{Resource Allocation Optimization} (RAO), gồm máy chủ Node.js/Express với cơ sở dữ liệu MongoDB, ứng dụng web React và ứng dụng di động React Native dùng chung giao diện lập trình. Người quản lý chọn phạm vi (một dự án hoặc toàn công ty), chạy thuật toán và nhận một bản \emph{xem trước} liệt kê từng công việc đổi người, kèm tải tuần trước và sau. Chỉ khi bấm áp dụng thì phân công mới được ghi vào cơ sở dữ liệu, đồng thời lưu vết để có thể hoàn tác. Hệ thống từ chối áp dụng một phương án không đổi phân công nào, vì vết hoàn tác khi đó rỗng. Tải đã cam kết $B_i(w)$ được nạp từ các dự án nằm ngoài phạm vi đang tối ưu. Công việc đang chờ duyệt (người thực hiện đã nộp kết quả) được giữ nguyên người thực hiện: miền của nó chỉ gồm đúng người đó ở cả CSP, GA và cách gán tham lam.
 
 %=====================================================================
 \section{Thực nghiệm}
@@ -233,33 +252,34 @@ Dữ liệu được sinh tự động để kiểm soát được cỡ bài to�
 
 Cách gắn kỹ năng theo vai trò là cần thiết. Ở phiên bản đầu, kỹ năng của người và của việc được bốc độc lập từ 15 kỹ năng, khiến khoảng 26\% công việc của bộ cỡ nhỏ không có ai đạt ngưỡng $\theta=0{,}5$, và CSP giải được $0/30$ bộ. Số đo khi đó phản ánh bộ sinh dữ liệu chứ không phản ánh thuật toán.
 
-Hai cỡ được dùng: \emph{nhỏ} (20 công việc, 5 nhân sự) và \emph{vừa} (100 công việc, 20 nhân sự), mỗi cỡ 30 bộ. Dữ liệu và mọi lần gọi số ngẫu nhiên đều dùng bộ sinh có hạt giống cố định (mulberry32) cùng ngày mốc cố định 08/10/2026, nên chạy lại cho đúng các con số dưới đây, trừ cột thời gian.
+Hai cỡ được dùng: \emph{nhỏ} (20 công việc, 5 nhân sự) và \emph{vừa} (100 công việc, 20 nhân sự), mỗi cỡ 30 bộ. Dữ liệu và mọi lần gọi số ngẫu nhiên đều dùng bộ sinh có hạt giống cố định (mulberry32) cùng ngày mốc cố định 08/10/2026, nên chạy lại cho đúng các con số dưới đây, trừ cột thời gian. Mã nguồn hệ thống, các script thực nghiệm và kết quả thô từng bộ dữ liệu được công bố tại \texttt{github.com/Truongxt/ResourceAllocation} (thư mục \texttt{docs/paper}); các bảng trong mục này được tạo bằng phiên bản mã \texttt{da19f64}. Bản gửi ngày 22/11 dùng phiên bản \texttt{aa849f4}; bản chỉnh sửa này chạy lại mọi thí nghiệm trên \texttt{da19f64}, trong đó cân bằng tải đo theo tải tuần cao điểm, hàm mục tiêu phạt thêm vi phạm H3, và cách gán tham lam theo dõi sổ tải tuần.
 
 \subsection{Cấu hình}
 
-GA dùng quần thể 80, tối đa 250 thế hệ, xác suất lai $0{,}8$ và đột biến $0{,}1$. Trong bảng so sánh tổng hợp, Hybrid dùng cấu hình của công cụ benchmark trong hệ thống ($0{,}85$ và $0{,}12$); thí nghiệm ở mục~\ref{sec:domain} giữ tham số hai bên giống hệt để tách riêng tác dụng của miền. CSP dùng $\theta=0{,}5$, ngân sách $10\,000$ bước và 10 giây. Để so hai thuật toán, chúng tôi dùng kiểm định dấu--hạng Wilcoxon hai phía theo cặp trên cùng bộ dữ liệu, mức ý nghĩa $0{,}05$; không hiệu chỉnh cho so sánh bội, nhưng mọi khác biệt được kết luận dưới đây đều có $p<10^{-3}$ trừ khi ghi rõ, nên vẫn giữ ý nghĩa sau hiệu chỉnh Bonferroni cho các phép so sánh trong một bảng. Mọi thí nghiệm chạy trên Node.js 22, một luồng, trên máy Linux hai nhân; cột thời gian phụ thuộc máy, các cột còn lại tái lập chính xác.
+GA dùng quần thể 80, tối đa 250 thế hệ, xác suất lai $0{,}8$ và đột biến $0{,}1$; GA thuần khởi tạo và đột biến trong tập nhân sự còn rảnh theo H3 chứ không lọc theo kỹ năng. Trong bảng so sánh tổng hợp, Hybrid dùng cấu hình của công cụ benchmark trong hệ thống ($0{,}85$ và $0{,}12$); thí nghiệm ở mục~\ref{sec:domain} giữ tham số hai bên giống hệt để tách riêng tác dụng của miền. CSP dùng $\theta=0{,}5$, ngân sách $10\,000$ bước và 10 giây. Để so hai thuật toán, chúng tôi dùng kiểm định dấu--hạng Wilcoxon hai phía theo cặp trên cùng bộ dữ liệu, mức ý nghĩa $0{,}05$; không hiệu chỉnh cho so sánh bội, nhưng mọi khác biệt được kết luận dưới đây đều có $p<10^{-3}$ trừ khi ghi rõ, nên vẫn giữ ý nghĩa sau hiệu chỉnh Bonferroni cho các phép so sánh trong một bảng. Mọi thí nghiệm chạy trên Node.js 22, mỗi tiến trình một luồng (hai tiến trình chạy đồng thời), trên máy Linux hai nhân; cột thời gian phụ thuộc máy, các cột còn lại tái lập chính xác.
 
 \begin{table*}[!t]
 \centering
-\caption{GA thuần và Hybrid với các ngưỡng lọc miền $\theta$, cùng tham số di truyền (quần thể 80, tối đa 250 thế hệ, lai $0{,}8$, đột biến $0{,}1$), 30 bộ mỗi cỡ. ``Miền'' là tỷ lệ cặp công việc--nhân sự còn lại sau khi lọc; $p$ là kiểm định Wilcoxon theo cặp về fitness so với GA.}
+\caption{GA thuần và Hybrid với các ngưỡng lọc miền $\theta$, cùng tham số di truyền, 30 bộ mỗi cỡ}
 \label{tab:theta}
 \begin{tabular}{llrcrrrrrc}
 \toprule
 Cỡ & Thuật toán & Miền (\%) & Fitness & Khớp KN (\%) & $\sigma$ (giờ) & Quá tải & Hội tụ 90\% & Thế hệ dừng & $p$ so với GA \\
 \midrule
 \multirow{4}{*}{\shortstack[l]{Nhỏ\\20$\times$5}}
- & GA                 & 100,0 & 0,821$\pm$0,024 & 85,9 & 4,1 & 0,07 & 27,2 & 101,4 & -- \\
- & Hybrid, $\theta=0$    & 100,0 & \textbf{0,823}$\pm$0,023 & 85,8 & \textbf{3,7} & \textbf{0,03} & 29,5 & 114,1 & 0,42 \\
- & Hybrid, $\theta=0{,}25$ & 48,1 & 0,817$\pm$0,034 & 90,9 & 10,4 & 0,20 & 16,0 & 74,9 & 0,84 \\
- & Hybrid, $\theta=0{,}5$  & 36,4 & 0,804$\pm$0,040 & \textbf{93,4} & 13,8 & 0,47 & \textbf{6,3} & \textbf{62,1} & 0,005 \\
+ & GA                 & 100,0 & 0,831$\pm$0,020 & 88,1 & \textbf{12,8} & \textbf{0,00} & 29,3 & 105,4 & -- \\
+ & Hybrid, $\theta=0$    & 100,0 & \textbf{0,834}$\pm$0,020 & 89,2 & 13,2 & \textbf{0,00} & 25,0 & 95,8 & 0,25 \\
+ & Hybrid, $\theta=0{,}25$ & 47,2 & 0,827$\pm$0,033 & 92,2 & 15,0 & 0,13 & 12,4 & 67,5 & 0,73 \\
+ & Hybrid, $\theta=0{,}5$  & 36,1 & 0,812$\pm$0,047 & \textbf{94,4} & 17,1 & 0,37 & \textbf{6,5} & \textbf{58,4} & 0,011 \\
 \midrule
 \multirow{4}{*}{\shortstack[l]{Vừa\\100$\times$20}}
- & GA                 & 100,0 & 0,699$\pm$0,017 & 61,6 & 37,1 & 1,53 & 92,0 & 192,3 & -- \\
- & Hybrid, $\theta=0$    & 100,0 & 0,697$\pm$0,018 & 60,9 & 38,5 & 1,67 & 87,4 & 187,6 & 0,50 \\
- & Hybrid, $\theta=0{,}25$ & 42,0 & 0,786$\pm$0,016 & 84,7 & 35,8 & 1,17 & 87,8 & \textbf{183,2} & $<10^{-5}$ \\
- & Hybrid, $\theta=0{,}5$  & 29,2 & \textbf{0,816}$\pm$0,012 & \textbf{92,4} & \textbf{28,9} & \textbf{1,13} & 90,7 & 196,1 & $<10^{-5}$ \\
+ & GA                 & 100,0 & 0,699$\pm$0,018 & 61,0 & 39,6 & 1,43 & 74,5 & 163,8 & -- \\
+ & Hybrid, $\theta=0$    & 100,0 & 0,695$\pm$0,021 & 60,4 & 35,7 & 1,70 & 96,7 & 186,8 & 0,23 \\
+ & Hybrid, $\theta=0{,}25$ & 41,9 & 0,785$\pm$0,015 & 83,4 & 31,1 & 1,17 & \textbf{67,8} & \textbf{164,0} & $<10^{-5}$ \\
+ & Hybrid, $\theta=0{,}5$  & 29,0 & \textbf{0,819}$\pm$0,017 & \textbf{91,2} & \textbf{26,5} & \textbf{1,00} & 94,4 & 203,1 & $<10^{-5}$ \\
 \bottomrule
 \end{tabular}
+\par\vspace{2pt}{\footnotesize\noindent Tham số di truyền: quần thể 80, tối đa 250 thế hệ, lai $0{,}8$, đột biến $0{,}1$. ``Miền'' là tỷ lệ cặp công việc--nhân sự còn lại sau khi lọc; $p$ là kiểm định Wilcoxon theo cặp về fitness so với GA.\par}
 \end{table*}
 
 \subsection{So sánh tổng hợp}
@@ -267,9 +287,43 @@ Cỡ & Thuật toán & Miền (\%) & Fitness & Khớp KN (\%) & $\sigma$ (giờ)
 Bảng~\ref{tab:main} trình bày kết quả. Với CSP, các trung bình chỉ lấy trên những bộ mà CSP giải được; ba thuật toán còn lại luôn giao đủ việc nên lấy trên cả 30 bộ.
 
 
-Có bốn nhận xét chính. \emph{Thứ nhất}, cách gán tham lam cho độ khớp kỹ năng cao nhất nhưng làm quá tải người: trung bình 1,07 người ở cỡ nhỏ và 7,77 trên 20 người ở cỡ vừa có tuần cao điểm vượt năng lực, đúng như hiện tượng ``người giỏi nhất ngập việc'' nêu ở mục~\ref{sec:intro}. \emph{Thứ hai}, Hybrid hơn tham lam ở cả hai cỡ và giảm số người quá tải ở cỡ vừa xuống còn 1,60. \emph{Thứ ba}, GA thuần ở cỡ vừa còn kém cả tham lam: với 100 công việc, 20 nhân sự và 250 thế hệ, GA không đủ thời gian để tự học cách tránh người thiếu kỹ năng (độ khớp chỉ 61,7\%). Đây chính là lý do của pha CSP: miền đã loại sẵn các cặp thiếu kỹ năng, đưa độ khớp lên 91,7\%. Ở cỡ nhỏ, không gian tìm kiếm đủ hẹp để GA thuần tự tìm được phương án cân tải rất tốt ($\sigma=3{,}5$ giờ), nên ưu thế của Hybrid không còn; mục~\ref{sec:domain} phân tích kỹ hiện tượng này. \emph{Thứ tư}, CSP cho phương án tốt nhất khi giải được, nhưng chỉ giải được 23/30 bộ cỡ nhỏ và 14/30 bộ cỡ vừa; phần còn lại vô nghiệm theo ràng buộc cứng hoặc chạm ngân sách tìm kiếm. Vì trung bình của CSP chỉ tính trên các bộ nó giải được, vốn là những bộ ``dễ'' hơn, không thể so trực tiếp con số này với ba thuật toán còn lại.
+Có bốn nhận xét chính. \emph{Thứ nhất}, cách gán tham lam, vốn theo dõi sổ tải tuần (kể cả tải đã cam kết) và trừ điểm khi tuần cao điểm vượt năng lực, là đường cơ sở mạnh: ở cỡ vừa nó đạt độ thích nghi cao nhất trong các thuật toán (0,862), độ khớp kỹ năng 95,6\% và trung bình chỉ 0,43 người quá tải. Cái giá của nó không nằm ở Bảng~\ref{tab:main} mà ở ràng buộc cứng: điểm tham lam dùng $\mu$ như một thành phần cộng chứ không như một ngưỡng, nên ở cỡ vừa chỉ 6/30 bộ có mọi công việc đạt H2 (mục~\ref{sec:feas}). \emph{Thứ hai}, ở cỡ vừa GA thuần chỉ đạt 0,697: với 100 công việc, 20 nhân sự và 250 thế hệ, GA không đủ thời gian để tự học cách tránh người thiếu kỹ năng (độ khớp 60,6\%). Đây là lý do của pha CSP: miền đã loại sẵn các cặp thiếu kỹ năng, đưa độ khớp lên 90,7\% và độ thích nghi lên 0,810, cao hơn GA trên cả 30 bộ; nhưng vẫn thấp hơn tham lam, vì GA chỉ có 250 thế hệ trong không gian $20^{100}$ phương án. \emph{Thứ ba}, ở cỡ nhỏ GA thuần cho độ thích nghi cao nhất (0,821) và không để ai quá tải; Hybrid kém GA (0,796), vì miền đã lọc cấm đúng những phương án đánh đổi một ít độ khớp kỹ năng lấy tải cân hơn; mục~\ref{sec:domain} phân tích kỹ hiện tượng này. \emph{Thứ tư}, CSP bảo đảm H1 và H2 trên mọi bộ nó giải được, nhưng chỉ giải được 17/30 bộ cỡ nhỏ và 16/30 bộ cỡ vừa. Mục~\ref{sec:feas} phân loại các bộ còn lại. Vì trung bình của CSP chỉ tính trên các bộ nó giải được, vốn là những bộ ``dễ'' hơn, không thể so trực tiếp con số này với ba thuật toán còn lại.
 
-\textit{Kiểm định thống kê.} Ở cỡ vừa, Hybrid có độ thích nghi cao hơn tham lam và cao hơn GA trên cả 30/30 bộ ($p<10^{-5}$ cả hai), và có ít người quá tải hơn tham lam trên 30/30 bộ ($p=1{,}4\cdot10^{-6}$); chênh lệch số người quá tải giữa Hybrid và GA không có ý nghĩa ($p=0{,}28$). Ở cỡ nhỏ, Hybrid hơn tham lam trên 29 bộ và hòa 1 bộ ($p=2{,}6\cdot10^{-6}$), nhưng không khác GA một cách có ý nghĩa ($p=0{,}67$; hơn 16 bộ, kém 14 bộ). So với CSP trên đúng những bộ CSP giải được, Hybrid cao hơn ở cả 23/23 bộ cỡ nhỏ ($p=2{,}4\cdot10^{-7}$) nhưng thấp hơn ở 12/14 bộ cỡ vừa ($p=8{,}5\cdot10^{-4}$): khi CSP tìm được lời giải trên bài toán vừa, lời giải đó thường tốt hơn, chỉ là CSP không giải được hơn một nửa số bộ.
+\textit{Kiểm định thống kê.} Ở cỡ vừa, Hybrid có độ thích nghi cao hơn GA trên cả 30/30 bộ ($p=1{,}7\cdot10^{-6}$) và thấp hơn tham lam trên cả 30/30 bộ ($p=1{,}9\cdot10^{-9}$). Về quá tải, Hybrid có ít người quá tải hơn GA ở 15 bộ và nhiều hơn ở 3 bộ ($p=0{,}004$, lớn hơn $10^{-3}$), nhưng nhiều hơn tham lam ở 24 bộ và ít hơn ở 2 bộ ($p=6{,}9\cdot10^{-4}$). Ở cỡ nhỏ, Hybrid không khác tham lam về độ thích nghi ($p=0{,}43$; hơn 16 bộ, kém 12 bộ, hòa 2 bộ) nhưng kém GA ($p=2{,}3\cdot10^{-4}$; kém 22 bộ, hơn 8 bộ), và có nhiều người quá tải hơn GA ở 14 bộ, ít hơn ở 0 bộ ($p=1{,}8\cdot10^{-4}$). Khi Hybrid dùng đúng tham số di truyền của GA (Hybrid* trong Bảng~\ref{tab:main}), các kết luận giữ nguyên: ở cỡ vừa nó hơn GA trên 30/30 bộ ($p=1{,}7\cdot10^{-6}$), kém tham lam trên 30/30 bộ ($p=1{,}9\cdot10^{-9}$) và có ít người quá tải hơn GA ở 17 bộ, nhiều hơn ở 0 bộ ($p=1{,}8\cdot10^{-4}$); ở cỡ nhỏ nó kém GA về độ thích nghi ($p=3{,}5\cdot10^{-4}$; kém 21 bộ, hơn 7 bộ). So với CSP trên đúng những bộ CSP giải được, Hybrid cao hơn ở 16/17 bộ cỡ nhỏ ($p=4{,}4\cdot10^{-4}$) vì CSP dừng ở lời giải hợp lệ đầu tiên, nhưng thấp hơn ở 15/16 bộ cỡ vừa ($p=6{,}1\cdot10^{-5}$): khi CSP tìm được lời giải trên bài toán vừa, lời giải đó thường tốt hơn, chỉ là CSP không giải được gần một nửa số bộ.
+
+\subsection{Tỷ lệ khả thi theo từng ràng buộc}
+\label{sec:feas}
+
+Bảng~\ref{tab:feas} cho biết, trên đúng các lời giải của Bảng~\ref{tab:main}, mỗi ràng buộc cứng H1--H4 được thỏa mãn trên bao nhiêu bộ dữ liệu. H1 coi là thỏa trên một bộ khi không ai có tuần cao điểm vượt năng lực; H2 khi mọi công việc được giao cho người có độ khớp $\mu\ge\theta=0{,}5$. Mẫu số là số bộ mà thuật toán giao đủ việc.
+
+\begin{table}[!t]
+\centering
+\caption{Tỷ lệ bộ dữ liệu thỏa từng ràng buộc cứng (tử số) trên số bộ thuật toán giao đủ việc (mẫu số)}
+\label{tab:feas}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrcc}
+\toprule
+Cỡ & Thuật toán & \shortstack{Giải\\được} & H1 & H2 & \shortstack{Việc vi phạm\\H2 (\%)} & H3 & H4 \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Nhỏ\\20$\times$5}}
+ & Tham lam & 30/30 & 29/30 & 8/30 & 7,7 & -- & -- \\
+ & CSP      & 17/30 & 17/17 & 17/17 & 0,0 & -- & -- \\
+ & GA       & 30/30 & 30/30 & 4/30 & 9,7 & -- & -- \\
+ & Hybrid   & 30/30 & 16/30 & 30/30 & 0,0 & -- & -- \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Vừa\\100$\times$20}}
+ & Tham lam & 30/30 & 25/30 & 6/30 & 2,0 & -- & -- \\
+ & CSP      & 16/30 & 16/16 & 16/16 & 0,0 & -- & -- \\
+ & GA       & 30/30 & 0/30 & 0/30 & 38,5 & -- & -- \\
+ & Hybrid   & 30/30 & 3/30 & 30/30 & 0,0 & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}{\footnotesize\noindent ``Việc vi phạm H2'' là tỷ lệ công việc bị giao cho người có $\mu<\theta$, trung bình trên các bộ giải được. ``--'': bộ sinh không tạo khoảng nghỉ hay quan hệ phụ thuộc nên ràng buộc không bị kích hoạt (0 vi phạm, không phải bằng chứng thực nghiệm).\par}
+\end{table}
+
+Có ba nhận xét. \emph{Thứ nhất}, H2 được bảo đảm theo cấu trúc ở CSP và Hybrid (đủ 30/30 bộ), vì cả hai chỉ chọn người trong miền đã lọc. GA thuần thì không: nó giao 9,7\% công việc cỡ nhỏ và 38,5\% công việc cỡ vừa cho người dưới ngưỡng, và chỉ thỏa H2 trọn vẹn trên 4/30 và 0/30 bộ. Cách gán tham lam vi phạm ít công việc hơn (7,7\% và 2,0\%) vì điểm của nó ưu tiên độ khớp kỹ năng, nhưng không coi $\theta$ là ngưỡng nên chỉ thỏa H2 trọn vẹn trên 8/30 và 6/30 bộ; nói cách khác, gần như bộ dữ liệu nào cũng có ít nhất một công việc bị giao cho người dưới ngưỡng. \emph{Thứ hai}, Hybrid \emph{không} bảo đảm H1: ràng buộc này phụ thuộc vào toàn bộ lời giải và chỉ được xử lý mềm qua $f_O$ (mục~\ref{sec:method}), nên Hybrid thỏa H1 trọn vẹn trên 16/30 bộ cỡ nhỏ và chỉ 3/30 bộ cỡ vừa. GA thuần thỏa H1 trên 30/30 bộ cỡ nhỏ (nhưng 0/30 bộ cỡ vừa) và tham lam trên 29/30 và 25/30 bộ. Chỉ CSP bảo đảm H1 (17/17 và 16/16 bộ giải được), nhưng phải đánh đổi bằng việc không giải được 13 và 14 bộ. Đây là hạn chế chính của Hybrid so với CSP và so với tham lam ở cỡ vừa; toán tử sửa chữa theo năng lực tuần được nêu ở mục~\ref{sec:conclusion} nhằm khắc phục. \emph{Thứ ba}, H3 và H4 không bị vi phạm ở thuật toán nào, nhưng đó là hệ quả của dữ liệu không có khoảng nghỉ và quan hệ phụ thuộc (mục~\ref{sec:limits}).
+
+\textit{Phân loại các bộ CSP không giải được.} Bộ giải phân biệt hai lý do thất bại (mục~\ref{sec:method}). Ở cỡ nhỏ, cả 13 bộ thất bại đều là vô nghiệm thật sự: bộ giải đã duyệt hết cây tìm kiếm. Ở cỡ vừa, trong 14 bộ thất bại có 13 bộ dừng vì chạm ngân sách $10\,000$ bước (bài toán có thể vẫn có nghiệm; hạn $10$ giây chưa lần nào được dùng hết) và 1 bộ vô nghiệm thật sự. Do đó con số 16/30 ở cỡ vừa là cận dưới của số bộ có nghiệm, không phải số bộ vô nghiệm. Để đo cận dưới này thấp hơn thực tế bao nhiêu, chúng tôi chạy lại CSP trên cùng 30 bộ với ngân sách 100\,000 và 1\,000\,000 bước (hạn 10 và 60 giây): số bộ giải được ở cỡ vừa tăng lên 19/30 và 20/30, còn 9 bộ vẫn hết ngân sách kể cả ở 1\,000\,000 bước; ở cỡ nhỏ con số giữ nguyên 17/30 vì mọi bộ thất bại đều là vô nghiệm thật sự. Vậy số bộ cỡ vừa có nghiệm nằm trong khoảng từ 20 đến 29 trên 30 bộ.
 
 \subsection{Tác dụng của việc thu hẹp miền và ngưỡng kỹ năng}
 \label{sec:domain}
@@ -286,21 +340,21 @@ Có bốn nhận xét chính. \emph{Thứ nhất}, cách gán tham lam cho độ
   title style={font=\scriptsize}, grid=major, grid style={gray!25},
   /pgf/number format/use comma, legend style={font=\scriptsize, draw=none, fill=none}]
 \nextgroupplot[title={Nhỏ (20$\times$5)}, ylabel={Fitness tốt nhất (TB)}, ymin=0.64, ymax=0.84, legend pos=south east]
-\addplot[thick, gray, dashed] coordinates {(0,0.6534) (10,0.7767) (20,0.8051) (30,0.8133) (40,0.8148) (50,0.8174) (60,0.8179) (70,0.8191) (80,0.8198) (90,0.8201) (100,0.8201) (110,0.8201) (120,0.8205) (130,0.8206) (140,0.8206) (150,0.8206) (160,0.8208) (170,0.8208) (180,0.8208) (190,0.8208) (200,0.8208) (210,0.8208) (220,0.8208) (230,0.8208) (240,0.8208) (250,0.8208)};
-\addplot[thick, black] coordinates {(0,0.7808) (10,0.8029) (20,0.8036) (30,0.8037) (40,0.8043) (50,0.8043) (60,0.8043) (70,0.8043) (80,0.8043) (90,0.8043) (100,0.8043) (110,0.8043) (120,0.8043) (130,0.8043) (140,0.8043) (150,0.8043) (160,0.8043) (170,0.8043) (180,0.8043) (190,0.8043) (200,0.8043) (210,0.8043) (220,0.8043) (230,0.8043) (240,0.8043) (250,0.8043)};
+\addplot[thick, gray, dashed] coordinates {(0,0.6526) (10,0.7756) (20,0.8094) (30,0.8185) (40,0.8239) (50,0.8260) (60,0.8275) (70,0.8281) (80,0.8291) (90,0.8298) (100,0.8305) (110,0.8306) (120,0.8314) (130,0.8314) (140,0.8314) (150,0.8314) (160,0.8314) (170,0.8314) (180,0.8314) (190,0.8314) (200,0.8314) (210,0.8314) (220,0.8314) (230,0.8314) (240,0.8314) (250,0.8314)};
+\addplot[thick, black] coordinates {(0,0.7897) (10,0.8117) (20,0.8120) (30,0.8121) (40,0.8121) (50,0.8121) (60,0.8124) (70,0.8124) (80,0.8124) (90,0.8124) (100,0.8124) (110,0.8124) (120,0.8124) (130,0.8124) (140,0.8124) (150,0.8124) (160,0.8124) (170,0.8124) (180,0.8124) (190,0.8124) (200,0.8124) (210,0.8124) (220,0.8124) (230,0.8124) (240,0.8124) (250,0.8124)};
 \legend{GA, Hybrid $\theta=0{,}5$}
 \nextgroupplot[title={Vừa (100$\times$20)}, ymin=0.54, ymax=0.84]
-\addplot[thick, gray, dashed] coordinates {(0,0.5559) (10,0.6140) (20,0.6410) (30,0.6543) (40,0.6638) (50,0.6712) (60,0.6763) (70,0.6802) (80,0.6814) (90,0.6847) (100,0.6872) (110,0.6889) (120,0.6911) (130,0.6921) (140,0.6931) (150,0.6943) (160,0.6949) (170,0.6959) (180,0.6966) (190,0.6970) (200,0.6976) (210,0.6981) (220,0.6982) (230,0.6984) (240,0.6987) (250,0.6994)};
-\addplot[thick, black] coordinates {(0,0.7393) (10,0.7765) (20,0.7902) (30,0.7957) (40,0.8006) (50,0.8035) (60,0.8048) (70,0.8062) (80,0.8078) (90,0.8093) (100,0.8101) (110,0.8114) (120,0.8120) (130,0.8127) (140,0.8129) (150,0.8132) (160,0.8137) (170,0.8140) (180,0.8142) (190,0.8145) (200,0.8148) (210,0.8152) (220,0.8156) (230,0.8158) (240,0.8162) (250,0.8162)};
+\addplot[thick, gray, dashed] coordinates {(0,0.5548) (10,0.6154) (20,0.6439) (30,0.6574) (40,0.6669) (50,0.6748) (60,0.6813) (70,0.6838) (80,0.6863) (90,0.6884) (100,0.6897) (110,0.6921) (120,0.6936) (130,0.6954) (140,0.6957) (150,0.6962) (160,0.6971) (170,0.6976) (180,0.6977) (190,0.6982) (200,0.6982) (210,0.6986) (220,0.6986) (230,0.6986) (240,0.6986) (250,0.6991)};
+\addplot[thick, black] coordinates {(0,0.7414) (10,0.7792) (20,0.7901) (30,0.7964) (40,0.8001) (50,0.8035) (60,0.8053) (70,0.8070) (80,0.8086) (90,0.8098) (100,0.8107) (110,0.8119) (120,0.8128) (130,0.8136) (140,0.8139) (150,0.8150) (160,0.8158) (170,0.8161) (180,0.8165) (190,0.8169) (200,0.8172) (210,0.8181) (220,0.8182) (230,0.8185) (240,0.8185) (250,0.8186)};
 \end{groupplot}
 \end{tikzpicture}
 \caption{Độ thích nghi tốt nhất trung bình theo thế hệ trên 30 bộ (lời giải dừng sớm được giữ nguyên giá trị cuối).}
 \label{fig:conv}
 \end{figure}
 
-Có ba quan sát. \emph{Thứ nhất}, với $\theta=0$ miền không bị thu hẹp (100\% cặp còn lại vì dữ liệu không có lịch nghỉ) và Hybrid trùng GA về mọi chỉ số, đúng như mong đợi; đây là phép kiểm tra rằng mọi chênh lệch còn lại là do miền. \emph{Thứ hai}, ở cỡ vừa, fitness tăng đơn điệu theo $\theta$: từ 0,699 (GA) lên 0,786 ($\theta=0{,}25$) và 0,816 ($\theta=0{,}5$), cao hơn GA trên cả 30/30 bộ ở cả hai ngưỡng. Hình~\ref{fig:conv} cho thấy lý do: quần thể khởi tạo trong miền đã lọc có fitness trung bình 0,739 ở thế hệ 0, \emph{cao hơn} kết quả cuối cùng của GA sau 250 thế hệ (0,699). Không gian $20^{100}$ phương án quá lớn để GA tự loại các cặp thiếu kỹ năng; pha lọc làm hộ việc đó. Thế hệ hội tụ 90\% ở cỡ vừa không khác nhau đáng kể giữa GA và Hybrid, tức là lợi ích nằm ở \emph{điểm xuất phát} chứ không ở tốc độ.
+Có ba quan sát. \emph{Thứ nhất}, với $\theta=0$ miền không bị thu hẹp (100\% cặp còn lại vì dữ liệu không có lịch nghỉ) và Hybrid không khác GA một cách có ý nghĩa ($p=0{,}25$ ở cỡ nhỏ, $0{,}23$ ở cỡ vừa), đúng như mong đợi; đây là phép kiểm tra rằng mọi chênh lệch còn lại là do miền. \emph{Thứ hai}, ở cỡ vừa, fitness tăng đơn điệu theo $\theta$: từ 0,699 (GA) lên 0,785 ($\theta=0{,}25$) và 0,819 ($\theta=0{,}5$), cao hơn GA trên cả 30/30 bộ ở cả hai ngưỡng. Hình~\ref{fig:conv} cho thấy lý do: quần thể khởi tạo trong miền đã lọc có fitness trung bình 0,741 ở thế hệ 0, \emph{cao hơn} kết quả cuối cùng của GA sau 250 thế hệ (0,699). Không gian $20^{100}$ phương án quá lớn để GA tự loại các cặp thiếu kỹ năng; pha lọc làm hộ việc đó. Thế hệ hội tụ 90\% ở cỡ vừa không cho thấy Hybrid hội tụ nhanh hơn (74,5 ở GA, 94,4 ở $\theta=0{,}5$), tức là lợi ích nằm ở \emph{điểm xuất phát} chứ không ở tốc độ.
 
-\emph{Thứ ba}, ở cỡ nhỏ thì ngược lại: fitness \emph{giảm} khi $\theta$ tăng, và ở $\theta=0{,}5$ Hybrid kém GA một cách có ý nghĩa ($p=0{,}005$; kém ở 19/30 bộ), dù độ khớp kỹ năng cao hơn (93,4\% so với 85,9\%). Với 5 nhân sự, GA thuần đủ sức tìm phương án đánh đổi một ít độ khớp kỹ năng lấy tải rất cân ($\sigma=4{,}1$ giờ); miền đã lọc cấm đúng những phương án đó, và đường cong của Hybrid trên Hình~\ref{fig:conv} gần như nằm ngang từ thế hệ 10 trở đi: quần thể hội tụ sớm ở thế hệ 6,3 và dừng vì không cải thiện ở thế hệ 62,1. Nói cách khác, $\theta$ là một ràng buộc \emph{cứng} mà hàm mục tiêu~\eqref{eq:fitness} không đòi hỏi; khi bài toán đủ nhỏ để tìm kiếm tự do, ràng buộc này làm mất phần tối ưu. Ngưỡng lọc vì vậy nên được chọn theo kích thước bài toán chứ không cố định.
+\emph{Thứ ba}, ở cỡ nhỏ thì ngược lại: fitness \emph{giảm} khi $\theta$ tăng, và ở $\theta=0{,}5$ Hybrid kém GA ($p=0{,}011$, còn ý nghĩa sau hiệu chỉnh Bonferroni cho ba phép so sánh; kém ở 21/30 bộ), dù độ khớp kỹ năng cao hơn (94,4\% so với 88,1\%). Với 5 nhân sự, GA thuần đủ sức tìm phương án đánh đổi một ít độ khớp kỹ năng lấy tải cân hơn ($\sigma=12{,}8$ giờ so với 17,1); miền đã lọc cấm đúng những phương án đó, và đường cong của Hybrid trên Hình~\ref{fig:conv} gần như nằm ngang từ thế hệ 10 trở đi: quần thể hội tụ sớm ở thế hệ 6,5 và dừng vì không cải thiện ở thế hệ 58,4. Nói cách khác, $\theta$ là một ràng buộc \emph{cứng} mà hàm mục tiêu~\eqref{eq:fitness} không đòi hỏi; khi bài toán đủ nhỏ để tìm kiếm tự do, ràng buộc này làm mất phần tối ưu. Ngưỡng lọc vì vậy nên được chọn theo kích thước bài toán chứ không cố định.
 
 \subsection{Tác dụng của thứ tự ứng viên trong CSP}
 
@@ -308,67 +362,70 @@ Trước khi có~\eqref{eq:order}, bộ giải chỉ xếp ứng viên theo ch�
 
 \begin{table}[t]
 \centering
-\caption{CSP với thứ tự ứng viên chỉ theo chỗ trống (trước) và theo~\eqref{eq:order} (sau). Trung bình trên các bộ cả hai cùng giải được (11, 15, 25 và 29 bộ theo thứ tự các dòng); cột cuối là số bộ giải được trên 30.}
+\caption{CSP với thứ tự ứng viên chỉ theo chỗ trống (trước) và theo~\eqref{eq:order} (sau)}
 \label{tab:order}
-\setlength{\tabcolsep}{2.6pt}
+\footnotesize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrr}
 \toprule
 Cỡ, $\theta$ & Khớp KN (\%) & CS & Fitness & Giải được \\
 \midrule
-Vừa, $0{,}5$ & 85 $\rightarrow$ \textbf{94} & 60,6 $\rightarrow$ \textbf{33,8} & 0,796 $\rightarrow$ \textbf{0,820} & 15 $\rightarrow$ \textbf{18} \\
-Nhỏ, $0{,}5$ & 92 $\rightarrow$ \textbf{95} & 3,9 $\rightarrow$ \textbf{2,9} & 0,793 $\rightarrow$ \textbf{0,796} & 15 $\rightarrow$ 15 \\
-Vừa, $0$ & 30 $\rightarrow$ \textbf{93} & 60,6 $\rightarrow$ \textbf{34,4} & 0,604 $\rightarrow$ \textbf{0,820} & 25 $\rightarrow$ \textbf{30} \\
-Nhỏ, $0$ & 38 $\rightarrow$ \textbf{87} & 4,3 $\rightarrow$ \textbf{3,4} & 0,619 $\rightarrow$ \textbf{0,784} & 29 $\rightarrow$ \textbf{30} \\
+Vừa, $0{,}5$ & 85 $\rightarrow$ \textbf{94} & 60,6 $\rightarrow$ \textbf{33,8} & 0,817 $\rightarrow$ \textbf{0,838} & 15 $\rightarrow$ \textbf{18} \\
+Nhỏ, $0{,}5$ & 92 $\rightarrow$ \textbf{95} & 3,9 $\rightarrow$ \textbf{2,9} & 0,814 $\rightarrow$ \textbf{0,815} & 15 $\rightarrow$ 15 \\
+Vừa, $0$ & 30 $\rightarrow$ \textbf{93} & 60,6 $\rightarrow$ \textbf{34,4} & 0,633 $\rightarrow$ \textbf{0,836} & 25 $\rightarrow$ \textbf{30} \\
+Nhỏ, $0$ & 38 $\rightarrow$ \textbf{87} & 4,3 $\rightarrow$ \textbf{3,4} & 0,643 $\rightarrow$ \textbf{0,800} & 29 $\rightarrow$ \textbf{30} \\
 \bottomrule
 \end{tabular}
+\par\vspace{2pt}{\footnotesize\noindent Trung bình trên các bộ cả hai cùng giải được (11, 15, 25 và 29 bộ theo thứ tự các dòng); cột cuối là số bộ giải được trên 30.\par}
 \end{table}
 
 Thứ tự mới cải thiện độ khớp kỹ năng, số lần chuyển ngữ cảnh và độ thích nghi ở mọi ô. Cái giá là tải kém cân hơn: $\sigma$ tăng từ 0,8 đến 3,2 giờ, hệ quả trực tiếp của việc chỗ trống không còn là tiêu chí duy nhất. Ở $\theta=0{,}5$, bộ lọc H2 đã loại phần lớn người khớp kém, nên tác dụng chủ yếu là gom việc cùng dự án: số lần chuyển ngữ cảnh ở cỡ vừa giảm gần một nửa.
 
 \subsection{Thảo luận và hạn chế}
+\label{sec:limits}
 
-\textit{Dữ liệu sinh.} Mọi kết quả đều đo trên dữ liệu sinh. Bộ sinh gắn kỹ năng theo vai trò để gần với thực tế hơn, nhưng chưa có đánh giá trên dữ liệu phân công thật của doanh nghiệp, và bộ sinh không tạo quan hệ phụ thuộc nên H4 chưa được kiểm chứng ở quy mô lớn.
+\textit{Dữ liệu sinh.} Mọi kết quả đều đo trên dữ liệu sinh. Bộ sinh gắn kỹ năng theo vai trò để gần với thực tế hơn, nhưng chưa có đánh giá trên dữ liệu phân công thật của doanh nghiệp. Đặc biệt, bộ sinh không tạo khoảng nghỉ lẫn quan hệ phụ thuộc: trên mọi bộ dữ liệu của Bảng~\ref{tab:main} có 0 khoảng nghỉ và 0 cặp công việc phụ thuộc. Vì vậy H3 và H4 được thỏa mãn một cách hiển nhiên, bước AC-3 không có cung nào để lan truyền, và các kết quả trong bài \emph{không} phải là bằng chứng thực nghiệm về hiệu quả của H3, H4 hay AC-3; chúng mới chỉ được cài đặt trong hệ thống. Kiểm chứng chúng đòi hỏi một bộ sinh có lịch nghỉ và đồ thị phụ thuộc, hoặc dữ liệu thật.
 
 \textit{Thời gian chạy.} Ở cỡ vừa, GA và Hybrid cần khoảng 5--6 giây trên máy thử nghiệm, chấp nhận được cho việc lập kế hoạch định kỳ nhưng chưa đủ nhanh cho tương tác tức thời. Cỡ lớn (500 công việc, 60 nhân sự) chưa được đánh giá có hệ thống.
 
-\textit{Hàm mục tiêu.} Thành phần cân tải $f_W$ vẫn đo trên tổng giờ cả kỳ, trong khi ràng buộc năng lực đo theo tuần; hai thước đo có thể kéo lời giải theo hai hướng khác nhau. Bộ trọng số $w$ được chọn bằng tay; chưa có phân tích độ nhạy.
+\textit{Hàm mục tiêu.} Thành phần cân tải $f_W$ đo trên tải tuần cao điểm, cùng đơn vị với ràng buộc năng lực, nhưng cột $\sigma$ trong các bảng vẫn tính trên tổng giờ cả kỳ nên không phải đại lượng mà thuật toán tối ưu trực tiếp. Bộ trọng số $w$ được chọn bằng tay; chưa có phân tích độ nhạy.
 
-\textit{So sánh.} Trong Bảng~\ref{tab:main}, Hybrid và GA dùng xác suất lai và đột biến khác nhau, nên chênh lệch giữa hai cột không chỉ do miền; Bảng~\ref{tab:theta} được thêm vào để bù cho điểm này. Ba bảng dùng ba chuỗi dữ liệu sinh với hạt giống khác nhau, nên số bộ CSP giải được không trùng nhau giữa Bảng~\ref{tab:main} và Bảng~\ref{tab:order}. Trung bình của CSP lấy trên tập bộ giải được, nên thiên về các bộ dễ.
+\textit{So sánh.} Trong Bảng~\ref{tab:main}, Hybrid và GA dùng xác suất lai và đột biến khác nhau, nên chênh lệch giữa hai cột không chỉ do miền; dòng Hybrid* của Bảng~\ref{tab:main} và Bảng~\ref{tab:theta} được thêm vào để tách riêng tác dụng của miền khỏi tác dụng của tham số. Ba bảng dùng ba chuỗi dữ liệu sinh với hạt giống khác nhau, nên số bộ CSP giải được không trùng nhau giữa Bảng~\ref{tab:main} và Bảng~\ref{tab:order}. Trung bình của CSP lấy trên tập bộ giải được, nên thiên về các bộ dễ. Cách gán tham lam của hệ thống có sổ tải tuần nên là đường cơ sở mạnh; kết luận ``Hybrid hơn tham lam'' không đúng với đường cơ sở này ở cỡ vừa, và điểm mạnh của Hybrid là bảo đảm ngưỡng kỹ năng chứ không phải độ thích nghi tuyệt đối.
 
 %=====================================================================
 \section{Kết luận}
 \label{sec:conclusion}
 
-Bài báo đã trình bày một cách tiếp cận lai hai pha cho bài toán phân bổ nhân sự đa dự án: pha thỏa mãn ràng buộc lọc miền khả thi và giải thích lý do vô nghiệm, pha giải thuật di truyền tối ưu đa mục tiêu trong các miền đó. Hai chi tiết mô hình hóa tỏ ra quan trọng trong thực tế: đo năng lực theo tải từng tuần thay vì tổng giờ, và phát biểu ràng buộc phụ thuộc trên biến phân công thay vì trên ngày tháng. Thực nghiệm cho thấy cách tiếp cận lai vượt cách gán tham lam ở cả hai cỡ, giảm mạnh tình trạng quá tải so với cách phân công theo kinh nghiệm, và vượt giải thuật di truyền thuần trên toàn bộ các bộ dữ liệu cỡ vừa. Phân tích độ nhạy cho thấy lợi ích của pha lọc đến từ điểm xuất phát tốt hơn của quần thể và tăng theo kích thước bài toán; ở cỡ nhỏ, lọc với ngưỡng $0{,}5$ lại làm độ thích nghi giảm có ý nghĩa, nên ngưỡng lọc cần được chọn theo kích thước bài toán. Phương pháp đã được tích hợp vào một hệ thống quản lý dự án có cơ chế xem trước, áp dụng và hoàn tác.
+Bài báo đã trình bày một cách tiếp cận lai hai pha cho bài toán phân bổ nhân sự đa dự án: pha thỏa mãn ràng buộc lọc miền khả thi và giải thích lý do vô nghiệm, pha giải thuật di truyền tối ưu đa mục tiêu trong các miền đó. Hai chi tiết mô hình hóa tỏ ra quan trọng trong thực tế: đo năng lực theo tải từng tuần thay vì tổng giờ, và phát biểu ràng buộc phụ thuộc trên biến phân công thay vì trên ngày tháng. Thực nghiệm cho thấy cách tiếp cận lai vượt giải thuật di truyền thuần trên toàn bộ các bộ dữ liệu cỡ vừa (0,810 so với 0,697) và là cách duy nhất giao đủ việc trên mọi bộ mà vẫn luôn thỏa ngưỡng kỹ năng. Tuy nhiên, cách gán tham lam có theo dõi tải tuần cho độ thích nghi cao hơn ở cỡ vừa (0,862) và ít người quá tải hơn, còn ở cỡ nhỏ giải thuật di truyền thuần cho độ thích nghi cao hơn cách tiếp cận lai; lợi ích của pha lọc vì vậy nằm ở bảo đảm ràng buộc cứng về kỹ năng và ở điểm xuất phát tốt hơn của quần thể, không phải ở độ thích nghi tuyệt đối. Phân tích độ nhạy cho thấy lợi ích của pha lọc tăng theo kích thước bài toán; ở cỡ nhỏ, lọc với ngưỡng $0{,}5$ lại làm độ thích nghi giảm có ý nghĩa, nên ngưỡng lọc cần được chọn theo kích thước bài toán. Phương pháp đã được tích hợp vào một hệ thống quản lý dự án có cơ chế xem trước, áp dụng và hoàn tác.
 
-Các hướng phát triển gồm: đánh giá trên dữ liệu thật của doanh nghiệp; nới ngưỡng $\theta$ theo kích thước bài toán, hoặc chỉ dùng miền để khởi tạo quần thể mà vẫn cho đột biến ra ngoài miền; thay hàm mục tiêu tổng có trọng số bằng tối ưu đa mục tiêu Pareto như NSGA-II~\cite{deb2002} để người quản lý tự chọn điểm cân bằng; đưa toán tử sửa chữa theo năng lực tuần vào GA; và bổ sung bộ lọc ``đôi một khác nhau''~\cite{regin1994} nếu dữ liệu thật xuất hiện các nhóm công việc phụ thuộc chồng lịch từ ba việc trở lên.
+Các hướng phát triển gồm: đánh giá trên dữ liệu thật của doanh nghiệp và trên bộ chuẩn công bố như bộ dữ liệu MSRCPSP~\cite{snauwaert2023}, ở cỡ lớn hơn (500 công việc, 60 nhân sự); bổ sung lịch nghỉ và quan hệ phụ thuộc vào bộ sinh để kiểm chứng H3, H4 và AC-3; phân tích độ nhạy của bộ trọng số $w$; nới ngưỡng $\theta$ theo kích thước bài toán, hoặc chỉ dùng miền để khởi tạo quần thể mà vẫn cho đột biến ra ngoài miền; thay hàm mục tiêu tổng có trọng số bằng tối ưu đa mục tiêu Pareto như NSGA-II~\cite{deb2002} để người quản lý tự chọn điểm cân bằng; đưa toán tử sửa chữa theo năng lực tuần vào GA; và bổ sung bộ lọc ``đôi một khác nhau''~\cite{regin1994} cho các nhóm công việc phụ thuộc chồng lịch từ ba việc trở lên, loại nhóm đã xuất hiện trong cơ sở dữ liệu phát triển của hệ thống.
 
 %=====================================================================
+\renewcommand{\refname}{Tài liệu tham khảo}
 \begin{thebibliography}{00}
-\bibitem{ross1975} G. T. Ross and R. M. Soland, ``A branch and bound algorithm for the generalized assignment problem,'' \textit{Math. Program.}, vol. 8, no. 1, pp. 91--103, 1975.
-\bibitem{hartmann2010} S. Hartmann and D. Briskorn, ``A survey of variants and extensions of the resource-constrained project scheduling problem,'' \textit{Eur. J. Oper. Res.}, vol. 207, no. 1, pp. 1--14, 2010.
+\bibitem{ross1975} G. T. Ross and R. M. Soland, ``A branch and bound algorithm for the generalized assignment problem,'' \textit{Math. Program.}, vol. 8, no. 1, pp. 91--103, 1975, doi: 10.1007/BF01580430.
+\bibitem{hartmann2010} S. Hartmann and D. Briskorn, ``A survey of variants and extensions of the resource-constrained project scheduling problem,'' \textit{Eur. J. Oper. Res.}, vol. 207, no. 1, pp. 1--14, 2010, doi: 10.1016/j.ejor.2009.11.005.
 \bibitem{holland1975} J. H. Holland, \textit{Adaptation in Natural and Artificial Systems}. Ann Arbor, MI, USA: Univ. Michigan Press, 1975.
 \bibitem{goldberg1989} D. E. Goldberg, \textit{Genetic Algorithms in Search, Optimization, and Machine Learning}. Reading, MA, USA: Addison-Wesley, 1989.
-\bibitem{chu1997} P. C. Chu and J. E. Beasley, ``A genetic algorithm for the generalised assignment problem,'' \textit{Comput. Oper. Res.}, vol. 24, no. 1, pp. 17--23, 1997.
-\bibitem{kolisch2006} R. Kolisch and S. Hartmann, ``Experimental investigation of heuristics for resource-constrained project scheduling: An update,'' \textit{Eur. J. Oper. Res.}, vol. 174, no. 1, pp. 23--37, 2006.
+\bibitem{chu1997} P. C. Chu and J. E. Beasley, ``A genetic algorithm for the generalised assignment problem,'' \textit{Comput. Oper. Res.}, vol. 24, no. 1, pp. 17--23, 1997, doi: 10.1016/S0305-0548(96)00032-9.
+\bibitem{kolisch2006} R. Kolisch and S. Hartmann, ``Experimental investigation of heuristics for resource-constrained project scheduling: An update,'' \textit{Eur. J. Oper. Res.}, vol. 174, no. 1, pp. 23--37, 2006, doi: 10.1016/j.ejor.2005.01.065.
 \bibitem{russell2020} S. Russell and P. Norvig, \textit{Artificial Intelligence: A Modern Approach}, 4th ed. Hoboken, NJ, USA: Pearson, 2020.
 \bibitem{rossi2006} F. Rossi, P. van Beek, and T. Walsh, Eds., \textit{Handbook of Constraint Programming}. Amsterdam, The Netherlands: Elsevier, 2006.
-\bibitem{talbi2002} E.-G. Talbi, ``A taxonomy of hybrid metaheuristics,'' \textit{J. Heuristics}, vol. 8, no. 5, pp. 541--564, 2002.
+\bibitem{talbi2002} E.-G. Talbi, ``A taxonomy of hybrid metaheuristics,'' \textit{J. Heuristics}, vol. 8, no. 5, pp. 541--564, 2002, doi: 10.1023/A:1016540724870.
 \bibitem{alba2007} E. Alba and J. F. Chicano, ``Software project management with GAs,'' \textit{Inf. Sci.}, vol. 177, no. 11, pp. 2380--2401, 2007, doi: 10.1016/j.ins.2006.12.020.
 \bibitem{minku2014} L. L. Minku, D. Sudholt, and X. Yao, ``Improved evolutionary algorithm design for the project scheduling problem based on runtime analysis,'' \textit{IEEE Trans. Softw. Eng.}, vol. 40, no. 1, pp. 83--102, 2014, doi: 10.1109/TSE.2013.52.
 \bibitem{shen2016} X.-N. Shen, L. L. Minku, R. Bahsoon, and X. Yao, ``Dynamic software project scheduling through a proactive-rescheduling method,'' \textit{IEEE Trans. Softw. Eng.}, vol. 42, no. 7, pp. 658--686, 2016, doi: 10.1109/TSE.2015.2512266.
 \bibitem{ge2016} Y. Ge and B. Xu, ``Dynamic staffing and rescheduling in software project management: A hybrid approach,'' \textit{PLoS ONE}, vol. 11, no. 6, Art. no. e0157104, 2016, doi: 10.1371/journal.pone.0157104.
-\bibitem{hartmann2022} S. Hartmann and D. Briskorn, ``An updated survey of variants and extensions of the resource-constrained project scheduling problem,'' \textit{Eur. J. Oper. Res.}, vol. 297, no. 1, pp. 1--14, 2022.
+\bibitem{hartmann2022} S. Hartmann and D. Briskorn, ``An updated survey of variants and extensions of the resource-constrained project scheduling problem,'' \textit{Eur. J. Oper. Res.}, vol. 297, no. 1, pp. 1--14, 2022, doi: 10.1016/j.ejor.2021.05.004.
 \bibitem{snauwaert2023} J. Snauwaert and M. Vanhoucke, ``A classification and new benchmark instances for the multi-skilled resource-constrained project scheduling problem,'' \textit{Eur. J. Oper. Res.}, vol. 307, no. 1, pp. 1--19, 2023, doi: 10.1016/j.ejor.2022.05.049.
-\bibitem{gomez2023} M. Gómez Sánchez, E. Lalla-Ruiz, A. Fernández Gil, C. Castro, and S. Voß, ``Resource-constrained multi-project scheduling problem: A survey,'' \textit{Eur. J. Oper. Res.}, vol. 309, no. 3, pp. 958--976, 2023.
-\bibitem{mackworth1977} A. K. Mackworth, ``Consistency in networks of relations,'' \textit{Artif. Intell.}, vol. 8, no. 1, pp. 99--118, 1977.
-\bibitem{haralick1980} R. M. Haralick and G. L. Elliott, ``Increasing tree search efficiency for constraint satisfaction problems,'' \textit{Artif. Intell.}, vol. 14, no. 3, pp. 263--313, 1980.
+\bibitem{gomez2023} M. Gómez Sánchez, E. Lalla-Ruiz, A. Fernández Gil, C. Castro, and S. Voß, ``Resource-constrained multi-project scheduling problem: A survey,'' \textit{Eur. J. Oper. Res.}, vol. 309, no. 3, pp. 958--976, 2023, doi: 10.1016/j.ejor.2022.09.033.
+\bibitem{mackworth1977} A. K. Mackworth, ``Consistency in networks of relations,'' \textit{Artif. Intell.}, vol. 8, no. 1, pp. 99--118, 1977, doi: 10.1016/0004-3702(77)90007-8.
+\bibitem{haralick1980} R. M. Haralick and G. L. Elliott, ``Increasing tree search efficiency for constraint satisfaction problems,'' \textit{Artif. Intell.}, vol. 14, no. 3, pp. 263--313, 1980, doi: 10.1016/0004-3702(80)90051-X.
 \bibitem{regin1994} J.-C. Régin, ``A filtering algorithm for constraints of difference in CSPs,'' in \textit{Proc. 12th Nat. Conf. Artif. Intell. (AAAI)}, Seattle, WA, USA, 1994, pp. 362--367.
-\bibitem{blum2003} C. Blum and A. Roli, ``Metaheuristics in combinatorial optimization: Overview and conceptual comparison,'' \textit{ACM Comput. Surv.}, vol. 35, no. 3, pp. 268--308, 2003.
-\bibitem{blum2011} C. Blum, J. Puchinger, G. R. Raidl, and A. Roli, ``Hybrid metaheuristics in combinatorial optimization: A survey,'' \textit{Appl. Soft Comput.}, vol. 11, no. 6, pp. 4135--4151, 2011.
+\bibitem{blum2003} C. Blum and A. Roli, ``Metaheuristics in combinatorial optimization: Overview and conceptual comparison,'' \textit{ACM Comput. Surv.}, vol. 35, no. 3, pp. 268--308, 2003, doi: 10.1145/937503.937505.
+\bibitem{blum2011} C. Blum, J. Puchinger, G. R. Raidl, and A. Roli, ``Hybrid metaheuristics in combinatorial optimization: A survey,'' \textit{Appl. Soft Comput.}, vol. 11, no. 6, pp. 4135--4151, 2011, doi: 10.1016/j.asoc.2011.02.032.
 \bibitem{pellerin2020} R. Pellerin, N. Perrier, and F. Berthaut, ``A survey of hybrid metaheuristics for the resource-constrained project scheduling problem,'' \textit{Eur. J. Oper. Res.}, vol. 280, no. 2, pp. 395--416, 2020, doi: 10.1016/j.ejor.2019.01.063.
-\bibitem{ahmeti2025} A. Ahmeti and N. Musliu, ``Hybridizing constraint programming and meta-heuristics for multi-mode resource-constrained multiple projects scheduling problem,'' \textit{J. Heuristics}, vol. 31, no. 1, pp. 1--37, 2025, doi: 10.1007/s10732-024-09540-3.
-\bibitem{deb2002} K. Deb, A. Pratap, S. Agarwal, and T. Meyarivan, ``A fast and elitist multiobjective genetic algorithm: NSGA-II,'' \textit{IEEE Trans. Evol. Comput.}, vol. 6, no. 2, pp. 182--197, 2002.
+\bibitem{ahmeti2025} A. Ahmeti and N. Musliu, ``Hybridizing constraint programming and meta-heuristics for multi-mode resource-constrained multiple projects scheduling problem,'' \textit{J. Heuristics}, vol. 31, no. 1, Art. no. 2, 2025, doi: 10.1007/s10732-024-09540-3.
+\bibitem{deb2002} K. Deb, A. Pratap, S. Agarwal, and T. Meyarivan, ``A fast and elitist multiobjective genetic algorithm: NSGA-II,'' \textit{IEEE Trans. Evol. Comput.}, vol. 6, no. 2, pp. 182--197, 2002, doi: 10.1109/4235.996017.
 \end{thebibliography}
 
 \end{document}
