@@ -15,7 +15,8 @@
     "migrate:guest-company": "node src/utils/migrate-guest-company.js",
     "migrate:completed-at": "node src/utils/migrate-completed-at.js",
     "measure:csp-soft": "node src/utils/measure-csp-soft.js",
-    "measure:baselines": "node src/utils/measure-baselines.js"
+    "measure:baselines": "node src/utils/measure-baselines.js",
+    "measure:ga-hybrid": "node src/utils/measure-ga-hybrid.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

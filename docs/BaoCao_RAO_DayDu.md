@@ -48,14 +48,14 @@ HO CHI MINH CITY – AUG 2026**
 
 **TÓM TẮT**
 
-Khóa luận xây dựng hệ thống quản lý công việc đa dự án, hỗ trợ người quản lý chọn người phụ trách theo kỹ năng, tải theo tuần, lịch khả dụng và chi phí. Người quản lý có thể xem trước tác động của đề xuất trước khi áp dụng. Nghiên cứu đối chiếu phương pháp tham lam, bộ giải thỏa mãn ràng buộc (CSP), giải thuật di truyền (GA) và phương pháp lai dùng CSP lọc ứng viên trước khi chạy GA. Trên 30 bộ dữ liệu mô phỏng gồm 100 công việc và 20 nhân sự, ngưỡng khớp kỹ năng 0,5 nâng fitness trung bình từ 0,699 lên 0,816 so với GA. Trên tập nhỏ gồm 20 việc và 5 người, cùng ngưỡng lọc làm fitness giảm từ 0,821 xuống 0,804. Các kết quả cho thấy cần đánh giá ngưỡng lọc theo quy mô và đặc điểm đầu vào.
+Khóa luận xây dựng hệ thống quản lý công việc đa dự án, hỗ trợ người quản lý chọn người phụ trách theo kỹ năng, tải theo tuần, lịch khả dụng và chi phí. Người quản lý có thể xem trước tác động của đề xuất trước khi áp dụng. Nghiên cứu đối chiếu phương pháp tham lam, bộ giải thỏa mãn ràng buộc (CSP), giải thuật di truyền (GA) và phương pháp lai dùng CSP lọc ứng viên trước khi chạy GA. Trên 30 bộ dữ liệu mô phỏng gồm 100 công việc và 20 nhân sự, ngưỡng khớp kỹ năng 0,5 nâng fitness trung bình từ 0,699 lên 0,819 so với GA. Trên tập nhỏ gồm 20 việc và 5 người, cùng ngưỡng lọc làm fitness giảm từ 0,831 xuống 0,812. Các kết quả cho thấy cần đánh giá ngưỡng lọc theo quy mô và đặc điểm đầu vào.
 
 Từ khóa: phân bổ nhân sự, quản lý đa dự án, thỏa mãn ràng buộc, giải thuật di truyền.
 
 **MULTI-PROJECT WORKFLOW MANAGEMENT SYSTEM:  
 RESOURCE ALLOCATION OPTIMIZATION**
 
-***Abstract:*** This thesis presents a multi-project workflow management system that recommends task assignments using staff skills, weekly capacity, availability and hourly rates. Managers can compare proposals and inspect changes before applying them. The study compares a greedy baseline, a constraint satisfaction solver (CSP), a genetic algorithm (GA) and a hybrid that filters candidates with CSP before running GA. In a controlled experiment on 30 simulated datasets of 100 tasks and 20 staff, a skill threshold of 0.5 increased mean fitness from 0.699 for GA to 0.816 for the hybrid. On smaller instances of 20 tasks and five staff, the same threshold reduced mean fitness from 0.821 to 0.804. The benefit of candidate filtering therefore depends on the instance and the threshold.
+***Abstract:*** This thesis presents a multi-project workflow management system that recommends task assignments using staff skills, weekly capacity, availability and hourly rates. Managers can compare proposals and inspect changes before applying them. The study compares a greedy baseline, a constraint satisfaction solver (CSP), a genetic algorithm (GA) and a hybrid that filters candidates with CSP before running GA. In a controlled experiment on 30 simulated datasets of 100 tasks and 20 staff, a skill threshold of 0.5 increased mean fitness from 0.699 for GA to 0.819 for the hybrid. On smaller instances of 20 tasks and five staff, the same threshold reduced mean fitness from 0.831 to 0.812. The benefit of candidate filtering therefore depends on the instance and the threshold.
 
 ***Keywords:** Multi-Project Management, Workflow Management, Resource Allocation, Resource Optimization, Project Management, Workforce Planning.*
 
@@ -776,7 +776,7 @@ CSP \[6\] biểu diễn mỗi công việc như một biến, miền của biế
 
 Bảng 2-2 Các ràng buộc cứng của CSP
 
-AC-3 duy trì tính nhất quán cung trên các cặp biến có ràng buộc nhị phân. Với quan hệ khác nhau (≠), một giá trị chỉ bị loại khi biến kề đã bị ép về đúng giá trị đó. Cơ chế này phát hiện sớm một số trường hợp vô nghiệm, nhưng không thay thế được ràng buộc all-different toàn cục. Ràng buộc all-different (thuật toán Régin \[15\]) chỉ lọc mạnh hơn AC-3 khi đồ thị xung đột H4 có clique từ ba đỉnh trở lên. Đồ thị được dựng đúng như bộ giải CSP dựng và đo trên các việc đang mở: cơ sở dữ liệu phát triển có 21 việc (13 việc có phụ thuộc, 3 cạnh xung đột), phần còn lại và dữ liệu mẫu dùng cho kiểm thử chỉ có 2–3 việc; bộ sinh dữ liệu benchmark không tạo phụ thuộc nào. Ở mọi nơi đo, clique lớn nhất chỉ có hai đỉnh, tức chính là ràng buộc ≠ nhị phân mà AC-3 đã lọc trọn vẹn, nên đề tài ghi nhận kết quả đo và chưa hiện thực thuật toán này.
+AC-3 duy trì tính nhất quán cung trên các cặp biến có ràng buộc nhị phân. Với quan hệ khác nhau (≠), một giá trị chỉ bị loại khi biến kề đã bị ép về đúng giá trị đó. Cơ chế này phát hiện sớm một số trường hợp vô nghiệm, nhưng không thay thế được ràng buộc all-different toàn cục. Ràng buộc all-different (thuật toán Régin \[15\]) chỉ lọc mạnh hơn AC-3 khi đồ thị xung đột H4 có clique từ ba đỉnh trở lên. Đồ thị được dựng bằng chính hàm của bộ giải CSP và đo lại ngày 07/12/2026 trên các việc đang mở: công ty ABC trong cơ sở dữ liệu phát triển có 21 việc đang mở (11 việc có phụ thuộc, 3 cạnh xung đột), công ty mặc định cùng cơ sở dữ liệu có 2 việc (1 cạnh), cơ sở dữ liệu e2e có 2 việc (1 cạnh) và cơ sở dữ liệu kiểm thử có 11 việc (1 cạnh); bộ sinh dữ liệu benchmark không tạo phụ thuộc nào. Ở mọi nơi đo, clique lớn nhất chỉ có hai đỉnh, tức chính là ràng buộc ≠ nhị phân mà AC-3 đã lọc trọn vẹn, nên đề tài ghi nhận kết quả đo và chưa hiện thực thuật toán này.
 
 Ràng buộc mềm không loại ứng viên mà quyết định thứ tự thử. Mỗi nhân sự r ứng viên cho công việc t được chấm điểm (Bảng 2-3):
 
@@ -2365,16 +2365,16 @@ Bên cạnh đó, đợt rà soát chéo giữa đặc tả báo cáo và mã ng
 
 ## Thực nghiệm thuật toán
 
-Thực nghiệm thứ nhất dùng bộ dữ liệu 20 công việc × 12 nhân sự, mỗi người chỉ thạo một kỹ năng. CSP giảm số cặp có thể gán từ 240 xuống 48, tương đương giảm 80% không gian miền. Bảng dưới đây là kết quả trung bình 40 lần chạy mỗi chế độ, đo lại ngày 08/10/2026 sau khi sửa lỗi đếm thế hệ.
+Thực nghiệm thứ nhất dùng bộ dữ liệu 20 công việc × 12 nhân sự, mỗi người chỉ thạo một kỹ năng (năm kỹ năng, chia cho 3, 3, 2, 2, 2 người; mỗi kỹ năng có 4 việc). CSP giảm số cặp có thể gán từ 240 xuống 48, tương đương giảm 80% không gian miền. Bảng dưới đây là kết quả trung bình 40 lần chạy mỗi chế độ, đo ngày 07/12/2026 bằng lệnh npm run measure:ga-hybrid (seed cố định).
 
 | **Phương pháp** | **Fitness trung bình** | **Thế hệ dừng** | **Hội tụ 90% (thế hệ)** | **Nhận xét**                                                        |
 |-----------------|------------------------|-----------------|-------------------------|---------------------------------------------------------------------|
-| GA              | 0,8530                 | 76,3            | 13,9                    | Tự học tránh nhân sự thiếu kỹ năng nhưng tốn nhiều thế hệ           |
-| Hybrid          | 0,8530                 | 51,8            | 1,8                     | Fitness như GA; dừng sớm hơn khoảng 32%, hội tụ gần như ngay từ đầu |
+| GA              | 0,8070                 | 90,3            | 16,9                    | Tự học tránh nhân sự thiếu kỹ năng nhưng tốn nhiều thế hệ           |
+| Hybrid          | 0,8075                 | 59,3            | 9,2                     | Fitness như GA; dừng sớm hơn khoảng 34%, hội tụ nhanh hơn gần một nửa số thế hệ|
 
 Bảng 4-11 So sánh GA và Hybrid
 
-Trong kịch bản 20 việc và 12 nhân sự chuyên biệt này, GA và Hybrid cùng đạt fitness 0,8530. Hybrid dừng sau trung bình 51,8 thế hệ so với 76,3 của GA (giảm khoảng 32%) và đạt 90% phần cải thiện ở thế hệ 1,8 so với 13,9. Kết quả mô tả tốc độ hội tụ trên kịch bản đang xét.
+Trong kịch bản 20 việc và 12 nhân sự chuyên biệt này, GA và Hybrid đạt fitness tương đương (0,8070 và 0,8075). Hybrid dừng sau trung bình 59,3 thế hệ so với 90,3 của GA (giảm khoảng 34%) và đạt 90% phần cải thiện ở thế hệ 9,2 so với 16,9. Kết quả mô tả tốc độ hội tụ trên kịch bản đang xét.
 
 Thực nghiệm thứ hai đo tác dụng của ràng buộc mềm S1/S3 trong CSP. Ba mươi bộ dữ liệu mỗi cỡ được sinh một lần với seed cố định bằng bộ sinh gắn kỹ năng theo vai trò (lệnh npm run measure:csp-soft), chạy cả bản cũ (chỉ xét chỗ trống) và bản mới trên cùng dữ liệu, rồi lấy trung bình trên những bộ mà cả hai bản cùng giải được. Số liệu đo lại ngày 07/12/2026 bằng mã nguồn hiện tại; bộ sinh lấy ngày chạy làm mốc cho lịch công việc, nên chạy vào ngày khác sẽ cho số hơi khác.
 
@@ -2395,9 +2395,9 @@ Bộ sinh dữ liệu cũ bốc kỹ năng của người và của việc độ
 
 Để tách ảnh hưởng của bước lọc khỏi cấu hình tiến hóa, nhóm so sánh GA và Hybrid trên cùng 30 bộ dữ liệu ở mỗi quy mô. Hai phương pháp cùng sử dụng quần thể 80, tối đa 250 thế hệ, xác suất lai 0,80 và xác suất đột biến 0,10. Ngưỡng θ là mức khớp kỹ năng tối thiểu của một cặp việc–người tại bước lọc. Các số dưới đây trích từ dữ liệu thực nghiệm đã lưu.
 
-Quy mô 20 việc, 5 người. Fitness trung bình của GA là 0,821. Với Hybrid, fitness lần lượt là 0,823, 0,817 và 0,804 ở các ngưỡng θ = 0, 0,25 và 0,5.
+Quy mô 20 việc, 5 người. Fitness trung bình của GA là 0,831. Với Hybrid, fitness lần lượt là 0,834, 0,827 và 0,812 ở các ngưỡng θ = 0, 0,25 và 0,5.
 
-Quy mô 100 việc, 20 người. Fitness trung bình của GA là 0,699. Với Hybrid, fitness lần lượt là 0,697, 0,786 và 0,816 ở các ngưỡng θ = 0, 0,25 và 0,5.
+Quy mô 100 việc, 20 người. Fitness trung bình của GA là 0,699. Với Hybrid, fitness lần lượt là 0,695, 0,785 và 0,819 ở các ngưỡng θ = 0, 0,25 và 0,5.
 
 Ở tập vừa, lọc bỏ các ứng viên thiếu kỹ năng giúp tăng điểm tổng hợp. Ở tập nhỏ, cùng ngưỡng 0,5 hạn chế lựa chọn cân bằng tải và làm giảm điểm trung bình. Thời gian Hybrid lưu trong thí nghiệm này chỉ bao gồm pha GA. Đo riêng trên 30 bộ dữ liệu benchmark mỗi cỡ (cùng bộ với Bảng 4-13), bước CSP lọc miền mất trung bình 0,9 ms ở cỡ small và 3,7 ms ở cỡ medium, nên độ trễ toàn quy trình chỉ cao hơn số ghi ở đây không đáng kể. Kịch bản và dữ liệu dùng để đối chiếu nằm trong thư mục docs/paper của kho mã nguồn (theta.js, theta.json và analyze.py).
 
@@ -2442,7 +2442,7 @@ Bảng 4-14 Đánh giá hệ thống
 
 Đồ án đã xây dựng được hệ thống quản lý luồng công việc đa dự án có khả năng tập trung dữ liệu dự án, công việc, nhân sự, kỹ năng, lịch nghỉ và mức sử dụng nguồn lực. Hệ thống cung cấp nhiều góc nhìn gồm dashboard, bảng, Kanban, lịch, Gantt và báo cáo; hỗ trợ phân quyền, thông báo thời gian thực, nhật ký hoạt động, đa ngôn ngữ và giao diện sáng/tối.
 
-Hệ thống tích hợp GA, CSP và Hybrid vào quy trình đề xuất, xem trước, áp dụng và hoàn tác phân công. Trên kịch bản 20 việc và 12 nhân sự chuyên biệt, Hybrid đạt cùng fitness 0,8530 và dừng sớm hơn GA khoảng 32% số thế hệ. Trong thực nghiệm kiểm soát tham số, bước lọc ở ngưỡng 0,5 nâng fitness trung bình trên tập vừa nhưng làm giảm điểm trên tập nhỏ. Vì vậy, lựa chọn phương pháp cần xét đồng thời quy mô, độ phù hợp kỹ năng và tải của từng nhân sự.
+Hệ thống tích hợp GA, CSP và Hybrid vào quy trình đề xuất, xem trước, áp dụng và hoàn tác phân công. Trên kịch bản 20 việc và 12 nhân sự chuyên biệt, Hybrid đạt fitness tương đương GA (0,8075 so với 0,8070) và dừng sớm hơn GA khoảng 34% số thế hệ. Trong thực nghiệm kiểm soát tham số, bước lọc ở ngưỡng 0,5 nâng fitness trung bình trên tập vừa nhưng làm giảm điểm trên tập nhỏ. Vì vậy, lựa chọn phương pháp cần xét đồng thời quy mô, độ phù hợp kỹ năng và tải của từng nhân sự.
 
 So với phiên bản báo cáo trước, hệ thống được hoàn thiện thêm chín giai đoạn: dự án loại team cho việc thường ngày của phòng ban, báo cáo kết quả theo người, xuất CSV và in Gantt, thông báo khi thất bại hoặc đổi deadline, vòng đời dự án (lưu trữ, nhân bản, mẫu), ràng buộc mềm và chỉ số hội tụ, job định kỳ với ảnh chụp tải, trường dữ liệu tùy chỉnh, đính kèm tệp, Gantt và kiểm thử giao diện trên mobile; cùng với đó là luồng đánh giá năng lực hai chiều và tải theo kỳ. Sau đó, lần gộp nhánh ngày 10/11/2026 bổ sung xác thực hai lớp TOTP, đăng ký công ty mới, tùy chọn email và email tổng hợp đầu ngày, xem trước tác động của phương án tối ưu, bàn giao dự án hàng loạt và giao diện làm việc mới, cùng đợt rà soát để cấu hình triển khai mặc định an toàn.
 

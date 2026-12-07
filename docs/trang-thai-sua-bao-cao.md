@@ -73,7 +73,9 @@ Chạy lại trên nhánh mới nhất của main/uat: e2e trọn bộ 91/95 đ�
 
 Đã sửa trong lần này: `PUT /api/auth/users/:id/status` (TC_SEC05), Bảng 1-1 hàng lịch nghỉ (thành viên quản lý được lịch nghỉ của chính mình), mô tả elitism (quần thể mặc định 100 giữ 5), Bảng 4-1 thêm Recharts và Lucide, hàng e2e Bảng 4-2.
 
-Chưa đối chiếu được: ảnh chụp màn hình (Hình 4-1 đến 4-15) và sơ đồ UML; các mã TC_* trong Bảng 4-4 đến 4-9 (không có trong code test, chỉ là nhãn mô tả); nội dung từng ca ở các bảng đó; số liệu Bảng 4-11 và các số đo thuật toán ở mục 4.5 ngoài Bảng 4-12/4-13.
+Đo lại bằng code (không dựa file kết quả cũ): đồ thị xung đột H4 dựng bằng `_buildDependencyConflicts` trên dữ liệu seed, clique lớn nhất vẫn là 2 (đoạn Régin giữ nguyên, thay số đếm bằng số đo mới); Bảng 4-11 chạy bằng `npm run measure:ga-hybrid` (script mới, seed cố định, 40 lần/chế độ): GA 0,8070 / 90,3 / 16,9, Hybrid 0,8075 / 59,3 / 9,2, dừng sớm 34%; Bảng 4-12 và 4-13 đã đo lại trước đó; thí nghiệm ngưỡng θ (`docs/paper/theta.js`) chạy lại trùng `theta.json` đã lưu nên sửa số trong văn bản: tập nhỏ GA 0,831, Hybrid 0,834/0,827/0,812; tập vừa GA 0,699, Hybrid 0,695/0,785/0,819 (tóm tắt, abstract và mục 4.5 đều đã đổi).
+
+Chưa đối chiếu được: ảnh chụp màn hình (Hình 4-1 đến 4-15) và sơ đồ UML; các mã TC_* trong Bảng 4-4 đến 4-9 (không có trong code test, chỉ là nhãn mô tả); nội dung từng ca ở các bảng đó.
 
 ## Tồn đọng (còn lại sau lần 9)
 
@@ -84,4 +86,4 @@ Chưa đối chiếu được: ảnh chụp màn hình (Hình 4-1 đến 4-15) v
 | – | Mục lục Word chưa cập nhật số trang sau các đoạn thêm (Ctrl+A, F9) |
 | – | Seeder không xóa collection Attachment (báo cáo ghi 14 collection là đúng với code) |
 | – | Chưa tinh chỉnh tham số GA; chưa chuẩn thông số của trường |
-| – | Các file code chưa commit: `benchmarkRunner.js`, `measure-baselines.js` và 4 file ở trên |
+| – | Cột thời gian Bảng 4-13 đo khi chạy song song nên chỉ tham khảo |
