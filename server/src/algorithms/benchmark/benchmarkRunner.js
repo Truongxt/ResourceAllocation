@@ -94,11 +94,12 @@ async function runComparativeBenchmark(tasks, resources, options = {}) {
 
     // Miền đi qua `optimize`, không qua constructor: trước đây truyền `feasibleDomains`
     // vào constructor — nơi không ai đọc — nên cột này chỉ là GA với tỉ lệ khác.
+    // Cùng tỉ lệ lai ghép/đột biến với cột GA, để chênh lệch giữa hai cột chỉ do bước lọc miền.
     const hybridGa = new GeneticAlgorithm({
       populationSize,
       maxGenerations,
-      crossoverRate: 0.85,
-      mutationRate: 0.12,
+      crossoverRate: 0.8,
+      mutationRate: 0.1,
     });
     const hybridRes = await hybridGa.optimize(tasks, resources, { domains: feasibleDomains });
     results.hybrid = {
