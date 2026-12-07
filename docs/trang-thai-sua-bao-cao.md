@@ -1,0 +1,78 @@
+# Trạng thái sửa báo cáo – cập nhật 07/12/2026 (lần 9)
+
+File làm việc: `docs/218_110_Truong_Tien_TaiLieu_CapNhat_07-12-2026.docx` (bản gốc 21-11 giữ nguyên). File này là bản theo dõi chính; checklist gốc `muc-can-kiem-tra-bao-cao.md` (trong Project) là bản lập ban đầu, số mục theo checklist đó. Bản Markdown đầy đủ: `docs/BaoCao_RAO_DayDu.md` (ảnh trong `docs/media`), xuất từ bản Word ngày 07/12/2026.
+
+## Định dạng (lần 8)
+
+Đã định dạng theo chuẩn khóa luận thường dùng: khổ A4; lề trên/dưới 3 cm, trái 3,5 cm, phải 2 cm (trang bìa 2 cm); Times New Roman 13, giãn dòng 1,5; thêm số trang ở chân trang (trang bìa không hiện); 41 hình thu nhỏ cho vừa lề; 39 bảng chỉnh vừa lề, bảng kiểm thử 7 cột chỉnh độ rộng cột. Word đếm 134 trang; mục lục, danh mục hình và bảng đã cập nhật (Lời mở đầu trang 1, Chương 1 trang 4). Giữ nguyên: tiêu đề 16/14/13 pt, chú thích 11 pt, chữ trong bảng 8–10,5 pt. Chưa đối chiếu với file quy định riêng của trường (nếu có). Cần xem lại trong Word các trang bảng kiểm thử và hình lớn.
+
+## Đã đối chiếu với code
+
+| Nội dung | Kết quả |
+|---|---|
+| Mục 2, 3 – quyền | Nhật ký chỉ của mình (thành viên/PM), Quản trị viên xem cả công ty; hàng "xem trước và áp dụng" của thành viên là "Không (1)" → sửa Bảng 1-1 |
+| Mục 1, 19 – Greedy, thời gian Hybrid | Chạy thật 30 bộ/cỡ; đo riêng bước CSP lọc miền |
+| Chương 2 | Thông số GA/CSP, hàm thích nghi, chu trình, H4 khớp code |
+| Chương 3 | 14 route, 151 endpoint, 15 model, 3 job, X-Job-Secret/503, 31 lượt bù, token tạm 5 phút, Socket.IO phòng `user:<id>`, 366 ngày, locale 967 khóa, JobRun 90 ngày, Apply 409, 72 use case; TH03, TH07, TH09, TH11 đã sửa; TH12–14 khớp |
+| Chương 4 | Phiên bản Bảng 4-1 (trừ MongoDB), 8 bộ logic web, 4 bộ mobile, 25 file component, 11 file jest-expo, 13 file e2e; 50 bộ server; Hybrid 35 ca; CPM 44 ca; Scoring 29; thông báo hàng loạt gộp theo người nhận; lệnh `measure:*`; "10 250 bước" có trong ALGORITHMS.md; 3 commit ở Bảng 4-10 tồn tại |
+| Chương 5 | Mobile 16 màn, 10 màn có test; mobile không có bước nhập mã 2FA; không client nào gọi `workload-history`; react-router 6.26; trường tùy chỉnh 4 kiểu |
+| Phụ lục A–D | Lệnh npm, cổng 5173/5000, seed xóa 14 collection và cờ `--force`, các biến môi trường khớp; bổ sung ghi chú `VITE_SOCKET_URL` |
+| Toàn văn | Số liệu lặp thống nhất (151/15/14/50 bộ/1.620/153/124/70/63/95); đánh số Hình 3-1..3-32, 4-1..4-15 và Bảng 1-1..4-14 liên tục; không còn "Error!" |
+
+## Đã làm
+
+| Mục | Kết quả |
+|---|---|
+| 1 | Chạy thật `npm run measure:baselines` (30 bộ/cỡ), thêm Bảng 4-13; mục tiêu sửa cho khớp |
+| 2, 3 | Bảng 1-1 sửa theo code |
+| 4, 5 | Tách hàng đăng ký công ty (ghi chú 9); thêm hàng Owner (ghi chú 10) |
+| 6, 7 | Bổ sung công nghệ còn thiếu; thêm Greedy vào phạm vi |
+| 8, 9, 10 | Viết lại dòng PM; định nghĩa quyền ứng dụng/Base Wework; tách câu liệt kê tính năng |
+| 11 | Mục 1.1 bỏ phần lặp với Lời mở đầu (chưa thêm ví dụ thực tế/khảo sát) |
+| 12 | Thêm đoạn quy mô (20×5, 100×20, 20×12) |
+| 13, 15 | OR-Tools thành [16]; [11]–[14] đã được dẫn |
+| 16 | Mục Greedy ở Chương 2 và Bảng 4-13 ở Chương 4 |
+| 17 | Bảng đánh giá (nay 4-14) ghi đủ 153/124/70/63 ca |
+| 19 | CSP lọc miền: 0,9 ms (small), 3,7 ms (medium) |
+| C2-1 | Cột Hybrid của Benchmark Studio dùng lai 0,8/đột biến 0,1 như GA; đo lại, cập nhật Bảng 4-13 |
+| C2-3..C2-7, Hình 2-1 | Chương 2 sửa đủ; vẽ lại Hình 2-1 |
+| C3-1, C3-5..C3-8, C3-11 | Chương 3: 3.300 dòng; UC-TH03, TH07, TH09, TH11; ghi chú CLS-02/03 |
+| C4-1..C4-6 | Bảng 4-3 dòng 6: `POST /api/internal/jobs/:name` + `X-Job-Secret`; Bảng 4-4: 86 test (57 CSP + 29 Scoring, 1,01 s); số bộ test server 49 → 50; câu CSV |
+| C5-1 | Phụ lục B: ghi chú `VITE_SOCKET_URL` |
+| Khác | Đồng nhất thuật ngữ, dấu phẩy thập phân, tên Hình 4-15; định dạng A4/giãn dòng/số trang; cập nhật mục lục |
+
+Số liệu Bảng 4-13 (30 bộ/cỡ, medium): Greedy 0,858; CSP 0,848 (giải 17/30); Hybrid 0,817; GA 0,700. Small: GA 0,827; Hybrid 0,811; CSP 0,809 (22/30); Greedy 0,798. Cột thời gian đo khi chạy song song 4 tiến trình nên chỉ tham khảo.
+
+Thay đổi code cần commit: `server/src/utils/measure-baselines.js` (không ảnh hưởng server) và `server/src/algorithms/benchmark/benchmarkRunner.js` (ảnh hưởng `POST /api/optimization/benchmark`: Hybrid dùng 0,8/0,1; chạy test backend trước khi commit).
+
+## Lần 9 – lấy code làm chuẩn (07/12/2026)
+
+Đã chạy lại: server 50/50 bộ (2.683 ca + 40 ca node:test = 2.723); client logic 8 bộ 152 ca, component 27 file 129 ca; mobile logic 4 bộ 70 ca, jest-expo 11 file 63 ca (chạy `--maxWorkers=2`; chạy mặc định bị quá thời gian vì máy tải); build 4.254 module, chunk chính 775,5 kB. Chưa chạy xong e2e (xem tồn đọng).
+
+| Mục | Kết quả |
+|---|---|
+| C4-A | Cập nhật Bảng 4-2 và 4-14 theo số liệu trên. Bảng 4-7, 4-8, 4-9 giữ nguyên (chưa tách số ca theo từng bộ) |
+| C4-B | Thêm câu "mỗi bảng chỉ trích các ca tiêu biểu" ở đầu mục kết quả kiểm thử |
+| C4-C | Bảng 4-1 và mục công nghệ ghi MongoDB 6 (docker-compose) / 7.0 (thử nghiệm); README sửa theo |
+| C4-D | Chunk ~776 kB, 4.254 module; đo lại Bảng 4-12 (cột fitness đổi, các cột khác khớp). Bảng 4-11 không có lệnh đo trong repo, giữ số của ALGORITHMS.md |
+| C2-2 | Chốt 50–85% theo server. Văn bản báo cáo đã đổi; giao diện đổi 60→50 trong worktree `read-new-markdown-files-9ae38f` (WorkloadProductivityChart, OverviewPanel, ManagementOverview, vi/en.json). Chưa chạy lại test giao diện |
+| C3-2, C3-3 | Bảng 3-4: UC-02.11, 03.02, 05.08, 06.11 thêm Quản lý dự án + ghi chú; Bảng 3-1 hàng Owner ghi `can_change_email` |
+| C3-4, C3-10 | Thêm ghi chú dưới Hình 3-19 và 3-26: khi hình khác văn bản thì lấy đặc tả UC và code làm chuẩn |
+| C3-9 | Đối chiếu code cho UC-TH02 (thêm quyền tạo dự án theo cài đặt công ty), UC-TH04, UC-TH05, UC-TH06; không phát hiện lệch khác |
+| 14 | Bỏ tên Trello, ClickUp, Odoo (không có nguồn) |
+| Chương 2 | Đoạn Régin ghi số đo lấy từ ALGORITHMS.md (clique lớn nhất 2) |
+| Mới | Token đăng nhập: code lưu thêm bản sao trong localStorage (commit b390ff2) nên sửa mục 3 (bảo mật) cho đúng |
+
+Thay đổi trong repo: `mobile/src/utils/taskPermissions.js` (đồng bộ lại bản chép từ web, test shared-copies thất bại), `client/tests/api-refresh.test.jsx` (test cũ đòi token không chạm localStorage), `client/src/services/tokenStore.js` (chỉ sửa chú thích đầu file), `README.md`. Sao lưu bản trước khi sửa: scratchpad của session.
+
+## Tồn đọng (còn lại sau lần 9)
+
+| Mục | Việc còn lại |
+|---|---|
+| e2e | `npx playwright test` chưa chạy hết (quá 10 phút). Có 1 bài thất bại: `06-optimization.spec.js:155` – banner hướng dẫn ở `BenchmarkStudio.jsx` dòng ~335 vẫn nhắc "Dữ liệu Thực tế (Live DB)" với PM. Bảng 4-2 vẫn ghi 95/95 vì chưa đo lại |
+| C3-4, C3-10, 18 | Vẽ lại Hình 3-19, 3-26 và ảnh CLS-01 trong Visual Paradigm (hiện chỉ có ghi chú) |
+| – | Phụ lục E (Turnitin 5%, ngày nộp 01/12/2026), Hình PL-1 và bìa "tháng 8/2026" chưa kiểm |
+| – | Mục lục Word chưa cập nhật số trang sau các đoạn thêm (Ctrl+A, F9) |
+| – | Seeder không xóa collection Attachment (báo cáo ghi 14 collection là đúng với code) |
+| – | Chưa tinh chỉnh tham số GA; chưa chuẩn thông số của trường |
+| – | Các file code chưa commit: `benchmarkRunner.js`, `measure-baselines.js` và 4 file ở trên |
