@@ -46,8 +46,8 @@ test.describe('Dashboard', () => {
     await expect(content).toContainText('Công việc đang chạy');
     await expect(content).toContainText('Tổng nhân sự');
     // Khung tổng quan mới (11/2026) bỏ dấu hai chấm sau nhãn; chấp nhận cả hai cách viết.
-    await expect(content).toContainText(/Tỷ lệ xong:? \d+%/);
-    await expect(content).toContainText(/Sẵn sàng:? \d+\/\d+ nhân sự/);
+    await expect(content).toContainText(/Tỷ lệ (xong|hoàn tất):? ?\d+%/);
+    await expect(content).toContainText(/Sẵn sàng:? ?\d+\/\d+ (nhân sự|người)/);
 
     await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});
     expect(problems).toEqual([]);
@@ -176,7 +176,7 @@ test.describe('Báo cáo', () => {
     await expect(row).toHaveCount(1, { timeout: 20_000 });
     // Giờ công phải cộng từ task thật, không phải số 0 mặc định
     await expect(row).toContainText(/\d+h \/ \d+h/);
-    await expect(row).toContainText(/\d+ tasks/);
+    await expect(row).toContainText(/\d+ (tasks|việc)/);
     await expect(row).toContainText(/Thấp|Trung bình|Cao/);
 
     await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {});

@@ -602,7 +602,7 @@ Bảng dưới đây mô tả tương quan giữa các nhóm người dùng và 
 | Tự đánh giá năng lực kèm minh chứng (cần có hồ sơ nhân sự)                                                                   | Có                | Có                | Có             |
 | Duyệt hoặc trả lại tự đánh giá năng lực của nhân sự trong phạm vi quản lý                                                    | Có                | Có                | Không          |
 | Xóa nhân sự, tính lại khối lượng công việc toàn hệ thống                                                                     | Có                | Không             | Không          |
-| Quản lý lịch nghỉ của nhân sự                                                                                                | Có                | Có                | Không          |
+| Quản lý lịch nghỉ của nhân sự                                                                                                | Có                | Có                | Chỉ của mình (3)|
 | Tạo phòng ban                                                                                                                | Có                | Không (4)         | Không (4)      |
 | Sửa phòng ban                                                                                                                | Có                | Có                | Không          |
 | Xóa phòng ban                                                                                                                | Có                | Không             | Không          |
@@ -755,7 +755,7 @@ Bảng 2-1 Các thành phần của hàm thích nghi
 
 Bốn thành phần đều được chuẩn hóa về đoạn \[0, 1\]. f_workload = 1 − σ / tải tuần cao điểm lớn nhất, trong đó σ là độ lệch chuẩn của tải tuần cao điểm giữa các nhân sự. f_skill là độ khớp kỹ năng trung bình của các cặp việc–người. f_cost = 1 − tổng chi phí / chi phí tối đa, với chi phí tối đa là đơn giá giờ cao nhất nhân với tổng số giờ của mọi công việc. f_overallocation = 1 − số nhân sự vi phạm / số nhân sự, trong đó nhân sự vi phạm là người có tải tuần cao điểm vượt năng lực tuần hoặc bị giao việc vào thời kỳ nghỉ hoặc không khả dụng. Hàm F nhận giá trị trong \[0, 1\] và càng lớn càng tốt.
 
-Hệ thống sử dụng chọn lọc theo giải đấu k = 5, lai ghép đồng nhất, đột biến gán lại ngẫu nhiên và elitism 5% (với quần thể 80 là 4 cá thể). Thuật toán dừng khi đạt số thế hệ tối đa, fitness vượt ngưỡng mục tiêu 0,95 hoặc không cải thiện trong 50 thế hệ liên tiếp. GA có ưu điểm xử lý tốt mục tiêu mềm và dữ liệu lớn, nhưng không bảo đảm tối ưu toàn cục và cần hiệu chỉnh tham số. Tham số mặc định của bộ tối ưu là xác suất lai 0,8, xác suất đột biến 0,1 và tối đa 500 thế hệ; khi chạy qua giao diện, quần thể mặc định là 100 cá thể. Các thực nghiệm ở Chương 4 dùng quần thể 80 và tối đa 250 thế hệ.
+Hệ thống sử dụng chọn lọc theo giải đấu k = 5, lai ghép đồng nhất, đột biến gán lại ngẫu nhiên và elitism 5% (quần thể mặc định của hệ thống là 100 nên giữ 5 cá thể; trong benchmark quần thể 80 giữ 4 cá thể). Thuật toán dừng khi đạt số thế hệ tối đa, fitness vượt ngưỡng mục tiêu 0,95 hoặc không cải thiện trong 50 thế hệ liên tiếp. GA có ưu điểm xử lý tốt mục tiêu mềm và dữ liệu lớn, nhưng không bảo đảm tối ưu toàn cục và cần hiệu chỉnh tham số. Tham số mặc định của bộ tối ưu là xác suất lai 0,8, xác suất đột biến 0,1 và tối đa 500 thế hệ; khi chạy qua giao diện, quần thể mặc định là 100 cá thể. Các thực nghiệm ở Chương 4 dùng quần thể 80 và tối đa 250 thế hệ.
 
 Để so sánh tốc độ hội tụ giữa các cấu hình, hệ thống đo thế hệ hội tụ 90%, là thế hệ g nhỏ nhất thỏa mãn điều kiện:
 
@@ -1483,7 +1483,7 @@ Sơ đồ CLS-01 được lập khi hệ thống có 12 mô hình. Ba mô hình 
 
 | **Thành phần**          | **Công nghệ**                                               | **Phiên bản trong project**               |
 |-------------------------|-------------------------------------------------------------|-------------------------------------------|
-| Web frontend            | React, Vite, Ant Design, Axios, React Router                | 18.3; 5.4; 6.6; 1.20; 6.26                |
+| Web frontend            | React, Vite, Ant Design, Axios, React Router, Recharts, Lucide                | 18.3; 5.4; 6.6; 1.20; 6.26; 3.11; 1.88                |
 | Backend                 | Node.js, Express, Socket.IO, Nodemailer                     | Node ≥ 20; 4.x; 4.8; 10.0                 |
 | Dữ liệu                 | MongoDB, Mongoose                                           | 6 (Docker), 7.0 (thử nghiệm); 8.5                                  |
 | Bảo mật                 | JWT, bcryptjs, Helmet, rate-limit, otplib, qrcode           | 9.0; 2.4; 8.3; 8.6; 13.6; 1.5             |
@@ -1644,7 +1644,7 @@ Quá trình kiểm thử phần mềm được thiết kế và thực hiện xu
 | Server: Đơn vị + API      | GA, CSP, Hybrid, scoring, REST API, phân quyền dự án/công việc, phân lập đa công ty, Socket.IO, job định kỳ, 2FA TOTP, ranh giới đăng ký & token, xem trước phương án, tệp đính kèm và trường tùy chỉnh. | 50/50 bộ đạt (2.723 ca kiểm thử, chạy lại ngày 07/12/2026).          | **Pass**       |
 | Web: Logic + Component    | Đường găng Gantt/CPM, đa ngôn ngữ i18n, xuất CSV chống công thức độc, quy tắc quyền, trường tùy chỉnh; kiểm thử component bằng Vitest và Testing Library.                                                | 8/8 bộ logic (152/152 ca) và 27/27 file component (129/129 ca) đạt.      | **Pass**       |
 | Mobile: Logic + Giao diện | Quy tắc quyền dùng chung với Web, tính lịch Gantt, phạm vi tối ưu, ô nhập trường tùy chỉnh; kiểm thử giao diện màn hình bằng jest-expo.                                                                  | 4/4 bộ logic (70/70 ca) và 11/11 file jest-expo (63/63 ca) đạt.          | **Pass**       |
-| End-to-End (Playwright)   | 13 file kịch bản điều khiển trình duyệt Chromium thật kiểm thử xuyên suốt từ đăng nhập, dự án, Kanban, Gantt, tối ưu hóa đến thông báo Socket.IO.                                                        | 13/13 file kịch bản (95/95 bài kiểm thử toàn trình) đạt trong 12,1 phút. | **Pass**       |
+| End-to-End (Playwright)   | 13 file kịch bản điều khiển trình duyệt Chromium thật kiểm thử xuyên suốt từ đăng nhập, dự án, Kanban, Gantt, tối ưu hóa đến thông báo Socket.IO.                                                        | 13/13 file kịch bản (95/95 bài kiểm thử toàn trình) đạt; lần chạy trọn bộ ngày 07/12/2026 mất 14,8 phút, trong đó 4 bài được chạy lại sau khi cập nhật nhãn giao diện cho khớp bản mới. | **Pass**       |
 | Build Production          | Biên dịch, đóng gói và kiểm tra phân tách chunk ứng dụng Web bằng Vite 5.                                                                                                                                | Biên dịch thành công 4.254 module trong 49,5 giây, đo khi máy đang chạy song song các bộ kiểm thử khác (0 lỗi biên dịch).     | **Pass**       |
 
 Bảng 4-2 Kết quả kiểm chứng
@@ -2114,7 +2114,7 @@ Bảng 4-6 Kết quả kiểm thử thuật toán Đường găng CPM và Biểu
 <td>Thu hồi phiên tức thời khi vô hiệu hóa tài khoản</td>
 <td><p>1. Admin đổi trạng thái tài khoản nhân sự sang isActive=false.</p>
 <p>2. Tài khoản đó gọi API hoặc làm mới token.</p></td>
-<td>PUT /api/auth/users/:id { isActive: false }</td>
+<td>PUT /api/auth/users/:id/status { isActive: false }</td>
 <td>Xóa toàn bộ RefreshToken đang hoạt động của tài khoản bị khóa; mọi request tiếp theo đều bị chặn.</td>
 <td>RefreshToken.countDocuments = 0; API trả 401/403 ngay lập tức.</td>
 <td><strong>P</strong></td>

@@ -65,11 +65,20 @@ Thay đổi code cần commit: `server/src/utils/measure-baselines.js` (không �
 
 Thay đổi trong repo: `mobile/src/utils/taskPermissions.js` (đồng bộ lại bản chép từ web, test shared-copies thất bại), `client/tests/api-refresh.test.jsx` (test cũ đòi token không chạm localStorage), `client/src/services/tokenStore.js` (chỉ sửa chú thích đầu file), `README.md`. Sao lưu bản trước khi sửa: scratchpad của session.
 
+## Lần 10 – rà soát toàn văn theo code (07/12/2026, trên nhánh worktree)
+
+Chạy lại trên nhánh mới nhất của main/uat: e2e trọn bộ 91/95 đạt, 4 bài lỗi do nhãn giao diện cũ (`Experimental Benchmark Studio`, thẻ "Vận hành", "Tỷ lệ xong", "N tasks"); đã cập nhật `e2e/tests` và chạy lại 4 bài, đạt 95/95. Bài Benchmark Studio của PM đạt (popover hướng dẫn chỉ hiện khi bấm).
+
+Đã đối chiếu với code, khớp: 151 endpoint trên 14 file route; 26 route nêu trong báo cáo (1 sai, đã sửa); 15 model; 50 bộ test; seed xóa 14 collection; 72 use case; biến môi trường (12); tên file (27); phiên bản thư viện Bảng 4-1; tham số GA (quần thể, giao đấu k=5, elitism, 50 thế hệ, 0,95); trọng số fitness 0,30/0,35/0,15/0,20; CSP (10 000 bước, 30 giây, ngưỡng 0,5, S1/S2/S3 0,35/0,30/0,15); token 2FA 5 phút; JobRun 90 ngày; 31 lượt bù; 366 ngày; tệp 10 MB/20 tệp; phòng Socket.IO `user:<id>`; 503 khi thiếu JOB_SECRET; mặc định giới hạn tần suất 10/200/1000. Văn xuôi trong .md khớp 458/458 đoạn với .docx.
+
+Đã sửa trong lần này: `PUT /api/auth/users/:id/status` (TC_SEC05), Bảng 1-1 hàng lịch nghỉ (thành viên quản lý được lịch nghỉ của chính mình), mô tả elitism (quần thể mặc định 100 giữ 5), Bảng 4-1 thêm Recharts và Lucide, hàng e2e Bảng 4-2.
+
+Chưa đối chiếu được: ảnh chụp màn hình (Hình 4-1 đến 4-15) và sơ đồ UML; các mã TC_* trong Bảng 4-4 đến 4-9 (không có trong code test, chỉ là nhãn mô tả); nội dung từng ca ở các bảng đó; số liệu Bảng 4-11 và các số đo thuật toán ở mục 4.5 ngoài Bảng 4-12/4-13.
+
 ## Tồn đọng (còn lại sau lần 9)
 
 | Mục | Việc còn lại |
 |---|---|
-| e2e | `npx playwright test` chưa chạy hết (quá 10 phút). Có 1 bài thất bại: `06-optimization.spec.js:155` – banner hướng dẫn ở `BenchmarkStudio.jsx` dòng ~335 vẫn nhắc "Dữ liệu Thực tế (Live DB)" với PM. Bảng 4-2 vẫn ghi 95/95 vì chưa đo lại |
 | C3-4, C3-10, 18 | Vẽ lại Hình 3-19, 3-26 và ảnh CLS-01 trong Visual Paradigm (hiện chỉ có ghi chú) |
 | – | Phụ lục E (Turnitin 5%, ngày nộp 01/12/2026), Hình PL-1 và bìa "tháng 8/2026" chưa kiểm |
 | – | Mục lục Word chưa cập nhật số trang sau các đoạn thêm (Ctrl+A, F9) |

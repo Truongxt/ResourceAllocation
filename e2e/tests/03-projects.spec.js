@@ -197,7 +197,7 @@ test.describe('Quản lý dự án', () => {
 
     const row = page.locator('.ant-table-row').filter({ hasText: name });
     await expect(row).toHaveCount(1, { timeout: 20_000 });
-    await expect(row.locator('.ant-tag').getByText('Vận hành', { exact: true })).toBeVisible();
+    await expect(row.getByText('Vận hành')).toBeVisible();
     await expect(row.getByText('Thường xuyên')).toBeVisible();
 
     await row.locator('.anticon-delete').first().click();

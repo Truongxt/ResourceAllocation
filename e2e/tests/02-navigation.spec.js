@@ -23,7 +23,7 @@ const PAGES = [
   // Trang Nhân sự mở sẵn tab "Năng suất & Cân bằng tải"
   ['/resources', 'Quản lý Nhân sự', 'Tổng quy mô nguồn lực'],
   ['/optimization', 'Tối ưu hóa Phân bổ', 'Cấu hình Thuật toán'],
-  ['/benchmark', 'Tổng quan', 'Experimental Benchmark Studio'],
+  ['/benchmark', 'Tổng quan', 'Benchmark Studio'],
   ['/gantt', 'Gantt Chart', 'Sơ đồ Gantt'],
   ['/reports', 'Báo cáo', 'Resource Histogram'],
   ['/activity-logs', 'Nhật ký Hoạt động', 'Activity Logs'],
