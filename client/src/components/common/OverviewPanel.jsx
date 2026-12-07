@@ -124,7 +124,7 @@ export function ResourcesOverview({ resources = [], loading, error }) {
   const { t } = useTranslation();
   const people = resources.map((person) => {
     const rate = number(person.utilizationRate);
-    return { ...person, loadGroup: rate > 100 ? 'overloaded' : rate > 85 ? 'near' : rate >= 60 ? 'balanced' : 'remaining' };
+    return { ...person, loadGroup: rate > 100 ? 'overloaded' : rate > 85 ? 'near' : rate >= 50 ? 'balanced' : 'remaining' };
   });
   const loads = statusGroups(people, [
     { key: 'remaining', label: 'overview.remaining', color: '#64748b' },

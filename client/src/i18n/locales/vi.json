@@ -68,7 +68,7 @@
     "taskUnit": "công việc",
     "resources": "Tổng quan nhân sự",
     "load": "Phân bố nhân sự theo tải",
-    "remaining": "Dưới 60% tải",
+    "remaining": "Dưới 50% tải",
     "balanced": "Cân bằng · 60–85%",
     "near": "Tiệm cận · trên 85–100%",
     "overloaded": "Quá tải · trên 100%",

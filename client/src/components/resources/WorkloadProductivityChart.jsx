@@ -30,13 +30,13 @@ const { Text, Paragraph } = Typography;
  * Bảng màu kỷ luật cho thanh tải công việc:
  * - Quá tải (>100%): Đỏ cảnh báo (#dc2626)
  * - Tiệm cận định mức (86% - 100%): Cam hổ phách (#d97706)
- * - Tải cân bằng (60% - 85%): Xanh lá (#059669)
- * - Còn nhiều công suất (<60%): Xanh lam trầm (#2563eb) — tránh tô màu cam cảnh báo khắp màn hình khi nhân sự đang rảnh
+ * - Tải cân bằng (50% - 85%): Xanh lá (#059669)
+ * - Còn nhiều công suất (<50%): Xanh lam trầm (#2563eb) — tránh tô màu cam cảnh báo khắp màn hình khi nhân sự đang rảnh
  */
 function resolveBarColor(item) {
   const rate = item?.utilizationRate || 0;
   if (item?.statusCode === 'red' || rate > 100) return '#dc2626';
-  if (item?.statusCode === 'green' || (rate >= 60 && rate <= 85)) return '#059669';
+  if (item?.statusCode === 'green' || (rate >= 50 && rate <= 85)) return '#059669';
   if (rate > 85) return '#d97706';
   return '#2563eb';
 }
@@ -136,7 +136,7 @@ export default function WorkloadProductivityChart({
           <div>
             <strong>{summary.greenCount}</strong>
             <small style={{ marginLeft: 6, fontSize: 12, color: 'var(--text-tertiary)' }}>
-              nhân sự (60% – 85% tải)
+              nhân sự (50% – 85% tải)
             </small>
           </div>
         </div>
@@ -146,7 +146,7 @@ export default function WorkloadProductivityChart({
           <div>
             <strong>{summary.yellowCount}</strong>
             <small style={{ marginLeft: 6, fontSize: 12, color: 'var(--text-tertiary)' }}>
-              nhân sự (&lt;60% hoặc 86–100%)
+              nhân sự (&lt;50% hoặc 86–100%)
             </small>
           </div>
         </div>
@@ -280,11 +280,11 @@ export default function WorkloadProductivityChart({
           <Space size={16} wrap>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)' }}>
               <span style={{ width: 8, height: 8, borderRadius: 2, background: '#2563eb' }} />
-              Còn công suất (&lt;60%)
+              Còn công suất (&lt;50%)
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)' }}>
               <span style={{ width: 8, height: 8, borderRadius: 2, background: '#059669' }} />
-              Tải cân bằng (60% – 85%)
+              Tải cân bằng (50% – 85%)
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)' }}>
               <span style={{ width: 8, height: 8, borderRadius: 2, background: '#d97706' }} />

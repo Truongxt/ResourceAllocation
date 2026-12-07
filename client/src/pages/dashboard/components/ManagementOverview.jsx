@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 const getDeptColor = (dept) => {
   if (dept.utilizationRate > 100 || dept.statusCode === 'red') return '#dc2626';
   if (dept.utilizationRate >= 86) return '#d97706';
-  if (dept.utilizationRate >= 60) return '#059669';
+  if (dept.utilizationRate >= 50) return '#059669';
   if (dept.utilizationRate > 0) return '#2563eb';
   return '#cbd5e1';
 };
@@ -42,7 +42,7 @@ export default function ManagementOverview({ projects = [], productivity, loadin
   const availablePeople = personnel.filter(
     (person) =>
       person.capacity > 0 &&
-      person.utilizationRate < 60 &&
+      person.utilizationRate < 50 &&
       person.statusCode !== 'red' &&
       person.availability !== 'unavailable' &&
       !person.isOnLeave
@@ -318,7 +318,7 @@ export default function ManagementOverview({ projects = [], productivity, loadin
               ))
             ) : (
               <Typography.Text type="secondary" style={{ fontSize: 12.5 }}>
-                Chưa có nhân sự nào dưới 60% công suất trong phạm vi xem.
+                Chưa có nhân sự nào dưới 50% công suất trong phạm vi xem.
               </Typography.Text>
             )}
           </div>
