@@ -76,14 +76,16 @@ describe('Tự làm mới access token khi hết hạn', () => {
     expect(getToken()).toBe(validToken);
   });
 
-  it('access token KHÔNG bao giờ chạm localStorage', async () => {
+  it('access token chỉ có một bản sao trong localStorage (để khôi phục phiên khi tải lại trang) và theo kịp lần làm mới', async () => {
     validToken = 'token-server-doi-roi';
     await api.get('/tasks');
 
-    // Lỗ XSS đọc được localStorage. Token chỉ sống trong bộ nhớ thì đóng tab là
-    // mất, và không còn gì để trộm về sau.
+    // Từ b390ff2 token được giữ thêm một bản trong localStorage để tải lại trang
+    // không buộc đăng nhập lại. Phải đúng một khóa, không rò thêm khóa cũ rao_token,
+    // và bản sao phải là token mới sau khi làm mới chứ không phải token cũ.
     expect(localStorage.getItem('rao_token')).toBeNull();
-    expect(localStorage.length).toBe(0);
+    expect(localStorage.length).toBe(1);
+    expect(localStorage.getItem('optiwork_access_token')).toBe(validToken);
     expect(getToken()).toBe(validToken);
   });
 

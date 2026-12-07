@@ -1,19 +1,12 @@
 /**
- * Nơi giữ access token — **chỉ trong bộ nhớ**, không chạm `localStorage`.
+ * Nơi giữ access token ở client: một biến trong bộ nhớ, kèm **một bản sao trong
+ * `localStorage`** (khóa `optiwork_access_token`) để tải lại trang vẫn khôi phục
+ * được phiên qua `/auth/me` mà không bắt đăng nhập lại.
  *
- * Vì sao: token trong `localStorage` sống qua cả lần đóng trình duyệt và bất kỳ
- * đoạn script nào chạy trên trang cũng đọc được. Một lỗ XSS là mất token dùng
- * được nhiều ngày.
- *
- * Giữ trong biến module thì:
- *   - Đóng tab là mất, không còn gì để trộm về sau.
- *   - XSS vẫn có thể đọc được **trong lúc đang chạy** — không có cách nào chặn
- *     hẳn điều đó ở SPA. Nhưng nó chỉ lấy được token sống 15 phút, không lấy
- *     được refresh token (cookie httpOnly), nên không duy trì được quyền truy cập.
- *
- * Cái giá phải trả: tải lại trang là mất token. Bù lại bằng cách gọi
- * `/auth/refresh` lúc khởi động — cookie refresh vẫn còn nên người dùng không
- * phải đăng nhập lại.
+ * Đánh đổi: bản sao trong `localStorage` đọc được bởi mọi script chạy trên trang,
+ * nên một lỗ XSS lấy được token trong thời hạn sống của nó (15 phút). Refresh token
+ * thì vẫn là cookie httpOnly, script không đọc được. Trước commit b390ff2 token chỉ
+ * nằm trong bộ nhớ; bản đó an toàn hơn nhưng mất phiên mỗi lần tải lại trang.
  */
 
 let accessToken = null;
