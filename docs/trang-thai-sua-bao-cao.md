@@ -1,4 +1,4 @@
-# Trạng thái sửa báo cáo – cập nhật 08/12/2026 (lần 11)
+# Trạng thái sửa báo cáo – cập nhật 08/12/2026 (lần 12)
 
 File làm việc: `docs/218_110_Truong_Tien_TaiLieu_CapNhat_07-12-2026.docx` (bản gốc 21-11 giữ nguyên). File này là bản theo dõi chính; checklist gốc `muc-can-kiem-tra-bao-cao.md` (trong Project) là bản lập ban đầu, số mục theo checklist đó. Bản Markdown đầy đủ: `docs/BaoCao_RAO_DayDu.md` (ảnh trong `docs/media`), xuất từ bản Word ngày 07/12/2026.
 
@@ -83,7 +83,22 @@ Commit và đẩy lên `origin/Mr.Tien` (nay ở `66cd696`): `591616d` (giao di�
 
 Dọn repo: xóa 2 worktree sạch và nhánh đã nằm trong main (`claude/heuristic-mcnulty-639f2d`, `claude/mr-tien-uncommitted-changes-797b24`). Đồng bộ máy bạn: `main` và `uat` về `2d21057`, `Mr.Tien` về `66cd696`; bản docx/md/trạng thái cũ chưa commit ở checkout chính được dời sang `D:ResourceAllocation_backup_07-12-2026` (xóa được). Giữ nguyên `origin/Truong` (nhánh của Trường, đã nằm trong main; chủ ý không xóa), `Claude outputs/Muc can kiem tra bao cao.md` (chưa theo dõi).
 
-## Tồn đọng (cập nhật lần 11)
+## Lần 12 – đối chiếu từng ca kiểm thử Bảng 4-4 đến 4-9 với file test (08/12/2026)
+
+Đọc từng ca (45 mã TC) và đối chiếu với `server/tests/*.mjs`, `client/tests/gantt.test.mjs` và mã nguồn. Các mã TC_* chỉ là nhãn của báo cáo (không có trong code test); phần còn lại đã sửa cho khớp:
+
+| Bảng | Đã sửa |
+|---|---|
+| 4-4 (CSP) | Tên hàm `calculateSkillMatch`→`computeSkillMatch`, `countContextSwitches`→`computeMetrics`; CSP05–07 ngày tháng 03 chứ không phải 10, CSP05 là A 01–10, B 10–20 và `violated=0, satisfied=1`; CSP07 tách ca R2 nhận việc và ca biên chỉ có R1 vô nghiệm; CSP08 là 3 việc 30h (không phải 20h) → vô nghiệm; CSP09 viết lại theo ca S1/S3 thật; CSP10 `stopReason=null` và `'maxIterations'` (không phải `'exhausted'`, `'max_iterations'`), maxIterations=1 |
+| 4-5 (Hybrid) | Không có `HybridSolver` và `domainFiltering` trong code: dùng GA với `domains` và `domainReduction`; HYB01 là 4 việc × 4 người, 16→8 cặp; HYB03 `cg = 0` (không phải 3), bài thử là 1 việc × 1 người, stagnationLimit 3; HYB04 giảm 75% (8→2); HYB05 task 8h (không phải 16h); HYB08 8h→16h (không phải 24h) |
+| 4-6 (CPM) | Hàm trả `critical/length/cyclic`, không phải `criticalIds/totalDuration/hasCycle`; `getValidPredecessors`→`invalidPredecessors`; CPM02 chuỗi 3-5-2 = 10 ngày; CPM03 đặt tên A, B, C, D; CPM04 thêm số FS 8, SS 5, FF 6, SF 4; CPM05 chu trình hai việc A↔B |
+| 4-7 (bảo mật) | SEC01 là 4 request, 1×201 và 3×409 (không phải 2 request, 400); SEC02 purpose `2fa_login`, kiểm `GET /auth/me`; SEC04, SEC05 là thu hồi (revokedAt), không xóa khỏi DB; SEC06 trả 403 (không phải 404); SEC07 từ chối 4xx hoặc không lưu id |
+| 4-8 (luồng công việc) | WF02 `canApproveReview`, bỏ câu thông báo không có trong code; WF04 trường 'Kênh' (select, bắt buộc) và 'Ngân sách'; WF05 tham số `keepAttachments` (không phải `copyAttachments`); WF06 viết lại theo hành vi thật (chặn lưu trữ khi còn việc mở 409, xóa dự án mới gọi `syncResourceWorkload`); WF07 middleware `canCreateSubtask` |
+| 4-9 (nhân sự) | HR03 là React Lv.2 → tự đánh giá 4 → duyệt Lv.3 (không phải JS Lv.3), trường `selfLevel/managerLevel`; HR04 route `manager-evaluation`; HR06 lịch sử +5, +5, -2; HR02 ghi đủ số đo |
+
+Chưa chứng minh được: dòng "Tổng: N test" ở đầu Bảng 4-7 (68), 4-8 (84), 4-9 (26) không suy ra được từ một nhóm file test cụ thể (4-4 = 57+29, 4-5 = 30+5 thì khớp); WF01 chưa có test chạy tối ưu trong ca PM; WF06 chưa có test về tải sau khi xóa dự án; HR01 ca lịch nghỉ nằm ở test riêng. Nên đổi các dòng tổng này thành danh sách bộ test nguồn nếu cần chính xác.
+
+## Tồn đọng (cập nhật lần 12)
 
 | Mục | Việc còn lại |
 |---|---|
