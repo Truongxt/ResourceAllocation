@@ -2055,8 +2055,7 @@ Bảng 4-6 Kết quả kiểm thử thuật toán Đường găng CPM và Biểu
 </colgroup>
 <thead>
 <tr class="header">
-<th colspan="7"><p><strong>BẢNG KẾT QUẢ KIỂM THỬ — XÁC THỰC, BẢO MẬT 2FA &amp; PHÂN LẬP ĐA CÔNG TY (MULTI-TENANT)</strong></p>
-<p>Tổng: 68 test • Đạt: 68 • Không đạt: 0 • Thời gian: 1,85s</p></th>
+<th colspan="7"><p><strong>BẢNG KẾT QUẢ KIỂM THỬ — XÁC THỰC, BẢO MẬT 2FA &amp; PHÂN LẬP ĐA CÔNG TY (MULTI-TENANT)</strong></p></th>
 </tr>
 <tr class="odd">
 <th><strong>Mã TC</strong></th>
@@ -2158,8 +2157,7 @@ Bảng 4-7 Kết quả kiểm thử Xác thực và xác thực hai lớp (2FA) 
 </colgroup>
 <thead>
 <tr class="header">
-<th colspan="7"><p><strong>BẢNG KẾT QUẢ KIỂM THỬ — PHÂN QUYỀN DỰ ÁN, LUỒNG CÔNG VIỆC &amp; CỘNG TÁC</strong></p>
-<p>Tổng: 84 test • Đạt: 84 • Không đạt: 0 • Thời gian: 2,14s</p></th>
+<th colspan="7"><p><strong>BẢNG KẾT QUẢ KIỂM THỬ — PHÂN QUYỀN DỰ ÁN, LUỒNG CÔNG VIỆC &amp; CỘNG TÁC</strong></p></th>
 </tr>
 <tr class="odd">
 <th><strong>Mã TC</strong></th>
@@ -2261,8 +2259,7 @@ Bảng 4-8 Kết quả kiểm thử Phân quyền dự án, Luồng công việc
 </colgroup>
 <thead>
 <tr class="header">
-<th colspan="7"><p><strong>BẢNG KẾT QUẢ KIỂM THỬ — ĐÁNH GIÁ NĂNG LỰC, TÍNH TẢI THEO KỲ &amp; BÁO CÁO HIỆU SUẤT</strong></p>
-<p>Tổng: 26 test • Đạt: 26 • Không đạt: 0 • Thời gian: 0,24s</p></th>
+<th colspan="7"><p><strong>BẢNG KẾT QUẢ KIỂM THỬ — ĐÁNH GIÁ NĂNG LỰC, TÍNH TẢI THEO KỲ &amp; BÁO CÁO HIỆU SUẤT</strong></p></th>
 </tr>
 <tr class="odd">
 <th><strong>Mã TC</strong></th>

@@ -98,7 +98,7 @@ Dọn repo: xóa 2 worktree sạch và nhánh đã nằm trong main (`claude/heu
 
 Rà tiếp các bảng không phải ca kiểm thử: Bảng 3-2 CompanySettings (mô hình chỉ có quyền tạo dự án/phòng ban, không có "ngày làm việc") và ActivityLogs (không có "snapshot"); Bảng 4-10 bỏ "lưu trữ" ở lỗi tải nhân sự (lưu trữ bị chặn khi còn việc mở) và bỏ vế Refresh Token khỏi commit 95185ba/783ad8b (không có trong hai commit đó); Bảng 4-12 ghi sai là số đo đổi theo ngày chạy (script đã cố định ngày mốc từ `aa849f4`, chạy lại ra đúng số cũ); Bảng 4-14 ghi ngày chạy lại 07/12/2026; UC-TH12 và bước 3 Bảng 4-3 ghi `PUT /resources/:id/manager-evaluation`. Khớp: toàn bộ tệp và route trong dòng "Đối chiếu hiện thực" của 14 UC, 15 model Bảng 3-2, công thức fitness Bảng 2-1, 13 hash commit Bảng 4-10, bốn dòng số Bảng 4-12.
 
-Chưa chứng minh được: dòng "Tổng: N test" ở đầu Bảng 4-7 (68), 4-8 (84), 4-9 (26) không suy ra được từ một nhóm file test cụ thể (4-4 = 57+29, 4-5 = 30+5 thì khớp); WF01 chưa có test chạy tối ưu trong ca PM; WF06 chưa có test về tải sau khi xóa dự án; HR01 ca lịch nghỉ nằm ở test riêng. Nên đổi các dòng tổng này thành danh sách bộ test nguồn nếu cần chính xác.
+Đã bỏ dòng "Tổng: N test" ở đầu Bảng 4-7, 4-8, 4-9 vì không truy ra được từ file test nào (giữ ở Bảng 4-4 = 57+29, 4-5 = 30+5, 4-6 = 44 vì đếm lại khớp). Còn lại: WF01 chưa có test chạy tối ưu trong ca PM; WF06 chưa có test về tải sau khi xóa dự án; HR01 ca lịch nghỉ nằm ở test riêng.
 
 ## Tồn đọng (cập nhật lần 12)
 
