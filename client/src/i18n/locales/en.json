@@ -69,7 +69,7 @@
     "resources": "Resource overview",
     "load": "People by workload",
     "remaining": "Below 50% load",
-    "balanced": "Balanced · 60–85%",
+    "balanced": "Balanced · 50–85%",
     "near": "Near capacity · over 85–100%",
     "overloaded": "Overloaded · above 100%",
     "peopleUnit": "people",

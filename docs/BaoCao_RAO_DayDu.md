@@ -20,7 +20,7 @@ Giảng viên hướng dẫn: ThS. Bùi Đình Tiền**
 **  
   
   
-THÀNH PHỐ HỒ CHÍ MINH, THÁNG 8 NĂM 2026**
+THÀNH PHỐ HỒ CHÍ MINH, THÁNG 12 NĂM 2026**
 
 **BỘ CÔNG THƯƠNG  
 TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP TP. HỒ CHÍ MINH  
@@ -44,7 +44,7 @@ Supervisor: MSc. Bui Dinh Tien**
 **  
   
   
-HO CHI MINH CITY – AUG 2026**
+HO CHI MINH CITY – DEC 2026**
 
 **TÓM TẮT**
 
@@ -285,8 +285,6 @@ Hình 3-18 Sơ đồ sequence SEQ04 – Chạy Hybrid CSP–GA
 
 Hình 3-19 Sơ đồ activity ACT06 – Áp dụng và hoàn tác phương án
 
-*Ghi chú Hình 3-19: hình là luồng rút gọn, chưa thể hiện đầy đủ các bước xem trước phương án (từng dòng thay đổi, tải trước/sau, previewToken) và các điều kiện trả 409. Khi khác nhau, lấy đặc tả UC-TH06 (Bảng 3-10) và mã nguồn làm chuẩn.*
-
 Hình 3-20 Sơ đồ sequence SEQ05 – Áp dụng và hoàn tác tối ưu
 
 Hình 3-21 Sơ đồ activity ACT07 – Công việc lặp
@@ -300,8 +298,6 @@ Hình 3-24 Sơ đồ sequence SEQ03 – Thông báo thời gian thực
 Hình 3-25 Sơ đồ activity ACT09 – Nhập công việc từ Excel
 
 Hình 3-26 Sơ đồ sequence SEQ07 – Import Excel công việc
-
-*Ghi chú Hình 3-26: hình chưa thể hiện bước xem trước (POST /api/tasks/excel/preview) và việc báo lỗi theo từng dòng; nhóm công việc được tạo hoặc lấy theo tên nhóm trong tệp Excel. Khi khác nhau, lấy đặc tả UC-TH09 và mã nguồn làm chuẩn.*
 
 Hình 3-27 Sơ đồ activity ACT10 – Báo cáo và xuất dữ liệu
 
@@ -443,7 +439,7 @@ Dù đã cố gắng hết mình, quyển báo cáo chắc chắn không tránh 
 
 Chúng em xin chân thành cảm ơn!
 
-TP. Hồ Chí Minh, ngày 08 tháng 08 năm 2026
+TP. Hồ Chí Minh, ngày 08 tháng 12 năm 2026
 
 **Nhóm thực hiện đề tài**
 
@@ -1229,7 +1225,7 @@ Hình 3-18 Sơ đồ sequence SEQ04 – Chạy Hybrid CSP–GA
 
 Bảng 3-10 Đặc tả UC-TH06 – Áp dụng và hoàn tác phương án
 
-<img src="./media/image21.png" style="width:6.10208in;height:7.14875in" />
+<img src="./media/image21.png" style="width:6.10208in;height:7.57750in" />
 
 Hình 3-19 Sơ đồ activity ACT06 – Áp dụng và hoàn tác phương án
 
@@ -1323,7 +1319,7 @@ Bảng 3-13 Đặc tả UC-TH09 – Nhập công việc từ Excel
 
 Hình 3-25 Sơ đồ activity ACT09 – Nhập công việc từ Excel
 
-<img src="./media/image28.png" style="width:6.10208in;height:5.28862in" />
+<img src="./media/image28.png" style="width:6.10208in;height:4.78800in" />
 
 Hình 3-26 Sơ đồ sequence SEQ07 – Import Excel công việc
 
@@ -1455,13 +1451,13 @@ Ba góc nhìn lớp được tách để người đọc phân biệt mô hình 
 
 | **Sơ đồ** | **Phạm vi**     | **Nhóm lớp/quan hệ trọng tâm**                                                                                                                 |
 |-----------|-----------------|------------------------------------------------------------------------------------------------------------------------------------------------|
-| CLS-01    | Miền và dữ liệu | User–Project–Task–Resource; Department, TaskGroup, RecurringTask, OptimizationResult, Notification, RefreshToken, ActivityLog, CompanySetting. |
+| CLS-01    | Miền và dữ liệu | User–Project–Task–Resource; Department, TaskGroup, RecurringTask, OptimizationResult, Notification, RefreshToken, ActivityLog, CompanySetting, Attachment, WorkloadSnapshot, JobRun. |
 | CLS-02    | Backend         | Route/controller, middleware quyền, bộ giải CSP–GA, nhập Excel, MongoDB/Mongoose, Socket.IO và nhật ký hoạt động.                              |
 | CLS-03    | Frontend        | App, ProtectedRoute, context xác thực/theme/socket, các trang nghiệp vụ, API client và i18n.                                                   |
 
 Bảng 3-19 Phạm vi ba sơ đồ lớp của hệ thống
 
-<img src="./media/image32.png" style="width:6.10208in;height:4.12452in" />
+<img src="./media/image32.png" style="width:6.10208in;height:4.18430in" />
 
 Hình 3-30 Sơ đồ class CLS01 – Mô hình miền và dữ liệu
 
@@ -1475,7 +1471,7 @@ Hình 3-32 Sơ đồ class CLS03 – Kiến trúc lớp frontend
 
 Các sơ đồ trong chương này được xuất từ dự án Visual Paradigm 10.0 ResourceAllocation_UML_MotKhung.vpp. Khi đọc bản điện tử có thể phóng to hình để kiểm tra thuộc tính, thông điệp và quan hệ; file .vpp đi kèm cho phép chỉnh sửa trực tiếp từng phần tử.
 
-Sơ đồ CLS-01 được lập khi hệ thống có 12 mô hình. Ba mô hình bổ sung sau đó chưa có trên sơ đồ: WorkloadSnapshot (ảnh chụp tải của một nhân sự theo ngày, tham chiếu Resource và User, khóa duy nhất theo cặp nhân sự–ngày), JobRun (lịch sử mỗi lần chạy job định kỳ gồm tên job, trạng thái, thời điểm bắt đầu và kết thúc, kết quả; tự xóa sau 90 ngày) và Attachment (siêu dữ liệu tệp đính kèm của một công việc, tham chiếu Task và User). Ba mô hình này được thể hiện ở mô hình dữ liệu khái quát và danh mục collection của mục Thiết kế dữ liệu. Tương tự, thuộc tính collections = 12 của lớp MongooseModels trong CLS-02 và services = 12 của lớp DomainServices trong CLS-03 phản ánh thời điểm lập sơ đồ; hiện mã nguồn có 15 mô hình và 14 tệp dịch vụ miền ở phía client.
+Sơ đồ CLS-01 (Hình 3-30) đã được vẽ lại đầy đủ 15 mô hình Mongoose khớp Bảng 3-2 và mã nguồn hiện hành, bao gồm cả ba mô hình bổ sung là WorkloadSnapshot (ảnh chụp tải theo ngày, tham chiếu Resource và User), JobRun (lịch sử chạy 3 job định kỳ, tự xóa sau 90 ngày) và Attachment (siêu dữ liệu tệp đính kèm, tối đa 20 tệp/công việc), đồng thời hiệu chỉnh thuộc tính của CompanySetting và ActivityLog. Riêng thuộc tính collections = 12 trên CLS-02 và services = 12 trên CLS-03 phản ánh thời điểm lập sơ đồ ban đầu; hiện mã nguồn có 15 mô hình và 14 tệp dịch vụ miền ở phía client.
 
 # CHƯƠNG 4 : HIỆN THỰC – KIỂM THỬ
 
@@ -1585,7 +1581,7 @@ Hình 4-12 thể hiện tab Kết quả theo người trong phân hệ Báo cáo
 
 ### Công việc lặp, job định kỳ và cấu hình công ty
 
-RecurringTask lưu mẫu công việc và quy tắc lặp, hỗ trợ xem trước lịch sinh, kích hoạt ngay và quản lý vòng đời. Server không tự hẹn giờ: ba job recurring-tasks (mỗi giờ), workload-snapshot và daily-digest (mỗi ngày) được một cron bên ngoài gọi qua endpoint nội bộ khóa bằng JOB_SECRET. Một lần gọi sinh bù mọi lượt đến hạn (tối đa 31 lượt mỗi cấu hình) và gọi song song không sinh việc trùng. Ảnh chụp tải hằng ngày được đọc qua GET /api/analytics/workload-history; đây là tải đã ghi nhận, khác với xu hướng tải suy ra từ lịch hiện tại. Mỗi lần chạy ghi một JobRun; GET /api/jobs/status đánh dấu stale khi job chưa từng chạy hoặc quá hạn và Dashboard cảnh báo Owner/Quản trị viên. CompanySetting tập trung cấu hình tổ chức và ngày làm việc.
+RecurringTask lưu mẫu công việc và quy tắc lặp, hỗ trợ xem trước lịch sinh, kích hoạt ngay và quản lý vòng đời. Server không tự hẹn giờ: ba job recurring-tasks (mỗi giờ), workload-snapshot và daily-digest (mỗi ngày) được một cron bên ngoài gọi qua endpoint nội bộ khóa bằng JOB_SECRET. Một lần gọi sinh bù mọi lượt đến hạn (tối đa 31 lượt mỗi cấu hình) và gọi song song không sinh việc trùng. Ảnh chụp tải hằng ngày được đọc qua GET /api/analytics/workload-history; đây là tải đã ghi nhận, khác với xu hướng tải suy ra từ lịch hiện tại. Mỗi lần chạy ghi một JobRun; GET /api/jobs/status đánh dấu stale khi job chưa từng chạy hoặc quá hạn và Dashboard cảnh báo Owner/Quản trị viên. CompanySetting tập trung cấu hình quyền tạo dự án/phòng ban của công ty và giữ chỗ tên công ty duy nhất khi đăng ký.
 
 <img src="./media/image47.png" style="width:6.10208in;height:3.8138in" />
 
@@ -1633,7 +1629,7 @@ Quá trình kiểm thử phần mềm được thiết kế và thực hiện xu
 
 - **node:test & node:assert/strict (Backend Test Runner):** Thực thi tự động 50 bộ kiểm thử đơn vị và tích hợp API trên cơ sở dữ liệu kiểm thử riêng (resource_allocation_test) và cổng HTTP 5099. Trình chạy tests/run.mjs tự động nạp lại dữ liệu mẫu chuẩn (seeder.js) và dọn sạch thư mục tệp đính kèm tạm trước mỗi bộ kiểm thử.
 
-- **Vitest 2.1 & React Testing Library (Web Frontend):** Thực thi 8 bộ kiểm thử logic thuần phía client và 25 tệp kiểm thử component giao diện React 18 / Ant Design 6 trong môi trường DOM giả lập (jsdom), kiểm chứng cả cơ chế làm mới token đơn luồng (single-flight refresh) và bảo vệ route theo quyền.
+- **Vitest 2.1 & React Testing Library (Web Frontend):** Thực thi 8 bộ kiểm thử logic thuần phía client và 30 tệp kiểm thử component giao diện React 18 / Ant Design 6 trong môi trường DOM giả lập (jsdom), kiểm chứng cả cơ chế làm mới token đơn luồng (single-flight refresh) và bảo vệ route theo quyền.
 
 - **jest-expo 57 & React Native Testing Library (Mobile Client):** Kiểm thử 4 bộ quy tắc phân quyền và tính lịch dùng chung với Web cùng 11 tệp kiểm thử màn hình di động React Native / Expo.
 
@@ -1642,10 +1638,10 @@ Quá trình kiểm thử phần mềm được thiết kế và thực hiện xu
 | **Lớp kiểm thử**          | **Phạm vi kiểm chứng**                                                                                                                                                                                   | **Quy mô và kết quả thực thi**                                           | **Trạng thái** |
 |---------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|----------------|
 | Server: Đơn vị + API      | GA, CSP, Hybrid, scoring, REST API, phân quyền dự án/công việc, phân lập đa công ty, Socket.IO, job định kỳ, 2FA TOTP, ranh giới đăng ký & token, xem trước phương án, tệp đính kèm và trường tùy chỉnh. | 50/50 bộ đạt (2.723 ca kiểm thử, chạy lại ngày 07/12/2026).          | **Pass**       |
-| Web: Logic + Component    | Đường găng Gantt/CPM, đa ngôn ngữ i18n, xuất CSV chống công thức độc, quy tắc quyền, trường tùy chỉnh; kiểm thử component bằng Vitest và Testing Library.                                                | 8/8 bộ logic (152/152 ca) và 27/27 file component (129/129 ca) đạt.      | **Pass**       |
+| Web: Logic + Component    | Đường găng Gantt/CPM, đa ngôn ngữ i18n, xuất CSV chống công thức độc, quy tắc quyền, trường tùy chỉnh; kiểm thử component bằng Vitest và Testing Library.                                                | 8/8 bộ logic (152/152 ca, gồm 983 khóa song ngữ Việt/Anh) và 30/30 file component (136/136 ca) đạt (chạy lại ngày 08/12/2026).      | **Pass**       |
 | Mobile: Logic + Giao diện | Quy tắc quyền dùng chung với Web, tính lịch Gantt, phạm vi tối ưu, ô nhập trường tùy chỉnh; kiểm thử giao diện màn hình bằng jest-expo.                                                                  | 4/4 bộ logic (70/70 ca) và 11/11 file jest-expo (63/63 ca) đạt.          | **Pass**       |
 | End-to-End (Playwright)   | 13 file kịch bản điều khiển trình duyệt Chromium thật kiểm thử xuyên suốt từ đăng nhập, dự án, Kanban, Gantt, tối ưu hóa đến thông báo Socket.IO.                                                        | 13/13 file kịch bản (95/95 bài kiểm thử toàn trình) đạt; lần chạy trọn bộ ngày 07/12/2026 mất 14,8 phút, trong đó 4 bài được chạy lại sau khi cập nhật nhãn giao diện cho khớp bản mới. | **Pass**       |
-| Build Production          | Biên dịch, đóng gói và kiểm tra phân tách chunk ứng dụng Web bằng Vite 5.                                                                                                                                | Biên dịch thành công 4.254 module trong 49,5 giây, đo khi máy đang chạy song song các bộ kiểm thử khác (0 lỗi biên dịch).     | **Pass**       |
+| Build Production          | Biên dịch, đóng gói và kiểm tra phân tách chunk ứng dụng Web bằng Vite 5.                                                                                                                                | Biên dịch thành công 7.055 module trong 12,68 giây (0 lỗi biên dịch, chunk chính ~808 kB; chạy lại ngày 08/12/2026).     | **Pass**       |
 
 Bảng 4-2 Kết quả kiểm chứng
 
@@ -2427,7 +2423,7 @@ Như vậy, ở cỡ medium với cấu hình GA mặc định, quy tắc phân 
 | Tính giải thích      | Phương án kèm skill match, tải, chi phí, quá tải và báo cáo ràng buộc.                                                                                                                                                                                 |
 | Khả năng mở rộng     | Route-level lazy loading và module hóa tốt; controller còn gọi model trực tiếp; tệp lưu trên đĩa cục bộ và job cần cron bên ngoài.                                                                                                                     |
 | Bảo mật              | Có token rotation, httpOnly cookie, Helmet, CORS, rate limit, validation và activity log.                                                                                                                                                              |
-| Chất lượng           | Bốn lớp kiểm thử (50/50 bộ server với 2.723 ca; web gồm 8 bộ logic với 152 ca và 27 file component với 129 ca; mobile gồm 4 bộ logic với 70 ca và 11 file jest-expo với 63 ca; 95/95 bài e2e Playwright) đều đạt 100% khi chạy lại ngày 07/12/2026. |
+| Chất lượng           | Bốn lớp kiểm thử (50/50 bộ server với 2.723 ca; web gồm 8 bộ logic với 152 ca và 30 file component với 136 ca; mobile gồm 4 bộ logic với 70 ca và 11 file jest-expo với 63 ca; 95/95 bài e2e Playwright) đều đạt 100% khi chạy lại ngày 08/12/2026. |
 | Thuật toán           | Giải gần đúng phù hợp quy mô đồ án; Hybrid hội tụ nhanh hơn GA, ràng buộc mềm cải thiện CSP; chưa chứng minh tối ưu toàn cục.                                                                                                                          |
 | Khả năng tái lập     | Số đo thuật toán dùng seed cố định và script đo riêng; chạy lại cho ra cùng kết quả.                                                                                                                                                                   |
 
@@ -2457,7 +2453,7 @@ Về kỹ thuật phần mềm, project có cấu trúc client/server/mobile rõ
 
 - Ứng dụng mobile mới có test giao diện cho 10/16 màn, và hộp chọn tệp cùng ô trường tùy chỉnh chưa được thử trên điện thoại thật.
 
-- Frontend còn chunk chính khoảng 776 kB, vượt ngưỡng cảnh báo 500 kB; App.jsx dựng lại cả trang mỗi khi chuỗi truy vấn đổi nên trạng thái cục bộ của trang mất khi đổi bộ lọc hay tab qua URL; backend chưa tách tầng service nghiệp vụ hoàn chỉnh; triển khai quy mô lớn cần hàng đợi xử lý thuật toán và quan sát hệ thống tốt hơn.
+- Frontend còn chunk chính khoảng 808 kB, vượt ngưỡng cảnh báo 500 kB; App.jsx dựng lại cả trang mỗi khi chuỗi truy vấn đổi nên trạng thái cục bộ của trang mất khi đổi bộ lọc hay tab qua URL; backend chưa tách tầng service nghiệp vụ hoàn chỉnh; triển khai quy mô lớn cần hàng đợi xử lý thuật toán và quan sát hệ thống tốt hơn.
 
 - Ứng dụng mobile phủ ít hơn web: chưa có nhập/xuất Excel, bàn giao hàng loạt và bước nhập mã xác thực hai lớp (tài khoản đã bật xác thực hai lớp chưa đăng nhập được trên mobile); Gantt chỉ xem; trường tùy chỉnh chỉ khai báo được trên web.
 
@@ -2579,7 +2575,7 @@ Tài liệu chứa các trường tự động cho Mục lục, Danh mục hình
 
 ## E. Kết quả kiểm tra tương đồng bằng Turnitin
 
-Bản PDF nộp ngày 01/12/2026 có độ tương đồng tổng thể 5%. Báo cáo đã loại danh mục tài liệu tham khảo và phần trích dẫn trực tiếp. Kết quả gắn với bản PDF của lần nộp này.
+Bản PDF nộp ngày 01/12/2026 (mã nộp Turnitin: trn:oid:::1:3726753958; 124 trang, 33.350 từ) có độ tương đồng tổng thể 5% (Internet 3%, ấn phẩm 4%, bài nộp sinh viên 4%). Báo cáo đã lọc danh mục tài liệu tham khảo và phần trích dẫn trực tiếp. Kết quả gắn với bản PDF của lần nộp này (Hình PL-1).
 
 <img src="./media/image50.png" style="width:4.27949in;height:6.06299in" />
 
