@@ -81,7 +81,7 @@ Chưa đối chiếu được: ảnh chụp màn hình (Hình 4-1 đến 4-15) v
 
 Commit và đẩy lên `origin/Mr.Tien` (nay ở `66cd696`): `591616d` (giao diện 60→50), `8356515` (đồng bộ `taskPermissions` mobile, test token), `5c33f83` (Hybrid dùng lai/đột biến như GA, script `measure-baselines`), `b724a8a` (báo cáo khớp code), `40c68c6` (báo cáo và selector e2e), `66cd696` (đo lại Bảng 4-11, clique, θ; thêm `npm run measure:ga-hybrid`). Không có trailer Co-Authored-By.
 
-Dọn repo: xóa 2 worktree sạch và nhánh đã nằm trong main (`claude/heuristic-mcnulty-639f2d`, `claude/mr-tien-uncommitted-changes-797b24`). Đồng bộ máy bạn: `main` và `uat` về `2d21057`, `Mr.Tien` về `66cd696`; bản docx/md/trạng thái cũ chưa commit ở checkout chính được dời sang `D:ResourceAllocation_backup_07-12-2026` (xóa được). Giữ nguyên `origin/Truong` (đã nằm trong main, chưa xóa vì là nhánh remote), `Claude outputs/Muc can kiem tra bao cao.md` (chưa theo dõi).
+Dọn repo: xóa 2 worktree sạch và nhánh đã nằm trong main (`claude/heuristic-mcnulty-639f2d`, `claude/mr-tien-uncommitted-changes-797b24`). Đồng bộ máy bạn: `main` và `uat` về `2d21057`, `Mr.Tien` về `66cd696`; bản docx/md/trạng thái cũ chưa commit ở checkout chính được dời sang `D:ResourceAllocation_backup_07-12-2026` (xóa được). Giữ nguyên `origin/Truong` (nhánh của Trường, đã nằm trong main; chủ ý không xóa), `Claude outputs/Muc can kiem tra bao cao.md` (chưa theo dõi).
 
 ## Tồn đọng (cập nhật lần 11)
 
@@ -93,4 +93,3 @@ Dọn repo: xóa 2 worktree sạch và nhánh đã nằm trong main (`claude/heu
 | – | Seeder không xóa collection Attachment (báo cáo ghi 14 collection là đúng với code) |
 | – | Chưa tinh chỉnh tham số GA; chưa chuẩn thông số của trường |
 | – | Cột thời gian Bảng 4-13 đo khi chạy song song nên chỉ tham khảo |
-| – | Quyết định xóa nhánh remote `origin/Truong` |
