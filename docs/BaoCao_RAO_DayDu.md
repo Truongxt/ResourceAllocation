@@ -1653,7 +1653,7 @@ Bảng 4-2 Kết quả kiểm chứng
 
 Mục tiêu của kiểm thử đơn vị là xác minh tính chính xác toán học và tính tất định của từng hàm xử lý logic tách biệt trước khi ghép nối vào tầng điều khiển HTTP. Nhóm tập trung kiểm thử sâu hai nhóm thành phần đóng vai trò "bộ não" của hệ thống:
 
-- **Bộ giải tối ưu hóa phân bổ nguồn lực (CSPSolver, GeneticAlgorithm, HybridSolver và Scoring):** Sử dụng bộ kiểm thử tự động để kiểm chứng hàm chấm điểm khớp kỹ năng có trọng số trong khoảng \[0; 1\], quy tắc tính năng lực khả dụng theo tuần (Capacity = MaxCapacity × FTE), cơ chế lan truyền tính nhất quán cung AC-3 và thuật toán quay lui MRV/LCV trên đồ thị xung đột công việc. Đối với chế độ lai Hybrid, các ca kiểm thử khóa chặt việc bàn giao chính xác miền khả thi đã lọc từ CSP sang quần thể khởi tạo của GA, cơ chế tự động mở lại miền (tasksReopened) cho riêng công việc có miền rỗng để thuật toán không bị treo, cũng như phép đo chính xác thế hệ dừng thực tế (generations) và thế hệ đạt 90% mức cải thiện (convergenceGeneration).
+- **Bộ giải tối ưu hóa phân bổ nguồn lực (CSPSolver, GeneticAlgorithm chạy trên miền do CSP lọc – chế độ Hybrid – và Scoring):** Sử dụng bộ kiểm thử tự động để kiểm chứng hàm chấm điểm khớp kỹ năng có trọng số trong khoảng \[0; 1\], quy tắc tính năng lực khả dụng theo tuần (Capacity = MaxCapacity × FTE), cơ chế lan truyền tính nhất quán cung AC-3 và thuật toán quay lui MRV/LCV trên đồ thị xung đột công việc. Đối với chế độ lai Hybrid, các ca kiểm thử khóa chặt việc bàn giao chính xác miền khả thi đã lọc từ CSP sang quần thể khởi tạo của GA, cơ chế tự động mở lại miền (tasksReopened) cho riêng công việc có miền rỗng để thuật toán không bị treo, cũng như phép đo chính xác thế hệ dừng thực tế (generations) và thế hệ đạt 90% mức cải thiện (convergenceGeneration).
 
 - **Bộ tính toán Đường găng (CPM), Phân bổ tải theo kỳ và Xác thực hai lớp (Gantt, Workload Period, TwoFactor):** Kiểm chứng thuật toán tìm đường găng trên đồ thị mạng công việc có hướng với cả bốn loại quan hệ phụ thuộc (Finish-to-Start, Start-to-Start, Finish-to-Finish, Start-to-Finish), phát hiện chu trình phụ thuộc và lọc danh sách tiền nhiệm hợp lệ để ngăn người dùng tạo vòng lặp ngay trên giao diện. Các hàm tính tải theo kỳ được kiểm thử với các biên ngày nghỉ phép, hệ số FTE bằng 0, công việc trải dài qua nhiều tuần theo múi giờ Việt Nam (UTC+7) và cơ chế sinh/xác minh mã TOTP 6 chữ số kèm 10 mã dự phòng băm một chiều.
 
@@ -1724,8 +1724,8 @@ Dưới đây là các bảng kết quả kiểm thử chi tiết theo từng k�
 <td><strong>TC_CSP01</strong></td>
 <td>Điểm khớp kỹ năng có trọng số (H2)</td>
 <td><p>1. Khởi tạo task yêu cầu 2 kỹ năng (Lv.4, weight=1.0 và weight=0.2).</p>
-<p>2. Gọi calculateSkillMatch với nhân sự đạt Lv.4 và Lv.1.</p></td>
-<td>reqSkills: [{JS, 4, w:1}, {Docker, 4, w:0.2}]; resSkills: [{JS, 4}, {Docker, 1}]</td>
+<p>2. Gọi computeSkillMatch với nhân sự đạt Lv.4 và Lv.1.</p></td>
+<td>reqSkills: [{React, 4, w:1}, {SQL, 4, w:0.2}]; resSkills: [{React, 4}, {SQL, 1}]</td>
 <td>Trọng số 1,0 đều → 0,625; hạ trọng số kỹ năng phụ xuống 0,2 → điểm tăng lên 0,875,</td>
 <td>score(w=1.0) = 0.625; score(w=0.2) = 0.875 (khớp công thức).</td>
 <td><strong>P</strong></td>
@@ -1734,7 +1734,7 @@ Dưới đây là các bảng kết quả kiểm thử chi tiết theo từng k�
 <td><strong>TC_CSP02</strong></td>
 <td>Quy đổi tải tuần so với Capacity × FTE (H1)</td>
 <td><p>1. Tạo task 80h dồn trong 1 tuần và task 80h trải đều 4 tuần.</p>
-<p>2. So sánh tải tuần với nhân sự có maxCapacity=40h, FTE=1.0.</p></td>
+<p>2. Gọi computePeakLoads rồi so với nhân sự có maxCapacity=40h, FTE=1,0.</p></td>
 <td>Task A: 80h / 5 ngày; Task B: 80h / 20 ngày; capacity = 40h/tuần</td>
 <td>Task A báo vượt tải tuần (80h &gt; 40h); Task B đạt (20h/tuần ≤ 40h), totalHours giữ 80h.</td>
 <td>Task A: weekly=80h (quá tải); Task B: weekly=20h (hợp lệ).</td>
@@ -1744,7 +1744,7 @@ Dưới đây là các bảng kết quả kiểm thử chi tiết theo từng k�
 <td><strong>TC_CSP03</strong></td>
 <td>Đếm số lần chuyển ngữ cảnh dự án (S3)</td>
 <td><p>1. Gán cho nhân sự R1 các công việc thuộc 3 dự án khác nhau và 1 việc không gắn dự án.</p>
-<p>2. Gọi countContextSwitches.</p></td>
+<p>2. Gọi computeMetrics và đọc contextSwitches.</p></td>
 <td>R1 nhận việc thuộc Project P1, P2, P3 và 1 task rời</td>
 <td>Số lần chuyển ngữ cảnh = số dự án thừa = 3 - 1 = 2; việc không gắn dự án không tính.</td>
 <td>contextSwitches = 2; task rời = 0.</td>
@@ -1763,11 +1763,11 @@ Dưới đây là các bảng kết quả kiểm thử chi tiết theo từng k�
 <tr class="odd">
 <td><strong>TC_CSP05</strong></td>
 <td>Ràng buộc H4 — Hai việc phụ thuộc nối tiếp</td>
-<td><p>1. Tạo Task A (tuần 1) và Task B phụ thuộc A (tuần 2, không chồng lịch).</p>
+<td><p>1. Tạo Task A (01–10/03) và Task B phụ thuộc A, bắt đầu đúng ngày A kết thúc (không chồng lịch).</p>
 <p>2. Chạy CSPSolver.solve với 1 nhân sự duy nhất R1.</p></td>
-<td>Task A: 01–05/10; Task B (FS từ A): 08–12/10; 1 nhân sự R1</td>
+<td>Task A: 01–10/03; Task B (FS từ A): 10–20/03; 1 nhân sự R1</td>
 <td>Cho phép giao cả A và B cho cùng nhân sự R1; không báo vi phạm phụ thuộc.</td>
-<td>A→R1, B→R1; dependencyViolations = 0.</td>
+<td>A→R1, B→R1; violated = 0, satisfied = 1.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
@@ -1775,7 +1775,7 @@ Dưới đây là các bảng kết quả kiểm thử chi tiết theo từng k�
 <td>Cảnh báo vi phạm thứ tự ngày finish_to_start</td>
 <td><p>1. Đặt ngày bắt đầu của Task B sớm hơn ngày kết thúc của tiền nhiệm Task A 5 ngày.</p>
 <p>2. Chạy CSPSolver.solve và đọc constraintReport.</p></td>
-<td>Task A kết thúc 10/10; Task B bắt đầu 05/10 (quan hệ FS)</td>
+<td>Task A kết thúc 10/03; Task B bắt đầu 05/03 (quan hệ FS)</td>
 <td>Ghi nhận đúng 1 cảnh báo vi phạm thứ tự ngày (lệch 5 ngày) nhưng vẫn tìm phương án phân công.</td>
 <td>violations=1 ('Task A → Task B bị vi phạm 5 ngày'); vẫn trả lời giải.</td>
 <td><strong>P</strong></td>
@@ -1783,41 +1783,41 @@ Dưới đây là các bảng kết quả kiểm thử chi tiết theo từng k�
 <tr class="odd">
 <td><strong>TC_CSP07</strong></td>
 <td>Ràng buộc H3 — Loại nhân sự trùng lịch nghỉ</td>
-<td><p>1. Khai báo kỳ nghỉ phép cho R1 chạm ngày bắt đầu của Task A (biên đóng).</p>
-<p>2. Chạy CSPSolver.solve với R1 và R2.</p></td>
-<td>Task A: 10–15/10; R1 nghỉ 08–10/10; R2 sẵn sàng</td>
-<td>Loại R1 khỏi miền của Task A (biên đóng tính là bận); giao Task A cho R2.</td>
-<td>Domain(Task A) = [R2]; kết quả giao A→R2.</td>
+<td><p>1. Khai báo kỳ nghỉ phép cho R1 giao với Task A; thêm ca biên: kỳ nghỉ chạm đúng ngày bắt đầu của Task A.</p>
+<p>2. Chạy CSPSolver.solve với R1 và R2 (ca biên chỉ có R1).</p></td>
+<td>Task A: 05–15/03; R1 nghỉ 10–12/03; R2 sẵn sàng. Ca biên: Task A 10–15/03, R1 nghỉ 05–10/03</td>
+<td>Loại R1 khỏi miền của Task A, giao Task A cho R2; ở ca biên, ngày chạm vẫn tính là bận (biên đóng) nên Task A không có người nhận.</td>
+<td>A→R2; ca biên: success=false, infeasibleTasks = 1.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
 <td><strong>TC_CSP08</strong></td>
 <td>Ràng buộc H1 — Cộng dồn tải tuần trong Backtracking</td>
-<td><p>1. Tạo 3 việc cùng tuần (mỗi việc 20h) và 2 nhân sự (mỗi người capacity 40h/tuần).</p>
+<td><p>1. Tạo 3 việc cùng tuần (mỗi việc 30h) và 2 nhân sự (mỗi người capacity 40h/tuần).</p>
 <p>2. Chạy CSPSolver.solve.</p></td>
-<td>3 task × 20h cùng tuần; R1 (40h), R2 (40h)</td>
-<td>Một người nhận tối đa 2 việc (40h); việc thứ 3 tự động chuyển sang người còn lại.</td>
-<td>R1 nhận 2 việc (40h), R2 nhận 1 việc (20h); không ai vượt 40h.</td>
+<td>3 task × 30h cùng tuần; R1 (40h), R2 (40h)</td>
+<td>Mỗi người chỉ nhận được 1 việc (2 việc là 60h > 40h) nên việc thứ 3 không xếp được: vô nghiệm thật, chỉ backtracking phát hiện vì từng việc riêng lẻ đều vừa.</td>
+<td>success=false, exhaustive=true; tách hai việc 30h sang hai tuần khác nhau thì xếp được.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>TC_CSP09</strong></td>
 <td>Ràng buộc mềm S1/S3 — Ưu tiên kỹ năng &amp; cùng dự án</td>
-<td><p>1. Hai ứng viên R1, R2 cùng thỏa H1–H4 nhưng R2 khớp kỹ năng cao hơn và đang làm cùng dự án.</p>
-<p>2. Kiểm tra thứ tự LCV của CSPSolver.</p></td>
-<td>R1: skill=0.6, khác dự án; R2: skill=0.95, cùng dự án P1</td>
-<td>Hàm xếp hạng ứng viên chấm điểm mềm S1+S3 cao hơn cho R2 và chọn R2 trước.</td>
-<td>Ứng viên R2 được xếp đầu miền và gán cho công việc.</td>
+<td><p>1. Hai ứng viên R1, R2 cùng thỏa H1–H4 nhưng R2 khớp kỹ năng cao hơn; thêm ca hai việc cùng dự án.</p>
+<p>2. Chạy CSPSolver.solve với ngưỡng kỹ năng 0, chỉ còn thứ tự thử ứng viên (LCV) quyết định.</p></td>
+<td>R1: React Lv.2 (khớp 67%); R2: React Lv.4 (khớp 100%); hai việc cùng dự án P</td>
+<td>Điểm mềm S1+S2+S3 cao hơn cho R2 nên chọn R2; hai việc cùng dự án về cùng một người; người đang có tải cam kết cùng dự án được ưu tiên.</td>
+<td>Việc A→R2; hai việc cùng dự án cùng một người; việc mới về người có tải cam kết dự án P.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
 <td><strong>TC_CSP10</strong></td>
 <td>Phân biệt vô nghiệm thật và chạm trần maxIterations</td>
 <td><p>1. Chạy bài toán vô nghiệm thật (exhaustive).</p>
-<p>2. Chạy bài toán tổ hợp lớn với maxIterations = 5.</p></td>
-<td>TH1: 2 việc chồng lịch / 1 người; TH2: maxIterations = 5</td>
-<td>TH1: exhaustive=true, stopReason='exhausted'; TH2: exhaustive=false, stopReason='max_iterations'.</td>
-<td>TH1: exhaustive=true; TH2: exhaustive=false, dừng đúng ở bước thứ 5.</td>
+<p>2. Chạy bài toán có nghiệm với maxIterations = 1.</p></td>
+<td>TH1: 3 việc 30h cùng tuần / 2 người 40h; TH2: 3 việc nhẹ / 2 người, maxIterations = 1</td>
+<td>TH1: exhaustive=true, stopReason=null; TH2: exhaustive=false, stopReason='maxIterations'.</td>
+<td>TH1: exhaustive=true, stopReason=null; TH2: exhaustive=false, câu báo "chưa tìm xong"; với maxIterations = 50 dừng khi iterations ≤ 51.</td>
 <td><strong>P</strong></td>
 </tr>
 </tbody>
@@ -1856,19 +1856,19 @@ Bảng 4-4 Kết quả kiểm thử bộ giải CSP và chấm điểm kỹ năn
 <tr class="odd">
 <td><strong>TC_HYB01</strong></td>
 <td>Bàn giao miền khả thi từ CSP sang GA</td>
-<td><p>1. Tạo 2 công việc và 4 nhân sự (chỉ 1 người/việc đạt ngưỡng kỹ năng 0,5).</p>
-<p>2. Chạy HybridSolver và đọc domainFiltering.</p></td>
-<td>2 tasks × 4 resources (8 cặp tổng); ngưỡng H2 = 0,5</td>
-<td>CSP thu hẹp không gian từ 8 cặp xuống đúng 2 cặp khả thi; mọi cá thể GA chỉ lấy gene trong miền này.</td>
-<td>restricted=true, totalPairs=8, feasiblePairs=2, tasksReopened=0.</td>
+<td><p>1. Tạo 4 công việc cùng yêu cầu React và 4 nhân sự (chỉ 2 người biết React).</p>
+<p>2. Chạy GA với miền do CSP lọc (buildFeasibleDomains) và đọc domainReduction.</p></td>
+<td>4 tasks × 4 resources (16 cặp tổng); chỉ R0, R2 đạt ngưỡng H2 = 0,5</td>
+<td>CSP thu hẹp không gian từ 16 cặp xuống đúng 8 cặp khả thi; mọi phân công của GA chỉ nằm trong miền này.</td>
+<td>restricted=true, totalPairs=16, feasiblePairs=8, tasksReopened=0.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
 <td><strong>TC_HYB02</strong></td>
 <td>Mở lại miền khi một công việc bị rỗng miền</td>
 <td><p>1. Tạo 1 công việc yêu cầu kỹ năng không ai đạt và 1 công việc bình thường.</p>
-<p>2. Chạy HybridSolver.</p></td>
-<td>Task 1: miền CSP rỗng []; Task 2: miền [R1, R2]</td>
+<p>2. Chạy GA với miền do CSP lọc.</p></td>
+<td>Task 1: miền CSP rỗng []; Task 2: miền [R0, R1]</td>
 <td>GA không bị treo; mở lại toàn bộ nhân sự cho riêng Task 1 và ghi nhận tasksReopened = 1.</td>
 <td>Cả 2 task đều được phân công; tasksReopened = 1.</td>
 <td><strong>P</strong></td>
@@ -1876,11 +1876,11 @@ Bảng 4-4 Kết quả kiểm thử bộ giải CSP và chấm điểm kỹ năn
 <tr class="odd">
 <td><strong>TC_HYB03</strong></td>
 <td>Ghi nhận chính xác thế hệ dừng và tốc độ hội tụ</td>
-<td><p>1. Chạy GeneticAlgorithm với bài toán hội tụ sớm ở thế hệ thứ 3.</p>
+<td><p>1. Chạy GeneticAlgorithm với bài toán 1 việc × 1 người, không thể cải thiện nên dừng vì trì trệ ở thế hệ 3.</p>
 <p>2. Đối chiếu trường generations và convergenceGeneration.</p></td>
-<td>maxGenerations = 60; quần thể hội tụ ở thế hệ 3</td>
-<td>Trường generations báo đúng thế hệ dừng thật (3), không làm tròn lên bội số của 10; 1 ≤ cg ≤ generations.</td>
-<td>generations = 3, convergenceHistory kết thúc ở 3, cg = 3.</td>
+<td>maxGenerations = 100, stagnationLimit = 3; 1 việc × 1 người</td>
+<td>Trường generations báo đúng thế hệ dừng thật (3), không làm tròn lên bội số của 10; không cải thiện nên cg = 0; bài có cải thiện thì 1 ≤ cg ≤ generations.</td>
+<td>generations = 3, convergenceHistory kết thúc ở 3, cg = 0; bài 12 việc × 4 người: cg nằm trong [0, generations].</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
@@ -1888,17 +1888,17 @@ Bảng 4-4 Kết quả kiểm thử bộ giải CSP và chấm điểm kỹ năn
 <td>Benchmark Studio chạy cột Hybrid trên miền CSP</td>
 <td><p>1. Gọi dịch vụ benchmark cho cả 3 chế độ GA, CSP, Hybrid.</p>
 <p>2. Kiểm tra cấu hình miền truyền vào cột Hybrid.</p></td>
-<td>Bộ dữ liệu Benchmark chuẩn (ngưỡng kỹ năng mặc định 0,5)</td>
+<td>2 việc × 4 nhân sự, mỗi việc chỉ 1 người đạt kỹ năng; ngưỡng mặc định 0,5</td>
 <td>Cột Hybrid nhận miền đã lọc từ CSP ở ngưỡng 0,5 và trả đầy đủ convergenceGeneration, contextSwitches.</td>
-<td>restricted=true, feasiblePairs giảm 75–80%, đầy đủ chỉ số hội tụ.</td>
+<td>restricted=true, feasiblePairs = 2 trên 8 (giảm 75%); đầy đủ chỉ số hội tụ.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>TC_HYB05</strong></td>
 <td>Xem trước phương án — Tính chênh lệch tải 2 tuần</td>
-<td><p>1. Phương án chuyển Task 16h (trải 2 tuần) từ nhân sự A sang nhân sự B.</p>
+<td><p>1. Phương án chuyển Task 8h (trải 2 tuần) từ nhân sự A sang nhân sự B.</p>
 <p>2. Gọi buildOptimizationPreview.</p></td>
-<td>Task 16h qua 7 ngày làm việc; chuyển từ Assignee A sang B</td>
+<td>Task 8h qua 7 ngày làm việc; chuyển từ Assignee A sang B</td>
 <td>Tải của A giảm và tải của B tăng đúng số giờ tương ứng ở cả tuần này (2,29h) và tuần sau (5,71h).</td>
 <td>Delta tải tuần 1 và tuần 2 của A và B khớp tuyệt đối (-/+2,29h, -/+5,71h).</td>
 <td><strong>P</strong></td>
@@ -1908,9 +1908,9 @@ Bảng 4-4 Kết quả kiểm thử bộ giải CSP và chấm điểm kỹ năn
 <td>Xem trước phương án — Phân loại dòng thay đổi</td>
 <td><p>1. Đưa vào phương án gồm việc giao mới, việc đổi người, việc giữ nguyên và việc gán cho người đang nghỉ.</p>
 <p>2. Gọi buildOptimizationPreview.</p></td>
-<td>4 dòng assignment với trạng thái hiện tại khác nhau</td>
+<td>4 tình huống: chưa có người, đổi người, giữ nguyên, nhân sự unavailable</td>
 <td>Phân loại chính xác assigned, reassigned, unchanged và báo invalid khi nhân sự unavailable.</td>
-<td>Đếm và gắn nhãn đúng 4 nhóm; đánh dấu canApply=false khi có dòng invalid.</td>
+<td>Gắn nhãn đúng assigned, reassigned, unchanged; blockedCount = 1 khi nhân sự unavailable; canApply=false khi không có gì thay đổi hoặc có dòng bị chặn.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
@@ -1928,7 +1928,7 @@ Bảng 4-4 Kết quả kiểm thử bộ giải CSP và chấm điểm kỹ năn
 <td>Khóa previewToken chống áp dụng dữ liệu cũ</td>
 <td><p>1. Lấy previewToken từ GET /:id/preview.</p>
 <p>2. Thay đổi estimatedHours hoặc capacity nhân sự rồi gọi POST /:id/apply với token cũ.</p></td>
-<td>previewToken cũ sau khi estimatedHours của task tăng từ 8h lên 24h</td>
+<td>previewToken cũ sau khi estimatedHours của task tăng từ 8h lên 16h</td>
 <td>Mã băm freshness token thay đổi; server phát hiện lệch token và trả lỗi 409 yêu cầu xem trước lại.</td>
 <td>Token mới ≠ token cũ; POST /:id/apply trả 409 (stale previewToken).</td>
 <td><strong>P</strong></td>
@@ -1979,21 +1979,21 @@ Bảng 4-5 Kết quả kiểm thử thuật toán Hybrid CSP–GA và xem trư�
 <tr class="even">
 <td><strong>TC_CPM02</strong></td>
 <td>Đường găng trên chuỗi công việc tuần tự</td>
-<td><p>1. Dựng chuỗi A (2 ngày) → B (4 ngày) → C (3 ngày) nối tiếp.</p>
+<td><p>1. Dựng chuỗi A (3 ngày) → B (5 ngày) → C (2 ngày) nối tiếp.</p>
 <p>2. Gọi computeCriticalPath.</p></td>
-<td>Chuỗi tuần tự A → B → C (2d, 4d, 3d)</td>
-<td>Cả 3 công việc đều nằm trên đường găng (slack = 0); tổng độ dài dự án = 9 ngày; hasCycle = false.</td>
-<td>criticalIds = [A, B, C]; totalDuration = 9; hasCycle = false.</td>
+<td>Chuỗi tuần tự A → B → C (3d, 5d, 2d)</td>
+<td>Cả 3 công việc đều nằm trên đường găng (slack = 0); tổng độ dài dự án = 10 ngày; không có chu trình.</td>
+<td>critical = {A, B, C}; length = 10; cyclic = false.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>TC_CPM03</strong></td>
 <td>Hai nhánh song song — Chỉ nhánh dài là găng</td>
-<td><p>1. Dựng đồ thị Start (1d) rẽ 2 nhánh B1 (6d) và B2 (2d) cùng hội tụ về End (1d).</p>
+<td><p>1. Dựng đồ thị A (1d) rẽ 2 nhánh B (2d) và C (6d) cùng hội tụ về D (1d).</p>
 <p>2. Gọi computeCriticalPath.</p></td>
-<td>Start(1d) → {B1(6d), B2(2d)} → End(1d)</td>
-<td>Đường găng chỉ chứa [Start, B1, End] với độ dài 1+6+1 = 8 ngày; nhánh ngắn B2 có slack = 4 ngày.</td>
-<td>criticalIds = [Start, B1, End]; duration = 8; B2 không găng.</td>
+<td>A(1d) → {B(2d), C(6d)} → D(1d)</td>
+<td>Đường găng chỉ chứa [A, C, D] với độ dài 1+6+1 = 8 ngày; nhánh ngắn B có slack = 4 ngày.</td>
+<td>critical = {A, C, D}; length = 8; B không găng.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
@@ -2003,27 +2003,27 @@ Bảng 4-5 Kết quả kiểm thử thuật toán Hybrid CSP–GA và xem trư�
 <p>2. Tính đường găng và kiểm tra độ dài.</p></td>
 <td>Các cặp công việc với type = FS / SS / FF / SF và loại lạ</td>
 <td>Tính đúng mốc sớm/muộn cho từng loại quan hệ; loại không hợp lệ tự động rơi về mặc định finish_to_start.</td>
-<td>Độ dài và tập việc găng khớp lý thuyết CPM cho cả 4 loại.</td>
+<td>FS: 3+5 = 8; SS: 5 (A và B cùng găng); FF: 6; SF: 4; loại lạ → FS (3+2 = 5); dạng phụ thuộc cũ (mảng id) cho kết quả y hệt FS.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>TC_CPM05</strong></td>
 <td>Phát hiện chu trình phụ thuộc (Cycle Detection)</td>
-<td><p>1. Tạo đồ thị có vòng lặp A → B → C → A (với cả quan hệ FS và SS).</p>
+<td><p>1. Tạo đồ thị có vòng lặp A → B → A (cả khi hai quan hệ khác loại: SS và FF).</p>
 <p>2. Gọi computeCriticalPath.</p></td>
-<td>Mạng phụ thuộc có chu trình khép kín A → B → C → A</td>
-<td>Phát hiện chính xác hasCycle = true và trả tập đường găng rỗng thay vì lặp vô hạn.</td>
-<td>hasCycle = true; criticalTasks = []; không treo luồng.</td>
+<td>Mạng phụ thuộc có chu trình khép kín A → B → A</td>
+<td>Phát hiện chính xác chu trình (cyclic = true) và trả tập đường găng rỗng thay vì lặp vô hạn.</td>
+<td>cyclic = true; critical = {}; không treo luồng.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
 <td><strong>TC_CPM06</strong></td>
 <td>Lọc danh sách tiền nhiệm hợp lệ chống tạo vòng lặp</td>
 <td><p>1. Với chuỗi A → B → C, mở hộp chọn tiền nhiệm cho công việc A.</p>
-<p>2. Gọi getValidPredecessors(tasks, 'A').</p></td>
+<p>2. Gọi invalidPredecessors(tasks, 'A').</p></td>
 <td>Chuỗi A → B → C (B và C là hậu duệ trực tiếp/gián tiếp của A)</td>
-<td>Loại bỏ chính A và toàn bộ hậu duệ (B, C) khỏi danh sách tiền nhiệm được phép chọn của A.</td>
-<td>getValidPredecessors('A') loại cả A, B, C; nhánh độc lập giữ nguyên.</td>
+<td>Loại chính A và toàn bộ hậu duệ (B, C) khỏi danh sách tiền nhiệm được phép chọn của A; với C chỉ loại C, với B loại B và C.</td>
+<td>invalidPredecessors('A') = {A, B, C}; hai nhánh độc lập không loại nhau.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
@@ -2072,28 +2072,28 @@ Bảng 4-6 Kết quả kiểm thử thuật toán Đường găng CPM và Biểu
 <tr class="odd">
 <td><strong>TC_SEC01</strong></td>
 <td>Đăng ký công khai chỉ tạo công ty mới &amp; Owner</td>
-<td><p>1. Gửi 2 request POST /api/auth/register đồng thời với cùng tên công ty mới.</p>
+<td><p>1. Gửi 4 request POST /api/auth/register đồng thời với cùng tên công ty mới (một số có dấu cách thừa).</p>
 <p>2. Kiểm tra chỉ mục unique và quyền Owner.</p></td>
-<td>2 request song song cùng companyName='OptiWork Labs'</td>
-<td>Chỉ 1 request tạo được công ty và nhận quyền Owner; request còn lại bị chặn bởi reservation unique.</td>
-<td>1 request trả 201 (Owner), 1 request trả 400; không có 2 Owner.</td>
+<td>4 request song song cùng companyName (có hoặc không có dấu cách thừa)</td>
+<td>Chỉ 1 request tạo được công ty và nhận quyền Owner; các request còn lại bị chặn bởi reservation duy nhất (409).</td>
+<td>1 request trả 201 (Owner), 3 request trả 409; đúng 1 Owner, 1 Resource, 1 CompanySetting; request bị chặn không nhận token.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
 <td><strong>TC_SEC02</strong></td>
 <td>Chặn dùng tempToken chờ 2FA làm Access Token</td>
-<td><p>1. Đăng nhập tài khoản đã bật 2FA để nhận tempToken (scope: 2fa_pending).</p>
-<p>2. Dùng tempToken gọi GET /api/projects.</p></td>
+<td><p>1. Đăng nhập tài khoản đã bật 2FA để nhận tempToken (purpose: 2fa_login).</p>
+<p>2. Dùng tempToken gọi GET /api/auth/me.</p></td>
 <td>Header Authorization: Bearer &lt;tempToken_2fa&gt;</td>
 <td>Middleware protect từ chối token chờ 2FA với mã HTTP 401; chỉ chấp nhận sau khi verify TOTP.</td>
-<td>GET /api/projects trả 401 Unauthorized; verify TOTP xong trả 200.</td>
+<td>GET /api/auth/me trả 401 (đổi mật khẩu và mở Socket.IO bằng tempToken cũng bị từ chối); verify TOTP xong, access token mới trả 200.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>TC_SEC03</strong></td>
 <td>Xác minh TOTP và tiêu hủy mã dự phòng (Backup Code)</td>
 <td><p>1. Sinh secret TOTP và 10 mã dự phòng.</p>
-<p>2. Dùng 1 mã dự phòng để đăng nhập hai lần liên tiếp.</p></td>
+<p>2. Dùng 1 mã dự phòng hai lần liên tiếp (consumeBackupCode).</p></td>
 <td>Mã TOTP 6 số và mảng 10 backupCodes đã băm SHA-256</td>
 <td>Lần 1 xác minh thành công và xóa mã dự phòng đó; lần 2 dùng lại cùng mã bị từ chối.</td>
 <td>Lần 1: valid=true (còn 9 mã); Lần 2: valid=false.</td>
@@ -2105,8 +2105,8 @@ Bảng 4-6 Kết quả kiểm thử thuật toán Đường găng CPM và Biểu
 <td><p>1. Gọi /api/auth/refresh để nhận cặp token mới.</p>
 <p>2. Chờ qua thời gian ân hạn (1s trong test) rồi gửi lại refresh token cũ.</p></td>
 <td>RefreshToken cũ đã xoay vòng sau khoảng REFRESH_GRACE_SECONDS</td>
-<td>Server phát hiện hành vi đánh cắp/tái sử dụng token và thu hồi toàn bộ chuỗi phiên của người dùng.</td>
-<td>Trả 401; toàn bộ RefreshToken trong chuỗi phiên bị xóa khỏi DB.</td>
+<td>Server phát hiện hành vi đánh cắp/tái sử dụng token và thu hồi toàn bộ chuỗi token (family) của phiên đó.</td>
+<td>Trả 401 (reason = reused); token mới trong cùng chuỗi cũng bị thu hồi, phải đăng nhập lại.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
@@ -2115,8 +2115,8 @@ Bảng 4-6 Kết quả kiểm thử thuật toán Đường găng CPM và Biểu
 <td><p>1. Admin đổi trạng thái tài khoản nhân sự sang isActive=false.</p>
 <p>2. Tài khoản đó gọi API hoặc làm mới token.</p></td>
 <td>PUT /api/auth/users/:id/status { isActive: false }</td>
-<td>Xóa toàn bộ RefreshToken đang hoạt động của tài khoản bị khóa; mọi request tiếp theo đều bị chặn.</td>
-<td>RefreshToken.countDocuments = 0; API trả 401/403 ngay lập tức.</td>
+<td>Thu hồi toàn bộ RefreshToken đang hoạt động của tài khoản bị khóa và ngắt Socket.IO đang mở; mọi kết nối tiếp theo đều bị chặn.</td>
+<td>PUT trả 200; socket đang mở bị ngắt ngay; token cũ không mở được socket mới (Authentication error).</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
@@ -2126,7 +2126,7 @@ Bảng 4-6 Kết quả kiểm thử thuật toán Đường găng CPM và Biểu
 <p>2. Kiểm tra bộ lọc danh sách và thống kê.</p></td>
 <td>Token Công ty A; ID dự án/công việc/nhân sự của Công ty B</td>
 <td>Không rò rỉ bất kỳ bản ghi hay con số thống kê nào của Công ty B sang Công ty A.</td>
-<td>Danh sách chỉ chứa dữ liệu Công ty A; truy cập ID Công ty B trả 404.</td>
+<td>Danh sách chỉ chứa dữ liệu Công ty A; truy cập bằng ID của Công ty B đều trả 403 (bộ kiểm thử chỉ chấp nhận 403).</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
@@ -2135,8 +2135,8 @@ Bảng 4-6 Kết quả kiểm thử thuật toán Đường găng CPM và Biểu
 <td><p>1. Công ty A gửi POST /api/tasks hoặc /api/projects kèm assignedTo/departmentId thuộc Công ty B.</p>
 <p>2. Kiểm tra phản hồi.</p></td>
 <td>Payload tạo task/project tại Công ty A chứa ObjectId của Công ty B</td>
-<td>Tầng kiểm tra tham chiếu phát hiện ID không thuộc Công ty A và từ chối lưu với mã 400/404.</td>
-<td>Request bị từ chối 400/404; không có bản ghi lai tạp hai công ty.</td>
+<td>Tầng kiểm tra tham chiếu phát hiện ID không thuộc Công ty A và từ chối (mã 4xx) hoặc không lưu ID đó vào bản ghi.</td>
+<td>Request bị từ chối (4xx) hoặc bản ghi trả về không chứa ID của Công ty B (kiểm task, subtask, checklist, người theo dõi, giao lại hàng loạt).</td>
 <td><strong>P</strong></td>
 </tr>
 </tbody>
@@ -2187,9 +2187,9 @@ Bảng 4-7 Kết quả kiểm thử Xác thực và xác thực hai lớp (2FA) 
 <td>Chặn người thực hiện tự phê duyệt kết quả công việc</td>
 <td><p>1. Người thực hiện (assignee) đồng thời nằm trong danh sách reviewers của dự án nộp báo cáo kết quả.</p>
 <p>2. Tự gọi POST /api/tasks/:id/review.</p></td>
-<td>req.user.id === task.assignedTo (dù có tên trong project.reviewers)</td>
+<td>req.user._id === task.assignee (dù có tên trong reviewConfig.reviewers)</td>
 <td>Hệ thống từ chối tự duyệt (403 Forbidden); bắt buộc PM hoặc người đánh giá khác phê duyệt.</td>
-<td>canReview = false; API trả 403 ('Không thể tự duyệt việc của mình').</td>
+<td>canApproveReview = false; POST /api/tasks/:id/review trả 403; người thực hiện cũng không tự chuyển sang done qua PATCH /status (400).</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
@@ -2207,9 +2207,9 @@ Bảng 4-7 Kết quả kiểm thử Xác thực và xác thực hai lớp (2FA) 
 <td>Kiểm tra trường dữ liệu tùy chỉnh bắt buộc của dự án</td>
 <td><p>1. Khai báo trường tùy chỉnh bắt buộc (required=true, kiểu number/select) cho Dự án P1.</p>
 <p>2. Tạo hoặc sửa công việc thiếu trường này hoặc sai kiểu.</p></td>
-<td>Project có customField 'Mã hợp đồng' (required=true, type='number')</td>
-<td>Từ chối tạo/sửa công việc (400 Bad Request) khi bỏ trống hoặc truyền chuỗi không phải số hợp lệ.</td>
-<td>Thiếu trường hoặc sai kiểu đều trả 400 kèm tên trường vi phạm.</td>
+<td>Project có customField 'Kênh' (required=true, type='select') và 'Ngân sách' (type='number')</td>
+<td>Từ chối tạo/sửa công việc (400 Bad Request) khi bỏ trống trường bắt buộc, chọn giá trị ngoài danh sách hoặc truyền số/ngày không hợp lệ.</td>
+<td>Thiếu trường, không gửi customValues, giá trị ngoài lựa chọn, số hoặc ngày không hợp lệ, xóa giá trị trường bắt buộc đều trả 400; gửi đúng giá trị trả 201.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
@@ -2217,19 +2217,19 @@ Bảng 4-7 Kết quả kiểm thử Xác thực và xác thực hai lớp (2FA) 
 <td>Nhân bản dự án và công việc kèm tệp đính kèm</td>
 <td><p>1. Nhân bản công việc có tệp đính kèm.</p>
 <p>2. Xóa tệp trên bản sao và kiểm tra tệp trên bản gốc.</p></td>
-<td>POST /api/tasks/:id/duplicate { copyAttachments: true }</td>
-<td>Tệp đính kèm được chép sang khóa lưu trữ (storageKey) mới độc lập; xóa tệp bản sao không mất tệp bản gốc.</td>
-<td>2 bản ghi Attachment có storageKey khác nhau; tệp gốc an toàn.</td>
+<td>POST /api/tasks/:id/duplicate { keepAttachments: true } (mặc định bật)</td>
+<td>Tệp đính kèm được chép thành tệp riêng trên đĩa (storageKey mới, không lộ ra client); xóa tệp bản sao không mất tệp bản gốc.</td>
+<td>POST /duplicate trả 201; số tệp trên đĩa tăng 1; xóa tệp bản sao trả 200, tải bản gốc vẫn 200 và đúng từng byte; keepAttachments=false thì bản sao không có tệp.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
 <td><strong>TC_WF06</strong></td>
-<td>Đồng bộ lại tải nhân sự khi lưu trữ hoặc xóa dự án</td>
-<td><p>1. Giao việc 24h cho nhân sự R1 trong Dự án P1.</p>
-<p>2. Hủy/xóa hoặc lưu trữ Dự án P1 rồi đọc currentWorkload của R1.</p></td>
-<td>R1 đang có currentWorkload = 24h từ Dự án P1</td>
-<td>Ngay khi dự án bị xóa hoặc chuyển trạng thái đóng, tải của toàn bộ nhân sự liên quan được tính lại.</td>
-<td>currentWorkload của R1 giảm từ 24h về 0h ngay sau thao tác.</td>
+<td>Chặn lưu trữ khi còn việc mở và đồng bộ lại tải khi xóa dự án</td>
+<td><p>1. Tạo dự án P1 có 1 việc đang mở rồi gọi lưu trữ.</p>
+<p>2. Đóng việc, lưu trữ lại; khi xóa dự án với force=true, server gọi syncResourceWorkload.</p></td>
+<td>Dự án P1 có 1 việc mở; sau đó mọi việc đã đóng</td>
+<td>Còn việc mở thì không lưu trữ được (409), nên tải nhân sự không đổi ngầm; khi dự án bị xóa, tải của các nhân sự liên quan được tính lại.</td>
+<td>Còn việc mở → 409 (nêu rõ số việc); mọi việc đã đóng → 200, isArchived=true, có archivedAt.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
@@ -2238,7 +2238,7 @@ Bảng 4-7 Kết quả kiểm thử Xác thực và xác thực hai lớp (2FA) 
 <td><p>1. Thành viên được giao công việc cha tạo công việc con và cập nhật checklist.</p>
 <p>2. Người ngoài dự án không có quyền gọi tạo việc con.</p></td>
 <td>POST /api/tasks/:id/subtasks bởi assignee và bởi người ngoài dự án</td>
-<td>Người thực hiện việc cha tạo được việc con; người ngoài dự án bị middleware checkTaskPermission chặn (403).</td>
+<td>Người thực hiện việc cha tạo được việc con; người ngoài dự án bị middleware canCreateSubtask chặn (403).</td>
 <td>Assignee trả 201 Created; người ngoài dự án trả 403 Forbidden.</td>
 <td><strong>P</strong></td>
 </tr>
@@ -2279,7 +2279,7 @@ Bảng 4-8 Kết quả kiểm thử Phân quyền dự án, Luồng công việc
 <td><strong>TC_HR01</strong></td>
 <td>Phân bổ giờ công theo kỳ có xét FTE và ngày nghỉ</td>
 <td><p>1. Tạo công việc 8h trải qua 7 ngày làm việc nằm giữa 2 tuần.</p>
-<p>2. Tính tải tuần này và tuần tới cho nhân sự có lịch nghỉ.</p></td>
+<p>2. Tính tải tuần này và tuần tới bằng workloadInPeriod (ca FTE và ngày nghỉ kiểm riêng).</p></td>
 <td>Task 8h qua 7 ngày làm việc (2 ngày tuần 1, 5 ngày tuần 2)</td>
 <td>Giờ công phân bổ chính xác theo số ngày làm việc thực tế: tuần 1 nhận 2,29h, tuần 2 nhận 5,71h (tổng 8,00h).</td>
 <td>week1 = 2.29h, week2 = 5.71h; tổng đóng góp khớp 8.00h.</td>
@@ -2292,23 +2292,23 @@ Bảng 4-8 Kết quả kiểm thử Phân quyền dự án, Luồng công việc
 <p>2. Gọi tính tải theo kỳ.</p></td>
 <td>Resource có FTE = 0; 1 task unscheduled, 1 task done, 1 task active</td>
 <td>Năng lực định mức = 0; việc chưa xếp lịch và việc đã xong được tách riêng; utilizationRate = 101% (quá tải).</td>
-<td>capacity=0, unscheduled tách riêng, utilizationRate=101%.</td>
+<td>capacity=0, noCapacity=true, workload=40h, unscheduled=80h (tách riêng), việc done không tính; utilizationRate=101%.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="odd">
 <td><strong>TC_HR03</strong></td>
 <td>Bảo toàn mức kỹ năng đã duyệt khi trả lại hoặc gửi lại</td>
-<td><p>1. Nhân sự đang có kỹ năng JS ở mức đã duyệt Lv.3 gửi tự đánh giá lên Lv.4.</p>
+<td><p>1. Nhân sự đang có kỹ năng React ở mức đã duyệt Lv.2 gửi tự đánh giá lên Lv.4.</p>
 <p>2. Quản lý trả lại (return) rồi nhân sự gửi lại.</p></td>
-<td>Kỹ năng đã duyệt level=3; selfAssessment nâng lên claimedLevel=4</td>
-<td>Trong suốt thời gian chờ duyệt hoặc bị trả lại, mức kỹ năng chính thức phục vụ thuật toán vẫn giữ Lv.3.</td>
-<td>approvedLevel giữ nguyên 3; lịch sử minh chứng được bảo toàn.</td>
+<td>Kỹ năng đã duyệt level=2; selfLevel nâng lên 4</td>
+<td>Trong suốt thời gian chờ duyệt hoặc bị trả lại, mức kỹ năng chính thức phục vụ thuật toán vẫn giữ Lv.2; khi quản lý duyệt Lv.3, lịch sử ghi previousLevel=2 và approvedLevel=3.</td>
+<td>Sau khi gửi: managerLevel=2; sau khi bị trả lại: level=2; duyệt xong: level=3; lịch sử giữ minh chứng 'Module A + test report'.</td>
 <td><strong>P</strong></td>
 </tr>
 <tr class="even">
 <td><strong>TC_HR04</strong></td>
 <td>Chặn tự phê duyệt năng lực và khóa phiên bản đồng thời</td>
-<td><p>1. Người quản lý tự gọi PUT /api/resources/:id/skills cho hồ sơ của chính mình.</p>
+<td><p>1. Người quản lý tự gọi PUT /api/resources/:id/manager-evaluation cho hồ sơ của chính mình (duyệt và trả lại).</p>
 <p>2. Hai quản lý cùng gửi duyệt với cùng evaluationVersion.</p></td>
 <td>TH1: reviewer === resource.user; TH2: 2 request cùng evaluationVersion</td>
 <td>TH1: bị chặn 403; TH2: request thứ hai bị từ chối 409 Conflict do evaluationVersion đã tăng.</td>
@@ -2330,7 +2330,7 @@ Bảng 4-8 Kết quả kiểm thử Phân quyền dự án, Luồng công việc
 <td>Đếm chính xác số lần lùi hạn hoàn thành (Extensions)</td>
 <td><p>1. Thay đổi endDate của công việc: lùi ra sau 2 lần và kéo sớm lên 1 lần.</p>
 <p>2. Kiểm tra chỉ số extensions trong báo cáo hiệu suất.</p></td>
-<td>Lịch sử deadline: lùi +3 ngày, kéo sớm -1 ngày, lùi +5 ngày</td>
+<td>Lịch sử deadline: lùi +5 ngày, lùi +5 ngày, kéo sớm -2 ngày</td>
 <td>Chỉ đếm những lần lùi hạn hoàn thành ra sau ngày cũ (extensions = 2); kéo hạn sớm lên không tính là gia hạn.</td>
 <td>extensions = 2 (khớp quy tắc nghiệp vụ).</td>
 <td><strong>P</strong></td>
