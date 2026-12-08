@@ -1,4 +1,4 @@
-# Trạng thái sửa báo cáo – cập nhật 07/12/2026 (lần 9)
+# Trạng thái sửa báo cáo – cập nhật 08/12/2026 (lần 11)
 
 File làm việc: `docs/218_110_Truong_Tien_TaiLieu_CapNhat_07-12-2026.docx` (bản gốc 21-11 giữ nguyên). File này là bản theo dõi chính; checklist gốc `muc-can-kiem-tra-bao-cao.md` (trong Project) là bản lập ban đầu, số mục theo checklist đó. Bản Markdown đầy đủ: `docs/BaoCao_RAO_DayDu.md` (ảnh trong `docs/media`), xuất từ bản Word ngày 07/12/2026.
 
@@ -43,24 +43,24 @@ File làm việc: `docs/218_110_Truong_Tien_TaiLieu_CapNhat_07-12-2026.docx` (b�
 
 Số liệu Bảng 4-13 (30 bộ/cỡ, medium): Greedy 0,858; CSP 0,848 (giải 17/30); Hybrid 0,817; GA 0,700. Small: GA 0,827; Hybrid 0,811; CSP 0,809 (22/30); Greedy 0,798. Cột thời gian đo khi chạy song song 4 tiến trình nên chỉ tham khảo.
 
-Thay đổi code cần commit: `server/src/utils/measure-baselines.js` (không ảnh hưởng server) và `server/src/algorithms/benchmark/benchmarkRunner.js` (ảnh hưởng `POST /api/optimization/benchmark`: Hybrid dùng 0,8/0,1; chạy test backend trước khi commit).
+Thay đổi code (đã commit 5c33f83): `server/src/utils/measure-baselines.js` (không ảnh hưởng server) và `server/src/algorithms/benchmark/benchmarkRunner.js` (ảnh hưởng `POST /api/optimization/benchmark`: Hybrid dùng 0,8/0,1; chạy test backend trước khi commit).
 
 ## Lần 9 – lấy code làm chuẩn (07/12/2026)
 
-Đã chạy lại: server 50/50 bộ (2.683 ca + 40 ca node:test = 2.723); client logic 8 bộ 152 ca, component 27 file 129 ca; mobile logic 4 bộ 70 ca, jest-expo 11 file 63 ca (chạy `--maxWorkers=2`; chạy mặc định bị quá thời gian vì máy tải); build 4.254 module, chunk chính 775,5 kB. Chưa chạy xong e2e (xem tồn đọng).
+Đã chạy lại: server 50/50 bộ (2.683 ca + 40 ca node:test = 2.723); client logic 8 bộ 152 ca, component 27 file 129 ca; mobile logic 4 bộ 70 ca, jest-expo 11 file 63 ca (chạy `--maxWorkers=2`; chạy mặc định bị quá thời gian vì máy tải); build 4.254 module, chunk chính 775,5 kB. e2e chạy ở lần 10.
 
 | Mục | Kết quả |
 |---|---|
 | C4-A | Cập nhật Bảng 4-2 và 4-14 theo số liệu trên. Bảng 4-7, 4-8, 4-9 giữ nguyên (chưa tách số ca theo từng bộ) |
 | C4-B | Thêm câu "mỗi bảng chỉ trích các ca tiêu biểu" ở đầu mục kết quả kiểm thử |
 | C4-C | Bảng 4-1 và mục công nghệ ghi MongoDB 6 (docker-compose) / 7.0 (thử nghiệm); README sửa theo |
-| C4-D | Chunk ~776 kB, 4.254 module; đo lại Bảng 4-12 (cột fitness đổi, các cột khác khớp). Bảng 4-11 không có lệnh đo trong repo, giữ số của ALGORITHMS.md |
-| C2-2 | Chốt 50–85% theo server. Văn bản báo cáo đã đổi; giao diện đổi 60→50 trong worktree `read-new-markdown-files-9ae38f` (WorkloadProductivityChart, OverviewPanel, ManagementOverview, vi/en.json). Chưa chạy lại test giao diện |
+| C4-D | Chunk ~776 kB, 4.254 module; đo lại Bảng 4-12 (cột fitness đổi, các cột khác khớp). Bảng 4-11: khi đó chưa có lệnh đo nên giữ số cũ; đã đo lại ở lần 10 |
+| C2-2 | Chốt 50–85% theo server. Văn bản báo cáo đã đổi; giao diện đổi 60→50 trong worktree `read-new-markdown-files-9ae38f` (WorkloadProductivityChart, OverviewPanel, ManagementOverview, vi/en.json). Test giao diện chạy lại ở lần 10 |
 | C3-2, C3-3 | Bảng 3-4: UC-02.11, 03.02, 05.08, 06.11 thêm Quản lý dự án + ghi chú; Bảng 3-1 hàng Owner ghi `can_change_email` |
 | C3-4, C3-10 | Thêm ghi chú dưới Hình 3-19 và 3-26: khi hình khác văn bản thì lấy đặc tả UC và code làm chuẩn |
 | C3-9 | Đối chiếu code cho UC-TH02 (thêm quyền tạo dự án theo cài đặt công ty), UC-TH04, UC-TH05, UC-TH06; không phát hiện lệch khác |
 | 14 | Bỏ tên Trello, ClickUp, Odoo (không có nguồn) |
-| Chương 2 | Đoạn Régin ghi số đo lấy từ ALGORITHMS.md (clique lớn nhất 2) |
+| Chương 2 | Đoạn Régin ghi clique lớn nhất 2 (số đếm lấy từ ALGORITHMS.md; đo lại bằng code ở lần 10) |
 | Mới | Token đăng nhập: code lưu thêm bản sao trong localStorage (commit b390ff2) nên sửa mục 3 (bảo mật) cho đúng |
 
 Thay đổi trong repo: `mobile/src/utils/taskPermissions.js` (đồng bộ lại bản chép từ web, test shared-copies thất bại), `client/tests/api-refresh.test.jsx` (test cũ đòi token không chạm localStorage), `client/src/services/tokenStore.js` (chỉ sửa chú thích đầu file), `README.md`. Sao lưu bản trước khi sửa: scratchpad của session.
@@ -77,7 +77,13 @@ Chạy lại trên nhánh mới nhất của main/uat: e2e trọn bộ 91/95 đ�
 
 Chưa đối chiếu được: ảnh chụp màn hình (Hình 4-1 đến 4-15) và sơ đồ UML; các mã TC_* trong Bảng 4-4 đến 4-9 (không có trong code test, chỉ là nhãn mô tả); nội dung từng ca ở các bảng đó.
 
-## Tồn đọng (còn lại sau lần 9)
+## Lần 11 – đẩy nhánh và dọn repo (07–08/12/2026)
+
+Commit và đẩy lên `origin/Mr.Tien` (nay ở `66cd696`): `591616d` (giao diện 60→50), `8356515` (đồng bộ `taskPermissions` mobile, test token), `5c33f83` (Hybrid dùng lai/đột biến như GA, script `measure-baselines`), `b724a8a` (báo cáo khớp code), `40c68c6` (báo cáo và selector e2e), `66cd696` (đo lại Bảng 4-11, clique, θ; thêm `npm run measure:ga-hybrid`). Không có trailer Co-Authored-By.
+
+Dọn repo: xóa 2 worktree sạch và nhánh đã nằm trong main (`claude/heuristic-mcnulty-639f2d`, `claude/mr-tien-uncommitted-changes-797b24`). Đồng bộ máy bạn: `main` và `uat` về `2d21057`, `Mr.Tien` về `66cd696`; bản docx/md/trạng thái cũ chưa commit ở checkout chính được dời sang `D:ResourceAllocation_backup_07-12-2026` (xóa được). Giữ nguyên `origin/Truong` (đã nằm trong main, chưa xóa vì là nhánh remote), `Claude outputs/Muc can kiem tra bao cao.md` (chưa theo dõi).
+
+## Tồn đọng (cập nhật lần 11)
 
 | Mục | Việc còn lại |
 |---|---|
@@ -87,3 +93,4 @@ Chưa đối chiếu được: ảnh chụp màn hình (Hình 4-1 đến 4-15) v
 | – | Seeder không xóa collection Attachment (báo cáo ghi 14 collection là đúng với code) |
 | – | Chưa tinh chỉnh tham số GA; chưa chuẩn thông số của trường |
 | – | Cột thời gian Bảng 4-13 đo khi chạy song song nên chỉ tham khảo |
+| – | Quyết định xóa nhánh remote `origin/Truong` |
