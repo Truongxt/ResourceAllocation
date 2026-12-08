@@ -1,5 +1,7 @@
 # Kết quả thực nghiệm cho bài báo SSRC-II'2026 (chạy ngày 20/11/2026, Linux 2 nhân, Node.js 22)
 
+> **Lưu ý (08/12/2026):** đây là nhật ký thô của đợt chạy 20/11/2026, **trước** commit `3d714c0` (23/11/2026) làm Greedy theo dõi sổ tải theo tuần, nên các dòng Greedy ở Bảng I đã cũ (số người quá tải 1,07 và 7,77 so với 0,07 và 0,33 sau khi sửa). Bảng trong bài báo (`SSRC2026_RAO_HybridCSPGA.tex`) là bản chạy lại sau đó. Số liệu trong báo cáo (Bảng 4-11, 4-13) và `docs/ALGORITHMS.md` đo lại ngày 07/12/2026 trên Windows nên lệch nhẹ với cả hai; muốn số mới thì chạy `npm run measure:baselines` và `npm run measure:ga-hybrid` trong `server/`. File này giữ nguyên để đối chiếu, không dùng làm nguồn số liệu hiện hành.
+
 Tái lập: `RAO=<thư mục gốc> node baselines-raw.js` (Bảng I), `RAO=<thư mục gốc> node theta.js` (Bảng II, Hình 2), rồi `python3 analyze.py` (cần scipy) trong cùng thư mục với hai file .json. Bảng III: `npm run measure:csp-soft` trong server/.
 
 `ga-vs-hybrid.js` là thí nghiệm của bản nháp đầu, đã được thay bằng `theta.js`.

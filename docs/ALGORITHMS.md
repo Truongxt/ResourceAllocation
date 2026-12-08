@@ -196,14 +196,14 @@ Trước 08/10, thứ tự này chỉ xét chỗ trống (LCV). Đo bằng `npm 
 `server`): 30 bộ mỗi cỡ sinh **một lần** bằng bộ sinh hiện tại với seed cố định và ngày mốc cố
 định 08/10/2026 (chạy lại ngày nào cũng ra đúng số này — trước 19/10 bộ sinh lấy "hôm nay" làm
 mốc, nên số trôi theo ngày chạy), chạy cả hai bản trên cùng dữ liệu, trung bình trên những bộ mà **cả hai** bản cùng giải
-được (cột "Số cặp"). Bản "trước" chỉ khác ở thứ tự thử ứng viên. Đo ngày 08/10, sau `edd9847`:
+được (cột "Số cặp"). Bản "trước" chỉ khác ở thứ tự thử ứng viên. Đo lại ngày 07/12/2026 bằng mã nguồn hiện tại (các cột khác giữ số đo ngày 08/10; riêng fitness đổi do hàm fitness và bộ giải đã được chỉnh sau đó):
 
 | | Khớp kỹ năng (%) | Chuyển ngữ cảnh | Fitness | Độ lệch tải σ (giờ) | Giải được | Số cặp |
 |---|---|---|---|---|---|---|
-| medium, ngưỡng 0.5 (mặc định, như Benchmark Studio) | 85 → **94** | 60.6 → **33.8** | 0.796 → **0.820** | 16.4 → 18.3 | 15 → **18**/30 | 11 |
-| small, ngưỡng 0.5 | 92 → **95** | 3.9 → **2.9** | 0.793 → **0.796** | 14.8 → 18.0 | 15 → 15/30 | 15 |
-| medium, ngưỡng 0 | 30 → **93** | 60.6 → **34.4** | 0.604 → **0.820** | 15.7 → 16.5 | 25 → **30**/30 | 25 |
-| small, ngưỡng 0 | 38 → **87** | 4.3 → **3.4** | 0.619 → **0.784** | 12.5 → 14.4 | 29 → **30**/30 | 29 |
+| medium, ngưỡng 0.5 (mặc định, như Benchmark Studio) | 85 → **94** | 60.6 → **33.8** | 0.817 → **0.838** | 16.4 → 18.3 | 15 → **18**/30 | 11 |
+| small, ngưỡng 0.5 | 92 → **95** | 3.9 → **2.9** | 0.814 → **0.815** | 14.8 → 18.0 | 15 → 15/30 | 15 |
+| medium, ngưỡng 0 | 30 → **93** | 60.6 → **34.4** | 0.633 → **0.836** | 15.7 → 16.5 | 25 → **30**/30 | 25 |
+| small, ngưỡng 0 | 38 → **87** | 4.3 → **3.4** | 0.643 → **0.800** | 12.5 → 14.4 | 29 → **30**/30 | 29 |
 
 Cái giá là **tải kém cân hơn** (σ tăng 0.8–3.2 giờ ở mọi ô): đó là hệ quả trực tiếp của việc S2
 không còn là tiêu chí duy nhất. Fitness vẫn tăng vì khớp kỹ năng có trọng số lớn hơn cân tải.
@@ -389,11 +389,11 @@ lọc), `feasiblePairs` (sau khi lọc), `tasksReopened`, và cờ `restricted`.
 
 | | Fitness trung bình | Thế hệ dừng | Hội tụ 90% (thế hệ) |
 |---|---|---|---|
-| GA chạy một mình | 0.8530 | 76.3 | 13.9 |
-| Hybrid (miền từ CSP) | 0.8530 | 51.8 | **1.8** |
+| GA chạy một mình | 0.8070 | 90.3 | 16.9 |
+| Hybrid (miền từ CSP) | 0.8075 | 59.3 | **9.2** |
 
-Thu hẹp miền giúp **hội tụ nhanh hơn hẳn** chứ không nâng fitness lên: GA vốn cũng tự học được
-cách tránh nhân sự thiếu kỹ năng, chỉ là phải trả giá bằng nhiều thế hệ. Đo lại ngày 08/10. Bảng
+Thu hẹp miền giúp **hội tụ nhanh hơn** (dừng sớm khoảng 34%, đạt 90% cải thiện ở thế hệ 9,2 so với 16,9) chứ không nâng fitness lên: GA vốn cũng tự học được
+cách tránh nhân sự thiếu kỹ năng, chỉ là phải trả giá bằng nhiều thế hệ. Đo lại ngày 07/12/2026 bằng `npm run measure:ga-hybrid` (seed cố định, quần thể 80, lai 0,8, đột biến 0,1). Bảng
 cũ (119 / 90 thế hệ) đo bằng trường `generations` khi trường này còn lỗi: nó lấy **mốc ghi lịch sử
 cuối** (bội số của 10) thay vì thế hệ dừng thật. "Hội tụ 90%" là chỉ số mới, định nghĩa ở mục 4.
 
@@ -402,7 +402,7 @@ cuối** (bội số của 10) thay vì thế hệ dừng thật. "Hội tụ 90
 > ghép/đột biến khác, nên mọi kết luận "Hybrid tốt hơn GA" rút từ trang này trước ngày đó đều không
 > có cơ sở. Nay miền đi qua `optimize(..., { domains })`, và cột Hybrid báo kèm `domainReduction`.
 
-Kiểm thử: `cd server && npm test hybrid` (29 assertion, gồm số thế hệ, tốc độ hội tụ và cột Hybrid
+Kiểm thử: `cd server && npm test hybrid` (30 assertion, gồm số thế hệ, tốc độ hội tụ và cột Hybrid
 của Benchmark Studio).
 
 ### 3.4 So với Greedy (mốc so sánh)
@@ -411,29 +411,24 @@ Greedy gán từng việc (việc nhiều giờ trước) cho người có đi�
 lực còn trống` cao nhất — đúng quy tắc một người quản lý hay dùng khi phân công tay. Đo bằng
 `npm run measure:baselines` (thư mục `server`): chạy đúng bộ của Benchmark Studio trên 30 bộ mỗi cỡ,
 seed và ngày mốc cố định (08/10/2026), `Math.random` gieo seed suốt lần đo nên GA/Hybrid cũng tái
-tạo được. CSP chỉ lấy trung bình trên các bộ nó giải được. Đo ngày 19/10/2026; cột thời gian phụ
-thuộc máy:
+tạo được. CSP chỉ lấy trung bình trên các bộ nó giải được. Đo ngày 07/12/2026 (chạy lại cỡ small cho đúng số cũ); cột thời gian phụ
+thuộc máy, các đoạn dữ liệu được chạy song song trên máy 4 nhân:
 
 | Cỡ | Thuật toán | Fitness | Khớp kỹ năng (%) | σ tải (giờ) | Người quá tải | Chuyển ngữ cảnh | Thời gian (ms) | Số bộ |
 |---|---|---|---|---|---|---|---|---|
-| small | Greedy (mốc) | 0.767 | 94.8 | 16.8 | 1.07 | 4.0 | 1 | 30/30 |
-| small | CSP | 0.800 | 92.9 | 15.8 | 0.00 | 2.5 | 2 | 23/30 |
-| small | GA | 0.824 | 87.0 | 3.5 | 0.03 | 4.3 | 2057 | 30/30 |
-| small | Hybrid | 0.819 | 93.2 | 9.6 | 0.23 | 4.2 | 1226 | 30/30 |
-| medium | Greedy (mốc) | 0.751 | 98.0 | 34.2 | 7.77 | 54.5 | 2 | 30/30 |
-| medium | CSP | 0.828 | 94.5 | 17.3 | 0.07 | 33.9 | 28 | 14/30 |
-| medium | GA | 0.697 | 61.7 | 38.2 | 1.73 | 58.2 | 19022 | 30/30 |
-| medium | Hybrid | 0.803 | 91.7 | 36.3 | 1.60 | 58.1 | 15882 | 30/30 |
+| small | Greedy (mốc) | 0.798 | 89.1 | 15.1 | 0.07 | 4.3 | 3 | 30/30 |
+| small | CSP | 0.809 | 94.0 | 17.4 | 0.00 | 3.0 | 8 | 22/30 |
+| small | GA | 0.827 | 86.7 | 12.9 | 0.00 | 4.1 | 2461 | 30/30 |
+| small | Hybrid | 0.811 | 94.0 | 18.3 | 0.30 | 4.2 | 1383 | 30/30 |
+| medium | Greedy (mốc) | 0.858 | 95.4 | 16.5 | 0.33 | 60.1 | 42 | 30/30 |
+| medium | CSP | 0.848 | 94.0 | 18.5 | 0.12 | 34.9 | 66 | 17/30 |
+| medium | GA | 0.700 | 61.1 | 38.3 | 1.63 | 58.7 | 19857 | 30/30 |
+| medium | Hybrid | 0.817 | 91.9 | 32.1 | 1.13 | 58.5 | 19625 | 30/30 |
 
-- **Greedy khớp kỹ năng cao nhất nhưng làm quá tải người**: trung bình 1,07 người (small) và 7,77
-  người (medium) vượt năng lực tuần — nó chọn người giỏi nhất cho tới khi người đó ngập việc.
-- **Hybrid hơn Greedy ở cả hai cỡ** (fitness +0,052 ở cả small và medium) và giảm số người quá tải
-  còn 0,23 và 1,60.
-- **GA chạy một mình ở cỡ medium kém Greedy** (0,697): 100 việc × 20 người với 250 thế hệ không đủ để
-  GA tự học tránh người thiếu kỹ năng (khớp kỹ năng chỉ 61,7%). Đây là lý do có Hybrid: miền từ CSP
-  bỏ sẵn các cặp thiếu kỹ năng.
-- **CSP cho phương án tốt nhất khi giải được**, nhưng chỉ giải được 23/30 (small) và 14/30 (medium)
-  bộ — phần còn lại vô nghiệm theo ràng buộc cứng hoặc chạm trần tìm kiếm.
+- **Cỡ small**: GA có fitness cao nhất (0,827) nhờ cân tải tốt hơn (σ 12,9 giờ so với 15,1 của Greedy); Hybrid (0,811), CSP (0,809) và Greedy (0,798) sát nhau. Chênh lệch giữa các phương pháp nhỏ.
+- **Cỡ medium, Greedy là mốc khó vượt**: 0,858, cao hơn CSP (0,848, nhưng chỉ giải được 17/30 bộ), Hybrid (0,817) và GA (0,700), với thời gian khoảng 42 ms so với khoảng 20 giây của GA và Hybrid. Greedy ở bản hiện tại giữ người quá tải ở mức 0,33 người, không còn 7,77 như bản đo ngày 19/10 (đã sửa cách Greedy tính năng lực trong `3d714c0`).
+- **GA chạy một mình ở cỡ medium kém hẳn** (0,700, khớp kỹ năng chỉ 61,1%): 100 việc × 20 người với 250 thế hệ không đủ để GA tự học tránh người thiếu kỹ năng. Đây là lý do có Hybrid: miền từ CSP bỏ sẵn các cặp thiếu kỹ năng nên khớp kỹ năng lên 91,9% và fitness lên 0,817, nhưng vẫn chưa vượt Greedy.
+- **CSP chỉ giải được 22/30 (small) và 17/30 (medium) bộ** — phần còn lại vô nghiệm theo ràng buộc cứng hoặc chạm trần tìm kiếm; trung bình chỉ lấy trên các bộ giải được.
 
 ---
 

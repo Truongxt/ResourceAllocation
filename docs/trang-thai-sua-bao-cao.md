@@ -1,4 +1,4 @@
-# Trạng thái sửa báo cáo – cập nhật 08/12/2026 (lần 12)
+# Trạng thái sửa báo cáo – cập nhật 08/12/2026 (lần 13)
 
 File làm việc: `docs/218_110_Truong_Tien_TaiLieu_CapNhat_07-12-2026.docx` (bản gốc 21-11 giữ nguyên). File này là bản theo dõi chính; checklist gốc `muc-can-kiem-tra-bao-cao.md` (trong Project) là bản lập ban đầu, số mục theo checklist đó. Bản Markdown đầy đủ: `docs/BaoCao_RAO_DayDu.md` (ảnh trong `docs/media`), xuất từ bản Word ngày 07/12/2026.
 
@@ -100,7 +100,13 @@ Rà tiếp các bảng không phải ca kiểm thử: Bảng 3-2 CompanySettings
 
 Đã bỏ dòng "Tổng: N test" ở đầu Bảng 4-7, 4-8, 4-9 vì không truy ra được từ file test nào (giữ ở Bảng 4-4 = 57+29, 4-5 = 30+5, 4-6 = 44 vì đếm lại khớp). Còn lại: WF01 chưa có test chạy tối ưu trong ca PM; WF06 chưa có test về tải sau khi xóa dự án; HR01 ca lịch nghỉ nằm ở test riêng.
 
-## Tồn đọng (cập nhật lần 12)
+## Lần 13 – đồng bộ tài liệu thuật toán với số đã đo lại (08/12/2026)
+
+- `docs/ALGORITHMS.md`: bảng S1/S3 (0,817→0,838; 0,814→0,815; 0,633→0,836; 0,643→0,800), bảng GA so với Hybrid mục 3.3 (0,8070/90,3/16,9 và 0,8075/59,3/9,2, dừng sớm khoảng 34%), số assertion 29→30, bảng mốc so sánh mục 3.4 (small và medium, bốn thuật toán) cùng các nhận xét đi kèm.
+- `docs/paper/ket-qua-thuc-nghiem.md`: giữ nguyên số liệu (nhật ký đợt chạy 20/11, trước commit `3d714c0` sửa Greedy theo tuần), chỉ thêm ghi chú nói rõ file này không phải nguồn số hiện hành. `ket-qua-csp-soft.md` đã khớp bảng S1/S3, không cần sửa.
+- Bài báo SSRC (`.tex`/`.pdf`) không đụng tới; số trong bài là bản chạy riêng nên lệch nhẹ báo cáo (ví dụ Hybrid medium 0,810 so với 0,817).
+
+## Tồn đọng (cập nhật lần 13)
 
 | Mục | Việc còn lại |
 |---|---|
