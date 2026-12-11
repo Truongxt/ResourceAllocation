@@ -1,0 +1,4592 @@
+{
+  "small": [
+    {
+      "greedy": {
+        "f": 0.8201138343288967,
+        "s": 99,
+        "sig": 9.58,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8145,
+        "s": 96,
+        "sig": 8.11,
+        "o": 0,
+        "cs": 2,
+        "ms": 3,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8385,
+        "s": 94,
+        "sig": 2.73,
+        "o": 0,
+        "cs": 4,
+        "ms": 333,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8502,
+        "s": 96,
+        "sig": 1.5,
+        "o": 0,
+        "cs": 4,
+        "ms": 411,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7473310854194344,
+        "s": 99,
+        "sig": 30.64,
+        "o": 1,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7609,
+        "s": 94,
+        "sig": 26.02,
+        "o": 0,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8078,
+        "s": 86,
+        "sig": 3.03,
+        "o": 0,
+        "cs": 4,
+        "ms": 1111,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.85,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7728,
+        "s": 95,
+        "sig": 28.85,
+        "o": 0,
+        "cs": 4,
+        "ms": 225,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7339118733096022,
+        "s": 96,
+        "sig": 30.72,
+        "o": 1,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7674,
+        "s": 96,
+        "sig": 27.94,
+        "o": 0,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8184,
+        "s": 84,
+        "sig": 3.5,
+        "o": 0,
+        "cs": 4,
+        "ms": 427,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.85,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7765,
+        "s": 96,
+        "sig": 34.13,
+        "o": 0,
+        "cs": 3,
+        "ms": 234,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.8344100048705021,
+        "s": 98,
+        "sig": 9.31,
+        "o": 0,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7931,
+        "s": 94,
+        "sig": 20.93,
+        "o": 0,
+        "cs": 1,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8357,
+        "s": 89,
+        "sig": 2.06,
+        "o": 0,
+        "cs": 5,
+        "ms": 903,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8669,
+        "s": 97,
+        "sig": 1.02,
+        "o": 0,
+        "cs": 5,
+        "ms": 620,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.8185829964028732,
+        "s": 97,
+        "sig": 15.84,
+        "o": 0,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8149,
+        "s": 99,
+        "sig": 19.26,
+        "o": 0,
+        "cs": 3,
+        "ms": 2,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8355,
+        "s": 90,
+        "sig": 3.31,
+        "o": 0,
+        "cs": 5,
+        "ms": 640,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.9,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8239,
+        "s": 94,
+        "sig": 10.34,
+        "o": 0,
+        "cs": 4,
+        "ms": 449,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.8454563930418157,
+        "s": 98,
+        "sig": 12.92,
+        "o": 0,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.837,
+        "s": 98,
+        "sig": 16.9,
+        "o": 0,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8543,
+        "s": 94,
+        "sig": 5.42,
+        "o": 0,
+        "cs": 4,
+        "ms": 1229,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8544,
+        "s": 97,
+        "sig": 8.26,
+        "o": 0,
+        "cs": 4,
+        "ms": 256,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7191437739216711,
+        "s": 89,
+        "sig": 16.68,
+        "o": 1,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7426,
+        "s": 84,
+        "sig": 18.94,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8129,
+        "s": 86,
+        "sig": 2.8,
+        "o": 0,
+        "cs": 5,
+        "ms": 717,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7894,
+        "s": 85,
+        "sig": 7.55,
+        "o": 0,
+        "cs": 5,
+        "ms": 218,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7429842898133793,
+        "s": 99,
+        "sig": 14.62,
+        "o": 2,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8412,
+        "s": 95,
+        "sig": 5.34,
+        "o": 0,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8378,
+        "s": 92,
+        "sig": 4.07,
+        "o": 0,
+        "cs": 2,
+        "ms": 268,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8412,
+        "s": 95,
+        "sig": 5.34,
+        "o": 0,
+        "cs": 2,
+        "ms": 204,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7899277101122226,
+        "s": 96,
+        "sig": 13.05,
+        "o": 1,
+        "cs": 5,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.776,
+        "s": 94,
+        "sig": 15.24,
+        "o": 1,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8492,
+        "s": 91,
+        "sig": 3.35,
+        "o": 0,
+        "cs": 4,
+        "ms": 423,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8523,
+        "s": 92,
+        "sig": 3.58,
+        "o": 0,
+        "cs": 5,
+        "ms": 221,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7555982802495933,
+        "s": 94,
+        "sig": 15.87,
+        "o": 1,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7714,
+        "s": 94,
+        "sig": 21.97,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8364,
+        "s": 90,
+        "sig": 3.35,
+        "o": 0,
+        "cs": 5,
+        "ms": 462,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8385,
+        "s": 89,
+        "sig": 2.19,
+        "o": 0,
+        "cs": 5,
+        "ms": 406,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7815795819318171,
+        "s": 96,
+        "sig": 9.24,
+        "o": 1,
+        "cs": 5,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7982,
+        "s": 95,
+        "sig": 15.99,
+        "o": 0,
+        "cs": 1,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8518,
+        "s": 95,
+        "sig": 1.47,
+        "o": 0,
+        "cs": 5,
+        "ms": 570,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8508,
+        "s": 95,
+        "sig": 1.72,
+        "o": 0,
+        "cs": 5,
+        "ms": 519,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.74339745578291,
+        "s": 97,
+        "sig": 11,
+        "o": 2,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 6,
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "iterations": 694,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "ms": 3,
+        "iterations": 694
+      },
+      "genetic": {
+        "f": 0.8117,
+        "s": 86,
+        "sig": 4.12,
+        "o": 0,
+        "cs": 4,
+        "ms": 667,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.9,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7831,
+        "s": 95,
+        "sig": 8.73,
+        "o": 1,
+        "cs": 4,
+        "ms": 497,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.8025304293666536,
+        "s": 99,
+        "sig": 8.45,
+        "o": 1,
+        "cs": 5,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8075,
+        "s": 98,
+        "sig": 18.17,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8314,
+        "s": 87,
+        "sig": 0.98,
+        "o": 0,
+        "cs": 4,
+        "ms": 595,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.85,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8473,
+        "s": 95,
+        "sig": 3.71,
+        "o": 0,
+        "cs": 5,
+        "ms": 522,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7674995931483397,
+        "s": 97,
+        "sig": 17.95,
+        "o": 1,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7956,
+        "s": 93,
+        "sig": 14.54,
+        "o": 0,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8268,
+        "s": 92,
+        "sig": 6.97,
+        "o": 0,
+        "cs": 4,
+        "ms": 570,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8034,
+        "s": 95,
+        "sig": 14.16,
+        "o": 0,
+        "cs": 4,
+        "ms": 495,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.81696142847539,
+        "s": 98,
+        "sig": 6.73,
+        "o": 1,
+        "cs": 5,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8176,
+        "s": 92,
+        "sig": 11.65,
+        "o": 0,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8658,
+        "s": 93,
+        "sig": 1.47,
+        "o": 0,
+        "cs": 5,
+        "ms": 699,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8747,
+        "s": 96,
+        "sig": 1.6,
+        "o": 0,
+        "cs": 5,
+        "ms": 476,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7551283098468443,
+        "s": 97,
+        "sig": 12.27,
+        "o": 2,
+        "cs": 5,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 1,
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "iterations": 7,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "ms": 1,
+        "iterations": 7
+      },
+      "genetic": {
+        "f": 0.8319,
+        "s": 85,
+        "sig": 2.33,
+        "o": 0,
+        "cs": 5,
+        "ms": 551,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.9,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7993,
+        "s": 92,
+        "sig": 6.92,
+        "o": 1,
+        "cs": 5,
+        "ms": 416,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.8139878418104262,
+        "s": 95,
+        "sig": 5.64,
+        "o": 1,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8578,
+        "s": 96,
+        "sig": 5.43,
+        "o": 0,
+        "cs": 1,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8629,
+        "s": 92,
+        "sig": 2.24,
+        "o": 0,
+        "cs": 3,
+        "ms": 747,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8675,
+        "s": 95,
+        "sig": 3.5,
+        "o": 0,
+        "cs": 4,
+        "ms": 511,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7725349672172115,
+        "s": 93,
+        "sig": 17.08,
+        "o": 1,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 1,
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "iterations": 35,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "ms": 1,
+        "iterations": 35
+      },
+      "genetic": {
+        "f": 0.8143,
+        "s": 84,
+        "sig": 3.69,
+        "o": 0,
+        "cs": 4,
+        "ms": 785,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.9,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7804,
+        "s": 91,
+        "sig": 10.16,
+        "o": 1,
+        "cs": 4,
+        "ms": 511,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7491710852102531,
+        "s": 83,
+        "sig": 21.26,
+        "o": 0,
+        "cs": 5,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.85,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 1,
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "iterations": 6,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "ms": 1,
+        "iterations": 6
+      },
+      "genetic": {
+        "f": 0.7908,
+        "s": 81,
+        "sig": 3.63,
+        "o": 0,
+        "cs": 5,
+        "ms": 598,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.85,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7222,
+        "s": 92,
+        "sig": 41.27,
+        "o": 1,
+        "cs": 3,
+        "ms": 502,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.819382699844142,
+        "s": 98,
+        "sig": 14.36,
+        "o": 0,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7984,
+        "s": 98,
+        "sig": 20.43,
+        "o": 0,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8398,
+        "s": 98,
+        "sig": 6.65,
+        "o": 0,
+        "cs": 5,
+        "ms": 1198,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8398,
+        "s": 98,
+        "sig": 6.65,
+        "o": 0,
+        "cs": 5,
+        "ms": 478,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.6797866132774226,
+        "s": 90,
+        "sig": 30.06,
+        "o": 2,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7458,
+        "s": 90,
+        "sig": 31.82,
+        "o": 0,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 38,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 38
+      },
+      "genetic": {
+        "f": 0.7718,
+        "s": 74,
+        "sig": 5,
+        "o": 0,
+        "cs": 5,
+        "ms": 751,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.75,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7489,
+        "s": 90,
+        "sig": 31.08,
+        "o": 0,
+        "cs": 4,
+        "ms": 644,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7335669169571788,
+        "s": 93,
+        "sig": 19.09,
+        "o": 2,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8038,
+        "s": 89,
+        "sig": 17.23,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 26,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 26
+      },
+      "genetic": {
+        "f": 0.8214,
+        "s": 84,
+        "sig": 5.75,
+        "o": 0,
+        "cs": 2,
+        "ms": 568,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.9,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8038,
+        "s": 89,
+        "sig": 17.23,
+        "o": 0,
+        "cs": 3,
+        "ms": 395,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7465452686029364,
+        "s": 95,
+        "sig": 33.36,
+        "o": 1,
+        "cs": 4,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 1,
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "iterations": 11,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "ms": 1,
+        "iterations": 11
+      },
+      "genetic": {
+        "f": 0.7971,
+        "s": 83,
+        "sig": 5.91,
+        "o": 0,
+        "cs": 5,
+        "ms": 657,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.85,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7547,
+        "s": 95,
+        "sig": 26.27,
+        "o": 1,
+        "cs": 5,
+        "ms": 404,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7883537638416026,
+        "s": 97,
+        "sig": 11.97,
+        "o": 1,
+        "cs": 5,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.819,
+        "s": 91,
+        "sig": 8.52,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 35,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 35
+      },
+      "genetic": {
+        "f": 0.8151,
+        "s": 90,
+        "sig": 8.95,
+        "o": 0,
+        "cs": 4,
+        "ms": 570,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8353,
+        "s": 94,
+        "sig": 6.85,
+        "o": 0,
+        "cs": 5,
+        "ms": 484,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7976082431572562,
+        "s": 96,
+        "sig": 18.86,
+        "o": 0,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7952,
+        "s": 96,
+        "sig": 19.49,
+        "o": 0,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.7918,
+        "s": 79,
+        "sig": 1.6,
+        "o": 0,
+        "cs": 3,
+        "ms": 799,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.8,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8045,
+        "s": 90,
+        "sig": 7.47,
+        "o": 0,
+        "cs": 3,
+        "ms": 570,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7644690379799296,
+        "s": 97,
+        "sig": 14.57,
+        "o": 1,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7989,
+        "s": 93,
+        "sig": 13.35,
+        "o": 0,
+        "cs": 4,
+        "ms": 6,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 1324,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 6,
+        "iterations": 1324
+      },
+      "genetic": {
+        "f": 0.8288,
+        "s": 91,
+        "sig": 2.14,
+        "o": 0,
+        "cs": 5,
+        "ms": 642,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8148,
+        "s": 93,
+        "sig": 7.65,
+        "o": 0,
+        "cs": 4,
+        "ms": 499,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7271678577376499,
+        "s": 94,
+        "sig": 14.62,
+        "o": 2,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7971,
+        "s": 93,
+        "sig": 18.03,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 69,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 69
+      },
+      "genetic": {
+        "f": 0.8092,
+        "s": 87,
+        "sig": 6.02,
+        "o": 0,
+        "cs": 4,
+        "ms": 1845,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8272,
+        "s": 91,
+        "sig": 5.24,
+        "o": 0,
+        "cs": 3,
+        "ms": 529,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7744755978860537,
+        "s": 91,
+        "sig": 10.52,
+        "o": 1,
+        "cs": 5,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7884,
+        "s": 88,
+        "sig": 11.55,
+        "o": 0,
+        "cs": 2,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.8192,
+        "s": 86,
+        "sig": 3.5,
+        "o": 0,
+        "cs": 3,
+        "ms": 805,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.95,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8295,
+        "s": 91,
+        "sig": 5.99,
+        "o": 0,
+        "cs": 5,
+        "ms": 492,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7579923205466103,
+        "s": 97,
+        "sig": 36.89,
+        "o": 1,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.771,
+        "s": 88,
+        "sig": 21.47,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 92,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 92
+      },
+      "genetic": {
+        "f": 0.8145,
+        "s": 83,
+        "sig": 2.42,
+        "o": 0,
+        "cs": 4,
+        "ms": 1375,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.9,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8032,
+        "s": 93,
+        "sig": 17.6,
+        "o": 0,
+        "cs": 4,
+        "ms": 435,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7543893082114208,
+        "s": 91,
+        "sig": 19.46,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.7642,
+        "s": 91,
+        "sig": 16.84,
+        "o": 0,
+        "cs": 3,
+        "ms": 1,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 21,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 1,
+        "iterations": 21
+      },
+      "genetic": {
+        "f": 0.783,
+        "s": 82,
+        "sig": 3.14,
+        "o": 0,
+        "cs": 3,
+        "ms": 492,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.9,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7642,
+        "s": 91,
+        "sig": 16.84,
+        "o": 0,
+        "cs": 3,
+        "ms": 199,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    }
+  ],
+  "medium": [
+    {
+      "greedy": {
+        "f": 0.7725463305874612,
+        "s": 98,
+        "sig": 37.04,
+        "o": 7,
+        "cs": 54,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.65,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 33,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 152,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.686,
+        "s": 61,
+        "sig": 40.4,
+        "o": 2,
+        "cs": 61,
+        "ms": 3630,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.61,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8043,
+        "s": 88,
+        "sig": 12.96,
+        "o": 2,
+        "cs": 64,
+        "ms": 2391,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7173242708712725,
+        "s": 98,
+        "sig": 42.28,
+        "o": 10,
+        "cs": 56,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.5,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 36,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 165,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6878,
+        "s": 64,
+        "sig": 36.6,
+        "o": 3,
+        "cs": 54,
+        "ms": 4001,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.85,
+          "h2All": false,
+          "h2TaskRate": 0.67,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7914,
+        "s": 91,
+        "sig": 42.97,
+        "o": 2,
+        "cs": 63,
+        "ms": 6347,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7590904144392153,
+        "s": 99,
+        "sig": 30.21,
+        "o": 7,
+        "cs": 52,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.65,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8156,
+        "s": 92,
+        "sig": 17.58,
+        "o": 0,
+        "cs": 37,
+        "ms": 6,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 186,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 6,
+        "iterations": 186
+      },
+      "genetic": {
+        "f": 0.6853,
+        "s": 61,
+        "sig": 65.37,
+        "o": 2,
+        "cs": 55,
+        "ms": 4907,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.6,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.819,
+        "s": 91,
+        "sig": 15.37,
+        "o": 0,
+        "cs": 63,
+        "ms": 6432,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7429211901700026,
+        "s": 99,
+        "sig": 35.04,
+        "o": 9,
+        "cs": 59,
+        "ms": 2,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.55,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 66,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 321,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6826,
+        "s": 64,
+        "sig": 45.75,
+        "o": 2,
+        "cs": 60,
+        "ms": 6450,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.65,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8017,
+        "s": 90,
+        "sig": 20.69,
+        "o": 1,
+        "cs": 56,
+        "ms": 9132,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7883991197643497,
+        "s": 99,
+        "sig": 31.24,
+        "o": 6,
+        "cs": 53,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.7,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8398,
+        "s": 96,
+        "sig": 17.13,
+        "o": 0,
+        "cs": 34,
+        "ms": 6,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 101,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 5,
+        "iterations": 101
+      },
+      "genetic": {
+        "f": 0.7158,
+        "s": 67,
+        "sig": 45.42,
+        "o": 2,
+        "cs": 59,
+        "ms": 9988,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.68,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8509,
+        "s": 92,
+        "sig": 6.37,
+        "o": 0,
+        "cs": 61,
+        "ms": 7760,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7667601484088897,
+        "s": 99,
+        "sig": 47.44,
+        "o": 6,
+        "cs": 49,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.7,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8081,
+        "s": 94,
+        "sig": 20.7,
+        "o": 0,
+        "cs": 36,
+        "ms": 3,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 102,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 4,
+        "iterations": 102
+      },
+      "genetic": {
+        "f": 0.7067,
+        "s": 64,
+        "sig": 29.06,
+        "o": 1,
+        "cs": 59,
+        "ms": 10401,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.65,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.803,
+        "s": 91,
+        "sig": 19.22,
+        "o": 1,
+        "cs": 60,
+        "ms": 8348,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7299409305557955,
+        "s": 98,
+        "sig": 38.05,
+        "o": 10,
+        "cs": 51,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.5,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 70,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 289,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6993,
+        "s": 63,
+        "sig": 58.04,
+        "o": 2,
+        "cs": 60,
+        "ms": 9322,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.63,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8148,
+        "s": 92,
+        "sig": 26.21,
+        "o": 1,
+        "cs": 55,
+        "ms": 9478,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7477022686302215,
+        "s": 97,
+        "sig": 37.42,
+        "o": 6,
+        "cs": 57,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.7,
+          "h2All": false,
+          "h2TaskRate": 0.98,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8066,
+        "s": 95,
+        "sig": 24.15,
+        "o": 0,
+        "cs": 36,
+        "ms": 6,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 101,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 3,
+        "iterations": 101
+      },
+      "genetic": {
+        "f": 0.7095,
+        "s": 65,
+        "sig": 27.63,
+        "o": 1,
+        "cs": 65,
+        "ms": 9110,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.64,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8005,
+        "s": 91,
+        "sig": 29.84,
+        "o": 1,
+        "cs": 65,
+        "ms": 7353,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7948295712754749,
+        "s": 98,
+        "sig": 17.99,
+        "o": 5,
+        "cs": 58,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.75,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8265,
+        "s": 97,
+        "sig": 23.36,
+        "o": 0,
+        "cs": 30,
+        "ms": 3,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 101,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 4,
+        "iterations": 101
+      },
+      "genetic": {
+        "f": 0.7261,
+        "s": 62,
+        "sig": 15.7,
+        "o": 0,
+        "cs": 63,
+        "ms": 10448,
+        "solved": true,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": false,
+          "h2TaskRate": 0.66,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8266,
+        "s": 91,
+        "sig": 14.22,
+        "o": 1,
+        "cs": 61,
+        "ms": 2995,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7597790833875425,
+        "s": 98,
+        "sig": 33.29,
+        "o": 8,
+        "cs": 57,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8387,
+        "s": 95,
+        "sig": 14.87,
+        "o": 0,
+        "cs": 39,
+        "ms": 3,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 101,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 3,
+        "iterations": 101
+      },
+      "genetic": {
+        "f": 0.6989,
+        "s": 59,
+        "sig": 39.44,
+        "o": 1,
+        "cs": 60,
+        "ms": 2281,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.59,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8146,
+        "s": 91,
+        "sig": 25.07,
+        "o": 1,
+        "cs": 65,
+        "ms": 2270,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7818228832110731,
+        "s": 99,
+        "sig": 28.39,
+        "o": 7,
+        "cs": 56,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.65,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.837,
+        "s": 96,
+        "sig": 15.86,
+        "o": 0,
+        "cs": 28,
+        "ms": 2,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 101,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 2,
+        "iterations": 101
+      },
+      "genetic": {
+        "f": 0.694,
+        "s": 57,
+        "sig": 30.75,
+        "o": 1,
+        "cs": 57,
+        "ms": 1913,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.56,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8309,
+        "s": 95,
+        "sig": 27.3,
+        "o": 1,
+        "cs": 61,
+        "ms": 6346,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7438457023591297,
+        "s": 98,
+        "sig": 35.55,
+        "o": 9,
+        "cs": 54,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.55,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8173,
+        "s": 93,
+        "sig": 19.09,
+        "o": 0,
+        "cs": 37,
+        "ms": 5,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 101,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 6,
+        "iterations": 101
+      },
+      "genetic": {
+        "f": 0.704,
+        "s": 62,
+        "sig": 35.82,
+        "o": 1,
+        "cs": 59,
+        "ms": 9114,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.62,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8105,
+        "s": 93,
+        "sig": 20.69,
+        "o": 1,
+        "cs": 62,
+        "ms": 9973,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7459772354943873,
+        "s": 98,
+        "sig": 35.69,
+        "o": 7,
+        "cs": 54,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.65,
+          "h2All": false,
+          "h2TaskRate": 0.98,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 75,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 330,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.7065,
+        "s": 65,
+        "sig": 54.16,
+        "o": 2,
+        "cs": 57,
+        "ms": 8802,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.66,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8193,
+        "s": 92,
+        "sig": 23.18,
+        "o": 1,
+        "cs": 58,
+        "ms": 8742,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7356955254831281,
+        "s": 97,
+        "sig": 35.99,
+        "o": 9,
+        "cs": 54,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 82,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 358,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6653,
+        "s": 57,
+        "sig": 40.3,
+        "o": 3,
+        "cs": 59,
+        "ms": 4213,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.85,
+          "h2All": false,
+          "h2TaskRate": 0.58,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8152,
+        "s": 93,
+        "sig": 44.11,
+        "o": 1,
+        "cs": 58,
+        "ms": 9798,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7685063859100171,
+        "s": 98,
+        "sig": 43.85,
+        "o": 7,
+        "cs": 56,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.65,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8374,
+        "s": 95,
+        "sig": 17.67,
+        "o": 0,
+        "cs": 36,
+        "ms": 7,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 101,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 6,
+        "iterations": 101
+      },
+      "genetic": {
+        "f": 0.7138,
+        "s": 62,
+        "sig": 45.3,
+        "o": 1,
+        "cs": 62,
+        "ms": 5483,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.61,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8214,
+        "s": 93,
+        "sig": 33.18,
+        "o": 1,
+        "cs": 56,
+        "ms": 9912,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7562750248637012,
+        "s": 99,
+        "sig": 37.93,
+        "o": 8,
+        "cs": 56,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 81,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 293,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6599,
+        "s": 56,
+        "sig": 37.63,
+        "o": 3,
+        "cs": 61,
+        "ms": 3655,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.85,
+          "h2All": false,
+          "h2TaskRate": 0.57,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8025,
+        "s": 91,
+        "sig": 43.79,
+        "o": 1,
+        "cs": 57,
+        "ms": 7539,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7592693790581883,
+        "s": 99,
+        "sig": 37.63,
+        "o": 8,
+        "cs": 53,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 43,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 243,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6884,
+        "s": 59,
+        "sig": 45.23,
+        "o": 2,
+        "cs": 61,
+        "ms": 6661,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.61,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8192,
+        "s": 94,
+        "sig": 42.18,
+        "o": 2,
+        "cs": 58,
+        "ms": 6220,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7878378052892123,
+        "s": 98,
+        "sig": 39.41,
+        "o": 4,
+        "cs": 57,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8265,
+        "s": 95,
+        "sig": 18.48,
+        "o": 0,
+        "cs": 35,
+        "ms": 5,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 101,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 4,
+        "iterations": 101
+      },
+      "genetic": {
+        "f": 0.6895,
+        "s": 59,
+        "sig": 40.58,
+        "o": 1,
+        "cs": 63,
+        "ms": 6222,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.6,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.816,
+        "s": 92,
+        "sig": 22.46,
+        "o": 1,
+        "cs": 57,
+        "ms": 6854,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7676861600187904,
+        "s": 99,
+        "sig": 38.28,
+        "o": 6,
+        "cs": 53,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.7,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 85,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 415,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6921,
+        "s": 60,
+        "sig": 37.28,
+        "o": 1,
+        "cs": 59,
+        "ms": 10045,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.6,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.808,
+        "s": 93,
+        "sig": 36.97,
+        "o": 1,
+        "cs": 64,
+        "ms": 5654,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.736466944202071,
+        "s": 100,
+        "sig": 22.87,
+        "o": 10,
+        "cs": 54,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.5,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 96,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 389,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6779,
+        "s": 56,
+        "sig": 48.02,
+        "o": 2,
+        "cs": 58,
+        "ms": 2855,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.56,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8246,
+        "s": 94,
+        "sig": 36.03,
+        "o": 1,
+        "cs": 64,
+        "ms": 8934,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.738394103349489,
+        "s": 99,
+        "sig": 44.66,
+        "o": 10,
+        "cs": 54,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.5,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 56,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 247,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6913,
+        "s": 63,
+        "sig": 70.56,
+        "o": 2,
+        "cs": 55,
+        "ms": 6875,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.64,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8105,
+        "s": 93,
+        "sig": 54.89,
+        "o": 1,
+        "cs": 62,
+        "ms": 6141,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.802583648573428,
+        "s": 99,
+        "sig": 65.28,
+        "o": 4,
+        "cs": 50,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.8,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 51,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 200,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6964,
+        "s": 65,
+        "sig": 41.22,
+        "o": 2,
+        "cs": 60,
+        "ms": 6194,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.62,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8195,
+        "s": 95,
+        "sig": 52.58,
+        "o": 1,
+        "cs": 57,
+        "ms": 10151,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.76611431178797,
+        "s": 99,
+        "sig": 31.02,
+        "o": 7,
+        "cs": 60,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.65,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 77,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 304,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6733,
+        "s": 51,
+        "sig": 23.67,
+        "o": 1,
+        "cs": 57,
+        "ms": 4210,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.48,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8144,
+        "s": 93,
+        "sig": 36.18,
+        "o": 1,
+        "cs": 61,
+        "ms": 8384,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7554237426417072,
+        "s": 96,
+        "sig": 29.95,
+        "o": 7,
+        "cs": 53,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.65,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8335,
+        "s": 93,
+        "sig": 15.23,
+        "o": 0,
+        "cs": 30,
+        "ms": 6,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 101,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 6,
+        "iterations": 101
+      },
+      "genetic": {
+        "f": 0.7074,
+        "s": 62,
+        "sig": 37.48,
+        "o": 1,
+        "cs": 58,
+        "ms": 3199,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.6,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8152,
+        "s": 90,
+        "sig": 24.43,
+        "o": 1,
+        "cs": 58,
+        "ms": 3465,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7731992447678797,
+        "s": 98,
+        "sig": 25.9,
+        "o": 5,
+        "cs": 54,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.75,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 94,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 343,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6801,
+        "s": 54,
+        "sig": 13.86,
+        "o": 2,
+        "cs": 55,
+        "ms": 6173,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.54,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8165,
+        "s": 94,
+        "sig": 28.46,
+        "o": 1,
+        "cs": 60,
+        "ms": 7364,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7539418468693501,
+        "s": 99,
+        "sig": 43.91,
+        "o": 7,
+        "cs": 55,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.65,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 38,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 181,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6768,
+        "s": 61,
+        "sig": 54.4,
+        "o": 2,
+        "cs": 52,
+        "ms": 6019,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.63,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7934,
+        "s": 91,
+        "sig": 39.9,
+        "o": 1,
+        "cs": 62,
+        "ms": 9824,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7382975093134543,
+        "s": 98,
+        "sig": 36.11,
+        "o": 8,
+        "cs": 53,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.823,
+        "s": 93,
+        "sig": 21.32,
+        "o": 0,
+        "cs": 29,
+        "ms": 30,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 2739,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 26,
+        "iterations": 2739
+      },
+      "genetic": {
+        "f": 0.7099,
+        "s": 67,
+        "sig": 52.8,
+        "o": 2,
+        "cs": 57,
+        "ms": 10103,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.7,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8173,
+        "s": 91,
+        "sig": 19.2,
+        "o": 1,
+        "cs": 64,
+        "ms": 7196,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.731298799920495,
+        "s": 98,
+        "sig": 34.64,
+        "o": 9,
+        "cs": 59,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.55,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 6,
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "iterations": 255,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "unsat_exhaustive",
+        "ms": 7,
+        "iterations": 255
+      },
+      "genetic": {
+        "f": 0.6413,
+        "s": 52,
+        "sig": 43.54,
+        "o": 2,
+        "cs": 56,
+        "ms": 4209,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": false,
+          "h2TaskRate": 0.49,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.7951,
+        "s": 93,
+        "sig": 45.86,
+        "o": 2,
+        "cs": 54,
+        "ms": 10166,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.9,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7428585998747118,
+        "s": 98,
+        "sig": 35.19,
+        "o": 7,
+        "cs": 60,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.65,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0,
+        "s": 0,
+        "sig": 0,
+        "o": 0,
+        "cs": 0,
+        "ms": 80,
+        "solved": false,
+        "failType": "budget_steps",
+        "iterations": 10001,
+        "c": null
+      },
+      "csp50k": {
+        "solved": false,
+        "failType": "budget_steps",
+        "ms": 349,
+        "iterations": 50001
+      },
+      "genetic": {
+        "f": 0.6972,
+        "s": 60,
+        "sig": 40.73,
+        "o": 1,
+        "cs": 56,
+        "ms": 3889,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.59,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8145,
+        "s": 93,
+        "sig": 40.58,
+        "o": 1,
+        "cs": 60,
+        "ms": 7351,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    },
+    {
+      "greedy": {
+        "f": 0.7578820668564269,
+        "s": 99,
+        "sig": 33.63,
+        "o": 8,
+        "cs": 56,
+        "ms": 1,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.6,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp": {
+        "f": 0.8288,
+        "s": 95,
+        "sig": 20.54,
+        "o": 0,
+        "cs": 43,
+        "ms": 8,
+        "solved": true,
+        "failType": "solved",
+        "iterations": 199,
+        "c": {
+          "h1All": true,
+          "h1ResRate": 1,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "csp50k": {
+        "solved": true,
+        "failType": "solved",
+        "ms": 6,
+        "iterations": 199
+      },
+      "genetic": {
+        "f": 0.7008,
+        "s": 58,
+        "sig": 49.51,
+        "o": 1,
+        "cs": 63,
+        "ms": 5695,
+        "solved": true,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": false,
+          "h2TaskRate": 0.58,
+          "h3Active": false,
+          "h4Active": false
+        }
+      },
+      "hybrid": {
+        "f": 0.8174,
+        "s": 90,
+        "sig": 27.29,
+        "o": 1,
+        "cs": 58,
+        "ms": 8557,
+        "solved": true,
+        "reopened": 0,
+        "c": {
+          "h1All": false,
+          "h1ResRate": 0.95,
+          "h2All": true,
+          "h2TaskRate": 1,
+          "h3Active": false,
+          "h4Active": false
+        }
+      }
+    }
+  ]
+}
