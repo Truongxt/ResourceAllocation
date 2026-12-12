@@ -270,6 +270,22 @@ const authService = {
     return response.data;
   },
 
+  /**
+   * Xác thực mã OTP gửi qua email (đăng ký / đăng nhập)
+   */
+  verifyEmailOTP: async (tempToken, code) => {
+    const response = await api.post('/auth/email-otp/verify', { tempToken, code });
+    return response.data;
+  },
+
+  /**
+   * Gửi lại mã OTP xác thực qua email
+   */
+  resendEmailOTP: async (tempToken) => {
+    const response = await api.post('/auth/email-otp/resend', { tempToken });
+    return response.data;
+  },
+
   // ----------------------------------------------------
   // EMAIL NOTIFICATION PREFERENCES API
   // ----------------------------------------------------

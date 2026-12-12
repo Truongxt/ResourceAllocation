@@ -15,7 +15,17 @@ const {
   revokeAllForUser,
 } = require('../services/refreshToken.service');
 const { generateEmployeeId } = require('../utils/employeeId.util');
-const { sendUserWelcomeEmail } = require('../services/email.service');
+const { sendUserWelcomeEmail, sendAuthOtpEmail } = require('../services/email.service');
+const {
+  EMAIL_OTP_TTL_MS,
+  EMAIL_OTP_RESEND_COOLDOWN_MS,
+  EMAIL_OTP_MAX_ATTEMPTS,
+  isEmailOtpEnabled,
+  generateEmailOtpCode,
+  hashEmailOtp,
+  verifyEmailOtpHash,
+  getResendCooldownRemainingSeconds,
+} = require('../services/emailOtp.service');
 const { logActivity } = require('../services/activityLog.service');
 const { disconnectUser } = require('../services/socket.service');
 const { companyOf, usersError } = require('../services/companyRefs.service');
@@ -108,6 +118,53 @@ const issueSession = async (res, req, user) => {
 };
 
 /**
+ * Tạo thử thách OTP 6 số gửi qua email cho đăng ký hoặc đăng nhập.
+ * Chỉ cấp tempToken ngắn hạn (10 phút), KHÔNG cấp phiên đăng nhập cho tới khi xác thực xong.
+ */
+const issueEmailOtpChallenge = async (user, purpose) => {
+  const code = generateEmailOtpCode();
+  const now = Date.now();
+  const expiresAt = new Date(now + EMAIL_OTP_TTL_MS);
+
+  const mailResult = await sendAuthOtpEmail({
+    user,
+    code,
+    purpose,
+    expiresMinutes: Math.round(EMAIL_OTP_TTL_MS / 60000),
+  });
+
+  if (!mailResult.sent && !mailResult.devFallback) {
+    return {
+      ok: false,
+      message: `Không thể gửi mã OTP tới email ${user.email} (${mailResult.reason || 'lỗi hệ thống email'}). Vui lòng thử lại sau.`,
+    };
+  }
+
+  user.emailOtpHash = hashEmailOtp(user._id, purpose, code);
+  user.emailOtpExpiresAt = expiresAt;
+  user.emailOtpPurpose = purpose;
+  user.emailOtpAttempts = 0;
+  user.emailOtpLastSentAt = new Date(now);
+  await user.save();
+
+  const tempToken = jwt.sign(
+    { id: user._id, purpose: `email_otp_${purpose}` },
+    getJwtSecret(),
+    { expiresIn: '10m' }
+  );
+
+  return {
+    ok: true,
+    tempToken,
+    email: user.email,
+    otpPurpose: purpose,
+    expiresInSeconds: Math.round(EMAIL_OTP_TTL_MS / 1000),
+    resendCooldownSeconds: Math.round(EMAIL_OTP_RESEND_COOLDOWN_MS / 1000),
+    devFallback: Boolean(mailResult.devFallback),
+  };
+};
+
+/**
  * @desc    Đăng ký tài khoản mới
  * @route   POST /api/auth/register
  * @access  Public
@@ -141,10 +198,12 @@ const register = async (req, res, next) => {
     const finalCompanyName = companyName.trim();
     companyReservation = await reserveCompanyName(finalCompanyName);
 
+    const otpRequired = isEmailOtpEnabled();
+
     // Owner belongs only to the newly reserved company; role is never client-selected.
     user = await User.create({
       name,
-      email,
+      email: normalizedEmail,
       password,
       role: 'admin',
       phone,
@@ -154,6 +213,7 @@ const register = async (req, res, next) => {
       interestedProduct,
       location,
       isOwner: true,
+      isEmailVerified: !otpRequired,
     });
 
     // Tự động tạo hồ sơ nhân sự mặc định cho tài khoản mới trong công ty đó
@@ -208,6 +268,34 @@ const register = async (req, res, next) => {
       });
     }
 
+    if (otpRequired) {
+      const challenge = await issueEmailOtpChallenge(user, 'register');
+      if (!challenge.ok) {
+        try {
+          await Resource.deleteOne({ user: user._id });
+          await User.deleteOne({ _id: user._id });
+          await CompanySetting.deleteOne({ _id: companyReservation._id });
+        } catch (cleanupErr) {
+          console.error('Không dọn được đăng ký sau khi gửi OTP thất bại:', cleanupErr.message);
+        }
+        return res.status(503).json({
+          success: false,
+          message: challenge.message,
+        });
+      }
+
+      return res.status(201).json({
+        success: true,
+        requiresEmailOTP: true,
+        otpPurpose: 'register',
+        tempToken: challenge.tempToken,
+        email: challenge.email,
+        expiresInSeconds: challenge.expiresInSeconds,
+        resendCooldownSeconds: challenge.resendCooldownSeconds,
+        message: 'Đăng ký thành công! Vui lòng nhập mã OTP 6 chữ số đã gửi về email của bạn để hoàn tất vào hệ thống.',
+      });
+    }
+
     // Generate token
     const session = await issueSession(res, req, user);
 
@@ -246,7 +334,8 @@ const login = async (req, res, next) => {
     }
 
     // Check for user (include password for comparison)
-    const user = await User.findOne({ email })
+    const normalizedEmail = String(email || '').toLowerCase().trim();
+    const user = await User.findOne({ email: normalizedEmail })
       .select('+password')
       .populate('manager', 'name email avatar jobTitle');
     if (!user) {
@@ -287,6 +376,28 @@ const login = async (req, res, next) => {
         tempToken,
         email: user.email,
         message: 'Vui lòng nhập mã xác thực 2 bước (TOTP hoặc mã dự phòng)',
+      });
+    }
+
+    // Xác thực OTP qua email khi đăng nhập
+    if (isEmailOtpEnabled()) {
+      const challenge = await issueEmailOtpChallenge(user, 'login');
+      if (!challenge.ok) {
+        return res.status(503).json({
+          success: false,
+          message: challenge.message,
+        });
+      }
+
+      return res.json({
+        success: true,
+        requiresEmailOTP: true,
+        otpPurpose: 'login',
+        tempToken: challenge.tempToken,
+        email: challenge.email,
+        expiresInSeconds: challenge.expiresInSeconds,
+        resendCooldownSeconds: challenge.resendCooldownSeconds,
+        message: 'Mã OTP xác thực 6 chữ số đã được gửi tới email của bạn. Vui lòng nhập mã để tiếp tục.',
       });
     }
 
@@ -1474,6 +1585,208 @@ const getCompanyManagers = async (req, res, next) => {
 };
 
 /**
+ * @desc    Xác thực mã OTP 6 chữ số gửi qua email (đăng ký / đăng nhập)
+ * @route   POST /api/auth/email-otp/verify
+ * @access  Public
+ */
+const verifyEmailOTP = async (req, res, next) => {
+  try {
+    const { tempToken, code } = req.body;
+    const normalizedCode = String(code || '').replace(/\s+/g, '');
+
+    if (!tempToken || !normalizedCode) {
+      return res.status(400).json({
+        success: false,
+        message: 'Vui lòng nhập mã OTP 6 chữ số và phiên xác thực',
+      });
+    }
+
+    if (!/^\d{6}$/.test(normalizedCode)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Mã OTP phải gồm đúng 6 chữ số',
+      });
+    }
+
+    let decoded;
+    try {
+      decoded = jwt.verify(tempToken, getJwtSecret());
+    } catch {
+      return res.status(401).json({
+        success: false,
+        message: 'Phiên xác thực OTP đã hết hạn hoặc không hợp lệ. Vui lòng thử lại.',
+      });
+    }
+
+    if (decoded.purpose !== 'email_otp_register' && decoded.purpose !== 'email_otp_login') {
+      return res.status(401).json({
+        success: false,
+        message: 'Mã phiên không hợp lệ cho xác thực Email OTP',
+      });
+    }
+
+    const expectedPurpose = decoded.purpose === 'email_otp_register' ? 'register' : 'login';
+
+    const user = await User.findById(decoded.id)
+      .select('+emailOtpHash +emailOtpExpiresAt +emailOtpPurpose +emailOtpAttempts')
+      .populate('manager', 'name email avatar jobTitle');
+
+    if (!user || !user.isActive) {
+      return res.status(401).json({
+        success: false,
+        message: 'Tài khoản không tồn tại hoặc đã bị vô hiệu hóa',
+      });
+    }
+
+    if (!user.emailOtpHash || !user.emailOtpExpiresAt || user.emailOtpPurpose !== expectedPurpose) {
+      return res.status(400).json({
+        success: false,
+        message: 'Không tìm thấy mã OTP hợp lệ. Vui lòng bấm gửi lại mã mới.',
+      });
+    }
+
+    if (new Date(user.emailOtpExpiresAt).getTime() < Date.now()) {
+      user.emailOtpHash = null;
+      user.emailOtpExpiresAt = null;
+      user.emailOtpPurpose = null;
+      user.emailOtpAttempts = 0;
+      await user.save();
+      return res.status(400).json({
+        success: false,
+        message: 'Mã OTP đã hết hạn. Vui lòng bấm gửi lại mã mới.',
+      });
+    }
+
+    if ((user.emailOtpAttempts || 0) >= EMAIL_OTP_MAX_ATTEMPTS) {
+      user.emailOtpHash = null;
+      user.emailOtpExpiresAt = null;
+      user.emailOtpPurpose = null;
+      user.emailOtpAttempts = 0;
+      await user.save();
+      return res.status(429).json({
+        success: false,
+        message: 'Bạn đã nhập sai mã OTP quá số lần cho phép. Vui lòng yêu cầu gửi lại mã mới.',
+      });
+    }
+
+    const valid = verifyEmailOtpHash(user._id, expectedPurpose, normalizedCode, user.emailOtpHash);
+    if (!valid) {
+      const nextAttempts = (user.emailOtpAttempts || 0) + 1;
+      const remaining = Math.max(0, EMAIL_OTP_MAX_ATTEMPTS - nextAttempts);
+      if (remaining === 0) {
+        user.emailOtpHash = null;
+        user.emailOtpExpiresAt = null;
+        user.emailOtpPurpose = null;
+        user.emailOtpAttempts = 0;
+      } else {
+        user.emailOtpAttempts = nextAttempts;
+      }
+      await user.save();
+      return res.status(400).json({
+        success: false,
+        message: remaining > 0
+          ? `Mã OTP không chính xác. Bạn còn ${remaining} lần thử.`
+          : 'Bạn đã nhập sai mã OTP quá số lần cho phép. Vui lòng yêu cầu gửi lại mã mới.',
+      });
+    }
+
+    // Xác thực thành công: kích hoạt email và xóa OTP đã dùng
+    user.isEmailVerified = true;
+    user.emailOtpHash = null;
+    user.emailOtpExpiresAt = null;
+    user.emailOtpPurpose = null;
+    user.emailOtpAttempts = 0;
+    await user.save();
+
+    const session = await issueSession(res, req, user);
+    return res.json({
+      success: true,
+      data: {
+        user: user.toJSON(),
+        ...session,
+      },
+      message: expectedPurpose === 'register'
+        ? 'Xác thực email và kích hoạt tài khoản thành công!'
+        : 'Xác thực OTP đăng nhập thành công!',
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * @desc    Gửi lại mã OTP xác thực qua email (có thời gian chờ 60 giây)
+ * @route   POST /api/auth/email-otp/resend
+ * @access  Public
+ */
+const resendEmailOTP = async (req, res, next) => {
+  try {
+    const { tempToken } = req.body;
+    if (!tempToken) {
+      return res.status(400).json({
+        success: false,
+        message: 'Thiếu mã phiên xác thực để gửi lại OTP',
+      });
+    }
+
+    let decoded;
+    try {
+      decoded = jwt.verify(tempToken, getJwtSecret());
+    } catch {
+      return res.status(401).json({
+        success: false,
+        message: 'Phiên xác thực đã hết hạn. Vui lòng thực hiện lại từ bước đăng nhập.',
+      });
+    }
+
+    if (decoded.purpose !== 'email_otp_register' && decoded.purpose !== 'email_otp_login') {
+      return res.status(401).json({
+        success: false,
+        message: 'Mã phiên không hợp lệ',
+      });
+    }
+
+    const expectedPurpose = decoded.purpose === 'email_otp_register' ? 'register' : 'login';
+    const user = await User.findById(decoded.id).select('+emailOtpLastSentAt');
+    if (!user || !user.isActive) {
+      return res.status(401).json({
+        success: false,
+        message: 'Tài khoản không tồn tại hoặc đã bị vô hiệu hóa',
+      });
+    }
+
+    const waitSeconds = getResendCooldownRemainingSeconds(user.emailOtpLastSentAt);
+    if (waitSeconds > 0) {
+      return res.status(429).json({
+        success: false,
+        retryAfterSeconds: waitSeconds,
+        message: `Vui lòng chờ ${waitSeconds} giây trước khi gửi lại mã OTP.`,
+      });
+    }
+
+    const challenge = await issueEmailOtpChallenge(user, expectedPurpose);
+    if (!challenge.ok) {
+      return res.status(503).json({
+        success: false,
+        message: challenge.message,
+      });
+    }
+
+    return res.json({
+      success: true,
+      tempToken: challenge.tempToken,
+      email: challenge.email,
+      otpPurpose: challenge.otpPurpose,
+      expiresInSeconds: challenge.expiresInSeconds,
+      resendCooldownSeconds: challenge.resendCooldownSeconds,
+      message: 'Đã gửi lại mã OTP mới tới email của bạn.',
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
  * @desc    Xác thực bước 2 khi đăng nhập (TOTP 6 số hoặc Backup Code)
  * @route   POST /api/auth/2fa/verify
  * @access  Public
@@ -1894,6 +2207,8 @@ const sendTestEmail = async (req, res, next) => {
 module.exports = {
   register,
   login,
+  verifyEmailOTP,
+  resendEmailOTP,
   verify2FALogin,
   get2FAStatus,
   setup2FA,

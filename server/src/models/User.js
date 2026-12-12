@@ -66,6 +66,36 @@ const userSchema = new mongoose.Schema(
       ref: 'User',
       default: null,
     },
+    isEmailVerified: {
+      type: Boolean,
+      default: true,
+    },
+    emailOtpHash: {
+      type: String,
+      select: false,
+      default: null,
+    },
+    emailOtpExpiresAt: {
+      type: Date,
+      select: false,
+      default: null,
+    },
+    emailOtpPurpose: {
+      type: String,
+      enum: ['register', 'login', null],
+      select: false,
+      default: null,
+    },
+    emailOtpAttempts: {
+      type: Number,
+      select: false,
+      default: 0,
+    },
+    emailOtpLastSentAt: {
+      type: Date,
+      select: false,
+      default: null,
+    },
     twoFactorEnabled: {
       type: Boolean,
       default: false,
@@ -172,6 +202,11 @@ userSchema.methods.toJSON = function () {
   delete obj.twoFactorSecret;
   delete obj.twoFactorTempSecret;
   delete obj.twoFactorBackupCodes;
+  delete obj.emailOtpHash;
+  delete obj.emailOtpExpiresAt;
+  delete obj.emailOtpPurpose;
+  delete obj.emailOtpAttempts;
+  delete obj.emailOtpLastSentAt;
   return obj;
 };
 

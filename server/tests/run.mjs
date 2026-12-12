@@ -41,6 +41,7 @@ const SUITES = [
   { name: 'workload-trend', file: 'workload-trend.test.mjs', label: 'Chuỗi thời gian khối lượng' },
   { name: 'performance-summary', file: 'performance-summary.test.mjs', label: 'Báo cáo kết quả theo người — phép tính' },
   { name: 'email', file: 'email.test.mjs', label: 'Email — bật/tắt và nội dung thư' },
+  { name: 'email-otp', file: 'email-otp.test.mjs', label: 'Email OTP — sinh mã, xác thực và ranh giới token' },
   { name: 'sanitize', file: 'sanitize.test.mjs', label: 'Cắt toán tử Mongo khỏi request' },
   { name: 'cors', file: 'cors.test.mjs', label: 'Origin dùng chung cho REST và Socket.IO' },
   { name: 'env-strict', file: 'env-strict.test.mjs', label: 'Thiếu NODE_ENV thì cấu hình chặt, không nới' },

@@ -12,23 +12,29 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import AppLogo from '../../components/common/AppLogo';
+import EmailOtpStep from '../../components/auth/EmailOtpStep';
 import './Auth.css';
 
 const { Title, Text } = Typography;
 
 export default function Login() {
   const navigate = useNavigate();
-  const { login, verify2FALogin, error, clearError } = useAuth();
+  const { login, verify2FALogin, verifyEmailOTP, resendEmailOTP, error, clearError } = useAuth();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
 
-  // 2FA state
+  // 2FA & Email OTP state
   const [is2FAStep, setIs2FAStep] = useState(false);
+  const [isEmailOtpStep, setIsEmailOtpStep] = useState(false);
   const [tempToken, setTempToken] = useState('');
   const [accountEmail, setAccountEmail] = useState('');
   const [twoFactorCode, setTwoFactorCode] = useState('');
   const [isBackupMode, setIsBackupMode] = useState(false);
+  const [otpMeta, setOtpMeta] = useState({
+    expiresInSeconds: 300,
+    resendCooldownSeconds: 60,
+  });
 
   const onFinish = async (values) => {
     setLoading(true);
@@ -39,10 +45,23 @@ export default function Login() {
     if (result.success) {
       if (result.requires2FA) {
         setIs2FAStep(true);
+        setIsEmailOtpStep(false);
         setTempToken(result.tempToken);
         setAccountEmail(result.email || values.email);
         setTwoFactorCode('');
         setIsBackupMode(false);
+      } else if (result.requiresEmailOTP) {
+        setIsEmailOtpStep(true);
+        setIs2FAStep(false);
+        setTempToken(result.tempToken);
+        setAccountEmail(result.email || values.email);
+        setOtpMeta({
+          expiresInSeconds: result.expiresInSeconds ?? 300,
+          resendCooldownSeconds: result.resendCooldownSeconds ?? 60,
+        });
+        if (result.message) {
+          message.info(result.message);
+        }
       } else {
         navigate('/');
       }
@@ -70,8 +89,33 @@ export default function Login() {
     }
   };
 
+  const handleVerifyEmailOtp = async (code) => {
+    setLoading(true);
+    clearError();
+    const result = await verifyEmailOTP(tempToken, code);
+    setLoading(false);
+
+    if (result.success) {
+      message.success(result.message || 'Xác thực OTP thành công');
+      navigate('/');
+    }
+  };
+
+  const handleResendEmailOtp = async () => {
+    clearError();
+    const result = await resendEmailOTP(tempToken);
+    if (result.success) {
+      if (result.tempToken) {
+        setTempToken(result.tempToken);
+      }
+      message.success(result.message || 'Đã gửi lại mã OTP mới đến email của bạn');
+    }
+    return result;
+  };
+
   const handleBackToLogin = () => {
     setIs2FAStep(false);
+    setIsEmailOtpStep(false);
     setTempToken('');
     setTwoFactorCode('');
     setIsBackupMode(false);
@@ -103,7 +147,20 @@ export default function Login() {
 
       <section className="auth-form-area">
         <div className="base-auth-card">
-          {!is2FAStep ? (
+          {isEmailOtpStep ? (
+            <EmailOtpStep
+              purpose="login"
+              email={accountEmail}
+              error={error}
+              onClearError={clearError}
+              onBack={handleBackToLogin}
+              onVerify={handleVerifyEmailOtp}
+              onResend={handleResendEmailOtp}
+              loading={loading}
+              initialCooldown={otpMeta.resendCooldownSeconds}
+              expiresInSeconds={otpMeta.expiresInSeconds}
+            />
+          ) : !is2FAStep ? (
             <>
               <Link to="/home" className="auth-back">
                 ← {t('workspace.backHome')}

@@ -59,6 +59,18 @@ export function AuthProvider({ children }) {
     setError(null);
     try {
       const response = await authService.register(userData);
+      if (response.requiresEmailOTP) {
+        return {
+          success: true,
+          requiresEmailOTP: true,
+          otpPurpose: response.otpPurpose || 'register',
+          tempToken: response.tempToken,
+          email: response.email || userData.email,
+          expiresInSeconds: response.expiresInSeconds,
+          resendCooldownSeconds: response.resendCooldownSeconds,
+          message: response.message,
+        };
+      }
       const { user: newUser, token } = response.data;
       setToken(token);
       setUser(newUser);
@@ -82,6 +94,20 @@ export function AuthProvider({ children }) {
           requires2FA: true,
           tempToken: response.tempToken,
           email: response.email,
+        };
+      }
+
+      // Nếu tài khoản yêu cầu xác thực OTP qua email
+      if (response.requiresEmailOTP) {
+        return {
+          success: true,
+          requiresEmailOTP: true,
+          otpPurpose: response.otpPurpose || 'login',
+          tempToken: response.tempToken,
+          email: response.email || credentials.email,
+          expiresInSeconds: response.expiresInSeconds,
+          resendCooldownSeconds: response.resendCooldownSeconds,
+          message: response.message,
         };
       }
 
@@ -114,6 +140,47 @@ export function AuthProvider({ children }) {
       const message = err.response?.data?.message || 'Mã xác thực không đúng';
       setError(message);
       return { success: false, message };
+    }
+  }, []);
+
+  // Xác thực OTP gửi qua email (đăng ký / đăng nhập)
+  const verifyEmailOTP = useCallback(async (tempToken, code) => {
+    setError(null);
+    try {
+      const response = await authService.verifyEmailOTP(tempToken, code);
+      const { user: verifiedUser, token } = response.data;
+      setToken(token);
+      setUser(verifiedUser);
+      return {
+        success: true,
+        message: response.message,
+      };
+    } catch (err) {
+      const message = err.response?.data?.message || 'Mã OTP không đúng hoặc đã hết hạn';
+      setError(message);
+      return { success: false, message };
+    }
+  }, []);
+
+  // Gửi lại mã OTP qua email
+  const resendEmailOTP = useCallback(async (tempToken) => {
+    setError(null);
+    try {
+      const response = await authService.resendEmailOTP(tempToken);
+      return {
+        success: true,
+        tempToken: response.tempToken,
+        email: response.email,
+        otpPurpose: response.otpPurpose,
+        expiresInSeconds: response.expiresInSeconds,
+        resendCooldownSeconds: response.resendCooldownSeconds,
+        message: response.message,
+      };
+    } catch (err) {
+      const message = err.response?.data?.message || 'Không thể gửi lại mã OTP';
+      const retryAfterSeconds = err.response?.data?.retryAfterSeconds;
+      setError(message);
+      return { success: false, message, retryAfterSeconds };
     }
   }, []);
 
@@ -226,6 +293,8 @@ export function AuthProvider({ children }) {
     register,
     login,
     verify2FALogin,
+    verifyEmailOTP,
+    resendEmailOTP,
     logout,
     updateProfile,
     changePassword,

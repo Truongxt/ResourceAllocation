@@ -66,11 +66,34 @@ export function AuthProvider({ children }) {
   const login = async (email, password) => {
     try {
       const res = await authApi.login(email, password);
+      if (res.data?.requiresEmailOTP) {
+        return {
+          success: true,
+          requiresEmailOTP: true,
+          otpPurpose: res.data.otpPurpose || 'login',
+          tempToken: res.data.tempToken,
+          email: res.data.email || email,
+          expiresInSeconds: res.data.expiresInSeconds,
+          resendCooldownSeconds: res.data.resendCooldownSeconds,
+          message: res.data.message,
+        };
+      }
+      if (res.data?.requires2FA) {
+        return {
+          success: true,
+          requires2FA: true,
+          tempToken: res.data.tempToken,
+          email: res.data.email || email,
+          message: res.data.message,
+        };
+      }
+
       const token = res.data?.data?.token || res.data?.token || res.data?.data?.accessToken;
+      const refreshToken = res.data?.data?.refreshToken || res.data?.refreshToken;
       const userData = res.data?.data?.user || res.data?.user;
 
       if (res.data?.success && token) {
-        await AsyncStorage.setItem('rao_access_token', token);
+        await saveTokens({ token, refreshToken });
         setUser(userData);
         return { success: true };
       }
@@ -84,11 +107,25 @@ export function AuthProvider({ children }) {
   const register = async (userData) => {
     try {
       const res = await authApi.register(userData);
+      if (res.data?.requiresEmailOTP) {
+        return {
+          success: true,
+          requiresEmailOTP: true,
+          otpPurpose: res.data.otpPurpose || 'register',
+          tempToken: res.data.tempToken,
+          email: res.data.email || userData.email,
+          expiresInSeconds: res.data.expiresInSeconds,
+          resendCooldownSeconds: res.data.resendCooldownSeconds,
+          message: res.data.message,
+        };
+      }
+
       const token = res.data?.data?.token || res.data?.token || res.data?.data?.accessToken;
+      const refreshToken = res.data?.data?.refreshToken || res.data?.refreshToken;
       const newUser = res.data?.data?.user || res.data?.user;
 
       if (res.data?.success && token) {
-        await AsyncStorage.setItem('rao_access_token', token);
+        await saveTokens({ token, refreshToken });
         setUser(newUser);
         return { success: true };
       }
@@ -96,6 +133,49 @@ export function AuthProvider({ children }) {
     } catch (err) {
       const msg = err.response?.data?.message || err.message || 'Không thể kết nối tới server';
       return { success: false, message: msg };
+    }
+  };
+
+  const verifyEmailOTP = async (tempToken, code) => {
+    try {
+      const res = await authApi.verifyEmailOTP(tempToken, code);
+      const token = res.data?.data?.token || res.data?.token || res.data?.data?.accessToken;
+      const refreshToken = res.data?.data?.refreshToken || res.data?.refreshToken;
+      const verifiedUser = res.data?.data?.user || res.data?.user;
+
+      if (res.data?.success && token) {
+        await saveTokens({ token, refreshToken });
+        setUser(verifiedUser);
+        return { success: true, message: res.data?.message };
+      }
+      return { success: false, message: res.data?.message || 'Mã OTP không đúng hoặc đã hết hạn' };
+    } catch (err) {
+      const msg = err.response?.data?.message || err.message || 'Mã OTP không đúng hoặc đã hết hạn';
+      return { success: false, message: msg };
+    }
+  };
+
+  const resendEmailOTP = async (tempToken) => {
+    try {
+      const res = await authApi.resendEmailOTP(tempToken);
+      if (res.data?.success) {
+        return {
+          success: true,
+          tempToken: res.data.tempToken,
+          email: res.data.email,
+          otpPurpose: res.data.otpPurpose,
+          expiresInSeconds: res.data.expiresInSeconds,
+          resendCooldownSeconds: res.data.resendCooldownSeconds,
+          message: res.data.message,
+        };
+      }
+      return { success: false, message: res.data?.message || 'Không thể gửi lại mã OTP' };
+    } catch (err) {
+      return {
+        success: false,
+        message: err.response?.data?.message || err.message || 'Không thể gửi lại mã OTP',
+        retryAfterSeconds: err.response?.data?.retryAfterSeconds,
+      };
     }
   };
 
@@ -156,6 +236,8 @@ export function AuthProvider({ children }) {
         isAuthenticated: !!user,
         login,
         register,
+        verifyEmailOTP,
+        resendEmailOTP,
         logout,
         updateProfile,
         changePassword,
