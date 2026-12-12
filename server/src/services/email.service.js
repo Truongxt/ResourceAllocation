@@ -362,8 +362,16 @@ async function sendRawEmail({ from, to, subject, text, html }, env = process.env
 
 /**
  * Dựng nội dung email gửi thông tin tài khoản và mật khẩu cho người dùng mới.
+ * Nếu truyền `magicLoginUrl`, email sẽ kèm nút và đường dẫn đăng nhập nhanh một chạm vào thẳng trang chủ.
  */
-function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) {
+function buildUserWelcomeEmail({
+  user,
+  plainPassword,
+  companyName,
+  clientUrl,
+  magicLoginUrl = null,
+  magicLoginExpiresDays = 7,
+}) {
   const company = companyName || 'Hệ thống Quản lý Tài nguyên';
   const roleNames = {
     admin: 'Quản trị hệ thống (Admin)',
@@ -373,6 +381,10 @@ function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) 
   };
   const roleText = roleNames[user.role] || user.role || 'Thành viên';
   const loginUrl = joinUrl(clientUrl || 'http://localhost:5173', '/login');
+  const primaryActionUrl = magicLoginUrl || loginUrl;
+  const primaryActionLabel = magicLoginUrl
+    ? 'Đăng Nhập Nhanh Vào Trang Chủ'
+    : 'Đăng Nhập Ngay Vào Hệ Thống';
 
   const subject = `[${company}] Thông tin tài khoản và mật khẩu đăng nhập hệ thống`;
 
@@ -390,7 +402,14 @@ function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) 
     `• Vai trò: ${roleText}`,
     `• Đơn vị: ${company}`,
     '',
-    `Đăng nhập ngay tại: ${loginUrl}`,
+    ...(magicLoginUrl
+      ? [
+          `Đăng nhập nhanh vào thẳng trang chủ (sử dụng 1 lần, hiệu lực ${magicLoginExpiresDays} ngày):`,
+          magicLoginUrl,
+          '',
+          `Hoặc đăng nhập thủ công tại: ${loginUrl}`,
+        ]
+      : [`Đăng nhập ngay tại: ${loginUrl}`]),
     '',
     'LƯU Ý BẢO MẬT: Mật khẩu này được cấp mặc định lúc khởi tạo. Để đảm bảo an toàn, vui lòng đăng nhập và đổi lại mật khẩu của bạn tại mục Cài đặt tài khoản.',
     '',
@@ -471,8 +490,14 @@ function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) 
       </div>
 
       <div class="btn-container">
-        <a href="${escapeHtml(loginUrl)}" target="_blank" class="btn">Đăng Nhập Ngay Vào Hệ Thống</a>
+        <a href="${escapeHtml(primaryActionUrl)}" target="_blank" class="btn">${escapeHtml(primaryActionLabel)}</a>
       </div>
+      ${magicLoginUrl ? `
+      <p style="font-size: 12.5px; color: #64748b; text-align: center; margin: 0 0 12px 0; line-height: 1.5;">
+        Đường dẫn đăng nhập nhanh chỉ dùng <strong>1 lần</strong> và có hiệu lực trong <strong>${escapeHtml(String(magicLoginExpiresDays))} ngày</strong>.
+        <br />
+        Hoặc đăng nhập bằng email &amp; mật khẩu tại: <a href="${escapeHtml(loginUrl)}" target="_blank" style="color: #2563eb;">${escapeHtml(loginUrl)}</a>
+      </p>` : ''}
     </div>
     <div class="footer">
       <p>Email này được gửi tự động từ hệ thống quản trị ${escapeHtml(company)}.</p>
@@ -491,7 +516,7 @@ function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) 
  */
 async function sendUserWelcomeEmail(params, env = process.env) {
   try {
-    const { user, plainPassword, companyName, clientUrl } = params;
+    const { user, plainPassword, companyName, clientUrl, magicLoginUrl, magicLoginExpiresDays } = params;
     if (!user || !user.email) {
       return { sent: false, reason: 'Người dùng không có email' };
     }
@@ -503,6 +528,8 @@ async function sendUserWelcomeEmail(params, env = process.env) {
       plainPassword,
       companyName: companyName || user.companyName,
       clientUrl: effectiveClientUrl,
+      magicLoginUrl,
+      magicLoginExpiresDays,
     });
 
     if (!config.enabled) {
@@ -512,6 +539,9 @@ async function sendUserWelcomeEmail(params, env = process.env) {
       console.log(`• Tiêu đề: ${mailMessage.subject}`);
       console.log(`• Mật khẩu khởi tạo: ${plainPassword}`);
       console.log(`• Đơn vị: ${companyName || user.companyName}`);
+      if (magicLoginUrl) {
+        console.log(`• Link đăng nhập nhanh: ${magicLoginUrl}`);
+      }
       console.log(`• Link đăng nhập: ${joinUrl(effectiveClientUrl, '/login')}`);
       console.log(`• Trạng thái SMTP: Chưa kích hoạt trong .env (${config.reason})`);
       console.log('================================================================================\n');

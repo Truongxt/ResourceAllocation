@@ -18,6 +18,12 @@ const {
   getResendCooldownRemainingSeconds,
 } = require('../src/services/emailOtp.service');
 const { buildAuthOtpEmail } = require('../src/services/email.service');
+const {
+  generateInviteLoginToken,
+  hashInviteLoginToken,
+  isValidInviteTokenFormat,
+  buildMagicLoginUrl,
+} = require('../src/services/inviteLogin.service');
 
 // ══════════════════════════════════════════════
 S('Quyết định bật/tắt Email OTP theo môi trường');
@@ -118,6 +124,25 @@ S('Ranh giới token: tempToken Email OTP không thể dùng làm access token')
     if (previousSecret === undefined) delete process.env.JWT_SECRET;
     else process.env.JWT_SECRET = previousSecret;
   }
+}
+
+// ══════════════════════════════════════════════
+S('Magic Login Link cho email cấp tài khoản nhân sự mới');
+{
+  const rawToken = generateInviteLoginToken();
+  ok(isValidInviteTokenFormat(rawToken) === true, 'Token sinh ra đúng định dạng hex 64 ký tự');
+  ok(isValidInviteTokenFormat('short') === false, 'Token ngắn bị từ chối');
+  ok(isValidInviteTokenFormat('z'.repeat(64)) === false, 'Token không phải hex bị từ chối');
+
+  const h1 = hashInviteLoginToken(rawToken);
+  const h2 = hashInviteLoginToken(rawToken);
+  ok(h1 === h2 && h1.length === 64 && h1 !== rawToken, 'Hash SHA-256 nhất quán và khác token thô');
+
+  const url = buildMagicLoginUrl('https://uat.optiwork.x10.mx/,https://optiwork.x10.mx', rawToken);
+  ok(
+    url === `https://uat.optiwork.x10.mx/auth/magic-login?token=${rawToken}`,
+    'buildMagicLoginUrl lấy đúng origin đầu tiên, bỏ dấu / dư và gắn query token'
+  );
 }
 
 process.exit(summary() ? 1 : 0);

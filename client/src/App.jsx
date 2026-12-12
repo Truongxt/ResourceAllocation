@@ -13,6 +13,7 @@ import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 // khung layout hiện ngay từ khung hình đầu tiên.
 const Login = lazy(() => import('./pages/auth/Login'));
 const Register = lazy(() => import('./pages/auth/Register'));
+const MagicLogin = lazy(() => import('./pages/auth/MagicLogin'));
 const LandingPage = lazy(() => import('./pages/landing/LandingPage'));
 const Dashboard = lazy(() => import('./pages/dashboard/Dashboard'));
 const Projects = lazy(() => import('./pages/projects/Projects'));
@@ -133,6 +134,7 @@ export default function App() {
         <Route path="/login" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />} />
         <Route path="/register" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />} />
         <Route path="/dang-ky-demo" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />} />
+        <Route path="/auth/magic-login" element={<MagicLogin />} />
 
         {/* Root Route: Landing page for guests, Dashboard for logged-in users */}
         <Route

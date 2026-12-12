@@ -184,6 +184,25 @@ export function AuthProvider({ children }) {
     }
   }, []);
 
+  // Đăng nhập nhanh 1 lần từ liên kết trong email cấp tài khoản nhân sự
+  const loginWithMagicToken = useCallback(async (magicToken) => {
+    setError(null);
+    try {
+      const response = await authService.magicLogin(magicToken);
+      const { user: loggedInUser, token } = response.data;
+      setToken(token);
+      setUser(loggedInUser);
+      return {
+        success: true,
+        message: response.message,
+      };
+    } catch (err) {
+      const message = err.response?.data?.message || 'Liên kết đăng nhập không hợp lệ hoặc đã hết hạn';
+      setError(message);
+      return { success: false, message };
+    }
+  }, []);
+
   // Logout
   const logout = useCallback(async () => {
     // Gọi server trước để thu hồi refresh token. Bỏ qua lỗi mạng: người dùng đã
@@ -295,6 +314,7 @@ export function AuthProvider({ children }) {
     verify2FALogin,
     verifyEmailOTP,
     resendEmailOTP,
+    loginWithMagicToken,
     logout,
     updateProfile,
     changePassword,

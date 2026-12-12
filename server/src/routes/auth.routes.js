@@ -8,6 +8,7 @@ const {
   login,
   verifyEmailOTP,
   resendEmailOTP,
+  magicLogin,
   verify2FALogin,
   get2FAStatus,
   setup2FA,
@@ -126,6 +127,7 @@ router.post('/register', authLimiter, registerValidation, validate, register);
 router.post('/login', authLimiter, loginValidation, validate, login);
 router.post('/email-otp/verify', authLimiter, verifyEmailOTP);
 router.post('/email-otp/resend', authLimiter, resendEmailOTP);
+router.post('/magic-login', authLimiter, magicLogin);
 router.post('/2fa/verify', authLimiter, verify2FALogin);
 
 // Làm mới và đăng xuất chỉ cần cookie, không cần access token

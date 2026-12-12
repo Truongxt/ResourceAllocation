@@ -286,6 +286,14 @@ const authService = {
     return response.data;
   },
 
+  /**
+   * Đăng nhập nhanh 1 lần từ đường link trong email cấp tài khoản
+   */
+  magicLogin: async (token) => {
+    const response = await api.post('/auth/magic-login', { token });
+    return response.data;
+  },
+
   // ----------------------------------------------------
   // EMAIL NOTIFICATION PREFERENCES API
   // ----------------------------------------------------

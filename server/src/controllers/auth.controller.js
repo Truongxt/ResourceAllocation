@@ -26,6 +26,14 @@ const {
   verifyEmailOtpHash,
   getResendCooldownRemainingSeconds,
 } = require('../services/emailOtp.service');
+const {
+  INVITE_LOGIN_TTL_DAYS,
+  INVITE_LOGIN_TTL_MS,
+  generateInviteLoginToken,
+  hashInviteLoginToken,
+  isValidInviteTokenFormat,
+  buildMagicLoginUrl,
+} = require('../services/inviteLogin.service');
 const { logActivity } = require('../services/activityLog.service');
 const { disconnectUser } = require('../services/socket.service');
 const { companyOf, usersError } = require('../services/companyRefs.service');
@@ -607,10 +615,13 @@ const createUser = async (req, res, next) => {
     const finalJobTitle = jobTitle || position || (finalRole === 'project_manager' ? 'Project Manager' : 'Developer');
 
     const plainPassword = password || '123456';
+    const rawInviteToken = generateInviteLoginToken();
+    const inviteLoginTokenHash = hashInviteLoginToken(rawInviteToken);
+    const inviteLoginTokenExpiresAt = new Date(Date.now() + INVITE_LOGIN_TTL_MS);
 
     const user = await User.create({
       name,
-      email,
+      email: normalizedEmail,
       password: plainPassword,
       role: finalRole,
       department: department || 'Kỹ thuật',
@@ -619,6 +630,8 @@ const createUser = async (req, res, next) => {
       companyName: userCompany,
       manager: manager || null,
       isActive: true,
+      inviteLoginTokenHash,
+      inviteLoginTokenExpiresAt,
     });
 
     try {
@@ -647,9 +660,11 @@ const createUser = async (req, res, next) => {
       });
     }
 
-    // Gửi email chứa thông tin tài khoản và mật khẩu đăng nhập cho người dùng
+    // Gửi email chứa thông tin tài khoản, mật khẩu và đường dẫn đăng nhập nhanh cho người dùng
     let emailStatus = { sent: false };
     try {
+      const effectiveClientUrl = req.headers.origin || process.env.CLIENT_URL;
+      const magicLoginUrl = buildMagicLoginUrl(effectiveClientUrl, rawInviteToken);
       emailStatus = await sendUserWelcomeEmail({
         user: {
           name: user.name,
@@ -660,7 +675,9 @@ const createUser = async (req, res, next) => {
         },
         plainPassword,
         companyName: userCompany,
-        clientUrl: req.headers.origin || process.env.CLIENT_URL,
+        clientUrl: effectiveClientUrl,
+        magicLoginUrl,
+        magicLoginExpiresDays: INVITE_LOGIN_TTL_DAYS,
       });
     } catch (mailErr) {
       console.error('Lỗi khi gửi email thông tin tài khoản:', mailErr.message);
@@ -1787,6 +1804,60 @@ const resendEmailOTP = async (req, res, next) => {
 };
 
 /**
+ * @desc    Đăng nhập nhanh 1 lần từ đường dẫn trong email cấp tài khoản nhân sự mới
+ * @route   POST /api/auth/magic-login
+ * @access  Public
+ */
+const magicLogin = async (req, res, next) => {
+  try {
+    const rawToken = String(req.body?.token || '').trim();
+    if (!isValidInviteTokenFormat(rawToken)) {
+      return res.status(401).json({
+        success: false,
+        message: 'Liên kết đăng nhập không hợp lệ hoặc đã hết hạn. Vui lòng đăng nhập bằng email và mật khẩu.',
+      });
+    }
+
+    const tokenHash = hashInviteLoginToken(rawToken);
+    const user = await User.findOneAndUpdate(
+      {
+        inviteLoginTokenHash: tokenHash,
+        inviteLoginTokenExpiresAt: { $gt: new Date() },
+        isActive: true,
+      },
+      {
+        $set: {
+          inviteLoginTokenHash: null,
+          inviteLoginTokenExpiresAt: null,
+          isEmailVerified: true,
+          lastLoginAt: new Date(),
+        },
+      },
+      { new: true }
+    ).populate('manager', 'name email avatar jobTitle');
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Liên kết đăng nhập không hợp lệ, đã được sử dụng hoặc đã hết hạn. Vui lòng đăng nhập bằng email và mật khẩu.',
+      });
+    }
+
+    const session = await issueSession(res, req, user);
+    return res.json({
+      success: true,
+      data: {
+        user: user.toJSON(),
+        ...session,
+      },
+      message: 'Đăng nhập nhanh thành công! Chào mừng bạn đến với hệ thống.',
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
  * @desc    Xác thực bước 2 khi đăng nhập (TOTP 6 số hoặc Backup Code)
  * @route   POST /api/auth/2fa/verify
  * @access  Public
@@ -2209,6 +2280,7 @@ module.exports = {
   login,
   verifyEmailOTP,
   resendEmailOTP,
+  magicLogin,
   verify2FALogin,
   get2FAStatus,
   setup2FA,

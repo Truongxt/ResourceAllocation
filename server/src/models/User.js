@@ -145,6 +145,16 @@ const userSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+    inviteLoginTokenHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    inviteLoginTokenExpiresAt: {
+      type: Date,
+      default: null,
+      select: false,
+    },
     isActive: {
       type: Boolean,
       default: true,
@@ -207,9 +217,12 @@ userSchema.methods.toJSON = function () {
   delete obj.emailOtpPurpose;
   delete obj.emailOtpAttempts;
   delete obj.emailOtpLastSentAt;
+  delete obj.inviteLoginTokenHash;
+  delete obj.inviteLoginTokenExpiresAt;
   return obj;
 };
 
 userSchema.index({ companyName: 1 });
+userSchema.index({ inviteLoginTokenHash: 1 }, { sparse: true });
 
 module.exports = mongoose.model('User', userSchema);
