@@ -32,6 +32,7 @@ import TaskWorkflowActions from './TaskWorkflowActions';
 import TaskAttachments from './TaskAttachments';
 import { sortedFields, formatCustomValue } from '../../utils/customFields';
 import { getTaskPermissions } from '../../utils/taskPermissions';
+import { canCreateTaskIn } from '../../utils/projectAccess';
 import {
   isDateOutsideParent,
   parentDateBoundsHint,
@@ -690,6 +691,7 @@ export default function TaskDetailDrawer({
         >
           <Checkbox
             checked={item.isCompleted}
+            disabled={!perms.canManageChecklist}
             onChange={() => handleToggleChecklist(item._id)}
             style={{ transform: 'scale(1.1)' }}
           />
@@ -702,37 +704,41 @@ export default function TaskDetailDrawer({
           >
             {item.title}
           </Text>
-          <Tooltip title="Xóa">
-            <Button
-              type="text" size="small" danger
-              icon={<DeleteOutlined style={{ fontSize: 12 }} />}
-              onClick={() => handleRemoveChecklist(item._id)}
-            />
-          </Tooltip>
+          {perms.canManageChecklist && (
+            <Tooltip title="Xóa">
+              <Button
+                type="text" size="small" danger
+                icon={<DeleteOutlined style={{ fontSize: 12 }} />}
+                onClick={() => handleRemoveChecklist(item._id)}
+              />
+            </Tooltip>
+          )}
         </div>
       ))}
 
       {/* Add new */}
-      <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-        <Input
-          placeholder="Thêm mục checklist mới (Enter để thêm)..."
-          value={newChecklistTitle}
-          onChange={e => setNewChecklistTitle(e.target.value)}
-          onPressEnter={handleAddChecklist}
-          style={{
-            borderRadius: 8, flex: 1,
-            background: isDark ? 'rgba(15, 23, 42, 0.4)' : '#fff',
-          }}
-        />
-        <Button
-          type="primary" icon={<PlusOutlined />}
-          onClick={handleAddChecklist}
-          disabled={!newChecklistTitle.trim()}
-          style={{ borderRadius: 8 }}
-        >
-          Thêm
-        </Button>
-      </div>
+      {perms.canManageChecklist && (
+        <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+          <Input
+            placeholder="Thêm mục checklist mới (Enter để thêm)..."
+            value={newChecklistTitle}
+            onChange={e => setNewChecklistTitle(e.target.value)}
+            onPressEnter={handleAddChecklist}
+            style={{
+              borderRadius: 8, flex: 1,
+              background: isDark ? 'rgba(15, 23, 42, 0.4)' : '#fff',
+            }}
+          />
+          <Button
+            type="primary" icon={<PlusOutlined />}
+            onClick={handleAddChecklist}
+            disabled={!newChecklistTitle.trim()}
+            style={{ borderRadius: 8 }}
+          >
+            Thêm
+          </Button>
+        </div>
+      )}
 
       {!(task.checklist || []).length && !newChecklistTitle && (
         <Empty
@@ -835,6 +841,11 @@ export default function TaskDetailDrawer({
   // === TAB 4: CÔNG VIỆC CON (JSX Element) ===
   const subtasksCompletedCount = subtasks.filter(s => s.status === 'done').length;
   const subtasksProgressPercent = subtasks.length > 0 ? Math.round((subtasksCompletedCount / subtasks.length) * 100) : 0;
+  const canCreateSubtaskHere = Boolean(
+    task &&
+    !task.parentTask &&
+    (perms.isOwner || perms.isPM || perms.isCreator || perms.isAssignee || canCreateTaskIn(currentUser, task.project))
+  );
 
   const subtasksTabContent = !task ? null : (
     <div style={{ padding: '4px 0' }}>
@@ -858,19 +869,21 @@ export default function TaskDetailDrawer({
             </Text>
           </div>
 
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={handleOpenCreateSubtask}
-            style={{
-              borderRadius: 8,
-              background: 'var(--brand-primary, #0284c7)',
-              fontWeight: 600,
-              boxShadow: '0 2px 8px rgba(99, 102, 241, 0.35)',
-            }}
-          >
-            Tạo công việc con mới
-          </Button>
+          {canCreateSubtaskHere && (
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              onClick={handleOpenCreateSubtask}
+              style={{
+                borderRadius: 8,
+                background: 'var(--brand-primary, #0284c7)',
+                fontWeight: 600,
+                boxShadow: '0 2px 8px rgba(99, 102, 241, 0.35)',
+              }}
+            >
+              Tạo công việc con mới
+            </Button>
+          )}
         </div>
 
         {subtasks.length > 0 && (
@@ -899,6 +912,8 @@ export default function TaskDetailDrawer({
           const subStatus = STATUS_MAP[sub.status] || STATUS_MAP.todo;
           const subPriority = PRIORITY_MAP[sub.priority] || PRIORITY_MAP.medium;
           const hasDates = sub.startDate && sub.endDate;
+          const subPerms = getTaskPermissions(sub, task.project, currentUser);
+          const canModifySubtask = subPerms.isOwner || subPerms.isPM || subPerms.isCreator || subPerms.isAssignee;
 
           return (
             <div
@@ -914,6 +929,7 @@ export default function TaskDetailDrawer({
             >
               <Checkbox
                 checked={isDone}
+                disabled={!subPerms.canUpdateStatus}
                 onChange={() => handleToggleSubtask(sub._id, sub.status)}
                 style={{ marginTop: 2, transform: 'scale(1.1)' }}
               />
@@ -922,10 +938,10 @@ export default function TaskDetailDrawer({
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                   <Text
                     strong
-                    onClick={() => handleOpenEditSubtask(sub)}
+                    onClick={() => canModifySubtask && handleOpenEditSubtask(sub)}
                     style={{
                       fontSize: 14,
-                      cursor: 'pointer',
+                      cursor: canModifySubtask ? 'pointer' : 'default',
                       color: isDone ? '#94a3b8' : (isDark ? '#f8fafc' : '#1e293b'),
                       textDecoration: isDone ? 'line-through' : 'none',
                     }}
@@ -933,40 +949,46 @@ export default function TaskDetailDrawer({
                     {sub.title}
                   </Text>
                   <Space size={4}>
-                    <Tooltip title="Chuyển thành công việc cha độc lập (Base Wework Bài 85)">
-                      <Popconfirm
-                        title="Chuyển thành công việc cha độc lập?"
-                        description="Công việc con này sẽ được tách thành một đầu việc độc lập ngang hàng trong dự án, giữ nguyên toàn bộ dữ liệu."
-                        okText="Chuyển đổi"
-                        cancelText="Hủy"
-                        onConfirm={() => handlePromoteSubtask(sub._id)}
-                      >
+                    {canModifySubtask && (
+                      <Tooltip title="Chuyển thành công việc cha độc lập (Base Wework Bài 85)">
+                        <Popconfirm
+                          title="Chuyển thành công việc cha độc lập?"
+                          description="Công việc con này sẽ được tách thành một đầu việc độc lập ngang hàng trong dự án, giữ nguyên toàn bộ dữ liệu."
+                          okText="Chuyển đổi"
+                          cancelText="Hủy"
+                          onConfirm={() => handlePromoteSubtask(sub._id)}
+                        >
+                          <Button
+                            type="text"
+                            size="small"
+                            icon={<ArrowUpOutlined style={{ fontSize: 13, color: '#10b981' }} />}
+                          />
+                        </Popconfirm>
+                      </Tooltip>
+                    )}
+                    {canModifySubtask && (
+                      <Tooltip title="Chỉnh sửa chi tiết">
                         <Button
                           type="text"
                           size="small"
-                          icon={<ArrowUpOutlined style={{ fontSize: 13, color: '#10b981' }} />}
+                          icon={<EditOutlined style={{ fontSize: 13, color: '#0284c7' }} />}
+                          onClick={() => handleOpenEditSubtask(sub)}
                         />
-                      </Popconfirm>
-                    </Tooltip>
-                    <Tooltip title="Chỉnh sửa chi tiết">
-                      <Button
-                        type="text"
-                        size="small"
-                        icon={<EditOutlined style={{ fontSize: 13, color: '#0284c7' }} />}
-                        onClick={() => handleOpenEditSubtask(sub)}
-                      />
-                    </Tooltip>
-                    <Tooltip title="Xóa công việc con">
-                      <Popconfirm
-                        title="Xóa công việc con này?"
-                        okText="Xóa"
-                        cancelText="Hủy"
-                        okButtonProps={{ danger: true }}
-                        onConfirm={() => handleDeleteSubtask(sub._id)}
-                      >
-                        <Button type="text" size="small" danger icon={<DeleteOutlined style={{ fontSize: 13 }} />} />
-                      </Popconfirm>
-                    </Tooltip>
+                      </Tooltip>
+                    )}
+                    {subPerms.canDelete && (
+                      <Tooltip title="Xóa công việc con">
+                        <Popconfirm
+                          title="Xóa công việc con này?"
+                          okText="Xóa"
+                          cancelText="Hủy"
+                          okButtonProps={{ danger: true }}
+                          onConfirm={() => handleDeleteSubtask(sub._id)}
+                        >
+                          <Button type="text" size="small" danger icon={<DeleteOutlined style={{ fontSize: 13 }} />} />
+                        </Popconfirm>
+                      </Tooltip>
+                    )}
                   </Space>
                 </div>
 
@@ -1047,18 +1069,20 @@ export default function TaskDetailDrawer({
           <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 4, marginBottom: 16 }}>
             Chia nhỏ công việc cha thành các nhiệm vụ con cụ thể để phân công và theo dõi tiến độ tốt hơn
           </Text>
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={handleOpenCreateSubtask}
-            style={{
-              borderRadius: 8,
-              background: 'var(--brand-primary, #0284c7)',
-              fontWeight: 600,
-            }}
-          >
-            Tạo công việc con đầu tiên
-          </Button>
+          {canCreateSubtaskHere && (
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              onClick={handleOpenCreateSubtask}
+              style={{
+                borderRadius: 8,
+                background: 'var(--brand-primary, #0284c7)',
+                fontWeight: 600,
+              }}
+            >
+              Tạo công việc con đầu tiên
+            </Button>
+          )}
         </div>
       )}
     </div>
@@ -1082,13 +1106,15 @@ export default function TaskDetailDrawer({
               <CheckCircleOutlined style={{ color: '#10b981', fontSize: 18 }} />
               <strong style={{ fontSize: 14 }}>Báo cáo kết quả hoàn thành</strong>
             </Space>
-            <Button
-              size="small"
-              icon={<EditOutlined />}
-              onClick={() => setResultModalOpen(true)}
-            >
-              Chỉnh sửa
-            </Button>
+            {perms.canReportResult && (
+              <Button
+                size="small"
+                icon={<EditOutlined />}
+                onClick={() => setResultModalOpen(true)}
+              >
+                Chỉnh sửa
+              </Button>
+            )}
           </div>
 
           <Paragraph style={{ whiteSpace: 'pre-line', fontSize: 13, color: isDark ? '#e2e8f0' : '#1e293b' }}>
@@ -1189,18 +1215,20 @@ export default function TaskDetailDrawer({
           <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 4, marginBottom: 16 }}>
             Khi hoàn thành, hãy cập nhật tóm tắt sản phẩm đầu ra và đính kèm link minh chứng.
           </Text>
-          <Button
-            type="primary"
-            icon={<CheckCircleOutlined />}
-            onClick={() => setResultModalOpen(true)}
-            style={{
-              background: '#10b981',
-              borderColor: '#10b981',
-              fontWeight: 600,
-            }}
-          >
-            Báo cáo kết quả & Hoàn thành
-          </Button>
+          {perms.canReportResult && (
+            <Button
+              type="primary"
+              icon={<CheckCircleOutlined />}
+              onClick={() => setResultModalOpen(true)}
+              style={{
+                background: '#10b981',
+                borderColor: '#10b981',
+                fontWeight: 600,
+              }}
+            >
+              Báo cáo kết quả & Hoàn thành
+            </Button>
+          )}
         </div>
       )}
     </div>
@@ -1213,18 +1241,20 @@ export default function TaskDetailDrawer({
         <Text strong style={{ fontSize: 13 }}>
           Thời hạn hiện tại: {task?.endDate ? dayjs(task.endDate).format('DD/MM/YYYY HH:mm') : 'Chưa có'}
         </Text>
-        <Button
-          size="small"
-          type="primary"
-          icon={<ClockCircleOutlined />}
-          onClick={() => {
-            setNewDeadlineDate(task?.endDate ? dayjs(task.endDate).add(3, 'day') : dayjs().add(3, 'day'));
-            setDeadlineReason('');
-            setDeadlineModalOpen(true);
-          }}
-        >
-          Gia hạn thời hạn
-        </Button>
+        {perms.canEditDeadline && (
+          <Button
+            size="small"
+            type="primary"
+            icon={<ClockCircleOutlined />}
+            onClick={() => {
+              setNewDeadlineDate(task?.endDate ? dayjs(task.endDate).add(3, 'day') : dayjs().add(3, 'day'));
+              setDeadlineReason('');
+              setDeadlineModalOpen(true);
+            }}
+          >
+            Gia hạn thời hạn
+          </Button>
+        )}
       </div>
 
       {(task?.deadlineHistory && task.deadlineHistory.length > 0) ? (
@@ -1510,26 +1540,28 @@ export default function TaskDetailDrawer({
                     </Text>
                   </div>
                 </Space>
-                <Popconfirm
-                  title="Chuyển thành công việc cha độc lập?"
-                  description="Công việc con này sẽ được tách thành một đầu việc độc lập ngang hàng trong dự án (Base Wework Bài 85)."
-                  okText="Tách việc cha"
-                  cancelText="Hủy"
-                  onConfirm={async () => {
-                    try {
-                      await taskService.promoteSubtask(task._id);
-                      message.success('Đã chuyển thành công việc cha độc lập!');
-                      await loadTask();
-                      if (onTaskUpdated) onTaskUpdated();
-                    } catch (err) {
-                      message.error(err.response?.data?.message || 'Lỗi khi chuyển thành công việc cha');
-                    }
-                  }}
-                >
-                  <Button size="small" type="primary" ghost icon={<ArrowUpOutlined />} style={{ borderRadius: 6 }}>
-                    Chuyển thành việc cha
-                  </Button>
-                </Popconfirm>
+                {(perms.isOwner || perms.isPM || perms.isCreator || perms.isAssignee) && (
+                  <Popconfirm
+                    title="Chuyển thành công việc cha độc lập?"
+                    description="Công việc con này sẽ được tách thành một đầu việc độc lập ngang hàng trong dự án (Base Wework Bài 85)."
+                    okText="Tách việc cha"
+                    cancelText="Hủy"
+                    onConfirm={async () => {
+                      try {
+                        await taskService.promoteSubtask(task._id);
+                        message.success('Đã chuyển thành công việc cha độc lập!');
+                        await loadTask();
+                        if (onTaskUpdated) onTaskUpdated();
+                      } catch (err) {
+                        message.error(err.response?.data?.message || 'Lỗi khi chuyển thành công việc cha');
+                      }
+                    }}
+                  >
+                    <Button size="small" type="primary" ghost icon={<ArrowUpOutlined />} style={{ borderRadius: 6 }}>
+                      Chuyển thành việc cha
+                    </Button>
+                  </Popconfirm>
+                )}
               </div>
             )}
 
@@ -1593,29 +1625,36 @@ export default function TaskDetailDrawer({
               </div>
 
               {/* Current followers */}
-              {(task.followers || []).map(f => (
-                <div key={f._id || f} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                  <Avatar size={24} src={f.avatar} icon={<UserOutlined />} style={{ backgroundColor: '#3b82f6' }}>
-                    {f.name?.[0]}
-                  </Avatar>
-                  <Text style={{ flex: 1, fontSize: 13 }}>{f.name || f.email || f}</Text>
-                  <Button type="text" size="small" danger icon={<DeleteOutlined style={{ fontSize: 11 }} />}
-                    onClick={() => handleRemoveFollower(f._id || f)} />
-                </div>
-              ))}
+              {(task.followers || []).map(f => {
+                const fid = f._id || f;
+                return (
+                  <div key={fid} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                    <Avatar size={24} src={f.avatar} icon={<UserOutlined />} style={{ backgroundColor: '#3b82f6' }}>
+                      {f.name?.[0]}
+                    </Avatar>
+                    <Text style={{ flex: 1, fontSize: 13 }}>{f.name || f.email || f}</Text>
+                    {perms.canRemoveFollower(fid) && (
+                      <Button type="text" size="small" danger icon={<DeleteOutlined style={{ fontSize: 11 }} />}
+                        onClick={() => handleRemoveFollower(fid)} />
+                    )}
+                  </div>
+                );
+              })}
 
               {/* Add follower */}
-              <Select
-                placeholder="Thêm người theo dõi..."
-                showSearch
-                optionFilterProp="label"
-                style={{ width: '100%', marginTop: 8 }}
-                onChange={handleAddFollower}
-                value={null}
-                options={companyUsers
-                  .filter(u => !(task.followers || []).some(f => (f._id || f) === u._id))
-                  .map(u => ({ value: u._id, label: u.name || u.email }))}
-              />
+              {perms.canAddFollower && (
+                <Select
+                  placeholder="Thêm người theo dõi..."
+                  showSearch
+                  optionFilterProp="label"
+                  style={{ width: '100%', marginTop: 8 }}
+                  onChange={handleAddFollower}
+                  value={null}
+                  options={companyUsers
+                    .filter(u => !(task.followers || []).some(f => (f._id || f) === u._id))
+                    .map(u => ({ value: u._id, label: u.name || u.email }))}
+                />
+              )}
             </div>
           )}
 

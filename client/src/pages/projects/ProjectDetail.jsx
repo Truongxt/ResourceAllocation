@@ -142,10 +142,10 @@ export default function ProjectDetail() {
         ...(project.permissions || {}),
         [key]: checked,
       };
-      await projectService.updatePermissions(id, updated);
+      const res = await projectService.updatePermissions(id, updated);
       setProject((prev) => ({
         ...prev,
-        permissions: updated,
+        permissions: res.data?.data?.permissions || updated,
       }));
       message.success('Đã cập nhật cài đặt phân quyền thành công');
     } catch (err) {
@@ -1409,7 +1409,7 @@ export default function ProjectDetail() {
                         </Text>
                       </div>
                       <Switch
-                        checked={project.permissions?.allowCreatorDeleteTask ?? true}
+                        checked={project.permissions?.allowCreatorDeleteTask ?? false}
                         disabled={!canManageThisProject}
                         onChange={(checked) => handleTogglePermission('allowCreatorDeleteTask', checked)}
                       />
