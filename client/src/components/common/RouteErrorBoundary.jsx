@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React from 'react';
 import { Button, Result } from 'antd';
 
@@ -51,11 +52,11 @@ export default class RouteErrorBoundary extends React.Component {
       <div style={{ padding: '48px 20px', display: 'flex', justifyContent: 'center' }}>
         <Result
           status="warning"
-          title="Không thể hiển thị trang này"
-          subTitle="Phiên bản ứng dụng vừa được cập nhật hoặc dữ liệu gặp sự cố tạm thời. Vui lòng tải lại trang."
+          title={translate('common.unableToDisplayThisPage')}
+          subTitle={translate('common.theAppMayHaveBeenUpdatedOr')}
           extra={[
             <Button key="reload" type="primary" onClick={() => window.location.reload()}>
-              Tải lại trang
+              {translate('common.reloadPage')}
             </Button>,
             <Button
               key="home"
@@ -64,7 +65,7 @@ export default class RouteErrorBoundary extends React.Component {
                 window.location.assign('/dashboard');
               }}
             >
-              Về Dashboard
+              {translate('common.backToDashboard')}
             </Button>,
           ]}
         />

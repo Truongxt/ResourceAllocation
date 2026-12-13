@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { useState, useEffect } from 'react';
 import { Modal, Input, List, Typography, Tag, Space, Empty } from 'antd';
 import {
@@ -28,15 +29,15 @@ export default function GlobalSearchModal({ open, onClose }) {
   const { isDark } = useTheme();
 
   const staticPages = [
-    { title: 'Tổng quan Dashboard', path: '/dashboard', icon: <DashboardOutlined style={{ color: 'var(--brand-primary)' }} />, category: 'Trang hệ thống' },
-    { title: 'Quản lý Dự án', path: '/projects', icon: <ProjectOutlined style={{ color: 'var(--text-secondary)' }} />, category: 'Trang hệ thống' },
-    { title: 'Bảng Công việc Kanban', path: '/tasks', icon: <CheckSquareOutlined style={{ color: 'var(--status-success)' }} />, category: 'Trang hệ thống' },
-    { title: 'Quản lý Nhân sự & Kỹ năng', path: '/resources', icon: <TeamOutlined style={{ color: 'var(--text-secondary)' }} />, category: 'Trang hệ thống' },
-    { title: 'Tối ưu hóa Phân bổ (GA + CSP)', path: '/optimization', icon: <ThunderboltOutlined style={{ color: 'var(--status-warning)' }} />, category: 'Trang hệ thống' },
-    { title: 'Benchmark Studio Thực nghiệm', path: '/benchmark', icon: <ExperimentOutlined style={{ color: 'var(--brand-primary)' }} />, category: 'Trang hệ thống' },
-    { title: 'Sơ đồ Gantt & CPM', path: '/gantt', icon: <BarChartOutlined style={{ color: 'var(--brand-primary)' }} />, category: 'Trang hệ thống' },
-    { title: 'Báo cáo & Phân tích Tải', path: '/reports', icon: <FileTextOutlined style={{ color: 'var(--text-secondary)' }} />, category: 'Trang hệ thống' },
-    { title: 'Cài đặt Tài khoản', path: '/settings', icon: <SettingOutlined style={{ color: 'var(--text-secondary)' }} />, category: 'Trang hệ thống' },
+    { title: translate('common.dashboard'), path: '/dashboard', icon: <DashboardOutlined style={{ color: 'var(--brand-primary)' }} />, category: translate('common.pages') },
+    { title: translate('common.projectManagement'), path: '/projects', icon: <ProjectOutlined style={{ color: 'var(--text-secondary)' }} />, category: translate('common.pages') },
+    { title: translate('common.taskBoard'), path: '/tasks', icon: <CheckSquareOutlined style={{ color: 'var(--status-success)' }} />, category: translate('common.pages') },
+    { title: translate('common.resourcesAndSkills'), path: '/resources', icon: <TeamOutlined style={{ color: 'var(--text-secondary)' }} />, category: translate('common.pages') },
+    { title: translate('common.allocationGaCsp'), path: '/optimization', icon: <ThunderboltOutlined style={{ color: 'var(--status-warning)' }} />, category: translate('common.pages') },
+    { title: translate('common.benchmarkStudio'), path: '/benchmark', icon: <ExperimentOutlined style={{ color: 'var(--brand-primary)' }} />, category: translate('common.pages') },
+    { title: translate('common.ganttAndCpm'), path: '/gantt', icon: <BarChartOutlined style={{ color: 'var(--brand-primary)' }} />, category: translate('common.pages') },
+    { title: translate('common.reportsAndWorkloadAnalysis'), path: '/reports', icon: <FileTextOutlined style={{ color: 'var(--text-secondary)' }} />, category: translate('common.pages') },
+    { title: translate('common.accountSettings'), path: '/settings', icon: <SettingOutlined style={{ color: 'var(--text-secondary)' }} />, category: translate('common.pages') },
   ];
 
   const [query, setQuery] = useState('');
@@ -146,7 +147,7 @@ export default function GlobalSearchModal({ open, onClose }) {
         <SearchOutlined style={{ fontSize: 18, color: 'var(--brand-primary)' }} />
         <input
           autoFocus
-          placeholder="Tìm nhanh trang, dự án, công việc, nhân sự... (Nhập từ khóa)"
+          placeholder={translate('header.searchModalPlaceholder')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           style={{
@@ -170,7 +171,7 @@ export default function GlobalSearchModal({ open, onClose }) {
             fontWeight: 600,
           }}
         >
-          ESC để đóng
+          {translate('common.escToClose')}
         </Tag>
       </div>
 
@@ -178,7 +179,7 @@ export default function GlobalSearchModal({ open, onClose }) {
       <div style={{ maxHeight: 420, overflowY: 'auto', padding: '12px 14px' }}>
         {totalResults === 0 && !loading ? (
           <Empty
-            description="Không tìm thấy kết quả phù hợp"
+            description={translate('common.noMatchingResults')}
             image={Empty.PRESENTED_IMAGE_SIMPLE}
             style={{ padding: '32px 0' }}
           />
@@ -197,7 +198,7 @@ export default function GlobalSearchModal({ open, onClose }) {
                     padding: '4px 8px 6px',
                   }}
                 >
-                  Trang & Tính năng
+                  {translate('common.pagesAndFeatures')}
                 </div>
                 {filteredPages.map((p, idx) => (
                   <div
@@ -242,7 +243,7 @@ export default function GlobalSearchModal({ open, onClose }) {
                     padding: '4px 8px 6px',
                   }}
                 >
-                  Dự án
+                  {translate('common.project')}
                 </div>
                 {filteredProjects.map((p) => (
                   <div
@@ -288,7 +289,7 @@ export default function GlobalSearchModal({ open, onClose }) {
                     padding: '4px 8px 6px',
                   }}
                 >
-                  Công việc (Tasks)
+                  {translate('common.tasks2')}
                 </div>
                 {filteredTasks.map((t) => (
                   <div
@@ -333,7 +334,7 @@ export default function GlobalSearchModal({ open, onClose }) {
                     padding: '4px 8px 6px',
                   }}
                 >
-                  Nhân sự (Team)
+                  {translate('common.team')}
                 </div>
                 {filteredResources.map((r) => (
                   <div
@@ -354,7 +355,7 @@ export default function GlobalSearchModal({ open, onClose }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <TeamOutlined style={{ color: 'var(--brand-primary)', fontSize: 15 }} />
                       <Text strong style={{ fontSize: 13, color: isDark ? '#f8fafc' : '#0f172a' }}>
-                        {r.user?.name || r.name || 'Nhân sự'}
+                        {r.user?.name || r.name || translate('optimizationReview.person')}
                       </Text>
                       {(r.position || r.user?.role || r.role) && (
                         <span style={{ fontSize: 12, color: '#94a3b8' }}>
@@ -363,7 +364,7 @@ export default function GlobalSearchModal({ open, onClose }) {
                       )}
                     </div>
                     <Tag color="cyan" style={{ margin: 0 }}>
-                      {r.skills?.length || 0} kỹ năng
+                      {r.skills?.length || 0} {translate('overview.skillUnit')}
                     </Tag>
                   </div>
                 ))}
@@ -387,10 +388,10 @@ export default function GlobalSearchModal({ open, onClose }) {
         }}
       >
         <span>
-          Điều hướng: <kbd style={{ padding: '1px 5px', borderRadius: 4, background: isDark ? '#1e293b' : '#e2e8f0' }}>↑</kbd> <kbd style={{ padding: '1px 5px', borderRadius: 4, background: isDark ? '#1e293b' : '#e2e8f0' }}>↓</kbd>
+          {translate('common.navigate')} <kbd style={{ padding: '1px 5px', borderRadius: 4, background: isDark ? '#1e293b' : '#e2e8f0' }}>↑</kbd> <kbd style={{ padding: '1px 5px', borderRadius: 4, background: isDark ? '#1e293b' : '#e2e8f0' }}>↓</kbd>
         </span>
         <span>
-          Chọn: <kbd style={{ padding: '1px 5px', borderRadius: 4, background: isDark ? '#1e293b' : '#e2e8f0' }}>Enter</kbd>
+          {translate('common.select')} <kbd style={{ padding: '1px 5px', borderRadius: 4, background: isDark ? '#1e293b' : '#e2e8f0' }}>Enter</kbd>
         </span>
       </div>
     </Modal>

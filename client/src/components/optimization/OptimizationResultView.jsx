@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * VIEW XEM CHI TIẾT KẾT QUẢ TỐI ƯU HÓA (Optimization Result View Component)
@@ -221,7 +222,7 @@ export default function OptimizationResultView({
               return (
                 <Tooltip
                   key={idx}
-                  title={`Thế hệ ${point.generation}: Fitness = ${fitness.toFixed(4)}`}
+                  title={translate('optimization.generationFitness', { value1: point.generation, value2: fitness.toFixed(4) })}
                 >
                   <div
                     style={{
@@ -255,7 +256,7 @@ export default function OptimizationResultView({
 
           {currentResult.isRolledBack ? (
             <Tag color="default" style={{ padding: '6px 12px', fontSize: 13 }}>
-              <RollbackOutlined /> Đã hoàn tác phân bổ
+              <RollbackOutlined /> {translate('optimization.allocationReverted')}
             </Tag>
           ) : !currentResult.isApplied ? (
             <Tag>{t('optimizationReview.notApplied')}</Tag>
@@ -265,14 +266,14 @@ export default function OptimizationResultView({
                 <CheckCircleOutlined /> {t('optimization.appliedToSystem') || 'Đã áp dụng vào hệ thống'}
               </Tag>
               <Popconfirm
-                title="Hoàn tác phân bổ này?"
-                description="Khôi phục lại người thực hiện của các công việc về trạng thái trước khi áp dụng phương án này."
+                title={translate('optimization.undoThisAllocation')}
+                description={translate('optimization.restoreTaskAssigneesToTheirPreviousState')}
                 onConfirm={() => onRollback(currentResult._id)}
-                okText="Hoàn tác"
-                cancelText="Hủy"
+                okText={translate('optimization.undo')}
+                cancelText={translate('optimizationReview.cancel')}
               >
                 <Button danger icon={<RollbackOutlined />} size="large">
-                  Hoàn tác phân bổ
+                  {translate('optimization.undoAllocation')}
                 </Button>
               </Popconfirm>
             </Space>
@@ -338,7 +339,7 @@ export default function OptimizationResultView({
           }
           extra={
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Thỏa mãn {currentResult.constraintReport.satisfied} ràng buộc
+              {translate('optimization.satisfied')} {currentResult.constraintReport.satisfied} {translate('optimization.constraints')}
             </Text>
           }
         >
@@ -346,7 +347,7 @@ export default function OptimizationResultView({
             {currentResult.constraintReport.details.violated.map((item, idx) => (
               <div key={idx} style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
                 <Tag color={item.type === 'dependency' ? 'orange' : 'red'} style={{ margin: 0 }}>
-                  {item.type === 'dependency' ? 'Thứ tự phụ thuộc' : 'Quá tải Capacity'}
+                  {item.type === 'dependency' ? translate('optimization.dependencyOrder') : translate('optimization.overCapacity')}
                 </Tag>
                 <Text strong style={{ fontSize: 13 }}>{item.subject}</Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>— {item.detail}</Text>

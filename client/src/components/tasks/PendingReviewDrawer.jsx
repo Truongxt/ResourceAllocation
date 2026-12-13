@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
@@ -58,7 +59,7 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
       );
       setOverdue(res.data?.data?.overdue || 0);
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không tải được danh sách chờ đánh giá');
+      message.error(err.response?.data?.message || translate('tasks.unableToLoadPendingReviews'));
     } finally {
       setLoading(false);
     }
@@ -77,10 +78,10 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
     setBusy(true);
     try {
       await taskService.review(task._id, 'approve');
-      message.success(`Đã duyệt "${task.title}"`);
+      message.success(translate('tasks.approved', { value1: task.title }));
       afterChange();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không duyệt được công việc');
+      message.error(err.response?.data?.message || translate('tasks.unableToApproveTask'));
     } finally {
       setBusy(false);
     }
@@ -88,18 +89,18 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
 
   const handleReject = async () => {
     if (!comment.trim()) {
-      message.warning('Cần nhập lý do khi trả lại công việc');
+      message.warning(translate('tasks.review.commentRequired'));
       return;
     }
     setBusy(true);
     try {
       await taskService.review(rejecting._id, 'reject', comment.trim());
-      message.success(`Đã trả lại "${rejecting.title}"`);
+      message.success(translate('tasks.returned', { value1: rejecting.title }));
       setRejecting(null);
       setComment('');
       afterChange();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không trả lại được công việc');
+      message.error(err.response?.data?.message || translate('tasks.unableToReturnTask'));
     } finally {
       setBusy(false);
     }
@@ -114,7 +115,7 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
         title={(
           <Space>
             <CheckCircleOutlined style={{ color: '#f59e0b' }} />
-            <span>Việc chờ tôi đánh giá</span>
+            <span>{translate('tasks.review.pendingList')}</span>
             {tasks.length > 0 && <Tag color="warning">{tasks.length}</Tag>}
           </Space>
         )}
@@ -122,7 +123,7 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
         {loading ? (
           <Skeleton active paragraph={{ rows: 6 }} />
         ) : tasks.length === 0 ? (
-          <Empty description="Không có công việc nào đang chờ bạn đánh giá" style={{ marginTop: 48 }} />
+          <Empty description={translate('tasks.noTasksAwaitingYourReview')} style={{ marginTop: 48 }} />
         ) : (
           <>
             {overdue > 0 && (
@@ -131,8 +132,8 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
                 showIcon
                 icon={<WarningOutlined />}
                 style={{ marginBottom: 16, borderRadius: 10 }}
-                message={`${overdue} công việc đã quá thời hạn đánh giá`}
-                description="Người thực hiện đã xong phần của họ và đang chờ kết luận."
+                message={translate('tasks.tasksPastTheReviewDeadline', { value1: overdue })}
+                description={translate('tasks.assigneesHaveSubmittedTheirWorkForYour')}
               />
             )}
 
@@ -161,18 +162,18 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
                         <Space size={4}>
                           <Avatar size={20} src={task.assignee?.avatar} icon={<UserOutlined />} />
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            {task.assignee?.name || 'Chưa phân công'}
+                            {task.assignee?.name || translate('optimizationReview.unassigned')}
                           </Text>
                         </Space>
-                        <Tooltip title={`Thời hạn đánh giá ${task.slaHours} giờ`}>
+                        <Tooltip title={translate('tasks.reviewPeriodOfHours', { value1: task.slaHours })}>
                           <Text
                             type={task.isOverdueReview ? 'danger' : 'secondary'}
                             style={{ fontSize: 12 }}
                           >
                             <ClockCircleOutlined style={{ marginRight: 4 }} />
                             {task.reviewRequestedAt
-                              ? `chờ từ ${dayjs(task.reviewRequestedAt).format('DD/MM HH:mm')}`
-                              : 'chưa rõ thời điểm'}
+                              ? translate('tasks.waitingSince', { value1: dayjs(task.reviewRequestedAt).format('DD/MM HH:mm') })
+                              : translate('tasks.unknownTime')}
                           </Text>
                         </Tooltip>
                       </Space>
@@ -202,7 +203,7 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
                       onClick={() => handleApprove(task)}
                       style={{ background: '#10b981', borderColor: '#10b981' }}
                     >
-                      Duyệt
+                      {translate('tasks.review.approve')}
                     </Button>
                     <Button
                       size="small"
@@ -210,7 +211,7 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
                       icon={<CloseCircleOutlined />}
                       onClick={() => setRejecting(task)}
                     >
-                      Trả lại
+                      {translate('tasks.review.reject')}
                     </Button>
                   </Space>
                 </div>
@@ -221,23 +222,22 @@ export default function PendingReviewDrawer({ open, onClose, onSelectTask, onRev
       </Drawer>
 
       <Modal
-        title={rejecting ? `Trả lại "${rejecting.title}"` : 'Trả lại công việc'}
+        title={rejecting ? translate('tasks.return', { value1: rejecting.title }) : translate('tasks.returnTask')}
         open={Boolean(rejecting)}
         onCancel={() => setRejecting(null)}
         onOk={handleReject}
-        okText="Trả lại"
-        cancelText="Hủy"
+        okText={translate('tasks.review.reject')}
+        cancelText={translate('optimizationReview.cancel')}
         okButtonProps={{ danger: true, loading: busy }}
       >
         <p style={{ color: 'var(--text-secondary, #64748b)', marginTop: 0 }}>
-          Công việc quay về Đang làm. Nói rõ cần sửa gì, nếu không vòng sau rất dễ hỏng
-          lại đúng chỗ cũ.
+          {translate('tasks.theTaskWillReturnToInProgress')}
         </p>
         <Input.TextArea
           rows={4}
           value={comment}
           onChange={(e) => setComment(e.target.value)}
-          placeholder="Cần sửa gì trước khi nộp lại?"
+          placeholder={translate('tasks.review.commentPlaceholder')}
           maxLength={2000}
           showCount
         />

@@ -102,8 +102,8 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
         </span>
       ) : null,
       children: [
-        { key: '/account?tab=skills', icon: <Star size={16} strokeWidth={1.85} />, label: 'Tự đánh giá năng lực' },
-        { key: '/account', icon: <ShieldCheck size={16} strokeWidth={1.85} />, label: 'Tài khoản và quyền' },
+        { key: '/account?tab=skills', icon: <Star size={16} strokeWidth={1.85} />, label: t('nav.skillSelfAssessment') },
+        { key: '/account', icon: <ShieldCheck size={16} strokeWidth={1.85} />, label: t('nav.accountAndPermissions') },
         { key: '/activity-logs', icon: <History size={16} strokeWidth={1.85} />, label: t('nav.activityLogs') },
       ],
     },
@@ -136,7 +136,7 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
       <div>
         <button
           type="button"
-          aria-label="Về trang tổng quan"
+          aria-label={t('nav.backToDashboard')}
           onClick={() => navigateTo('/')}
           style={{
             display: 'flex',
@@ -162,7 +162,7 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
         </button>
 
         {/* Menu Navigation */}
-        <nav aria-label="Điều hướng chính" style={{ maxHeight: mobile ? undefined : 'calc(100vh - 128px)', overflowY: 'auto', padding: '8px 0' }}>
+        <nav aria-label={t('nav.mainNavigation')} style={{ maxHeight: mobile ? undefined : 'calc(100vh - 128px)', overflowY: 'auto', padding: '8px 0' }}>
           <Menu
             theme="dark"
             mode="inline"
@@ -182,7 +182,7 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
       {/* Footer Collapse Toggle */}
       {!mobile && <button
         type="button"
-        aria-label={collapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
+        aria-label={collapsed ? t('nav.expand') : t('nav.collapse')}
         aria-expanded={!collapsed}
         style={{
           position: 'absolute',
@@ -208,7 +208,7 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
             {t('common.collapseSidebar') || 'Thu gọn menu'}
           </Text>
         )}
-        <Tooltip title={collapsed ? 'Mở rộng' : 'Thu gọn'} placement="right">
+        <Tooltip title={collapsed ? t('nav.expand2') : t('overview.collapse')} placement="right">
           <div
             style={{
               width: 32,

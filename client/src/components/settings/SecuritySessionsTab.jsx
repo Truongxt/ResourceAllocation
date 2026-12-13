@@ -1,3 +1,5 @@
+import { currentLocale } from '../../i18n/format';
+import { t as translate } from 'i18next';
 import React, { useState, useEffect } from 'react';
 import {
   Form,
@@ -112,14 +114,14 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         newPassword: values.newPassword,
       });
       if (result.success) {
-        message.success(result.message || 'Đã đổi mật khẩu thành công!');
+        message.success(result.message || translate('settings.passwordChanged2'));
         form.resetFields();
         loadSessions();
       } else {
-        message.error(result.message || 'Đổi mật khẩu thất bại');
+        message.error(result.message || translate('settings.passwordFailed'));
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Có lỗi xảy ra');
+      message.error(err.response?.data?.message || translate('settings.somethingWentWrong'));
     } finally {
       setChangingPassword(false);
     }
@@ -138,7 +140,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         setShowSetupModal(true);
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể tạo mã thiết lập 2FA');
+      message.error(err.response?.data?.message || translate('settings.unableToStartTwoFactorSetup'));
     } finally {
       setEnabling2FA(false);
     }
@@ -147,7 +149,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
   // Xác nhận OTP để kích hoạt 2FA
   const handleConfirmEnable2FA = async () => {
     if (!setupOtp || setupOtp.length !== 6) {
-      message.warning('Vui lòng nhập đúng mã OTP gồm 6 chữ số');
+      message.warning(translate('settings.enterAValidSixDigitCode'));
       return;
     }
 
@@ -159,11 +161,11 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         setNewBackupCodes(res.data.backupCodes || []);
         setRemainingBackupCodes(res.data.backupCodes?.length || 10);
         setSetupStep(2); // Chuyển sang bước hiển thị mã dự phòng
-        message.success('Đã kích hoạt bảo mật 2 lớp thành công!');
+        message.success(translate('settings.twoFactorAuthenticationEnabled'));
         if (refreshUser) refreshUser();
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Mã OTP không chính xác hoặc đã hết hạn');
+      message.error(err.response?.data?.message || translate('settings.invalidOrExpiredCode'));
     } finally {
       setEnabling2FA(false);
     }
@@ -172,7 +174,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
   // Tắt 2FA
   const handleConfirmDisable2FA = async () => {
     if (!disablePassword && !disableOtp) {
-      message.warning('Vui lòng nhập mật khẩu hoặc mã OTP hiện tại');
+      message.warning(translate('settings.enterYourPasswordOrCurrentCode'));
       return;
     }
 
@@ -188,11 +190,11 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         setShowDisableModal(false);
         setDisablePassword('');
         setDisableOtp('');
-        message.success('Đã tắt bảo mật 2 lớp thành công');
+        message.success(translate('settings.twoFactorAuthenticationDisabled'));
         if (refreshUser) refreshUser();
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể tắt 2FA. Kiểm tra lại thông tin xác nhận.');
+      message.error(err.response?.data?.message || translate('settings.unableToDisable2faCheckYourCredentials'));
     } finally {
       setDisabling2FA(false);
     }
@@ -201,7 +203,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
   // Tạo lại mã dự phòng
   const handleRegenerateBackupCodes = async () => {
     if (!regenConfirmVal) {
-      message.warning('Vui lòng nhập mật khẩu hoặc mã OTP để xác thực');
+      message.warning(translate('settings.enterYourPasswordOrVerificationCode'));
       return;
     }
 
@@ -216,10 +218,10 @@ export default function SecuritySessionsTab({ changePassword, user }) {
       if (res.success && res.data) {
         setRegenCodesList(res.data.backupCodes || []);
         setRemainingBackupCodes(res.data.backupCodes?.length || 10);
-        message.success('Đã tạo mới 10 mã dự phòng!');
+        message.success(translate('settings.generated10NewBackupCodes2'));
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Xác thực không chính xác');
+      message.error(err.response?.data?.message || translate('settings.verificationFailed'));
     } finally {
       setRegenerating(false);
     }
@@ -227,9 +229,13 @@ export default function SecuritySessionsTab({ changePassword, user }) {
 
   // Tải file mã dự phòng text
   const downloadBackupCodesFile = (codes) => {
-    const text = `MA DU PHONG BAO MAT 2 LOP (2FA) - RAO PLATFORM\nTai khoan: ${user?.email || ''}\nNgay tao: ${new Date().toLocaleString('vi-VN')}\n\nLuu y: Moi ma chi su dung duoc 1 lan duy nhat.\n------------------------------------------\n` +
-      codes.map((c, i) => `${i + 1}. ${c}`).join('\n') +
-      '\n------------------------------------------\nHay bao mat file nay can than.';
+    const text = [
+      translate('settings.backupCodesHeader', { email: user?.email || '', date: new Date().toLocaleString(currentLocale()) }),
+      '------------------------------------------',
+      ...codes.map((code, index) => (index + 1) + '. ' + code),
+      '------------------------------------------',
+      translate('settings.backupCodesFooter'),
+    ].join('\n');
 
     const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -238,38 +244,38 @@ export default function SecuritySessionsTab({ changePassword, user }) {
     link.download = `rao-backup-codes-${Date.now()}.txt`;
     link.click();
     URL.revokeObjectURL(url);
-    message.success('Đã tải file mã dự phòng');
+    message.success(translate('settings.backupCodesDownloaded'));
   };
 
   // Sao chép danh sách mã
   const copyAllCodes = (codes) => {
     const text = codes.join('\n');
     navigator.clipboard.writeText(text);
-    message.success('Đã sao chép 10 mã dự phòng vào bộ nhớ tạm');
+    message.success(translate('settings.copied10BackupCodes'));
   };
 
   const handleRevokeSession = async (sessionId) => {
     try {
       await authService.revokeSession(sessionId);
-      message.success('Đã đăng xuất khỏi thiết bị');
+      message.success(translate('settings.deviceSignedOut'));
       loadSessions();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể đăng xuất thiết bị');
+      message.error(err.response?.data?.message || translate('settings.unableToSignOutDevice'));
     }
   };
 
   const handleLogoutAll = async () => {
     try {
       await logoutAll();
-      message.success('Đã đăng xuất khỏi tất cả thiết bị');
+      message.success(translate('settings.signedOutOfAllDevices'));
     } catch (err) {
-      message.error('Không thể thực hiện đăng xuất tất cả');
+      message.error(translate('settings.unableToSignOutAllDevices'));
     }
   };
 
   const columns = [
     {
-      title: 'Thiết bị & Trình duyệt',
+      title: translate('settings.deviceAndBrowser'),
       dataIndex: 'userAgent',
       key: 'userAgent',
       render: (text) => (
@@ -277,7 +283,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
           <DesktopOutlined style={{ color: '#3b82f6', fontSize: 16 }} />
           <div>
             <Text strong style={{ fontSize: 13, display: 'block' }}>
-              {text?.includes('Windows') ? 'Máy tính Windows' : text?.includes('Mac') ? 'Máy tính macOS' : 'Trình duyệt Web'}
+              {text?.includes('Windows') ? translate('settings.windowsComputer') : text?.includes('Mac') ? translate('settings.mac') : translate('settings.webBrowser')}
             </Text>
             <Text type="secondary" style={{ fontSize: 11 }}>
               {text?.substring(0, 50)}...
@@ -287,33 +293,33 @@ export default function SecuritySessionsTab({ changePassword, user }) {
       ),
     },
     {
-      title: 'Địa chỉ IP',
+      title: translate('settings.ipAddress'),
       dataIndex: 'ipAddress',
       key: 'ipAddress',
       width: 140,
       render: (ip) => <Tag color="blue">{ip}</Tag>,
     },
     {
-      title: 'Đăng nhập lúc',
+      title: translate('settings.signedIn'),
       dataIndex: 'createdAt',
       key: 'createdAt',
       width: 170,
-      render: (d) => <Text style={{ fontSize: 12 }}>{new Date(d).toLocaleString('vi-VN')}</Text>,
+      render: (d) => <Text style={{ fontSize: 12 }}>{new Date(d).toLocaleString(currentLocale())}</Text>,
     },
     {
-      title: 'Thao tác',
+      title: translate('settings.actions'),
       key: 'action',
       width: 120,
       render: (_, record) => (
         <Popconfirm
-          title="Đăng xuất thiết bị này?"
-          description="Phiên làm việc trên thiết bị này sẽ bị chấm dứt ngay lập tức."
+          title={translate('settings.signOutThisDevice')}
+          description={translate('settings.thisDeviceSSessionWillEnd')}
           onConfirm={() => handleRevokeSession(record._id)}
-          okText="Đăng xuất"
-          cancelText="Hủy"
+          okText={translate('header.logout')}
+          cancelText={translate('optimizationReview.cancel')}
         >
           <Button type="link" danger size="small">
-            Đăng xuất
+            {translate('header.logout')}
           </Button>
         </Popconfirm>
       ),
@@ -338,28 +344,28 @@ export default function SecuritySessionsTab({ changePassword, user }) {
             <div style={{ marginBottom: 18 }}>
               <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <LockOutlined style={{ color: '#3b82f6' }} />
-                <span>Đổi Mật Khẩu Đăng Nhập</span>
+                <span>{translate('settings.changePassword2')}</span>
               </Title>
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Mật khẩu mới phải có tối thiểu 6 ký tự để bảo vệ tài khoản của bạn
+                {translate('settings.theNewPasswordMustContainAtLeast')}
               </Text>
             </div>
 
             <Form form={form} layout="vertical" onFinish={handlePasswordSubmit}>
               <Form.Item
                 name="currentPassword"
-                label="Mật khẩu hiện tại"
-                rules={[{ required: true, message: 'Vui lòng nhập mật khẩu hiện tại' }]}
+                label={translate('settings.currentPassword')}
+                rules={[{ required: true, message: translate('settings.currentPasswordRequired') }]}
               >
                 <Input.Password prefix={<LockOutlined style={{ color: '#94a3b8' }} />} placeholder="••••••••" />
               </Form.Item>
 
               <Form.Item
                 name="newPassword"
-                label="Mật khẩu mới"
+                label={translate('settings.newPassword')}
                 rules={[
-                  { required: true, message: 'Vui lòng nhập mật khẩu mới' },
-                  { min: 6, message: 'Mật khẩu tối thiểu 6 ký tự' },
+                  { required: true, message: translate('settings.newPasswordRequired') },
+                  { min: 6, message: translate('auth.required.passwordMin') },
                 ]}
               >
                 <Input.Password prefix={<LockOutlined style={{ color: '#94a3b8' }} />} placeholder="••••••••" />
@@ -367,14 +373,14 @@ export default function SecuritySessionsTab({ changePassword, user }) {
 
               <Form.Item
                 name="confirmPassword"
-                label="Xác nhận mật khẩu mới"
+                label={translate('settings.confirmPassword')}
                 dependencies={['newPassword']}
                 rules={[
-                  { required: true, message: 'Vui lòng xác nhận mật khẩu mới' },
+                  { required: true, message: translate('settings.confirmPasswordRequired') },
                   ({ getFieldValue }) => ({
                     validator(_, value) {
                       if (!value || getFieldValue('newPassword') === value) return Promise.resolve();
-                      return Promise.reject(new Error('Mật khẩu xác nhận không khớp'));
+                      return Promise.reject(new Error(translate('auth.register.confirmMismatch')));
                     },
                   }),
                 ]}
@@ -389,7 +395,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
                   loading={changingPassword}
                   style={{ background: '#2563eb', height: 40, padding: '0 20px', borderRadius: 8, fontWeight: 600 }}
                 >
-                  Cập nhật mật khẩu
+                  {translate('settings.updatePassword')}
                 </Button>
               </div>
             </Form>
@@ -416,18 +422,18 @@ export default function SecuritySessionsTab({ changePassword, user }) {
                 <div>
                   <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
                     <SafetyCertificateOutlined style={{ color: twoFactorEnabled ? '#10b981' : '#64748b' }} />
-                    <span>Bảo Mật 2 Lớp (2FA)</span>
+                    <span>{translate('settings.twoFactorAuthentication2fa')}</span>
                   </Title>
                   <Text type="secondary" style={{ fontSize: 13 }}>
-                    Xác thực bằng ứng dụng Google Authenticator hoặc mã dự phòng
+                    {translate('settings.verifySignInsWithAnAuthenticatorApp')}
                   </Text>
                 </div>
                 {twoFactorEnabled ? (
                   <Tag color="success" icon={<CheckCircleFilled />}>
-                    Đang bảo vệ
+                    {translate('settings.protected')}
                   </Tag>
                 ) : (
-                  <Tag color="default">Chưa kích hoạt</Tag>
+                  <Tag color="default">{translate('settings.notEnabled')}</Tag>
                 )}
               </div>
 
@@ -459,10 +465,10 @@ export default function SecuritySessionsTab({ changePassword, user }) {
                     </div>
                     <div>
                       <Text strong style={{ fontSize: 14, display: 'block', marginBottom: 4 }}>
-                        Bảo vệ tài khoản bằng Authenticator
+                        {translate('settings.protectYourAccountWithAnAuthenticator')}
                       </Text>
                       <Text type="secondary" style={{ fontSize: 12.5, lineHeight: 1.5, display: 'block' }}>
-                        Khi bật 2FA, mỗi lần đăng nhập bạn sẽ cần nhập mã OTP 6 số từ ứng dụng trên điện thoại (Google Authenticator, Microsoft Authenticator, Authy).
+                        {translate('settings.with2faEnabledYouNeedAVerification')}
                       </Text>
                     </div>
                   </div>
@@ -474,7 +480,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
                       loading={enabling2FA || loading2FAStatus}
                       style={{ background: '#10b981', borderColor: '#10b981', fontWeight: 600, borderRadius: 8 }}
                     >
-                      Kích hoạt 2FA ngay
+                      {translate('settings.enable2fa')}
                     </Button>
                   </div>
                 </div>
@@ -491,14 +497,14 @@ export default function SecuritySessionsTab({ changePassword, user }) {
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
                     <div>
                       <Text strong style={{ fontSize: 14, display: 'block', color: isDark ? '#34d399' : '#065f46' }}>
-                        Tài khoản đã được bảo vệ bằng mã OTP
+                        {translate('settings.oneTimeCodesAreEnabled')}
                       </Text>
                       <Text type="secondary" style={{ fontSize: 12 }}>
-                        Mã xác thực được sinh tự động bởi ứng dụng Authenticator
+                        {translate('settings.yourAuthenticatorAppGeneratesANewCode')}
                       </Text>
                     </div>
                     <Tag color="cyan" style={{ fontSize: 12, padding: '4px 8px' }}>
-                      Mã dự phòng còn lại: <strong>{remainingBackupCodes}</strong> / 10
+                      {translate('settings.remainingBackupCodes')} <strong>{remainingBackupCodes}</strong> / 10
                     </Tag>
                   </div>
 
@@ -512,7 +518,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
                         setShowRegenModal(true);
                       }}
                     >
-                      Tạo lại mã dự phòng
+                      {translate('settings.regenerateBackupCodes')}
                     </Button>
                     <Button
                       size="small"
@@ -524,7 +530,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
                         setShowDisableModal(true);
                       }}
                     >
-                      Tắt bảo mật 2 lớp
+                      {translate('settings.disable2fa')}
                     </Button>
                   </Space>
                 </div>
@@ -542,7 +548,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
               <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
                 <CheckCircleFilled style={{ color: '#3b82f6', marginTop: 3 }} />
                 <div style={{ fontSize: 12, color: isDark ? '#cbd5e1' : '#1e3a8a', lineHeight: 1.5 }}>
-                  <strong>Chuẩn bảo mật TOTP RFC 6238:</strong> Tương thích hoàn toàn với Google Authenticator, Microsoft Authenticator, 1Password và Authy kèm hệ thống 10 mã khôi phục một lần.
+                  <strong>{translate('settings.totpStandardRfc6238')}</strong> {translate('settings.compatibleWithGoogleAuthenticatorMicrosoftAuthenticatorAnd')}
                 </div>
               </div>
             </div>
@@ -565,22 +571,22 @@ export default function SecuritySessionsTab({ changePassword, user }) {
           <div>
             <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
               <DesktopOutlined style={{ color: '#3b82f6' }} />
-              <span>Thiết Bị & Phiên Đăng Nhập Đang Hoạt Động</span>
+              <span>{translate('settings.devicesAndActiveSessions')}</span>
             </Title>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Danh sách các trình duyệt và thiết bị hiện đang duy trì phiên đăng nhập vào tài khoản của bạn
+              {translate('settings.browsersAndDevicesCurrentlySignedInTo')}
             </Text>
           </div>
 
           <Popconfirm
-            title="Đăng xuất khỏi mọi thiết bị?"
-            description="Tất cả các phiên làm việc trên các máy tính và điện thoại khác sẽ bị đăng xuất ngay lập tức."
+            title={translate('settings.signOutOfAllDevices2')}
+            description={translate('settings.allActiveSessionsWillEnd')}
             onConfirm={handleLogoutAll}
-            okText="Đăng xuất tất cả"
-            cancelText="Hủy"
+            okText={translate('settings.signOutAll')}
+            cancelText={translate('optimizationReview.cancel')}
           >
             <Button icon={<LogoutOutlined />} danger>
-              Đăng xuất khỏi mọi thiết bị
+              {translate('settings.signOutOfAllDevices')}
             </Button>
           </Popconfirm>
         </div>
@@ -600,9 +606,9 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         title={
           <span style={{ fontWeight: 700, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
             <SafetyCertificateOutlined style={{ color: '#10b981' }} />
-            {setupStep === 0 && 'Bước 1/2: Quét mã QR bằng Authenticator'}
-            {setupStep === 1 && 'Bước 2/2: Nhập mã OTP xác nhận'}
-            {setupStep === 2 && 'Hoàn tất: Lưu 10 mã dự phòng của bạn'}
+            {setupStep === 0 && translate('settings.step1Of2ScanTheQr')}
+            {setupStep === 1 && translate('settings.step2Of2EnterYourVerification')}
+            {setupStep === 2 && translate('settings.saveYour10BackupCodes')}
           </span>
         }
         open={showSetupModal}
@@ -620,7 +626,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         {setupStep === 0 && (
           <div style={{ textAlign: 'center', padding: '10px 0' }}>
             <Text type="secondary" style={{ fontSize: 13, display: 'block', marginBottom: 16 }}>
-              Mở ứng dụng <strong>Google Authenticator</strong> hoặc <strong>Microsoft Authenticator</strong> trên điện thoại, chọn biểu tượng dấu cộng (<strong>+</strong>) và quét mã bên dưới:
+              {translate('settings.open')} <strong>Google Authenticator</strong> {translate('settings.or2')} <strong>Microsoft Authenticator</strong> {translate('settings.onYourPhoneTapThePlusIcon')}<strong>+</strong>{translate('settings.andScanTheCodeBelow')}
             </Text>
 
             {setupData.qrCode ? (
@@ -631,7 +637,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
 
             <div style={{ marginTop: 16, background: isDark ? 'rgba(30, 41, 59, 0.6)' : '#f8fafc', padding: '12px 16px', borderRadius: 8 }}>
               <Text type="secondary" style={{ fontSize: 12, display: 'block', marginBottom: 4 }}>
-                Nếu không thể quét mã, hãy nhập khóa bí mật này vào ứng dụng:
+                {translate('settings.ifScanningFailsEnterThisSecretKey')}
               </Text>
               <Paragraph
                 copyable={{ text: setupData.secret }}
@@ -642,9 +648,9 @@ export default function SecuritySessionsTab({ changePassword, user }) {
             </div>
 
             <div style={{ marginTop: 24, display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-              <Button onClick={() => setShowSetupModal(false)}>Hủy</Button>
+              <Button onClick={() => setShowSetupModal(false)}>{translate('optimizationReview.cancel')}</Button>
               <Button type="primary" onClick={() => setSetupStep(1)} style={{ background: '#2563eb' }}>
-                Tôi đã quét xong → Tiếp tục
+                {translate('settings.continueAfterScanning')}
               </Button>
             </div>
           </div>
@@ -653,7 +659,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         {setupStep === 1 && (
           <div style={{ padding: '10px 0' }}>
             <Text type="secondary" style={{ fontSize: 13, display: 'block', marginBottom: 20 }}>
-              Nhập mã 6 chữ số đang hiển thị trên ứng dụng xác thực để kiểm tra kết nối:
+              {translate('settings.enterTheSixDigitCodeFromYour')}
             </Text>
 
             <div style={{ display: 'flex', justifyContent: 'center', margin: '24px 0' }}>
@@ -668,14 +674,14 @@ export default function SecuritySessionsTab({ changePassword, user }) {
             </div>
 
             <div style={{ marginTop: 32, display: 'flex', justifyContent: 'space-between' }}>
-              <Button onClick={() => setSetupStep(0)}>← Quay lại bước quét mã</Button>
+              <Button onClick={() => setSetupStep(0)}>{translate('settings.backToQrCode')}</Button>
               <Button
                 type="primary"
                 onClick={handleConfirmEnable2FA}
                 loading={enabling2FA}
                 style={{ background: '#10b981', borderColor: '#10b981', fontWeight: 600 }}
               >
-                Xác nhận & Kích hoạt 2FA
+                {translate('settings.confirmAndEnable2fa')}
               </Button>
             </div>
           </div>
@@ -687,8 +693,8 @@ export default function SecuritySessionsTab({ changePassword, user }) {
               type="warning"
               showIcon
               icon={<WarningOutlined />}
-              message="LƯU Ý QUAN TRỌNG: Hãy lưu lại 10 mã dự phòng này!"
-              description="Nếu bị mất điện thoại hoặc không mở được ứng dụng xác thực, các mã này là cách DUY NHẤT để bạn đăng nhập lại vào tài khoản. Mỗi mã chỉ dùng được 1 lần."
+              message={translate('settings.saveThese10BackupCodesInA')}
+              description={translate('settings.useABackupCodeIfYouLose')}
               style={{ marginBottom: 16 }}
             />
 
@@ -725,10 +731,10 @@ export default function SecuritySessionsTab({ changePassword, user }) {
 
             <Space wrap style={{ width: '100%', justifyContent: 'center', marginBottom: 20 }}>
               <Button icon={<CopyOutlined />} onClick={() => copyAllCodes(newBackupCodes)}>
-                Sao chép tất cả mã
+                {translate('settings.copyAllCodes')}
               </Button>
               <Button icon={<DownloadOutlined />} onClick={() => downloadBackupCodesFile(newBackupCodes)}>
-                Tải file văn bản (.txt)
+                {translate('settings.downloadTextFileTxt')}
               </Button>
             </Space>
 
@@ -738,7 +744,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
                 onClick={() => setShowSetupModal(false)}
                 style={{ background: '#10b981', borderColor: '#10b981', fontWeight: 600, padding: '0 24px' }}
               >
-                Tôi đã lưu an toàn & Hoàn tất
+                {translate('settings.iSavedMyCodesFinish')}
               </Button>
             </div>
           </div>
@@ -750,7 +756,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         title={
           <span style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
             <KeyOutlined style={{ color: '#2563eb' }} />
-            Tạo lại danh sách mã dự phòng mới
+            {translate('settings.generateNewBackupCodes')}
           </span>
         }
         open={showRegenModal}
@@ -762,18 +768,18 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         {regenCodesList.length === 0 ? (
           <div style={{ padding: '8px 0' }}>
             <Text type="secondary" style={{ fontSize: 13, display: 'block', marginBottom: 16 }}>
-              Việc tạo lại sẽ hủy bỏ toàn bộ các mã dự phòng cũ trước đây. Vui lòng nhập mật khẩu hoặc mã OTP hiện tại để xác nhận:
+              {translate('settings.generatingANewSetInvalidatesAllPrevious')}
             </Text>
             <Input.Password
-              placeholder="Nhập mật khẩu tài khoản hoặc mã OTP 6 số"
+              placeholder={translate('settings.enterYourPasswordOrSixDigitCode')}
               value={regenConfirmVal}
               onChange={(e) => setRegenConfirmVal(e.target.value)}
               style={{ marginBottom: 20 }}
             />
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-              <Button onClick={() => setShowRegenModal(false)}>Hủy</Button>
+              <Button onClick={() => setShowRegenModal(false)}>{translate('optimizationReview.cancel')}</Button>
               <Button type="primary" onClick={handleRegenerateBackupCodes} loading={regenerating} style={{ background: '#2563eb' }}>
-                Xác nhận tạo mới
+                {translate('settings.generateCodes')}
               </Button>
             </div>
           </div>
@@ -781,8 +787,8 @@ export default function SecuritySessionsTab({ changePassword, user }) {
           <div style={{ padding: '8px 0' }}>
             <Alert
               type="success"
-              message="Đã tạo mới 10 mã dự phòng thành công!"
-              description="Các mã cũ đã bị vô hiệu hóa hoàn toàn. Vui lòng lưu lại danh sách mới bên dưới:"
+              message={translate('settings.generated10NewBackupCodes')}
+              description={translate('settings.allPreviousCodesAreInvalidSaveThe')}
               style={{ marginBottom: 16 }}
             />
             <div
@@ -817,15 +823,15 @@ export default function SecuritySessionsTab({ changePassword, user }) {
             </div>
             <Space wrap style={{ width: '100%', justifyContent: 'center', marginBottom: 16 }}>
               <Button icon={<CopyOutlined />} onClick={() => copyAllCodes(regenCodesList)}>
-                Sao chép tất cả
+                {translate('settings.copyAll')}
               </Button>
               <Button icon={<DownloadOutlined />} onClick={() => downloadBackupCodesFile(regenCodesList)}>
-                Tải file .txt
+                {translate('settings.downloadTxt')}
               </Button>
             </Space>
             <div style={{ textAlign: 'right' }}>
               <Button type="primary" onClick={() => setShowRegenModal(false)}>
-                Đóng
+                {translate('common.close')}
               </Button>
             </div>
           </div>
@@ -837,7 +843,7 @@ export default function SecuritySessionsTab({ changePassword, user }) {
         title={
           <span style={{ fontWeight: 700, color: '#ef4444', display: 'flex', alignItems: 'center', gap: 8 }}>
             <CloseCircleOutlined />
-            Tắt bảo mật 2 lớp (2FA)
+            {translate('settings.disableTwoFactorAuthentication')}
           </span>
         }
         open={showDisableModal}
@@ -850,37 +856,37 @@ export default function SecuritySessionsTab({ changePassword, user }) {
           <Alert
             type="error"
             showIcon
-            message="Cảnh báo an toàn"
-            description="Tắt 2FA sẽ làm giảm mức độ bảo vệ tài khoản của bạn trước nguy cơ bị đánh cắp mật khẩu."
+            message={translate('settings.securityWarning')}
+            description={translate('settings.turningOff2faReducesAccountProtection')}
             style={{ marginBottom: 16 }}
           />
 
           <Text strong style={{ fontSize: 13, display: 'block', marginBottom: 8 }}>
-            Nhập mật khẩu hoặc mã OTP hiện tại để xác nhận:
+            {translate('settings.confirmWithYourPasswordOrCurrentVerification')}
           </Text>
 
           <Input.Password
-            placeholder="Mật khẩu tài khoản của bạn"
+            placeholder={translate('settings.accountPassword')}
             value={disablePassword}
             onChange={(e) => setDisablePassword(e.target.value)}
             style={{ marginBottom: 12 }}
           />
 
           <Text type="secondary" style={{ fontSize: 12, display: 'block', textAlign: 'center', margin: '4px 0 12px 0' }}>
-            — hoặc —
+            {translate('settings.or')}
           </Text>
 
           <Input
-            placeholder="Mã OTP 6 số từ ứng dụng xác thực"
+            placeholder={translate('settings.sixDigitAuthenticatorCode')}
             value={disableOtp}
             onChange={(e) => setDisableOtp(e.target.value)}
             style={{ marginBottom: 20 }}
           />
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-            <Button onClick={() => setShowDisableModal(false)}>Hủy</Button>
+            <Button onClick={() => setShowDisableModal(false)}>{translate('optimizationReview.cancel')}</Button>
             <Button type="primary" danger onClick={handleConfirmDisable2FA} loading={disabling2FA}>
-              Xác nhận tắt 2FA
+              {translate('settings.confirmAndDisable2fa')}
             </Button>
           </div>
         </div>

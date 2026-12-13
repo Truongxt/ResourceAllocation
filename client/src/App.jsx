@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { Suspense, lazy, useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import './styles/workspace.css';
@@ -64,10 +65,10 @@ function AppLayout({ children }) {
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
-      <a className="skip-link" href="#main-content">Đến nội dung chính</a>
+      <a className="skip-link" href="#main-content">{translate('common.skipToMainContent')}</a>
       {isMobile ? (
         <Drawer
-          title="Điều hướng"
+          title={translate('common.navigation')}
           placement="left"
           width={280}
           open={menuOpen}

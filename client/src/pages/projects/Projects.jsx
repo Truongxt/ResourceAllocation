@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import MetricStrip from '../../components/common/MetricStrip';
 import PageGuideButton from '../../components/common/PageGuideButton';
 import { ProjectsOverview } from '../../components/common/OverviewPanel';
@@ -87,13 +88,13 @@ const { TextArea } = Input;
 
 const BASE_PROJECT_COLORS = [
   { label: 'Xanh Navy', value: '#1e3a8a' },
-  { label: 'Xanh ngọc (Cyan)', value: '#06b6d4' },
-  { label: 'Xanh dương', value: '#3b82f6' },
+  { get label() { return translate('projects.cyan'); }, value: '#06b6d4' },
+  { get label() { return translate('tasks.blue'); }, value: '#3b82f6' },
   { label: 'Xanh Slate', value: '#475569' },
-  { label: 'Xanh ngọc lục', value: '#10b981' },
-  { label: 'Vàng hổ phách', value: '#f59e0b' },
-  { label: 'Cam san hô', value: '#f97316' },
-  { label: 'Hồng Rose', value: '#f43f5e' },
+  { get label() { return translate('projects.emerald'); }, value: '#10b981' },
+  { get label() { return translate('projects.amber'); }, value: '#f59e0b' },
+  { get label() { return translate('projects.coral'); }, value: '#f97316' },
+  { get label() { return translate('projects.rose'); }, value: '#f43f5e' },
 ];
 
 export default function Projects() {
@@ -188,7 +189,7 @@ export default function Projects() {
       setProjectTotal(response.data.total ?? response.data.pagination?.total ?? response.data.data.projects?.length ?? 0);
     } catch (error) {
       setOverviewError(true);
-      message.error(error.response?.data?.message || t('projects.loadFailed') || 'Không thể tải danh sách dự án');
+      message.error(error.response?.data?.message || t('projects.loadFailed') || translate('projects.loadFailed'));
     } finally {
       setLoading(false);
     }
@@ -325,7 +326,7 @@ export default function Projects() {
       await loadProjects();
       await loadDepartments();
     } catch (error) {
-      message.error(error.response?.data?.message || t('projects.saveFailed') || 'Lỗi khi lưu dự án');
+      message.error(error.response?.data?.message || t('projects.saveFailed') || translate('projects.unableToSaveProject'));
     } finally {
       setSubmitting(false);
     }
@@ -340,7 +341,7 @@ export default function Projects() {
       await loadProjects();
       await loadDepartments();
     } catch (error) {
-      message.error(error.response?.data?.message || t('projects.deleteFailed') || 'Lỗi khi xóa dự án');
+      message.error(error.response?.data?.message || t('projects.deleteFailed') || translate('projects.unableToDeleteProject'));
     }
   };
 
@@ -366,11 +367,11 @@ export default function Projects() {
   const handleDeleteDepartment = async (id) => {
     try {
       await departmentService.remove(id);
-      message.success('Đã xóa phòng ban thành công');
+      message.success(translate('settings.departmentDeleted'));
       await loadDepartments();
       await loadProjects();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể xóa phòng ban');
+      message.error(err.response?.data?.message || translate('resources.deptDeleteFailed'));
     }
   };
 
@@ -434,7 +435,7 @@ export default function Projects() {
                 backgroundColor: record.color || 'var(--brand-primary)',
                 flexShrink: 0,
               }}
-              title={`Màu nhận diện: ${record.color || '#1d4ed8'}`}
+              title={translate('projects.projectColor', { value1: record.color || '#1d4ed8' })}
             />
             <Button
               type="link"
@@ -464,8 +465,8 @@ export default function Projects() {
                 color: 'var(--text-tertiary)',
               }}
             >
-              · {record.projectType === 'client' ? 'Khách hàng' : 'Nội bộ'}
-              {record.kind === 'team' ? ' · Vận hành' : ''}
+              · {record.projectType === 'client' ? translate('projects.client') : translate('projects.internal')}
+              {record.kind === 'team' && <> · {translate('projects.operations')}</>}
             </span>
           </div>
           {record.description && (
@@ -477,7 +478,7 @@ export default function Projects() {
       ),
     },
     {
-      title: 'Quản trị (PM)',
+      title: translate('projects.projectManager3'),
       dataIndex: 'manager',
       key: 'manager',
       width: 150,
@@ -501,11 +502,11 @@ export default function Projects() {
             </div>
           </Space>
         ) : (
-          <Text type="secondary" style={{ fontSize: 12 }}>— Chưa gán —</Text>
+          <Text type="secondary" style={{ fontSize: 12 }}>{translate('projects.unassigned')}</Text>
         ),
     },
     {
-      title: 'Thành viên',
+      title: translate('enums.role.member'),
       dataIndex: 'members',
       key: 'members',
       width: 110,
@@ -514,7 +515,7 @@ export default function Projects() {
         return (
           <Avatar.Group max={{ count: 3 }} size="small">
             {members.map((m, idx) => (
-              <Tooltip title={m.user?.name || m.user?.email || 'Thành viên'} key={m.user?._id || idx}>
+              <Tooltip title={m.user?.name || m.user?.email || translate('enums.role.member')} key={m.user?._id || idx}>
                 <Avatar
                   src={m.user?.avatar}
                   icon={<UserOutlined />}
@@ -531,7 +532,7 @@ export default function Projects() {
       },
     },
     {
-      title: 'Phòng ban',
+      title: translate('resources.dept.tab'),
       dataIndex: 'department',
       key: 'department',
       width: 150,
@@ -551,7 +552,7 @@ export default function Projects() {
             {dept.name}
           </span>
         ) : (
-          <Text type="secondary" style={{ fontSize: 12 }}>— Chưa phân nhóm —</Text>
+          <Text type="secondary" style={{ fontSize: 12 }}>{translate('projects.ungrouped')}</Text>
         ),
     },
     {
@@ -611,7 +612,7 @@ export default function Projects() {
       render: (_, record) => (
         <Text type="secondary" style={{ fontSize: 12, whiteSpace: 'nowrap' }} className="tabular-nums">
           {record.kind === 'team' ? (
-            record.startDate ? `Từ ${dayjs(record.startDate).format('DD/MM/YYYY')} · Thường xuyên` : 'Thường xuyên'
+            record.startDate ? translate('projects.fromOngoing', { value1: dayjs(record.startDate).format('DD/MM/YYYY') }) : translate('projects.ongoing')
           ) : (
             <>
               {record.startDate ? dayjs(record.startDate).format('DD/MM/YYYY') : '—'}
@@ -634,7 +635,7 @@ export default function Projects() {
   // Table Columns for Departments
   const deptColumns = [
     {
-      title: 'Tên phòng ban',
+      title: translate('resources.dept.name'),
       dataIndex: 'name',
       key: 'name',
       render: (text, record) => (
@@ -666,7 +667,7 @@ export default function Projects() {
       ),
     },
     {
-      title: 'Quản lý phòng ban',
+      title: translate('projects.departmentManager'),
       dataIndex: 'managers',
       key: 'managers',
       width: 240,
@@ -675,7 +676,7 @@ export default function Projects() {
           return record.managerName ? (
             <Text type="secondary">{record.managerName}</Text>
           ) : (
-            <Text type="secondary" style={{ fontSize: 12 }}>Chưa thiết lập</Text>
+            <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.notSet')}</Text>
           );
         }
         return (
@@ -691,13 +692,13 @@ export default function Projects() {
       },
     },
     {
-      title: 'Dự án trực thuộc',
+      title: translate('projects.departmentProjects'),
       dataIndex: 'projectCount',
       key: 'projectCount',
       width: 150,
       align: 'center',
       render: (count = 0, record) => (
-        <Tooltip title={`Bấm để xem ${count} dự án thuộc ${record.name}`}>
+        <Tooltip title={translate('projects.viewProjectsIn', { value1: count, value2: record.name })}>
           <Button
             type="dashed"
             size="small"
@@ -707,20 +708,20 @@ export default function Projects() {
               setActiveTab('projects');
             }}
           >
-            <ProjectOutlined /> {count} dự án
+            <ProjectOutlined /> {count} {translate('overview.projectUnit')}
           </Button>
         </Tooltip>
       ),
     },
     {
-      title: 'Nhân sự',
+      title: translate('optimizationReview.person'),
       dataIndex: 'resourceCount',
       key: 'resourceCount',
       width: 120,
       align: 'center',
       render: (count = 0) => (
         <Tag color="blue" style={{ borderRadius: 10, fontWeight: 600 }}>
-          <TeamOutlined /> {count} nhân sự
+          <TeamOutlined /> {count} {translate('overview.peopleUnit')}
         </Tag>
       ),
     },
@@ -731,7 +732,7 @@ export default function Projects() {
       align: 'right',
       render: (_, record) => (
         <Space size="small">
-          <Tooltip title="Xem các dự án trong phòng ban">
+          <Tooltip title={translate('projects.viewDepartmentProjects')}>
             <Button
               type="text"
               size="small"
@@ -744,7 +745,7 @@ export default function Projects() {
           </Tooltip>
           {canManageDepartment && (
             <>
-              <Tooltip title="Chỉnh sửa phòng ban">
+              <Tooltip title={translate('projects.editDepartment')}>
                 <Button
                   type="text"
                   size="small"
@@ -756,11 +757,11 @@ export default function Projects() {
                 />
               </Tooltip>
               <Popconfirm
-                title="Xác nhận xóa phòng ban?"
-                description="Các dự án thuộc phòng ban này sẽ được chuyển về Chưa phân nhóm."
+                title={translate('resources.dept.deleteConfirm')}
+                description={translate('projects.projectsInThisDepartmentWillBecomeUngrouped')}
                 onConfirm={() => handleDeleteDepartment(record._id)}
-                okText="Xóa"
-                cancelText="Hủy"
+                okText={translate('common.delete')}
+                cancelText={translate('optimizationReview.cancel')}
                 okButtonProps={{ danger: true }}
               >
                 <Button type="text" size="small" danger icon={<DeleteOutlined />} />
@@ -787,23 +788,23 @@ export default function Projects() {
       >
         <div>
           <Title level={3} style={{ margin: '0 0 4px 0', fontWeight: 600, letterSpacing: '-0.02em' }}>
-            {activeTab === 'projects' ? (t('pageTitle./projects') || 'Dự án & Phòng ban') : 'Phòng ban (Departments)'}
+            {activeTab === 'projects' ? (t('pageTitle./projects') || 'Dự án & Phòng ban') : translate('projects.departments3')}
           </Title>
           <Text type="secondary" style={{ fontSize: 13 }}>
             {activeTab === 'projects'
-              ? 'Theo dõi tiến độ dự án theo phòng ban.'
-              : 'Quản lý các khối, phòng ban cấp cha và các dự án trực thuộc theo chuẩn Base Wework'}
+              ? translate('projects.trackProjectProgressByDepartment')
+              : translate('projects.manageDivisionsDepartmentsAndTheirProjects')}
           </Text>
         </div>
 
         <Space size="small" wrap>
           <PageGuideButton
-            title="Hướng dẫn quản lý dự án"
-            lead="Tổ chức danh mục Dự án, Nhóm vận hành và Phòng ban:"
+            title={translate('projects.projectManagementGuide')}
+            lead={translate('projects.organizeProjectsOperationsAndDepartments')}
             steps={[
-              { title: 'Cấu hình chuyên sâu', desc: 'Bấm trực tiếp vào Tên dự án để mở không gian chi tiết, thiết lập thành viên, WBS và trường tùy chỉnh.' },
-              { title: 'Vòng đời & Mẫu', desc: 'Dùng bộ chuyển đổi Đang chạy / Lưu trữ / Mẫu để tái sử dụng cấu trúc dự án chuẩn.' },
-              { title: 'Báo cáo phân bổ', desc: 'Bấm Mở tổng quan khi cần xem biểu đồ tỷ trọng trạng thái và 5 dự án có tiến độ thấp nhất.' },
+              { title: translate('projects.advancedSetup'), desc: translate('projects.selectAProjectNameToManageMembers') },
+              { title: translate('projects.lifecycleAndTemplates'), desc: translate('projects.useActiveArchivedAndTemplatesToReuse') },
+              { title: translate('projects.allocationReports'), desc: translate('projects.openTheOverviewToSeeStatusDistribution') },
             ]}
           />
           {activeTab === 'projects' && (
@@ -845,7 +846,7 @@ export default function Projects() {
                 fontWeight: 600,
               }}
             >
-              Tạo phòng ban
+              {translate('projects.createDepartment')}
             </Button>
           )}
 
@@ -878,7 +879,7 @@ export default function Projects() {
             label: (
               <span style={{ fontWeight: 600 }}>
                 <ProjectOutlined style={{ marginRight: 6 }} />
-                Dự án & phòng ban ({projects.length})
+                {translate('projects.projectsAndDepartments')}{projects.length})
               </span>
             ),
           },
@@ -887,7 +888,7 @@ export default function Projects() {
             label: (
               <span style={{ fontWeight: 600 }}>
                 <ApartmentOutlined style={{ marginRight: 6 }} />
-                Phòng ban (Departments) ({departments.length})
+                {translate('projects.departments2')}{departments.length})
               </span>
             ),
           },
@@ -921,13 +922,13 @@ export default function Projects() {
                 {/* Bộ lọc Phòng ban */}
                 <Select
                   style={{ width: '100%' }}
-                  placeholder="Tất cả phòng ban"
+                  placeholder={translate('resources.allDepartments')}
                   value={filters.department || undefined}
                   onChange={(val) => setFilters((p) => ({ ...p, department: val || '' }))}
                   allowClear
                   options={[
-                    { value: '', label: 'Tất cả phòng ban' },
-                    { value: 'unassigned', label: '— Chưa phân nhóm —' },
+                    { value: '', label: translate('resources.allDepartments') },
+                    { value: 'unassigned', label: translate('projects.ungrouped') },
                     ...departments.map((d) => ({
                       value: d._id,
                       label: (
@@ -1007,18 +1008,18 @@ export default function Projects() {
                               {proj.projectType === 'client' ? (
                                 <Tag color="orange" style={{ borderRadius: 10, margin: 0, fontSize: 11, fontWeight: 600 }}>
                                   <GlobalOutlined style={{ marginRight: 4 }} />
-                                  Khách hàng
+                                  {translate('projects.client')}
                                 </Tag>
                               ) : (
                                 <Tag color="blue" style={{ borderRadius: 10, margin: 0, fontSize: 11, fontWeight: 600 }}>
                                   <TeamOutlined style={{ marginRight: 4 }} />
-                                  Nội bộ
+                                  {translate('projects.internal')}
                                 </Tag>
                               )}
                               {proj.kind === 'team' && (
                                 <Tag color="purple" style={{ borderRadius: 10, margin: 0, fontSize: 11, fontWeight: 600 }}>
                                   <SyncOutlined style={{ marginRight: 4 }} />
-                                  Vận hành
+                                  {translate('projects.operations')}
                                 </Tag>
                               )}
                               {proj.department && (
@@ -1074,7 +1075,7 @@ export default function Projects() {
                               ellipsis={{ rows: 2 }}
                               style={{ fontSize: 12, minHeight: 36, marginBottom: 12 }}
                             >
-                              {proj.description || t('projects.noDescription') || 'Chưa có mô tả dự án.'}
+                              {proj.description || t('projects.noDescription') || translate('projects.noProjectDescription')}
                             </Paragraph>
                           </div>
 
@@ -1095,14 +1096,14 @@ export default function Projects() {
                               <Text type="secondary" style={{ fontSize: 11, fontWeight: 600 }}>PM:</Text>
                               <Avatar size={20} src={proj.manager?.avatar} icon={<UserOutlined />} style={{ backgroundColor: '#0284c7' }} />
                               <Text strong style={{ fontSize: 12 }}>
-                                {proj.manager?.name || 'Chưa gán'}
+                                {proj.manager?.name || translate('tasks.unassigned2')}
                               </Text>
                             </div>
 
                             {proj.members?.length > 0 && (
                               <Avatar.Group max={{ count: 3 }} size={20}>
                                 {proj.members.map((m, idx) => (
-                                  <Tooltip title={m.user?.name || m.user?.email || 'Thành viên'} key={m.user?._id || idx}>
+                                  <Tooltip title={m.user?.name || m.user?.email || translate('enums.role.member')} key={m.user?._id || idx}>
                                     <Avatar src={m.user?.avatar} icon={<UserOutlined />} style={{ backgroundColor: '#0284c7' }} />
                                   </Tooltip>
                                 ))}
@@ -1132,14 +1133,14 @@ export default function Projects() {
                             {proj.budget > 0 && (
                               <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: isDark ? '#cbd5e1' : '#475569' }}>
                                 <DollarOutlined style={{ color: '#10b981' }} />
-                                <span>Ngân sách: <strong>{formatCurrency(proj.budget)}</strong></span>
+                                <span>{translate('projects.budget2')} <strong>{formatCurrency(proj.budget)}</strong></span>
                               </div>
                             )}
                             {proj.kind === 'team' ? (
                               <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: isDark ? '#94a3b8' : '#64748b' }}>
                                 <SyncOutlined />
                                 <span>
-                                  {proj.startDate ? `Từ ${dayjs(proj.startDate).format('DD/MM/YYYY')} · ` : ''}Thường xuyên
+                                  {proj.startDate ? translate('projects.from', { value1: dayjs(proj.startDate).format('DD/MM/YYYY') }) : ''}{translate('projects.ongoing')}
                                 </span>
                               </div>
                             ) : (proj.startDate || proj.endDate) && (
@@ -1211,7 +1212,7 @@ export default function Projects() {
               <Col xs={24} sm={12} md={8}>
                 <Input
                   prefix={<SearchOutlined style={{ color: '#64748b' }} />}
-                  placeholder="Tìm kiếm Department theo tên hoặc mã..."
+                  placeholder={translate('projects.searchDepartmentsByNameOrCode')}
                   value={deptSearch}
                   onChange={(e) => setDeptSearch(e.target.value)}
                   allowClear
@@ -1219,8 +1220,8 @@ export default function Projects() {
               </Col>
               <Col>
                 <Space>
-                  <Button icon={<ReloadOutlined />} onClick={loadDepartments} title="Tải lại">
-                    Tải lại
+                  <Button icon={<ReloadOutlined />} onClick={loadDepartments} title={translate('common.reload')}>
+                    {translate('common.reload')}
                   </Button>
                   {canManageDepartment && (
                     <Button
@@ -1232,7 +1233,7 @@ export default function Projects() {
                       }}
                       size="middle"
                     >
-                      Tạo phòng ban
+                      {translate('projects.createDepartment')}
                     </Button>
                   )}
                 </Space>
@@ -1250,7 +1251,7 @@ export default function Projects() {
               pagination={{
                 pageSize: 10,
                 hideOnSinglePage: true,
-                showTotal: (total) => `Tổng số: ${total} Department`,
+                showTotal: (total) => translate('projects.departments', { value1: total }),
               }}
             />
           </div>
@@ -1263,7 +1264,7 @@ export default function Projects() {
           <Space>
             <ProjectOutlined style={{ color: '#0284c7' }} />
             <span style={{ fontWeight: 700 }}>
-              {editingProject ? 'Chỉnh sửa dự án (Base Wework)' : 'Tạo mới dự án (Base Wework)'}
+              {editingProject ? translate('projects.editProject2') : translate('projects.createProject2')}
             </span>
           </Space>
         }
@@ -1279,9 +1280,9 @@ export default function Projects() {
             name="name"
             label={<span style={{ fontWeight: 600 }}>{t('projects.form.name') || 'Tên dự án'}</span>}
             rules={[{ required: true, message: t('projects.form.nameRequired') || 'Vui lòng nhập tên dự án' }]}
-            extra="Đặt tên rõ ràng theo mục tiêu hoặc chiến dịch (VD: Phát triển Ứng dụng Mobile, Chiến dịch Marketing Q4...)"
+            extra={translate('projects.useAClearNameBasedOnThe')}
           >
-            <Input placeholder="Ví dụ: Chiến dịch Marketing Q4 / Triển khai ERP" size="large" />
+            <Input placeholder={translate('projects.exampleQ4MarketingCampaignErpRollout')} size="large" />
           </Form.Item>
 
           <Row gutter={16}>
@@ -1292,16 +1293,16 @@ export default function Projects() {
                 label={
                   <Space>
                     <ApartmentOutlined style={{ color: '#0284c7' }} />
-                    <span style={{ fontWeight: 600 }}>Phòng ban</span>
+                    <span style={{ fontWeight: 600 }}>{translate('resources.dept.tab')}</span>
                   </Space>
                 }
-                extra="Phòng ban / khối quản lý trực tiếp dự án"
+                extra={translate('projects.departmentResponsibleForTheProject')}
               >
                 <Select
                   allowClear
-                  placeholder="-- Chọn Phòng ban --"
+                  placeholder={translate('projects.selectDepartment2')}
                   options={[
-                    { value: null, label: '— Chưa phân nhóm —' },
+                    { value: null, label: translate('projects.ungrouped') },
                     ...departments.map((d) => ({
                       value: d._id,
                       label: (
@@ -1331,15 +1332,15 @@ export default function Projects() {
                 label={
                   <Space>
                     <CrownOutlined style={{ color: '#f59e0b' }} />
-                    <span style={{ fontWeight: 600 }}>Quản trị dự án (PM)</span>
+                    <span style={{ fontWeight: 600 }}>{translate('projects.projectManager2')}</span>
                   </Space>
                 }
-                rules={[{ required: true, message: 'Vui lòng chọn Quản trị dự án (PM)' }]}
-                extra="PM có toàn quyền thiết lập, giao việc và nghiệm thu"
+                rules={[{ required: true, message: translate('projects.selectAProjectManager') }]}
+                extra={translate('projects.theManagerCanConfigureTheProjectAssign')}
               >
                 <Select
                   showSearch
-                  placeholder="Chọn Quản trị dự án (@username)..."
+                  placeholder={translate('projects.chooseAManagerUsername')}
                   filterOption={(input, option) =>
                     (option?.searchKey || '').toLowerCase().includes(input.toLowerCase())
                   }
@@ -1367,15 +1368,15 @@ export default function Projects() {
             label={
               <Space>
                 <TeamOutlined style={{ color: '#0284c7' }} />
-                <span style={{ fontWeight: 600 }}>Thành viên thực hiện dự án</span>
+                <span style={{ fontWeight: 600 }}>{translate('projects.projectTeam')}</span>
               </Space>
             }
-            extra="Gắn thẻ các thành viên tham gia thực hiện dự án ngay từ đầu (có thể bổ sung thêm bất kỳ lúc nào)"
+            extra={translate('projects.addMembersNowOrLater')}
           >
             <Select
               mode="multiple"
               showSearch
-              placeholder="Gắn thẻ thành viên tham gia (@username)..."
+              placeholder={translate('projects.addMembersUsername')}
               filterOption={(input, option) =>
                 (option?.searchKey || '').toLowerCase().includes(input.toLowerCase())
               }
@@ -1397,19 +1398,19 @@ export default function Projects() {
               tải của nhân sự — thiếu nó, tối ưu hóa tưởng mọi người rảnh hơn thực tế. */}
           <Form.Item
             name="kind"
-            label={<span style={{ fontWeight: 600 }}>Loại hình</span>}
+            label={<span style={{ fontWeight: 600 }}>{translate('projects.type2')}</span>}
             extra={
               formKind === 'team'
-                ? 'Phòng ban vận hành chạy vô thời hạn, chứa việc thường ngày. Việc ở đây vẫn tính vào tải, nhưng tối ưu hóa "Tất cả dự án" không phân công lại chúng.'
-                : 'Dự án có ngày bắt đầu và hạn hoàn thành.'
+                ? translate('projects.ongoingDepartmentsHandleDayToDayTasks')
+                : translate('projects.projectsHaveAStartDateAndDeadline')
             }
           >
             <Radio.Group optionType="button" buttonStyle="solid">
               <Radio.Button value="project">
-                <ProjectOutlined /> Dự án có thời hạn
+                <ProjectOutlined /> {translate('projects.fixedTermProject')}
               </Radio.Button>
               <Radio.Button value="team">
-                <SyncOutlined /> Phòng ban vận hành
+                <SyncOutlined /> {translate('projects.ongoingDepartment')}
               </Radio.Button>
             </Radio.Group>
           </Form.Item>
@@ -1417,9 +1418,9 @@ export default function Projects() {
           {/* 5. Phân loại dự án */}
           <Form.Item
             name="projectType"
-            label={<span style={{ fontWeight: 600 }}>Phân loại dự án (Project Type)</span>}
-            rules={[{ required: true, message: 'Vui lòng chọn loại dự án' }]}
-            extra="Dự án nội bộ chỉ dành cho nhân sự công ty. Dự án với khách hàng cho phép thêm tài khoản Khách (Guest)."
+            label={<span style={{ fontWeight: 600 }}>{translate('projects.projectType')}</span>}
+            rules={[{ required: true, message: translate('projects.selectAProjectType') }]}
+            extra={translate('projects.internalProjectsAreForStaffOnlyClient')}
           >
             <Radio.Group style={{ width: '100%' }}>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -1435,9 +1436,9 @@ export default function Projects() {
                     <Space align="start">
                       <TeamOutlined style={{ color: '#3b82f6', fontSize: 16, marginTop: 2 }} />
                       <div>
-                        <div style={{ fontWeight: 600 }}>Dự án nội bộ (Internal)</div>
+                        <div style={{ fontWeight: 600 }}>{translate('projects.internalProject')}</div>
                         <div style={{ fontSize: 11, color: '#64748b' }}>
-                          Dành riêng cho nhân sự công ty, dữ liệu bảo mật nội bộ
+                          {translate('projects.companyStaffOnlyWithInternalAccessControls')}
                         </div>
                       </div>
                     </Space>
@@ -1456,9 +1457,9 @@ export default function Projects() {
                     <Space align="start">
                       <GlobalOutlined style={{ color: '#f97316', fontSize: 16, marginTop: 2 }} />
                       <div>
-                        <div style={{ fontWeight: 600 }}>Dự án với khách hàng</div>
+                        <div style={{ fontWeight: 600 }}>{translate('projects.clientProject')}</div>
                         <div style={{ fontSize: 11, color: '#64748b' }}>
-                          Cho phép mời tài khoản Khách (Guest) tham gia theo dõi
+                          {translate('projects.inviteGuestsToFollowTheProject')}
                         </div>
                       </div>
                     </Space>
@@ -1475,28 +1476,28 @@ export default function Projects() {
               label={
                 <Space>
                   <AppstoreAddOutlined style={{ color: '#10b981' }} />
-                  <span style={{ fontWeight: 600 }}>Mẫu dự án (Template)</span>
+                  <span style={{ fontWeight: 600 }}>{translate('projects.projectTemplate')}</span>
                 </Space>
               }
-              extra="Tự động khởi tạo nhóm công việc có sẵn theo quy trình chuẩn của Base Wework"
+              extra={translate('projects.createTaskGroupsFromAPredefinedWorkflow')}
             >
               <Select
                 options={[
                   {
                     value: 'blank',
-                    label: 'Dự án trống — Tự thiết lập cấu trúc nhóm công việc tùy ý',
+                    label: translate('projects.blankProjectWithCustomTaskGroups'),
                   },
                   {
                     value: 'agile_scrum',
-                    label: 'Mẫu Agile / Scrum (6 nhóm: Backlog, Sprint Planning, In Progress, Code Review, Testing, Done)',
+                    label: translate('projects.agileScrumTemplate6Groups'),
                   },
                   {
                     value: 'marketing',
-                    label: 'Mẫu Chiến dịch Marketing (4 nhóm: Brief ý tưởng, Content & Media, Thực thi Ads, Đánh giá)',
+                    label: translate('projects.marketingCampaignBriefContentAdsReview'),
                   },
                   {
                     value: 'standard',
-                    label: 'Mẫu Tiêu chuẩn 3 Giai đoạn (Chuẩn bị, Triển khai thực hiện, Nghiệm thu & Bàn giao)',
+                    label: translate('projects.threePhasesPreparationDeliveryAcceptance'),
                   },
                 ]}
               />
@@ -1522,10 +1523,10 @@ export default function Projects() {
                 <AppstoreOutlined style={{ color: '#3b82f6', fontSize: 20 }} />
                 <div>
                   <span style={{ fontWeight: 600, fontSize: 13, display: 'block', color: 'var(--text-primary)' }}>
-                    Nhóm công việc (Task Groups)
+                    {translate('projects.taskGroups2')}
                   </span>
                   <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>
-                    Tạo mới, sửa tên, đổi màu hoặc xóa các nhóm công việc của dự án này
+                    {translate('projects.createRenameRecolorOrDeleteTaskGroups')}
                   </span>
                 </div>
               </div>
@@ -1539,7 +1540,7 @@ export default function Projects() {
                   setTaskGroupModalOpen(true);
                 }}
               >
-                Quản lý nhóm
+                {translate('projects.manageGroups')}
               </Button>
             </div>
           )}
@@ -1553,8 +1554,8 @@ export default function Projects() {
           {formKind === 'team' ? (
             <Form.Item
               name="teamStartDate"
-              label={<span style={{ fontWeight: 600 }}>Hoạt động từ</span>}
-              extra="Không bắt buộc. Phòng ban vận hành không có ngày kết thúc."
+              label={<span style={{ fontWeight: 600 }}>{translate('projects.activeFrom')}</span>}
+              extra={translate('projects.optionalOngoingDepartmentsHaveNoEndDate')}
             >
               <DatePicker style={{ width: '100%' }} format="DD/MM/YYYY" />
             </Form.Item>
@@ -1563,7 +1564,7 @@ export default function Projects() {
               name="dateRange"
               label={<span style={{ fontWeight: 600 }}>{t('projects.form.dateRange') || 'Thời gian thực hiện'}</span>}
               rules={[{ required: true, message: t('projects.form.dateRangeRequired') || 'Vui lòng chọn thời gian thực hiện' }]}
-              extra="Ngày bắt đầu và hạn hoàn thành dự kiến của dự án"
+              extra={translate('projects.projectStartDateAndExpectedDeadline')}
             >
               <DatePicker.RangePicker style={{ width: '100%' }} format="DD/MM/YYYY" />
             </Form.Item>
@@ -1580,7 +1581,7 @@ export default function Projects() {
                   <Space>
                     <SettingOutlined style={{ color: '#0284c7' }} />
                     <span style={{ fontWeight: 600, color: '#0284c7' }}>
-                      Cài đặt nâng cao (Mã dự án, màu sắc nhận diện, thời gian, ngân sách, mô tả...)
+                      {translate('projects.advancedSettingsCodeColorDatesBudgetAnd')}
                     </span>
                   </Space>
                 ),
@@ -1589,11 +1590,11 @@ export default function Projects() {
                     <Row gutter={16}>
                       <Col span={12}>
                         <Form.Item name="code" label={t('projects.form.code') || 'Mã dự án'}>
-                          <Input placeholder="Ví dụ: PJ-2026" />
+                          <Input placeholder={translate('projects.examplePj2026')} />
                         </Form.Item>
                       </Col>
                       <Col span={12}>
-                        <Form.Item name="color" label="Bảng màu nhận diện">
+                        <Form.Item name="color" label={translate('projects.projectColors')}>
                           <Select
                             options={BASE_PROJECT_COLORS.map((c) => ({
                               value: c.value,
@@ -1640,7 +1641,7 @@ export default function Projects() {
                     </Form.Item>
 
                     <Form.Item name="description" label={t('projects.form.description') || 'Mô tả dự án'}>
-                      <TextArea rows={3} placeholder="Mô tả mục tiêu, phạm vi và yêu cầu của dự án..." />
+                      <TextArea rows={3} placeholder={translate('projects.describeTheGoalsScopeAndRequirements')} />
                     </Form.Item>
 
                     <Form.Item name="tags" label={t('projects.form.tags') || 'Tags (phân cách bằng dấu phẩy)'}>
@@ -1691,7 +1692,7 @@ export default function Projects() {
           rows={8}
           value={csvContent}
           onChange={(e) => setCsvContent(e.target.value)}
-          placeholder="E-commerce App, ECO-01, Nền tảng bán lẻ, in_progress, high, 50000000, 2026-09-01, 2026-12-31"
+          placeholder={translate('projects.csvExample')}
           style={{ fontFamily: 'monospace', fontSize: 12 }}
         />
       </Modal>

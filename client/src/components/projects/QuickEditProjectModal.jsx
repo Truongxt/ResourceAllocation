@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useEffect, useState } from 'react';
 import {
   Modal,
@@ -80,10 +81,10 @@ export default function QuickEditProjectModal({ open, project, onCancel, onSucce
       };
 
       await projectService.quickUpdate(project._id, payload);
-      message.success('Cập nhật nhanh dự án thành công');
+      message.success(translate('projects.projectUpdated'));
       onSuccess?.();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể cập nhật dự án');
+      message.error(err.response?.data?.message || translate('projects.unableToUpdateProject'));
     } finally {
       setSubmitting(false);
     }
@@ -94,25 +95,25 @@ export default function QuickEditProjectModal({ open, project, onCancel, onSucce
       title={
         <Space>
           <EditOutlined style={{ color: '#0284c7' }} />
-          <span>Chỉnh sửa nhanh: {project?.name}</span>
+          <span>{translate('projects.quickEdit3')} {project?.name}</span>
         </Space>
       }
       open={open}
       onCancel={onCancel}
       onOk={() => form.submit()}
       confirmLoading={submitting}
-      okText="Lưu thay đổi"
-      cancelText="Hủy"
+      okText={translate('common.saveChanges')}
+      cancelText={translate('optimizationReview.cancel')}
       width={520}
       destroyOnHidden
     >
       <Form form={form} layout="vertical" onFinish={handleSubmit} style={{ marginTop: 12 }}>
         <Form.Item
           name="name"
-          label={<Text strong>Tên dự án / phòng ban</Text>}
-          rules={[{ required: true, message: 'Vui lòng nhập tên dự án' }]}
+          label={<Text strong>{translate('projects.projectOrDepartmentName')}</Text>}
+          rules={[{ required: true, message: translate('projects.form.nameRequired') }]}
         >
-          <Input placeholder="Tên dự án..." />
+          <Input placeholder={translate('projects.projectName')} />
         </Form.Item>
 
         <Form.Item
@@ -120,16 +121,16 @@ export default function QuickEditProjectModal({ open, project, onCancel, onSucce
           label={
             <Space>
               <ApartmentOutlined style={{ color: '#0284c7' }} />
-              <Text strong>Phân nhóm Department</Text>
+              <Text strong>{translate('projects.parentDepartment')}</Text>
             </Space>
           }
-          extra="Lựa chọn phân nhóm Department cấp cha quản lý dự án này (theo chuẩn Base Wework)"
+          extra={translate('projects.chooseTheResponsibleDepartment')}
         >
           <Select
             allowClear
-            placeholder="-- Chọn Phân nhóm Department --"
+            placeholder={translate('projects.selectDepartment')}
             options={[
-              { value: null, label: '— Chưa phân nhóm —' },
+              { value: null, label: translate('projects.ungrouped') },
               ...departments.map((d) => ({
                 value: d._id,
                 label: (
@@ -151,9 +152,9 @@ export default function QuickEditProjectModal({ open, project, onCancel, onSucce
           />
         </Form.Item>
 
-        <Form.Item name="manager" label={<Text strong>Quản lý dự án (PM)</Text>}>
+        <Form.Item name="manager" label={<Text strong>{translate('projects.projectManager')}</Text>}>
           <Select
-            placeholder="Chọn người quản lý dự án..."
+            placeholder={translate('projects.selectProjectManager')}
             showSearch
             optionFilterProp="label"
             options={users.map((u) => ({
@@ -177,7 +178,7 @@ export default function QuickEditProjectModal({ open, project, onCancel, onSucce
         </Form.Item>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-          <Form.Item name="status" label={<Text strong>Trạng thái</Text>}>
+          <Form.Item name="status" label={<Text strong>{translate('common.status')}</Text>}>
             <Select
               options={PROJECT_STATUSES.map((s) => ({
                 value: s.key,
@@ -186,7 +187,7 @@ export default function QuickEditProjectModal({ open, project, onCancel, onSucce
             />
           </Form.Item>
 
-          <Form.Item name="priority" label={<Text strong>Độ ưu tiên</Text>}>
+          <Form.Item name="priority" label={<Text strong>{translate('tasks.filterPriority')}</Text>}>
             <Select
               options={PRIORITY_OPTIONS.map((p) => ({
                 value: p.key,

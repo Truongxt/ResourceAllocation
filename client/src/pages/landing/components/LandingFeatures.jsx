@@ -1,28 +1,30 @@
+import { t as translate } from 'i18next';
 import { ArrowRight } from 'lucide-react';
 
-const features = {
-  optimization: ['Thuật toán phân công', 'Ai có thể nhận thêm việc?',
-    'CSP lọc các cách chia việc theo ràng buộc. Giải thuật di truyền (GA) thử kết hợp và thay đổi nhiều phương án để tìm cách chia việc phù hợp hơn. Chế độ Hybrid kết hợp hai bước này.',
-    'Bạn có thể ưu tiên kỹ năng, cân bằng tải hoặc chi phí rồi kiểm tra trước khi áp dụng.'],
-  gantt: ['Tiến độ dự án', 'Việc nào sẽ làm trễ cả dự án?',
-    'Biểu đồ Gantt đặt các công việc và quan hệ phụ thuộc trên cùng một dòng thời gian. Đường găng cho biết những việc nào ảnh hưởng trực tiếp đến ngày hoàn thành.',
-    'Nếu bước tích hợp API nằm trên đường găng, bạn có thể ưu tiên hỗ trợ nhóm này trước.'],
-  skills: ['Ma trận kỹ năng', 'Ai có đúng kỹ năng cần thiết?',
-    'Đối chiếu cấp độ kỹ năng của từng thành viên với yêu cầu của công việc trước khi phân công.',
-    'Ví dụ, khi cần React cấp 3, bạn có thể xem những người đạt yêu cầu và kiểm tra lịch trống của họ.'],
-  analytics: ['Báo cáo tải', 'Tuần nào cần thêm người?',
-    'So sánh số giờ dự kiến với thời gian làm việc của từng thành viên trong tuần để nhận ra chỗ quá tải.',
-    'Nếu một người có 48 giờ việc trong tuần 40 giờ, hãy cân nhắc chuyển 8 giờ sang người còn trống lịch.'],
-  benchmark: ['Benchmark Studio', 'Cách chia việc nào phù hợp hơn?',
-    'Chạy Greedy, CSP, GA và Hybrid trên cùng tập công việc và nhân sự. Đối chiếu tốc độ, điểm Fitness, độ khớp kỹ năng, độ lệch tải và số vi phạm.',
-    'Xuất bảng CSV hoặc LaTeX để trình bày kết quả trong báo cáo.'],
-};
+const getFeatures = () => ({
+  optimization: [translate('landing.allocationAlgorithms'), translate('landing.whoCanTakeOnMoreWork'),
+    translate('landing.cspFiltersPlansByConstraintsAGenetic'),
+    translate('landing.prioritizeSkillsWorkloadBalanceOrCostThen')],
+  gantt: [translate('projectDetail.projectProgress'), translate('landing.whichTasksCouldDelayDelivery'),
+    translate('landing.theGanttChartShowsTasksAndDependencies'),
+    translate('landing.ifApiIntegrationIsOnTheCritical')],
+  skills: [translate('landing.skillMatrix'), translate('landing.whoHasTheRightSkills'),
+    translate('landing.compareEachMemberSSkillsWithTask'),
+    translate('landing.forATaskRequiringReactLevel3')],
+  analytics: [translate('landing.workloadReports'), translate('landing.whenWillWeNeedMorePeople'),
+    translate('landing.compareEstimatedHoursWithEachPersonS'),
+    translate('landing.ifSomeoneHas48HoursOfWork')],
+  benchmark: ['Benchmark Studio', translate('landing.whichPlanWorksBest'),
+    translate('landing.runGreedyCspGaAndHybridOn'),
+    translate('landing.exportResultsToCsvOrLatexFor')],
+});
 
 export default function LandingFeatures({ activeTab, setActiveTab }) {
+  const features = getFeatures();
   const [, heading, description, example] = features[activeTab];
   return (
     <section id="features" className="ow-section ow-features">
-      <div role="group" aria-label="Tính năng">
+      <div role="group" aria-label={translate('landing.features')}>
         {Object.entries(features).map(([key, [label]]) => (
           <button key={key} aria-pressed={key === activeTab} onClick={() => setActiveTab(key)}>
             {label}{key === activeTab && <ArrowRight size={18} />}

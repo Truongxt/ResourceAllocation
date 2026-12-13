@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import SkillEvaluationHistory from './SkillEvaluationHistory';
 /**
  * ============================================================================
@@ -72,7 +73,7 @@ export default function SkillsMatrixModal({
     if (!pending.length) return;
     const missing = pending.filter(({ skill }) => !skill.managerFeedback?.trim());
     if (missing.length) {
-      form.setFields(missing.map(({ index }) => ({ name: ['skills', index, 'managerFeedback'], errors: ['Ghi rõ minh chứng hoặc thông tin cần bổ sung'] })));
+      form.setFields(missing.map(({ index }) => ({ name: ['skills', index, 'managerFeedback'], errors: [translate('resources.specifyTheEvidenceOrInformationRequired')] })));
       return;
     }
     onSubmit({ action: 'return', skills: pending.map(({ skill }) => skill) });
@@ -83,7 +84,7 @@ export default function SkillsMatrixModal({
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <CheckCircleOutlined style={{ color: '#10b981' }} />
           <span>
-            Đánh Giá & Phê Duyệt Năng Lực — {resource?.user?.name || resource?.position || ''}
+            {translate('resources.reviewAndApproveSkills')} {resource?.user?.name || resource?.position || ''}
           </span>
         </div>
       }
@@ -93,7 +94,7 @@ export default function SkillsMatrixModal({
       style={{ top: 24 }}
       footer={<Space wrap>
         <Button onClick={onClose}>{t('common.cancel') || 'Hủy'}</Button>
-        {(resource?.skills || []).some(s => s.evaluationStatus === 'self_assessed') && <Button onClick={returnForEvidence} loading={submitting}>Yêu cầu bổ sung</Button>}
+        {(resource?.skills || []).some(s => s.evaluationStatus === 'self_assessed') && <Button onClick={returnForEvidence} loading={submitting}>{translate('resources.requestMoreInformation')}</Button>}
         <Button type="primary" onClick={() => form.submit()} loading={submitting}>{t('resources.saveMatrix') || 'Phê duyệt & lưu đánh giá'}</Button>
       </Space>}
       width={780}
@@ -102,8 +103,8 @@ export default function SkillsMatrixModal({
       <Alert
         type="success"
         showIcon
-        message="Cơ chế phê duyệt năng lực 2 chiều"
-        description="Đối chiếu điểm tự chấm với minh chứng để duyệt mức năng lực chính thức. Nếu thiếu thông tin, ghi phản hồi cho các kỹ năng đang chờ duyệt và chọn Yêu cầu bổ sung. Mức đã duyệt trước đó được giữ nguyên trong lúc chờ."
+        message={translate('resources.twoStepSkillReview')}
+        description={translate('resources.checkTheSelfRatingAgainstTheEvidence')}
         style={{ marginBottom: 16 }}
       />
 
@@ -129,20 +130,20 @@ export default function SkillsMatrixModal({
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                       <Space>
                         <Text strong style={{ fontSize: 13.5 }}>
-                          Kỹ năng #{name + 1}
+                          {translate('resources.skill')}{name + 1}
                         </Text>
                         {hasSelf ? (
                           <Tag color="blue" style={{ borderRadius: 4 }}>
-                            Nhân sự tự chấm: Lv.{currentSkill.selfLevel}
+                            {translate('resources.selfRating2')}{currentSkill.selfLevel}
                           </Tag>
                         ) : (
                           <Tag color="default" style={{ borderRadius: 4 }}>
-                            Chưa tự đánh giá
+                            {translate('resources.notAssessed')}
                           </Tag>
                         )}
                         {currentSkill?.evaluationStatus === 'approved' && (
                           <Tag color="success" style={{ borderRadius: 4 }}>
-                            Đã phê duyệt
+                            {translate('resources.approved')}
                           </Tag>
                         )}
                       </Space>
@@ -159,43 +160,43 @@ export default function SkillsMatrixModal({
                       <Form.Item
                         {...restField}
                         name={[name, 'name']}
-                        label="Tên kỹ năng"
-                        rules={[{ required: true, message: 'Nhập tên kỹ năng' }]}
+                        label={translate('resources.skillName')}
+                        rules={[{ required: true, message: translate('tasks.form.skillNameRequired') }]}
                         style={{ flex: 2, minWidth: 160, marginBottom: 0 }}
                       >
-                        <Input disabled={Boolean(currentSkill?.original)} placeholder="Tên kỹ năng (VD: React, Node, AI...)" />
+                        <Input disabled={Boolean(currentSkill?.original)} placeholder={translate('resources.skillNameEGReactNodeAi')} />
                       </Form.Item>
 
                       <Form.Item
                         {...restField}
                         name={[name, 'level']}
-                        label="Cấp độ Quản lý duyệt"
-                        rules={[{ required: true, message: 'Chọn level' }]}
+                        label={translate('resources.managerApprovedLevel')}
+                        rules={[{ required: true, message: translate('resources.chooseLevel') }]}
                         style={{ flex: 2, minWidth: 190, marginBottom: 0 }}
                       >
-                        <Select options={skillLevelOptions} placeholder="Cấp độ chính thức" />
+                        <Select options={skillLevelOptions} placeholder={translate('resources.officialLevel')} />
                       </Form.Item>
 
                       <Form.Item
                         {...restField}
                         name={[name, 'yearsOfExperience']}
-                        label="Kinh nghiệm"
+                        label={translate('resources.experience')}
                         style={{ flex: 1, minWidth: 110, marginBottom: 0 }}
                       >
-                        <InputNumber disabled={Boolean(currentSkill?.original)} min={0} max={60} addonAfter="năm" style={{ width: '100%' }} />
+                        <InputNumber disabled={Boolean(currentSkill?.original)} min={0} max={60} addonAfter={translate('resources.yearsUnit')} style={{ width: '100%' }} />
                       </Form.Item>
                     </div>
 
                     <ParagraphEvidence evidence={currentSkill?.evidence} />
-                    {currentSkill?.evaluationStatus === 'self_assessed' && <Tag color="orange">Chờ duyệt</Tag>}
-                    {currentSkill?.evaluationStatus === 'returned' && <Tag color="orange">Cần bổ sung</Tag>}
+                    {currentSkill?.evaluationStatus === 'self_assessed' && <Tag color="orange">{translate('reports.performance.columns.pendingReview')}</Tag>}
+                    {currentSkill?.evaluationStatus === 'returned' && <Tag color="orange">{translate('resources.moreInformationNeeded')}</Tag>}
                     <Form.Item
                       {...restField}
                       name={[name, 'managerFeedback']}
-                      label="Nhận xét / Phản hồi của Quản lý về kỹ năng này"
+                      label={translate('resources.managerFeedbackOnThisSkill')}
                       style={{ marginBottom: 0 }}
                     >
-                      <Input placeholder="Ghi chú đánh giá thực tế (VD: Nắm chắc kiến thức, đã hoàn thành tốt task module X...)" />
+                      <Input placeholder={translate('resources.addSpecificObservations')} />
                     </Form.Item>
                   </div>
                 );
@@ -217,10 +218,10 @@ export default function SkillsMatrixModal({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, flexWrap: 'wrap', gap: 10 }}>
             <div>
               <Text strong style={{ fontSize: 14 }}>
-                ⭐ Điểm đánh giá Năng suất & Thái độ làm việc
+                {translate('resources.productivityAndWorkAttitude')}
               </Text>
               <div style={{ fontSize: 12, color: '#64748b' }}>
-                Đánh giá định tính của quản lý; hiển thị riêng, không quyết định màu tải công việc.
+                {translate('resources.managerSQualitativeAssessmentForReference')}
               </div>
             </div>
             <Form.Item name="performanceRating" style={{ marginBottom: 0 }}>
@@ -228,8 +229,8 @@ export default function SkillsMatrixModal({
             </Form.Item>
           </div>
 
-          <Form.Item name="performanceNotes" label="Nhận xét tổng thể về năng lực & thái độ" style={{ marginBottom: 0 }}>
-            <TextArea rows={2} placeholder="Nhận xét tổng quát giúp nhân sự cải thiện và định hướng giao việc..." />
+          <Form.Item name="performanceNotes" label={translate('resources.overallFeedbackOnSkillsAndAttitude')} style={{ marginBottom: 0 }}>
+            <TextArea rows={2} placeholder={translate('resources.offerPracticalSuggestionsForImprovement')} />
           </Form.Item>
         </div>
 
@@ -240,4 +241,4 @@ export default function SkillsMatrixModal({
   );
 }
 
-function ParagraphEvidence({ evidence }) { return <Typography.Paragraph style={{ marginTop: 12, whiteSpace: 'pre-wrap' }}><strong>Minh chứng của nhân viên:</strong> {evidence || 'Chưa cung cấp'}</Typography.Paragraph>; }
+function ParagraphEvidence({ evidence }) { return <Typography.Paragraph style={{ marginTop: 12, whiteSpace: 'pre-wrap' }}><strong>{translate('resources.employeeEvidence')}</strong> {evidence || translate('resources.notProvided')}</Typography.Paragraph>; }

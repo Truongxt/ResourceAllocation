@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Form, Input, Button, Typography, Alert, Space, message } from 'antd';
@@ -70,7 +71,7 @@ export default function Login() {
 
   const handleVerify2FA = async () => {
     if (!twoFactorCode || !twoFactorCode.trim()) {
-      message.warning(isBackupMode ? 'Vui lòng nhập mã dự phòng' : 'Vui lòng nhập mã xác thực OTP 6 số');
+      message.warning(isBackupMode ? translate('auth.enterABackupCode') : translate('auth.enterTheSixDigitCode'));
       return;
     }
 
@@ -81,9 +82,9 @@ export default function Login() {
 
     if (result.success) {
       if (result.usedBackupCode) {
-        message.info(result.message || 'Đăng nhập thành công bằng mã dự phòng');
+        message.info(result.message || translate('auth.signedInWithABackupCode'));
       } else {
-        message.success('Xác thực danh tính thành công');
+        message.success(translate('auth.identityVerified'));
       }
       navigate('/');
     }
@@ -96,7 +97,7 @@ export default function Login() {
     setLoading(false);
 
     if (result.success) {
-      message.success(result.message || 'Xác thực OTP thành công');
+      message.success(result.message || translate('auth.codeVerified'));
       navigate('/');
     }
   };
@@ -108,7 +109,7 @@ export default function Login() {
       if (result.tempToken) {
         setTempToken(result.tempToken);
       }
-      message.success(result.message || 'Đã gửi lại mã OTP mới đến email của bạn');
+      message.success(result.message || translate('auth.aNewCodeWasSentToYour'));
     }
     return result;
   };
@@ -240,7 +241,7 @@ export default function Login() {
             /* Màn hình Xác thực 2 bước (2FA) */
             <div>
               <Button type="link" onClick={handleBackToLogin} style={{ padding: 0, marginBottom: 16 }}>
-                ← Quay lại đăng nhập
+                {translate('auth.backToLogin2')}
               </Button>
 
               <div style={{ textAlign: 'center', marginBottom: 20 }}>
@@ -260,10 +261,10 @@ export default function Login() {
                   <SafetyCertificateOutlined style={{ fontSize: 28 }} />
                 </div>
                 <Title level={3} style={{ margin: '0 0 6px 0', fontWeight: 700 }}>
-                  Xác Thực 2 Bước (2FA)
+                  {translate('auth.twoFactorAuthentication')}
                 </Title>
                 <Text type="secondary" style={{ fontSize: 13, display: 'block' }}>
-                  Tài khoản <strong>{accountEmail}</strong> đang được bảo vệ bởi lớp bảo mật nâng cao.
+                  {translate('auth.account')} <strong>{accountEmail}</strong> {translate('auth.usesTwoFactorAuthentication')}
                 </Text>
               </div>
 
@@ -273,7 +274,7 @@ export default function Login() {
                 /* Nhập mã OTP từ ứng dụng */
                 <div style={{ margin: '24px 0' }}>
                   <Text strong style={{ fontSize: 13, display: 'block', marginBottom: 8, textAlign: 'center' }}>
-                    Nhập mã 6 chữ số từ ứng dụng xác thực:
+                    {translate('auth.enterTheSixDigitCodeFromYour2')}
                   </Text>
                   <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
                     <Input.OTP
@@ -286,19 +287,19 @@ export default function Login() {
                     />
                   </div>
                   <Text type="secondary" style={{ fontSize: 12, display: 'block', textAlign: 'center', color: '#64748b' }}>
-                    (Mở Google Authenticator, Microsoft Authenticator hoặc Authy trên điện thoại)
+                    {translate('auth.openGoogleAuthenticatorMicrosoftAuthenticatorOrAuthy')}
                   </Text>
                 </div>
               ) : (
                 /* Nhập mã dự phòng Backup Code */
                 <div style={{ margin: '24px 0' }}>
                   <Text strong style={{ fontSize: 13, display: 'block', marginBottom: 8 }}>
-                    Nhập một trong các mã dự phòng (8 ký tự) đã lưu:
+                    {translate('auth.enterOneOfYourSavedEightCharacter')}
                   </Text>
                   <Input
                     size="large"
                     prefix={<KeyOutlined style={{ color: '#94a3b8' }} />}
-                    placeholder="Ví dụ: A1B2-C3D4"
+                    placeholder={translate('auth.exampleA1b2C3d4')}
                     value={twoFactorCode}
                     onChange={(e) => setTwoFactorCode(e.target.value.toUpperCase())}
                     onPressEnter={handleVerify2FA}
@@ -306,7 +307,7 @@ export default function Login() {
                     style={{ borderRadius: 8, textAlign: 'center', letterSpacing: 2, fontWeight: 700 }}
                   />
                   <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 8, color: '#f59e0b' }}>
-                    ⚠️ Mỗi mã dự phòng chỉ có thể sử dụng một lần duy nhất.
+                    {translate('auth.eachBackupCodeCanOnlyBeUsed')}
                   </Text>
                 </div>
               )}
@@ -325,7 +326,7 @@ export default function Login() {
                   marginBottom: 16,
                 }}
               >
-                Xác Thực & Đăng Nhập
+                {translate('auth.verifyAndSignIn2')}
               </Button>
 
               <div style={{ textAlign: 'center', marginTop: 12 }}>
@@ -340,7 +341,7 @@ export default function Login() {
                     }}
                     style={{ fontSize: 13 }}
                   >
-                    Bạn không mang điện thoại? Dùng mã dự phòng
+                    {translate('auth.noPhoneUseABackupCode')}
                   </Button>
                 ) : (
                   <Button
@@ -353,7 +354,7 @@ export default function Login() {
                     }}
                     style={{ fontSize: 13 }}
                   >
-                    Quay lại nhập mã OTP từ ứng dụng
+                    {translate('auth.useAnAuthenticatorCodeInstead')}
                   </Button>
                 )}
               </div>

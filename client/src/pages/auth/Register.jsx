@@ -93,7 +93,7 @@ export default function Register() {
     setLoading(false);
 
     if (result.success) {
-      message.success(result.message || 'Xác thực email thành công');
+      message.success(t('auth.emailVerified'));
       navigate('/');
     }
   };
@@ -105,7 +105,7 @@ export default function Register() {
       if (result.tempToken) {
         setTempToken(result.tempToken);
       }
-      message.success(result.message || 'Đã gửi lại mã OTP mới đến email của bạn');
+      message.success(t('auth.aNewCodeWasSentToYour'));
     }
     return result;
   };

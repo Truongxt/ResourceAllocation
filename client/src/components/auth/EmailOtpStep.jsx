@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useEffect, useState } from 'react';
 import { Alert, Button, Input, Typography, message } from 'antd';
 import { MailOutlined, ReloadOutlined } from '@ant-design/icons';
@@ -39,7 +40,7 @@ export default function EmailOtpStep({
     if (e?.preventDefault) e.preventDefault();
     const cleaned = String(otpCode || '').replace(/\D/g, '').trim();
     if (cleaned.length !== 6) {
-      message.warning('Vui lòng nhập đầy đủ 6 chữ số mã OTP');
+      message.warning(translate('auth.enterAllSixDigits'));
       return;
     }
     await onVerify(cleaned);
@@ -64,7 +65,7 @@ export default function EmailOtpStep({
   return (
     <div>
       <Button type="link" onClick={onBack} style={{ padding: 0, marginBottom: 16 }}>
-        {isRegister ? '← Quay lại đăng ký' : '← Quay lại đăng nhập'}
+        {isRegister ? translate('auth.backToRegistration') : translate('auth.backToLogin2')}
       </Button>
 
       <div style={{ textAlign: 'center', marginBottom: 20 }}>
@@ -84,10 +85,10 @@ export default function EmailOtpStep({
           <MailOutlined style={{ fontSize: 26 }} />
         </div>
         <Title level={3} style={{ margin: '0 0 6px 0', fontWeight: 700 }}>
-          {isRegister ? 'Xác thực Email đăng ký' : 'Xác thực OTP đăng nhập'}
+          {isRegister ? translate('auth.verifyYourEmail') : translate('auth.verifyYourLoginCode')}
         </Title>
         <Text type="secondary" style={{ fontSize: 13, display: 'block', lineHeight: 1.5 }}>
-          Chúng tôi đã gửi mã OTP gồm 6 chữ số đến email <strong>{email}</strong>. Vui lòng nhập mã để vào hệ thống.
+          {translate('auth.weSentASixDigitCodeTo')} <strong>{email}</strong>{translate('auth.enterTheCodeToSignIn')}
         </Text>
       </div>
 
@@ -106,7 +107,7 @@ export default function EmailOtpStep({
       <form onSubmit={handleSubmit}>
         <div style={{ margin: '24px 0' }}>
           <Text strong style={{ fontSize: 13, display: 'block', marginBottom: 10, textAlign: 'center' }}>
-            Nhập mã OTP 6 chữ số từ hộp thư của bạn:
+            {translate('auth.enterTheSixDigitCodeFromYour')}
           </Text>
           <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
             <Input.OTP
@@ -123,7 +124,7 @@ export default function EmailOtpStep({
             type="secondary"
             style={{ fontSize: 12, display: 'block', textAlign: 'center', color: '#64748b' }}
           >
-            Mã có hiệu lực trong {expiresMinutes} phút. Kiểm tra thêm thư mục Spam / Quảng cáo nếu chưa thấy email.
+            {translate('auth.theCodeExpiresIn')} {expiresMinutes} {translate('auth.minutesCheckSpamOrPromotionsIfThe')}
           </Text>
         </div>
 
@@ -141,7 +142,7 @@ export default function EmailOtpStep({
             marginBottom: 12,
           }}
         >
-          Xác thực &amp; Vào hệ thống
+          {translate('auth.verifyAndSignIn')}
         </Button>
       </form>
 
@@ -154,7 +155,7 @@ export default function EmailOtpStep({
           disabled={cooldown > 0 || loading}
           style={{ fontSize: 13 }}
         >
-          {cooldown > 0 ? `Gửi lại mã sau ${cooldown}s` : 'Gửi lại mã OTP'}
+          {cooldown > 0 ? translate('auth.resendCodeInS', { value1: cooldown }) : translate('auth.resendCode')}
         </Button>
       </div>
     </div>

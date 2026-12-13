@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * TRUNG TÂM PHÂN QUYỀN THAO TÁC BASE ACCOUNT (Base.vn Official Standard)
@@ -64,9 +65,9 @@ const { Option } = Select;
 // (dựa trên appAdmins) khóa toàn bộ cho non-admin rồi — thêm một lớp appPermissions
 // nữa ở đây sẽ chồng chéo ngữ nghĩa với cơ chế đang chạy tốt đó.
 const MODULE_PERMISSION_LABELS = {
-  projects: 'Dự án',
-  tasks: 'Công việc',
-  reports: 'Báo cáo',
+  get projects() { return translate('common.project'); },
+  get tasks() { return translate('optimizationReview.task'); },
+  get reports() { return translate('nav.reports'); },
 };
 
 export default function AppPermissionsTab() {
@@ -122,12 +123,12 @@ export default function AppPermissionsTab() {
     setSavingSettings(true);
     try {
       const res = await companySettingService.updateSettings(companySettings);
-      message.success('Đã lưu cấu hình phân quyền Base Wework thành công!');
+      message.success(translate('settings.permissionsSaved'));
       if (res.data?.data?.settings) {
         setCompanySettings(res.data.data.settings);
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Có lỗi khi lưu cài đặt');
+      message.error(err.response?.data?.message || translate('settings.unableToSaveSettings'));
     } finally {
       setSavingSettings(false);
     }
@@ -198,7 +199,7 @@ export default function AppPermissionsTab() {
           }}
         >
           <CheckCircleFilled style={{ marginRight: 4 }} />
-          Có quyền
+          {translate('settings.allowed')}
         </Tag>
       );
     }
@@ -216,13 +217,13 @@ export default function AppPermissionsTab() {
           }}
         >
           <CloseCircleFilled style={{ marginRight: 4 }} />
-          Không
+          {translate('common.no')}
         </Tag>
       );
     }
     if (val === 'key') {
       return (
-        <Tooltip title="Được làm nếu được Owner phân quyền đặc biệt (Quyền đặc biệt)">
+        <Tooltip title={translate('settings.requiresASpecialGrantFromTheOwner2')}>
           <Tag
             style={{
               background: 'rgba(245, 158, 11, 0.15)',
@@ -236,7 +237,7 @@ export default function AppPermissionsTab() {
             }}
           >
             <KeyOutlined style={{ marginRight: 4 }} />
-            Phân quyền đặc biệt
+            {translate('settings.specialPermissions2')}
           </Tag>
         </Tooltip>
       );
@@ -254,7 +255,7 @@ export default function AppPermissionsTab() {
             padding: '2px 8px',
           }}
         >
-          Chính mình
+          {translate('settings.selfOnly')}
         </Tag>
       );
     }
@@ -271,7 +272,7 @@ export default function AppPermissionsTab() {
             padding: '2px 8px',
           }}
         >
-          Là owner nhóm đó
+          {translate('settings.groupOwner')}
         </Tag>
       );
     }
@@ -281,7 +282,7 @@ export default function AppPermissionsTab() {
   // Matrix table columns
   const columns = [
     {
-      title: 'Thao tác nghiệp vụ',
+      title: translate('settings.action'),
       dataIndex: 'action',
       key: 'action',
       width: 280,
@@ -302,7 +303,7 @@ export default function AppPermissionsTab() {
     {
       title: (
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontWeight: 700, color: '#0284c7' }}>Quản trị cấp cao</div>
+          <div style={{ fontWeight: 700, color: '#0284c7' }}>{translate('settings.owner')}</div>
           <Text type="secondary" style={{ fontSize: 11 }}>(Owner)</Text>
         </div>
       ),
@@ -315,7 +316,7 @@ export default function AppPermissionsTab() {
     {
       title: (
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontWeight: 700, color: '#2563eb' }}>Quản trị ứng dụng</div>
+          <div style={{ fontWeight: 700, color: '#2563eb' }}>{translate('settings.appAdministrator2')}</div>
           <Text type="secondary" style={{ fontSize: 11 }}>(App Admin)</Text>
         </div>
       ),
@@ -328,7 +329,7 @@ export default function AppPermissionsTab() {
     {
       title: (
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontWeight: 700, color: '#0891b2' }}>Quản lý</div>
+          <div style={{ fontWeight: 700, color: '#0891b2' }}>{translate('projectDetail.manager')}</div>
           <Text type="secondary" style={{ fontSize: 11 }}>(Admin / PM)</Text>
         </div>
       ),
@@ -341,7 +342,7 @@ export default function AppPermissionsTab() {
     {
       title: (
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontWeight: 700, color: '#64748b' }}>Thành viên</div>
+          <div style={{ fontWeight: 700, color: '#64748b' }}>{translate('enums.role.member')}</div>
           <Text type="secondary" style={{ fontSize: 11 }}>(Member)</Text>
         </div>
       ),
@@ -366,14 +367,14 @@ export default function AppPermissionsTab() {
     setSavingAppAdmin(true);
     try {
       await authService.updateUserAppAdmin(selectedUserForAppAdmin._id, selectedApps);
-      message.success(`Đã cập nhật quyền App Admin cho ${selectedUserForAppAdmin.name}`);
+      message.success(translate('settings.appAdministratorPermissionsUpdatedFor', { value1: selectedUserForAppAdmin.name }));
       if (selectedUserForAppAdmin._id === currentUser?._id && refreshUser) {
         refreshUser();
       }
       setAppAdminModalOpen(false);
       loadUsersAndGuests();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Có lỗi khi phân quyền App Admin');
+      message.error(err.response?.data?.message || translate('settings.unableToUpdateAppAdministratorPermissions'));
     } finally {
       setSavingAppAdmin(false);
     }
@@ -386,11 +387,11 @@ export default function AppPermissionsTab() {
     const nextPermissions = { ...(user.appPermissions || {}), [moduleKey]: level };
     try {
       await authService.updateAppPermissions(user._id, nextPermissions);
-      message.success(`Đã đổi quyền "${MODULE_PERMISSION_LABELS[moduleKey]}" của ${user.name}`);
+      message.success(translate('settings.changedFor', { value1: MODULE_PERMISSION_LABELS[moduleKey], value2: user.name }));
       if (user._id === currentUser?._id && refreshUser) refreshUser();
       loadUsersAndGuests();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể cập nhật quyền phân hệ');
+      message.error(err.response?.data?.message || translate('settings.unableToUpdateModuleAccess'));
     }
   };
 
@@ -403,10 +404,10 @@ export default function AppPermissionsTab() {
       : [...currentGrants, grantKey];
     try {
       await authService.updateUserSpecialGrants(user._id, newGrants);
-      message.success(`Đã ${hasGrant ? 'thu hồi' : 'cấp'} quyền đặc biệt cho ${user.name}`);
+      message.success(translate('settings.specialPermissionsFor', { value1: hasGrant ? translate('settings.revoked') : translate('settings.granted'), value2: user.name }));
       loadUsersAndGuests();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể cập nhật quyền');
+      message.error(err.response?.data?.message || translate('settings.unableToUpdatePermissions'));
     }
   };
 
@@ -415,12 +416,12 @@ export default function AppPermissionsTab() {
     setCreatingGuest(true);
     try {
       await authService.createGuest(values);
-      message.success('Đã tạo tài khoản khách thành công!');
+      message.success(translate('settings.guestAccountCreated'));
       guestForm.resetFields();
       setGuestModalOpen(false);
       loadUsersAndGuests();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Có lỗi khi tạo tài khoản khách');
+      message.error(err.response?.data?.message || translate('settings.unableToCreateGuestAccount'));
     } finally {
       setCreatingGuest(false);
     }
@@ -445,14 +446,14 @@ export default function AppPermissionsTab() {
           <div>
             <Title level={4} style={{ margin: 0, fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
               <SafetyCertificateOutlined style={{ color: '#2563eb' }} />
-              Phân Quyền Thao Tác Trong Base Account
+              {translate('settings.accountPermissions')}
             </Title>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Hệ thống phân quyền chuẩn Base Enterprise: 4 vai trò quản trị trên 6 phân hệ và 41+ thao tác chi tiết
+              {translate('settings.accessIsBasedOnRolesAndExplicit')}
             </Text>
           </div>
           <Tag color="blue" style={{ borderRadius: 12, padding: '3px 12px', fontWeight: 600, margin: 0 }}>
-            Tài liệu: help.base.vn/articles/63000273376
+            {translate('settings.documentationHelpBaseVnArticles63000273376')}
           </Tag>
         </div>
 
@@ -470,11 +471,11 @@ export default function AppPermissionsTab() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                 <Badge color="#0284c7" />
                 <Text strong style={{ color: '#0284c7', fontSize: 13 }}>
-                  1. Quản trị cấp cao (Owner)
+                  {translate('settings.1Owner')}
                 </Text>
               </div>
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Toàn quyền tuyệt đối trên mọi ứng dụng, tài khoản, dữ liệu tổ chức và bảo mật.
+                {translate('settings.fullAccessAcrossAllAppsAndAccount')}
               </Text>
             </div>
           </Col>
@@ -491,11 +492,11 @@ export default function AppPermissionsTab() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                 <Badge color="#2563eb" />
                 <Text strong style={{ color: '#2563eb', fontSize: 13 }}>
-                  2. Quản trị ứng dụng (App Admin)
+                  {translate('settings.2AppAdministrator')}
                 </Text>
               </div>
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Quản lý chuyên sâu các app được giao (Work+, Schedule+), quản lý thành viên app.
+                {translate('settings.manageAssignedAppsAndTheirSettings')}
               </Text>
             </div>
           </Col>
@@ -512,11 +513,11 @@ export default function AppPermissionsTab() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                 <Badge color="#0891b2" />
                 <Text strong style={{ color: '#0891b2', fontSize: 13 }}>
-                  3. Quản lý (Admin / PM)
+                  {translate('settings.3AdministratorProjectManager')}
                 </Text>
               </div>
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Tạo tài khoản, quản lý nhóm trực thuộc, điều phối công việc và phân bổ thành viên.
+                {translate('settings.createAccountsAndManageAssignedGroupsAnd')}
               </Text>
             </div>
           </Col>
@@ -533,11 +534,11 @@ export default function AppPermissionsTab() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                 <Badge color="#64748b" />
                 <Text strong style={{ color: '#64748b', fontSize: 13 }}>
-                  4. Thành viên (Member)
+                  {translate('settings.4Member')}
                 </Text>
               </div>
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Thực thi công việc được giao, quản lý hồ sơ và lịch làm việc của chính mình.
+                {translate('settings.completeAssignedTasksAndManagePersonalInformation')}
               </Text>
             </div>
           </Col>
@@ -555,7 +556,7 @@ export default function AppPermissionsTab() {
             label: (
               <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
                 <AppstoreOutlined />
-                <span>Ma trận Phân quyền Thao tác (41 Thao tác)</span>
+                <span>{translate('settings.actionPermissions41Actions')}</span>
               </span>
             ),
             children: (
@@ -573,7 +574,7 @@ export default function AppPermissionsTab() {
                 >
                   <Space wrap size={8}>
                     <Text strong style={{ fontSize: 13, marginRight: 4 }}>
-                      Phân hệ:
+                      {translate('settings.module')}
                     </Text>
                     <Radio.Group
                       value={selectedModule}
@@ -581,18 +582,18 @@ export default function AppPermissionsTab() {
                       buttonStyle="solid"
                       size="small"
                     >
-                      <Radio.Button value="all">Tất cả (41)</Radio.Button>
-                      <Radio.Button value="account">Tài khoản (15)</Radio.Button>
-                      <Radio.Button value="groups">Nhóm (8)</Radio.Button>
-                      <Radio.Button value="guest">TK khách (7)</Radio.Button>
-                      <Radio.Button value="apps">Ứng dụng (2)</Radio.Button>
-                      <Radio.Button value="advanced">Tùy chỉnh (6)</Radio.Button>
-                      <Radio.Button value="security">Bảo mật (7)</Radio.Button>
+                      <Radio.Button value="all">{translate('settings.all41')}</Radio.Button>
+                      <Radio.Button value="account">{translate('settings.accounts15')}</Radio.Button>
+                      <Radio.Button value="groups">{translate('settings.groups8')}</Radio.Button>
+                      <Radio.Button value="guest">{translate('settings.guests7')}</Radio.Button>
+                      <Radio.Button value="apps">{translate('settings.apps2')}</Radio.Button>
+                      <Radio.Button value="advanced">{translate('settings.custom6')}</Radio.Button>
+                      <Radio.Button value="security">{translate('settings.security7')}</Radio.Button>
                     </Radio.Group>
                   </Space>
 
                   <Input
-                    placeholder="Tìm kiếm thao tác..."
+                    placeholder={translate('settings.searchActions')}
                     prefix={<SearchOutlined style={{ color: '#94a3b8' }} />}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -623,42 +624,42 @@ export default function AppPermissionsTab() {
                   }}
                 >
                   <Text strong style={{ fontSize: 13, display: 'block', marginBottom: 8 }}>
-                    Chú giải ký hiệu phân quyền (Theo Base Account Standard):
+                    {translate('settings.permissionLegend')}
                   </Text>
                   <Space size={20} wrap>
                     <Space size={6}>
                       <Tag style={{ background: 'rgba(16, 185, 129, 0.12)', color: '#10b981', border: '1px solid #10b981', fontWeight: 600 }}>
-                        <CheckCircleFilled style={{ marginRight: 4 }} /> Có quyền
+                        <CheckCircleFilled style={{ marginRight: 4 }} /> {translate('settings.allowed')}
                       </Tag>
-                      <Text type="secondary" style={{ fontSize: 12 }}>: Mặc định có quyền thao tác</Text>
+                      <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.allowedByDefault')}</Text>
                     </Space>
 
                     <Space size={6}>
                       <Tag style={{ background: 'rgba(239, 68, 68, 0.08)', color: '#ef4444', border: '1px solid #ef4444', fontWeight: 500 }}>
-                        <CloseCircleFilled style={{ marginRight: 4 }} /> Không
+                        <CloseCircleFilled style={{ marginRight: 4 }} /> {translate('common.no')}
                       </Tag>
-                      <Text type="secondary" style={{ fontSize: 12 }}>: Mặc định không có quyền</Text>
+                      <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.deniedByDefault')}</Text>
                     </Space>
 
                     <Space size={6}>
                       <Tag style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#d97706', border: '1px solid #d97706', fontWeight: 700 }}>
-                        <KeyOutlined style={{ marginRight: 4 }} /> Phân quyền đặc biệt
+                        <KeyOutlined style={{ marginRight: 4 }} /> {translate('settings.specialPermissions2')}
                       </Tag>
-                      <Text type="secondary" style={{ fontSize: 12 }}>: Được làm nếu được Owner phân quyền đặc biệt</Text>
+                      <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.requiresASpecialGrantFromTheOwner')}</Text>
                     </Space>
 
                     <Space size={6}>
                       <Tag style={{ background: 'rgba(59, 130, 246, 0.12)', color: '#3b82f6', border: '1px solid #3b82f6', fontWeight: 600 }}>
-                        Chính mình
+                        {translate('settings.selfOnly')}
                       </Tag>
-                      <Text type="secondary" style={{ fontSize: 12 }}>: Chỉ thao tác với chính tài khoản của cá nhân</Text>
+                      <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.ownAccountOnly')}</Text>
                     </Space>
 
                     <Space size={6}>
                       <Tag style={{ background: 'rgba(6, 182, 212, 0.12)', color: '#06b6d4', border: '1px solid #06b6d4', fontWeight: 600 }}>
-                        Là owner nhóm đó
+                        {translate('settings.groupOwner')}
                       </Tag>
-                      <Text type="secondary" style={{ fontSize: 12 }}>: Có quyền trong phạm vi nhóm mà mình phụ trách</Text>
+                      <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.onlyForGroupsYouManage')}</Text>
                     </Space>
                   </Space>
                 </div>
@@ -670,17 +671,17 @@ export default function AppPermissionsTab() {
             label: (
               <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
                 <TeamOutlined />
-                <span>Quản trị Ứng dụng (App Admin)</span>
+                <span>{translate('settings.appAdministrators')}</span>
               </span>
             ),
             children: (
               <div>
                 <div style={{ marginBottom: 16 }}>
                   <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700 }}>
-                    Danh Sách Quản Trị Ứng Dụng (App Admins)
+                    {translate('settings.appAdministratorList')}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 13 }}>
-                    Chỉ định nhân sự làm App Admin cho từng ứng dụng cụ thể trong hệ sinh thái
+                    {translate('settings.assignAnAdministratorForEachApp')}
                   </Text>
                 </div>
 
@@ -745,7 +746,7 @@ export default function AppPermissionsTab() {
 
                             {assignedUsers.length === 0 ? (
                               <Text type="secondary" style={{ fontSize: 11.5, fontStyle: 'italic', display: 'block', marginBottom: 12 }}>
-                                Chưa có App Admin riêng (Do Owner quản lý)
+                                {translate('settings.noAppAdministratorAssignedManagedByThe')}
                               </Text>
                             ) : (
                               <Space wrap size={4} style={{ marginBottom: 12 }}>
@@ -772,7 +773,7 @@ export default function AppPermissionsTab() {
                 {/* Bảng danh sách tài khoản & gán quyền App Admin */}
                 <div style={{ marginTop: 24 }}>
                   <Title level={5} style={{ margin: '0 0 12px 0', fontWeight: 700 }}>
-                    Ủy quyền App Admin theo Tài khoản
+                    {translate('settings.assignAppsByAccount')}
                   </Title>
                   <Table
                     size="small"
@@ -781,31 +782,31 @@ export default function AppPermissionsTab() {
                     pagination={{ pageSize: 8 }}
                     columns={[
                       {
-                        title: 'Tài khoản nhân sự',
+                        title: translate('settings.employeeAccount'),
                         dataIndex: 'name',
                         key: 'name',
                         render: (name, record) => (
                           <div>
                             <Text strong style={{ fontSize: 13 }}>{name}</Text>
                             <Text type="secondary" style={{ fontSize: 11.5, display: 'block' }}>
-                              {record.email} • {record.jobTitle || record.department || 'Nhân sự'}
+                              {record.email} • {record.jobTitle || record.department || translate('optimizationReview.person')}
                             </Text>
                           </div>
                         ),
                       },
                       {
-                        title: 'Vai trò hệ thống',
+                        title: translate('settings.systemRole'),
                         dataIndex: 'role',
                         key: 'role',
                         width: 140,
                         render: (role) => (
                           <Tag color={role === 'admin' ? 'purple' : role === 'project_manager' ? 'blue' : 'default'}>
-                            {role === 'admin' ? 'Owner / Admin' : role === 'project_manager' ? 'Quản lý (PM)' : 'Thành viên'}
+                            {role === 'admin' ? 'Owner / Admin' : role === 'project_manager' ? translate('settings.projectManager') : translate('enums.role.member')}
                           </Tag>
                         ),
                       },
                       {
-                        title: 'Ứng dụng làm App Admin',
+                        title: translate('settings.managedApps'),
                         dataIndex: 'appAdmins',
                         key: 'appAdmins',
                         render: (appAdmins = []) => {
@@ -824,7 +825,7 @@ export default function AppPermissionsTab() {
                         },
                       },
                       {
-                        title: 'Quyền đặc biệt',
+                        title: translate('settings.specialPermissions'),
                         dataIndex: 'specialGrants',
                         key: 'specialGrants',
                         width: 180,
@@ -837,7 +838,7 @@ export default function AppPermissionsTab() {
                               icon={<KeyOutlined />}
                               // Server chỉ cho Owner cấp quyền đặc biệt.
                               disabled={!currentUser?.isOwner}
-                              title={currentUser?.isOwner ? undefined : 'Chỉ Owner mới cấp được quyền đặc biệt'}
+                              title={currentUser?.isOwner ? undefined : translate('settings.onlyOwnersCanGrantSpecialPermissions')}
                               style={{
                                 fontSize: 11.5,
                                 background: hasEmailKey ? '#d97706' : undefined,
@@ -845,13 +846,13 @@ export default function AppPermissionsTab() {
                               }}
                               onClick={() => handleToggleSpecialGrant(record, 'can_change_email')}
                             >
-                              {hasEmailKey ? 'Được đổi Email' : 'Cấp quyền đổi Email'}
+                              {hasEmailKey ? translate('settings.canChangeEmail') : translate('settings.allowEmailChanges')}
                             </Button>
                           );
                         },
                       },
                       {
-                        title: 'Thao tác',
+                        title: translate('settings.actions'),
                         key: 'action',
                         width: 130,
                         align: 'center',
@@ -862,7 +863,7 @@ export default function AppPermissionsTab() {
                             icon={<SettingOutlined />}
                             onClick={() => handleOpenAppAdminModal(record)}
                           >
-                            Phân quyền
+                            {translate('settings.permissions')}
                           </Button>
                         ),
                       },
@@ -877,20 +878,17 @@ export default function AppPermissionsTab() {
             label: (
               <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
                 <ControlOutlined />
-                <span>Quyền theo Phân hệ (Dự án / Công việc / Báo cáo)</span>
+                <span>{translate('settings.modulePermissionsProjectsTasksAndReports')}</span>
               </span>
             ),
             children: (
               <div>
                 <div style={{ marginBottom: 16 }}>
                   <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700 }}>
-                    Quyền Xem / Quản lý theo từng phân hệ
+                    {translate('settings.viewAndManageAccessByModule')}
                   </Title>
                   <Text type="secondary" style={{ fontSize: 13 }}>
-                    Hạ một người xuống "Chỉ xem" hoặc "Không truy cập" chặn thật ở server
-                    (không chỉ ẩn nút trên giao diện). Không đổi thì mặc định là "Quản lý" —
-                    không ai bị hạn chế cho tới khi bạn chủ động chỉnh ở đây. Owner luôn có
-                    đầy đủ quyền, không chỉnh được.
+                    {translate('settings.setAccessToViewOnlyOrNo')}
                   </Text>
                 </div>
 
@@ -901,7 +899,7 @@ export default function AppPermissionsTab() {
                   pagination={{ pageSize: 8 }}
                   columns={[
                     {
-                      title: 'Tài khoản nhân sự',
+                      title: translate('settings.employeeAccount'),
                       dataIndex: 'name',
                       key: 'name',
                       render: (name, record) => (
@@ -921,14 +919,14 @@ export default function AppPermissionsTab() {
                         <Select
                           size="small"
                           style={{ width: 140 }}
-                          aria-label={`Quyền ${MODULE_PERMISSION_LABELS[moduleKey]} của ${record.name}`}
+                          aria-label={translate('settings.accessFor', { value1: MODULE_PERMISSION_LABELS[moduleKey], value2: record.name })}
                           value={record.appPermissions?.[moduleKey] || 'manage'}
                           disabled={record.isOwner}
                           onChange={(level) => handleChangeAppPermission(record, moduleKey, level)}
                         >
-                          <Option value="manage">Quản lý</Option>
-                          <Option value="view">Chỉ xem</Option>
-                          <Option value="none">Không truy cập</Option>
+                          <Option value="manage">{translate('projectDetail.manager')}</Option>
+                          <Option value="view">{translate('settings.viewOnly')}</Option>
+                          <Option value="none">{translate('settings.noAccess')}</Option>
                         </Select>
                       ),
                     })),
@@ -942,7 +940,7 @@ export default function AppPermissionsTab() {
             label: (
               <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
                 <IdcardOutlined />
-                <span>Tài khoản Khách (Guest Accounts)</span>
+                <span>{translate('settings.guestAccounts')}</span>
                 <Badge count={guests.length} style={{ backgroundColor: '#10b981', fontSize: 10 }} />
               </span>
             ),
@@ -951,10 +949,10 @@ export default function AppPermissionsTab() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
                   <div>
                     <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700 }}>
-                      Quản Lý Tài Khoản Khách (Guest Accounts)
+                      {translate('settings.manageGuestAccounts')}
                     </Title>
                     <Text type="secondary" style={{ fontSize: 13 }}>
-                      Tài khoản dành riêng cho đối tác, khách hàng bên ngoài theo dõi tiến độ dự án
+                      {translate('settings.accountsForClientsAndExternalPartnersWith')}
                     </Text>
                   </div>
                   <Button
@@ -963,7 +961,7 @@ export default function AppPermissionsTab() {
                     style={{ background: '#2563eb' }}
                     onClick={() => setGuestModalOpen(true)}
                   >
-                    + Tạo tài khoản khách
+                    {translate('settings.createGuestAccount2')}
                   </Button>
                 </div>
 
@@ -973,7 +971,7 @@ export default function AppPermissionsTab() {
                   dataSource={guests}
                   columns={[
                     {
-                      title: 'Họ tên & Email',
+                      title: translate('settings.nameAndEmail'),
                       dataIndex: 'name',
                       key: 'name',
                       render: (name, record) => (
@@ -987,32 +985,32 @@ export default function AppPermissionsTab() {
                       ),
                     },
                     {
-                      title: 'Công ty / Tổ chức',
+                      title: translate('settings.companyOrOrganization'),
                       // `guestCompany` chứ không phải `companyName`: field kia là
                       // công ty chủ quản (khóa phân lập), giống nhau ở mọi dòng.
                       dataIndex: 'guestCompany',
                       key: 'guestCompany',
-                      render: (val) => val || 'Khách hàng đối tác',
+                      render: (val) => val || translate('settings.externalPartner'),
                     },
                     {
-                      title: 'Trạng thái',
+                      title: translate('common.status'),
                       dataIndex: 'isActive',
                       key: 'isActive',
                       render: (isActive) => (
                         <Tag color={isActive ? 'success' : 'error'}>
-                          {isActive ? 'Đang hoạt động' : 'Đã vô hiệu hóa'}
+                          {isActive ? translate('settings.active') : translate('settings.disabled')}
                         </Tag>
                       ),
                     },
                     {
-                      title: 'Quyền truy cập',
+                      title: translate('settings.access'),
                       key: 'perm',
                       render: () => (
-                        <Tag color="blue">Truy cập dự án (Base Work+)</Tag>
+                        <Tag color="blue">{translate('settings.projectAccess')}</Tag>
                       ),
                     },
                   ]}
-                  locale={{ emptyText: 'Chưa có tài khoản khách nào. Bấm nút tạo mới để thêm.' }}
+                  locale={{ emptyText: translate('settings.noGuestAccountsYetCreateOneTo') }}
                 />
               </div>
             ),
@@ -1022,7 +1020,7 @@ export default function AppPermissionsTab() {
             label: (
               <span style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 600 }}>
                 <SettingOutlined />
-                <span>Tùy chỉnh khác (Base Wework)</span>
+                <span>{translate('settings.otherSettings')}</span>
               </span>
             ),
             children: (
@@ -1040,14 +1038,14 @@ export default function AppPermissionsTab() {
                     <div>
                       <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 800, display: 'flex', alignItems: 'center', gap: 8 }}>
                         <ApartmentOutlined style={{ color: '#0284c7' }} />
-                        Phân Quyền Tạo Phòng Ban & Dự Án
+                        {translate('settings.projectAndDepartmentCreation')}
                       </Title>
                       <Text type="secondary" style={{ fontSize: 13 }}>
-                        Cấu hình phân quyền hệ thống chuẩn Base Wework (Theo tài liệu: help.base.vn/articles/63000270226)
+                        {translate('settings.chooseWhoCanCreateProjectsAndDepartments')}
                       </Text>
                     </div>
                     <Tag color="purple" style={{ borderRadius: 12, padding: '3px 12px', fontWeight: 600 }}>
-                      Dành cho Quản trị hệ thống (System Owner)
+                      {translate('settings.systemOwnersOnly')}
                     </Tag>
                   </div>
 
@@ -1056,10 +1054,10 @@ export default function AppPermissionsTab() {
                   {/* Mục 1: Quyền tạo dự án mới */}
                   <div style={{ marginBottom: 28 }}>
                     <Text strong style={{ fontSize: 14, display: 'block', marginBottom: 6 }}>
-                      1. Quyền tạo dự án mới (Project Creation Permission)
+                      {translate('settings.1CreateProjects')}
                     </Text>
                     <Text type="secondary" style={{ fontSize: 12.5, display: 'block', marginBottom: 12 }}>
-                      Xác định nhóm nhân sự nào trong công ty được phép khởi tạo các dự án mới trong phân hệ Base Wework.
+                      {translate('settings.chooseWhoCanCreateProjectsForThe')}
                     </Text>
 
                     <Radio.Group
@@ -1071,17 +1069,17 @@ export default function AppPermissionsTab() {
                     >
                       <Radio value="only_admin">
                         <Space orientation="vertical" size={1}>
-                          <Text strong style={{ fontSize: 13 }}>Chỉ Quản trị viên (Admin & App Admin Wework)</Text>
+                          <Text strong style={{ fontSize: 13 }}>{translate('settings.administratorsAndAppAdministratorsOnly')}</Text>
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Mặc định chuẩn Base: Chỉ System Owner, Admin và Quản trị ứng dụng Wework mới có quyền tạo dự án.
+                            {translate('settings.byDefaultCreationIsRestrictedToOwners2')}
                           </Text>
                         </Space>
                       </Radio>
                       <Radio value="all_members">
                         <Space orientation="vertical" size={1}>
-                          <Text strong style={{ fontSize: 13 }}>Tất cả thành viên (All Members)</Text>
+                          <Text strong style={{ fontSize: 13 }}>{translate('settings.allMembers')}</Text>
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Cho phép mọi thành viên trong công ty tự do khởi tạo dự án mới.
+                            {translate('settings.allowEveryoneInTheCompanyToCreate')}
                           </Text>
                         </Space>
                       </Radio>
@@ -1093,10 +1091,10 @@ export default function AppPermissionsTab() {
                   {/* Mục 2: Quyền tạo phòng ban mới */}
                   <div style={{ marginBottom: 28 }}>
                     <Text strong style={{ fontSize: 14, display: 'block', marginBottom: 6 }}>
-                      2. Quyền tạo phòng ban mới (Department Creation Permission)
+                      {translate('settings.2CreateDepartments')}
                     </Text>
                     <Text type="secondary" style={{ fontSize: 12.5, display: 'block', marginBottom: 12 }}>
-                      Xác định nhóm nhân sự nào được quyền tạo khối / phòng ban (Department) mới để phân nhóm các dự án.
+                      {translate('settings.chooseWhoCanCreateDepartments')}
                     </Text>
 
                     <Radio.Group
@@ -1108,17 +1106,17 @@ export default function AppPermissionsTab() {
                     >
                       <Radio value="only_admin">
                         <Space orientation="vertical" size={1}>
-                          <Text strong style={{ fontSize: 13 }}>Chỉ Quản trị viên (Admin & App Admin Wework)</Text>
+                          <Text strong style={{ fontSize: 13 }}>{translate('settings.administratorsAndAppAdministratorsOnly')}</Text>
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Mặc định chuẩn Base: Chỉ System Owner, Admin và Quản trị ứng dụng Wework mới có quyền tạo phòng ban.
+                            {translate('settings.byDefaultCreationIsRestrictedToOwners')}
                           </Text>
                         </Space>
                       </Radio>
                       <Radio value="all_members">
                         <Space orientation="vertical" size={1}>
-                          <Text strong style={{ fontSize: 13 }}>Tất cả thành viên (All Members)</Text>
+                          <Text strong style={{ fontSize: 13 }}>{translate('settings.allMembers')}</Text>
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            Cho phép mọi thành viên trong công ty tự do khởi tạo phòng ban mới.
+                            {translate('settings.allowAllCompanyMembersToCreateDepartments')}
                           </Text>
                         </Space>
                       </Radio>
@@ -1136,17 +1134,17 @@ export default function AppPermissionsTab() {
                     }}
                   >
                     <Text strong style={{ color: '#2563eb', fontSize: 13, display: 'block', marginBottom: 4 }}>
-                      LƯU Ý TIÊU CHUẨN:
+                      {translate('settings.note')}
                     </Text>
                     <Text style={{ fontSize: 12.5, color: isDark ? '#cbd5e1' : '#334155' }}>
-                      - Quản trị hệ thống (System Owner) và Quản trị ứng dụng (App Admin Wework) mặc định luôn luôn có toàn quyền tạo và quản lý phòng ban / dự án.
+                      {translate('settings.systemOwnersAndAuthorizedAdministratorsRetainTheir')}
                     </Text>
                   </div>
 
                   {/* Nút lưu cài đặt */}
                   <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
                     <Button onClick={loadCompanySettings} disabled={savingSettings}>
-                      Đặt lại
+                      {translate('common.reset')}
                     </Button>
                     <Button
                       type="primary"
@@ -1159,7 +1157,7 @@ export default function AppPermissionsTab() {
                         padding: '0 24px',
                       }}
                     >
-                      Lưu thay đổi cài đặt
+                      {translate('settings.saveSettings')}
                     </Button>
                   </div>
                 </div>
@@ -1171,17 +1169,17 @@ export default function AppPermissionsTab() {
 
       {/* Modal: Chỉ định App Admin cho Người dùng */}
       <Modal
-        title={`Phân quyền Quản trị Ứng dụng cho: ${selectedUserForAppAdmin?.name || ''}`}
+        title={translate('settings.assignAppAdministratorPermissionsTo', { value1: selectedUserForAppAdmin?.name || '' })}
         open={appAdminModalOpen}
         onCancel={() => setAppAdminModalOpen(false)}
         onOk={handleSaveAppAdmin}
         confirmLoading={savingAppAdmin}
-        okText="Lưu quyền App Admin"
-        cancelText="Hủy"
+        okText={translate('settings.savePermissions')}
+        cancelText={translate('optimizationReview.cancel')}
         width={560}
       >
         <Paragraph type="secondary" style={{ fontSize: 13 }}>
-          Chọn các ứng dụng mà <strong>{selectedUserForAppAdmin?.name}</strong> sẽ giữ vai trò <strong>Quản trị ứng dụng (App Admin)</strong>:
+          {translate('settings.chooseTheAppsWhere')} <strong>{selectedUserForAppAdmin?.name}</strong> {translate('settings.willBeAn')} <strong>{translate('settings.appAdministrator')}</strong>:
         </Paragraph>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 16 }}>
@@ -1224,9 +1222,9 @@ export default function AppPermissionsTab() {
                 </div>
 
                 {isChecked ? (
-                  <Tag color="success" style={{ fontWeight: 600 }}>Đã chọn</Tag>
+                  <Tag color="success" style={{ fontWeight: 600 }}>{translate('settings.selected')}</Tag>
                 ) : (
-                  <Tag style={{ opacity: 0.6 }}>Chưa cấp</Tag>
+                  <Tag style={{ opacity: 0.6 }}>{translate('settings.notAssigned')}</Tag>
                 )}
               </div>
             );
@@ -1236,7 +1234,7 @@ export default function AppPermissionsTab() {
 
       {/* Modal: Tạo tài khoản khách (Guest Account) */}
       <Modal
-        title="Tạo Tài Khoản Khách Mới (Guest Account)"
+        title={translate('settings.newGuestAccount')}
         open={guestModalOpen}
         onCancel={() => setGuestModalOpen(false)}
         footer={null}
@@ -1245,18 +1243,18 @@ export default function AppPermissionsTab() {
         <Form form={guestForm} layout="vertical" onFinish={handleCreateGuest} style={{ marginTop: 16 }}>
           <Form.Item
             name="name"
-            label="Họ và tên khách / Đối tác"
-            rules={[{ required: true, message: 'Vui lòng nhập họ tên' }]}
+            label={translate('settings.guestOrPartnerName')}
+            rules={[{ required: true, message: translate('auth.required.name') }]}
           >
-            <Input prefix={<UserOutlined style={{ color: '#94a3b8' }} />} placeholder="VD: Nguyễn Văn Đối Tác" />
+            <Input prefix={<UserOutlined style={{ color: '#94a3b8' }} />} placeholder={translate('settings.exampleAlexNguyen')} />
           </Form.Item>
 
           <Form.Item
             name="email"
-            label="Email đăng nhập"
+            label={translate('settings.loginEmail')}
             rules={[
-              { required: true, message: 'Vui lòng nhập email' },
-              { type: 'email', message: 'Email không hợp lệ' },
+              { required: true, message: translate('auth.required.email') },
+              { type: 'email', message: translate('auth.required.emailInvalid') },
             ]}
           >
             <Input prefix={<GlobalOutlined style={{ color: '#94a3b8' }} />} placeholder="guest@partner.com" />
@@ -1264,24 +1262,24 @@ export default function AppPermissionsTab() {
 
           <Form.Item
             name="guestCompany"
-            label="Công ty / Tổ chức đối tác"
-            rules={[{ required: true, message: 'Vui lòng nhập tên công ty' }]}
+            label={translate('settings.partnerOrganization')}
+            rules={[{ required: true, message: translate('auth.register.companyNameReq') }]}
           >
-            <Input prefix={<ApartmentOutlined style={{ color: '#94a3b8' }} />} placeholder="VD: Công ty TNHH Đối Tác Alpha" />
+            <Input prefix={<ApartmentOutlined style={{ color: '#94a3b8' }} />} placeholder={translate('settings.exampleAlphaPartners')} />
           </Form.Item>
 
           <Form.Item
             name="password"
-            label="Mật khẩu khởi tạo"
-            rules={[{ required: true, message: 'Vui lòng nhập mật khẩu tối thiểu 6 ký tự', min: 6 }]}
+            label={translate('auth.register.password')}
+            rules={[{ required: true, message: translate('settings.enterAtLeastSixCharacters'), min: 6 }]}
           >
-            <Input.Password placeholder="Mật khẩu tối thiểu 6 ký tự" />
+            <Input.Password placeholder={translate('auth.required.passwordMin')} />
           </Form.Item>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 24 }}>
-            <Button onClick={() => setGuestModalOpen(false)}>Hủy</Button>
+            <Button onClick={() => setGuestModalOpen(false)}>{translate('optimizationReview.cancel')}</Button>
             <Button type="primary" htmlType="submit" loading={creatingGuest} style={{ background: '#2563eb' }}>
-              Tạo tài khoản khách
+              {translate('settings.createGuestAccount')}
             </Button>
           </div>
         </Form>

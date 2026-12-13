@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import authService from '../services/authService';
 import { setToken, clearToken, getToken } from '../services/tokenStore';
@@ -137,7 +138,7 @@ export function AuthProvider({ children }) {
         message: response.message,
       };
     } catch (err) {
-      const message = err.response?.data?.message || 'Mã xác thực không đúng';
+      const message = err.response?.data?.message || translate('auth.incorrectVerificationCode');
       setError(message);
       return { success: false, message };
     }
@@ -156,7 +157,7 @@ export function AuthProvider({ children }) {
         message: response.message,
       };
     } catch (err) {
-      const message = err.response?.data?.message || 'Mã OTP không đúng hoặc đã hết hạn';
+      const message = err.response?.data?.message || translate('auth.invalidOrExpiredCode');
       setError(message);
       return { success: false, message };
     }
@@ -177,7 +178,7 @@ export function AuthProvider({ children }) {
         message: response.message,
       };
     } catch (err) {
-      const message = err.response?.data?.message || 'Không thể gửi lại mã OTP';
+      const message = err.response?.data?.message || translate('auth.unableToResendCode');
       const retryAfterSeconds = err.response?.data?.retryAfterSeconds;
       setError(message);
       return { success: false, message, retryAfterSeconds };
@@ -197,7 +198,7 @@ export function AuthProvider({ children }) {
         message: response.message,
       };
     } catch (err) {
-      const message = err.response?.data?.message || 'Liên kết đăng nhập không hợp lệ hoặc đã hết hạn';
+      const message = err.response?.data?.message || translate('auth.theLoginLinkIsInvalidOrExpired');
       setError(message);
       return { success: false, message };
     }

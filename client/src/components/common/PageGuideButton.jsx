@@ -1,11 +1,12 @@
+import { t as translate } from 'i18next';
 import { Button, Popover } from 'antd';
 import { HelpCircle } from 'lucide-react';
 
 export default function PageGuideButton({
-  title = 'Hướng dẫn nhanh',
+  title = translate('common.quickGuide'),
   lead,
   steps = [],
-  buttonLabel = 'Hướng dẫn',
+  buttonLabel = translate('common.guide'),
   placement = 'bottomRight',
   size = 'middle',
 }) {

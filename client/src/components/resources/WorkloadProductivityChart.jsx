@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { useState, useMemo } from 'react';
 import {
   Card,
@@ -101,8 +102,8 @@ export default function WorkloadProductivityChart({
       <Alert
         type="error"
         showIcon
-        title="Không tải được dữ liệu năng suất và cân bằng tải"
-        action={onRefresh && <Button onClick={onRefresh}>Thử lại</Button>}
+        title={translate('resources.unableToLoadProductivityAndWorkloadData')}
+        action={onRefresh && <Button onClick={onRefresh}>{translate('optimizationReview.retry')}</Button>}
       />
     );
   }
@@ -110,43 +111,43 @@ export default function WorkloadProductivityChart({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       {/* 1. DẢI CHỈ SỐ TỔNG HỢP (Unified Ledger Strip) */}
-      <section className="metric-strip" aria-label="Tổng hợp trạng thái tải nguồn lực">
+      <section className="metric-strip" aria-label={translate('resources.workloadSummary')}>
         <div className="metric-cell">
-          <span>Tổng quy mô nguồn lực</span>
+          <span>{translate('resources.totalResources')}</span>
           <div>
             <strong>{summary.totalPersonnel}</strong>
             <small style={{ marginLeft: 6, fontSize: 12, color: 'var(--text-tertiary)' }}>
-              nhân sự / {summary.totalDepartments} phòng
+              {translate('resources.people2')} {summary.totalDepartments} {translate('resources.departments')}
             </small>
           </div>
         </div>
 
         <div className={summary.redCount > 0 ? 'metric-cell metric-cell-danger' : 'metric-cell'}>
-          <span>Quá tải (Cần san tải)</span>
+          <span>{translate('resources.overloaded4')}</span>
           <div>
             <strong>{summary.redCount}</strong>
             <small style={{ marginLeft: 6, fontSize: 12, color: summary.redCount > 0 ? 'var(--status-danger)' : 'var(--text-tertiary)' }}>
-              nhân sự (&gt;100% tải)
+              {translate('resources.people100')}
             </small>
           </div>
         </div>
 
         <div className="metric-cell">
-          <span>Tải cân bằng</span>
+          <span>{translate('resources.balancedWorkload')}</span>
           <div>
             <strong>{summary.greenCount}</strong>
             <small style={{ marginLeft: 6, fontSize: 12, color: 'var(--text-tertiary)' }}>
-              nhân sự (50% – 85% tải)
+              {translate('resources.people5085')}
             </small>
           </div>
         </div>
 
         <div className="metric-cell">
-          <span>Cần chú ý / Còn công suất</span>
+          <span>{translate('resources.nearCapacityOrAvailable')}</span>
           <div>
             <strong>{summary.yellowCount}</strong>
             <small style={{ marginLeft: 6, fontSize: 12, color: 'var(--text-tertiary)' }}>
-              nhân sự (&lt;50% hoặc 86–100%)
+              {translate('resources.people50Or86100')}
             </small>
           </div>
         </div>
@@ -166,12 +167,12 @@ export default function WorkloadProductivityChart({
           <Space wrap size={12}>
             <PageGuideButton
               size="small"
-              buttonLabel="Quy tắc tính tải"
-              title={period ? `Kỳ tính tải: ${period.from} → ${period.to}` : 'Quy tắc tính tải & cân bằng'}
+              buttonLabel={translate('resources.workloadRules')}
+              title={period ? translate('resources.workloadPeriod2', { value1: period.from, value2: period.to }) : translate('resources.workloadAndCapacityGuide')}
               steps={[
-                { title: 'Phạm vi giờ tải', desc: 'Chỉ cộng giờ kế hoạch của việc đang mở trong kỳ (trừ lịch nghỉ & nhân FTE); việc đã hoàn thành không còn chiếm tải.' },
-                { title: 'Xem công thức chi tiết', desc: 'Bấm Số giờ / Định mức · Chi tiết trên từng dòng để mở bảng giải trình từng công việc.' },
-                { title: 'San tải tức thời', desc: 'Nhân sự vượt 100% có cảnh báo đỏ — bấm Chuyển việc để bàn giao bớt.' },
+                { title: translate('resources.hoursIncluded'), desc: translate('resources.onlyPlannedHoursForOpenTasksWithin') },
+                { title: translate('resources.seeTheCalculation'), desc: translate('resources.selectHoursCapacityDetailsForABreakdown') },
+                { title: translate('resources.rebalanceWorkload'), desc: translate('resources.peopleOver100AppearInRedSelect') },
               ]}
             />
             <Segmented
@@ -182,7 +183,7 @@ export default function WorkloadProductivityChart({
                   label: (
                     <Space size={6}>
                       <TeamOutlined />
-                      <span>Theo Nhân sự ({personnel.length})</span>
+                      <span>{translate('resources.byPerson')}{personnel.length})</span>
                     </Space>
                   ),
                   value: 'personnel',
@@ -191,7 +192,7 @@ export default function WorkloadProductivityChart({
                   label: (
                     <Space size={6}>
                       <ApartmentOutlined />
-                      <span>Theo Phòng ban ({departments.length})</span>
+                      <span>{translate('resources.byDepartment')}{departments.length})</span>
                     </Space>
                   ),
                   value: 'department',
@@ -202,13 +203,13 @@ export default function WorkloadProductivityChart({
 
           <Space wrap size={8} align="center">
             <Text type="secondary" style={{ fontSize: 12, fontWeight: 500 }}>
-              Lọc trạng thái:
+              {translate('resources.filterByStatus')}
             </Text>
             {[
-              { key: 'all', label: 'Tất cả', dot: null },
-              { key: 'red', label: `Quá tải (${summary.redCount})`, dot: '#dc2626' },
-              { key: 'yellow', label: `Cần chú ý (${summary.yellowCount})`, dot: '#d97706' },
-              { key: 'green', label: `Tải cân bằng (${summary.greenCount})`, dot: '#059669' },
+              { key: 'all', label: translate('common.all'), dot: null },
+              { key: 'red', label: translate('resources.overloaded3', { value1: summary.redCount }), dot: '#dc2626' },
+              { key: 'yellow', label: translate('resources.needsAttention', { value1: summary.yellowCount }), dot: '#d97706' },
+              { key: 'green', label: translate('resources.balanced2', { value1: summary.greenCount }), dot: '#059669' },
             ].map((item) => {
               const active = statusFilter === item.key;
               return (
@@ -250,7 +251,7 @@ export default function WorkloadProductivityChart({
 
           <Input
             prefix={<SearchOutlined style={{ color: 'var(--text-tertiary)' }} />}
-            placeholder="Tìm nhân viên, vị trí, phòng ban..."
+            placeholder={translate('resources.searchPeoplePositionsOrDepartments')}
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
             allowClear
@@ -268,10 +269,10 @@ export default function WorkloadProductivityChart({
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <span style={{ fontSize: 15, fontWeight: 600 }}>
               {viewMode === 'personnel'
-                ? 'Tải việc đang mở theo Nhân sự'
-                : 'Tải việc đang mở theo Phòng ban'}
+                ? translate('resources.openWorkloadByPerson')
+                : translate('resources.openWorkloadByDepartment')}
             </span>
-            <Tooltip title="Vạch chuẩn 100% biểu thị định mức công suất khả dụng trong kỳ (sau khi nhân FTE và trừ ngày nghỉ). Thanh vượt qua vạch 100% là quá tải.">
+            <Tooltip title={translate('resources.the100LineIndicatesFullCapacity')}>
               <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', cursor: 'pointer', fontSize: 13 }} />
             </Tooltip>
           </div>
@@ -280,19 +281,19 @@ export default function WorkloadProductivityChart({
           <Space size={16} wrap>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)' }}>
               <span style={{ width: 8, height: 8, borderRadius: 2, background: '#2563eb' }} />
-              Còn công suất (&lt;50%)
+              {translate('resources.available50')}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)' }}>
               <span style={{ width: 8, height: 8, borderRadius: 2, background: '#059669' }} />
-              Tải cân bằng (50% – 85%)
+              {translate('resources.balanced5085')}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)' }}>
               <span style={{ width: 8, height: 8, borderRadius: 2, background: '#d97706' }} />
-              Tiệm cận (86% – 100%)
+              {translate('resources.nearCapacity86100')}
             </span>
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--text-secondary)' }}>
               <span style={{ width: 8, height: 8, borderRadius: 2, background: '#dc2626' }} />
-              Quá tải (&gt;100%)
+              {translate('resources.overloaded100')}
             </span>
           </Space>
         }
@@ -301,7 +302,7 @@ export default function WorkloadProductivityChart({
         {viewMode === 'personnel' ? (
           <div>
             {filteredPersonnel.length === 0 ? (
-              <Empty description="Không có nhân sự nào khớp bộ lọc" />
+              <Empty description={translate('resources.noMatchingStaff')} />
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {filteredPersonnel.map((person) => {
@@ -371,7 +372,7 @@ export default function WorkloadProductivityChart({
                             style={{ padding: '0 4px', fontWeight: 600 }}
                             onClick={() => setSelection({ name: person.name, people: [person] })}
                           >
-                            {person.workload}h / {person.capacity}h · Chi tiết
+                            {person.workload}h / {person.capacity}{translate('resources.hDetails')}
                           </Button>
 
                           <span
@@ -386,7 +387,7 @@ export default function WorkloadProductivityChart({
                               border: '1px solid var(--border-subtle)',
                             }}
                           >
-                            {person.noCapacity ? 'Không có công suất' : `${person.utilizationRate}% tải`}
+                            {person.noCapacity ? translate('resources.noCapacity') : translate('resources.utilization2', { value1: person.utilizationRate })}
                           </span>
 
                           {isRed ? (
@@ -397,7 +398,7 @@ export default function WorkloadProductivityChart({
                               icon={<SwapOutlined />}
                               onClick={() => onReassign && onReassign(person)}
                             >
-                              San tải việc
+                              {translate('resources.rebalance')}
                             </Button>
                           ) : (
                             <Button
@@ -405,7 +406,7 @@ export default function WorkloadProductivityChart({
                               icon={<SwapOutlined />}
                               onClick={() => onReassign && onReassign(person)}
                             >
-                              Chuyển việc
+                              {translate('resources.reassign')}
                             </Button>
                           )}
                         </div>
@@ -461,7 +462,7 @@ export default function WorkloadProductivityChart({
 
                       {person.workload === 0 && person.doneTasks > 0 && (
                         <Paragraph type="secondary" style={{ margin: '6px 0 0', fontSize: 12 }}>
-                          0h là không có giờ kế hoạch của việc đang mở trong kỳ. Kết quả đã hoàn thành vẫn được ghi nhận bên dưới.
+                          {translate('resources.0HMeansNoScheduledHoursFor')}
                         </Paragraph>
                       )}
 
@@ -480,20 +481,20 @@ export default function WorkloadProductivityChart({
                       >
                         <Space size={14} wrap>
                           <span>
-                            Việc đang mở: <strong style={{ color: 'var(--text-secondary)' }}>{person.activeTasks} việc</strong>
+                            {translate('resources.openTasks2')} <strong style={{ color: 'var(--text-secondary)' }}>{person.activeTasks} {translate('resources.tasks2')}</strong>
                           </span>
                           <span>
-                            Đã hoàn thành: <strong style={{ color: 'var(--text-secondary)' }}>{person.doneTasks}/{person.totalTasks} việc</strong>
+                            {translate('resources.completed')} <strong style={{ color: 'var(--text-secondary)' }}>{person.doneTasks}/{person.totalTasks} {translate('resources.tasks2')}</strong>
                           </span>
                           <span>
-                            Đúng hạn (lịch sử):{' '}
+                            {translate('resources.historicalOnTimeRate')}{' '}
                             <strong style={{ color: 'var(--text-secondary)' }}>
-                              {person.productivityScore === null ? 'Chưa đủ dữ liệu' : `${person.productivityScore}%`}
+                              {person.productivityScore === null ? translate('resources.insufficientData') : `${person.productivityScore}%`}
                             </strong>
                           </span>
                           {person.unscheduledWorkload > 0 && (
                             <span style={{ color: 'var(--status-warning)', fontWeight: 500 }}>
-                              {person.unscheduledWorkload}h chưa xếp lịch
+                              {person.unscheduledWorkload}{translate('resources.hUnscheduled')}
                             </span>
                           )}
                         </Space>
@@ -515,7 +516,7 @@ export default function WorkloadProductivityChart({
         ) : (
           <div>
             {filteredDepartments.length === 0 ? (
-              <Empty description="Không có phòng ban nào khớp bộ lọc" />
+              <Empty description={translate('resources.noMatchingDepartments')} />
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {filteredDepartments.map((dept) => {
@@ -565,7 +566,7 @@ export default function WorkloadProductivityChart({
                               {dept.name}
                             </div>
                             <Text type="secondary" style={{ fontSize: 12 }}>
-                              Quy mô: {dept.personnelCount} nhân sự · {dept.totalActiveTasks || 0} việc đang mở
+                              {translate('resources.size')} {dept.personnelCount} {translate('resources.people')} {dept.totalActiveTasks || 0} {translate('resources.openTasks')}
                             </Text>
                           </div>
                         </div>
@@ -582,7 +583,7 @@ export default function WorkloadProductivityChart({
                               })
                             }
                           >
-                            {dept.totalWorkload}h / {dept.totalCapacity}h · Chi tiết
+                            {dept.totalWorkload}h / {dept.totalCapacity}{translate('resources.hDetails')}
                           </Button>
                           <span
                             className="tabular-nums"
@@ -596,11 +597,11 @@ export default function WorkloadProductivityChart({
                               border: '1px solid var(--border-subtle)',
                             }}
                           >
-                            {dept.totalCapacity === 0 ? 'Không có công suất' : `${dept.utilizationRate}% tải phòng`}
+                            {dept.totalCapacity === 0 ? translate('resources.noCapacity') : translate('resources.departmentUtilization', { value1: dept.utilizationRate })}
                           </span>
                           {isRed && (
                             <Tag color="error" style={{ margin: 0 }}>
-                              {dept.overloadedCount} nhân sự quá tải
+                              {dept.overloadedCount} {translate('resources.peopleOverloaded')}
                             </Tag>
                           )}
                         </div>
@@ -665,15 +666,15 @@ export default function WorkloadProductivityChart({
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                           <span>
-                            Đúng hạn TB (lịch sử):{' '}
+                            {translate('resources.averageHistoricalOnTimeRate')}{' '}
                             <strong style={{ color: 'var(--text-secondary)' }}>
-                              {dept.avgProductivity === null ? 'Chưa đủ dữ liệu' : `${dept.avgProductivity}%`}
+                              {dept.avgProductivity === null ? translate('resources.insufficientData') : `${dept.avgProductivity}%`}
                             </strong>
                           </span>
                           {dept.members?.length > 0 && (
                             <Avatar.Group max={{ count: 5 }} size="small">
                               {dept.members.map((m) => (
-                                <Tooltip key={m._id} title={`${m.name} (${m.utilizationRate}% tải)`}>
+                                <Tooltip key={m._id} title={translate('resources.utilization', { value1: m.name, value2: m.utilizationRate })}>
                                   <Avatar
                                     src={m.avatar}
                                     style={{
@@ -692,11 +693,11 @@ export default function WorkloadProductivityChart({
                         </div>
 
                         <div style={{ display: 'flex', gap: 12, fontSize: 12 }}>
-                          <span>Cân bằng: <strong style={{ color: 'var(--text-secondary)' }}>{dept.optimalCount || 0}</strong></span>
-                          <span>Còn công suất: <strong style={{ color: 'var(--text-secondary)' }}>{dept.underloadedCount || 0}</strong></span>
-                          <span>Tiệm cận: <strong style={{ color: 'var(--text-secondary)' }}>{dept.nearCapacityCount || 0}</strong></span>
+                          <span>{translate('resources.balanced')} <strong style={{ color: 'var(--text-secondary)' }}>{dept.optimalCount || 0}</strong></span>
+                          <span>{translate('resources.available')} <strong style={{ color: 'var(--text-secondary)' }}>{dept.underloadedCount || 0}</strong></span>
+                          <span>{translate('resources.nearCapacity')} <strong style={{ color: 'var(--text-secondary)' }}>{dept.nearCapacityCount || 0}</strong></span>
                           <span style={{ color: dept.overloadedCount > 0 ? 'var(--status-danger)' : undefined }}>
-                            Quá tải: <strong>{dept.overloadedCount || 0}</strong>
+                            {translate('resources.overloaded2')} <strong>{dept.overloadedCount || 0}</strong>
                           </span>
                         </div>
                       </div>

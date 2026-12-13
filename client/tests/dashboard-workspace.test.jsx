@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, authState } from './helpers.jsx';
 import i18n from '../src/i18n';
@@ -28,6 +28,30 @@ beforeEach(async () => {
 });
 
 describe('Dashboard working view', () => {
+  it('updates labels and counts in place without translating project or department names', async () => {
+    state.getDashboard.mockResolvedValueOnce({ data: { data: {
+      ...data, projects: { total: 1 }, tasks: { total: 2, done: 1 },
+      projectProgress: [{ _id: 'p', name: 'Dự án Alpha', total: 2, done: 1, taskProgress: 50, overdue: 1 }],
+    } } });
+    state.getProductivitySummary.mockResolvedValueOnce({ data: { data: {
+      departments: [{ name: 'Kỹ thuật', personnelCount: 1, utilizationRate: 50, totalCapacity: 40, totalWorkload: 20 }],
+      personnel: [{ _id: 'u', name: 'Nguyễn An', capacity: 40, utilizationRate: 30, department: 'Kỹ thuật' }],
+    } } });
+    renderWithProviders(<Dashboard />);
+    await screen.findByText('Toàn cảnh điều hành');
+    await act(() => i18n.changeLanguage('en'));
+    for (const text of ['Live', 'Guide', '1 project in your scope', '1 task completed', 'Team overview',
+      '1 project at risk', '1 person', 'Project progress', 'Workload by department', '1 overdue',
+      'No approved skills yet', 'Dự án Alpha', 'Kỹ thuật', 'Nguyễn An']) {
+      expect(document.body).toHaveTextContent(text);
+    }
+    expect(document.body).not.toHaveTextContent(/Hướng dẫn|Tiến độ|phòng ban|Thời gian thực|quá tải/);
+    await userEvent.click(screen.getByRole('button', { name: 'Guide' }));
+    expect(await screen.findByText('Review alerts:')).toBeVisible();
+    await act(() => i18n.changeLanguage('vi'));
+    expect(screen.getByText('Toàn cảnh điều hành')).toBeVisible();
+  });
+
   it('links each exception to the matching filter and opens recent task details', async () => {
     renderWithProviders(<Dashboard />);
     expect(await screen.findByRole('heading', { name: 'Cần xử lý' })).toBeInTheDocument();
@@ -82,5 +106,6 @@ describe('Dashboard working view', () => {
     expect(overview).toHaveTextContent('Thiết kế');
     expect(overview).toHaveTextContent('4/10 việc hoàn thành');
     expect(overview).toHaveTextContent('1 nhân sự cần san tải');
+    expect(overview).not.toHaveTextContent(/undefined|\{\{count\}\}/);
   });
 });

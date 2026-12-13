@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * TRANG TỐI ƯU HÓA PHÂN BỔ NGUỒN LỰC (Resource Allocation & Optimization Page)
@@ -184,7 +185,7 @@ export default function Optimization() {
       // và không hiểu chuyện gì. Trạng thái 'failed' phải được nói rõ ngay.
       if (resultData?.status === 'failed') {
         message.warning(
-          resultData.errorMessage || 'Không tìm được phương án thỏa mãn tất cả ràng buộc'
+          resultData.errorMessage || translate('optimization.noPlanSatisfiesAllConstraints')
         );
       } else {
         message.success(t('optimization.runSuccess') || 'Chạy thuật toán tối ưu hóa thành công!');
@@ -193,7 +194,7 @@ export default function Optimization() {
       loadReadiness();
     } catch (err) {
       const errorMsg =
-        err.response?.data?.message || t('optimization.runFailed') || 'Chạy thuật toán thất bại';
+        err.response?.data?.message || t('optimization.runFailed') || translate('optimization.algorithmFailed');
       message.error(errorMsg);
     } finally {
       setRunning(false);
@@ -214,7 +215,7 @@ export default function Optimization() {
       }
       return true;
     } catch (err) {
-      message.error(err.response?.data?.message || t('optimization.applyFailed') || 'Lỗi khi áp dụng kết quả phân bổ');
+      message.error(err.response?.data?.message || t('optimization.applyFailed') || translate('optimization.unableToApplyAllocation'));
       return false;
     }
   };
@@ -225,14 +226,14 @@ export default function Optimization() {
   const handleRollback = async (id) => {
     try {
       const res = await optimizationService.rollbackResult(id);
-      message.success(res.data?.message || 'Đã hoàn tác phân bổ thành công');
+      message.success(res.data?.message || translate('optimization.allocationReverted2'));
       loadHistory();
       loadReadiness();
       if (currentResult && currentResult._id === id) {
         setCurrentResult((prev) => ({ ...prev, isApplied: false, isRolledBack: true }));
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi hoàn tác phân bổ');
+      message.error(err.response?.data?.message || translate('optimization.unableToRevertAllocation'));
     }
   };
 
@@ -251,7 +252,7 @@ export default function Optimization() {
       setBenchmark(comparison);
       setActiveTab('benchmark');
     } catch (err) {
-      message.error(err.response?.data?.message || t('optimization.compareFailed') || 'Lỗi khi so sánh đối sánh');
+      message.error(err.response?.data?.message || t('optimization.compareFailed') || translate('optimization.unableToComparePlans'));
     } finally {
       setBenchmarkLoading(false);
     }
@@ -264,13 +265,13 @@ export default function Optimization() {
           <LockOutlined />
         </div>
         <Title level={3} style={{ marginBottom: 8, color: 'var(--text-primary)' }}>
-          Chưa được cấp quyền Base Optimize+
+          {translate('optimization.optimizeAccessRequired')}
         </Title>
         <Text type="secondary" style={{ display: 'block', marginBottom: 24, fontSize: 14, lineHeight: 1.6 }}>
-          Tài khoản của bạn chưa được cấp quyền Quản trị ứng dụng (App Admin) cho phân hệ <strong>Base Optimize+</strong>. Vui lòng liên hệ Quản trị viên cấp cao (Owner) để được cấp quyền sử dụng.
+          {translate('common.youDoNotHaveAppAdministratorRights')} <strong>Base Optimize+</strong>{translate('common.contactTheOwnerToRequestAccess')}
         </Text>
         <Button type="primary" size="large" onClick={() => { window.location.href = '/dashboard'; }} style={{ background: '#2563eb' }}>
-          Quay lại Tổng quan Dashboard
+          {translate('protectedRoute.backToDashboard')}
         </Button>
       </div>
     );
@@ -299,8 +300,8 @@ export default function Optimization() {
           style={{ marginBottom: 16 }}
           message={
             currentResult.status === 'failed'
-              ? currentResult.errorMessage || 'Không tìm được phương án phân bổ'
-              : 'Phương án này vượt năng lực của một số nhân sự'
+              ? currentResult.errorMessage || translate('optimization.noAllocationPlanFound')
+              : translate('optimization.thisPlanExceedsSomeTeamMembersCapacity')
           }
           description={
             currentResult.diagnostics?.length ? (
@@ -310,7 +311,7 @@ export default function Optimization() {
                 ))}
               </ul>
             ) : (
-              'Hãy thử nới hạn công việc, bổ sung nhân sự có kỹ năng phù hợp, hoặc giảm mức kỹ năng yêu cầu.'
+              translate('optimization.tryExtendingDeadlinesAddingQualifiedStaffOr')
             )
           }
         />

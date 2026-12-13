@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { useState, useEffect } from 'react';
 import { Modal, Form, Input, Select, InputNumber, DatePicker, Segmented, Button, message } from 'antd';
 import {
@@ -74,7 +75,7 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
           endDate: values.dueDate ? values.dueDate.toISOString() : undefined,
         };
         await taskService.create(payload);
-        message.success('Đã tạo công việc mới thành công!');
+        message.success(translate('common.taskCreated'));
       } else if (createType === 'project') {
         const payload = {
           name: values.name,
@@ -85,7 +86,7 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
           budget: values.budget || 0,
         };
         await projectService.create(payload);
-        message.success('Đã tạo dự án mới thành công!');
+        message.success(translate('common.projectCreated'));
       } else if (createType === 'resource') {
         const selectedDept = values.department || departments[0]?.name || 'Engineering';
         const payload = {
@@ -102,13 +103,13 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
           },
         };
         await resourceService.create(payload);
-        message.success('Đã tạo nhân sự mới thành công!');
+        message.success(translate('common.resourceCreated'));
       }
 
       onClose();
       if (onSuccess) onSuccess();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Có lỗi xảy ra khi tạo');
+      message.error(err.response?.data?.message || translate('common.unableToCreateItem'));
     } finally {
       setLoading(false);
     }
@@ -121,7 +122,7 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
       title={
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 16, fontWeight: 700 }}>
           <PlusOutlined style={{ color: 'var(--brand-primary, #0284c7)' }} />
-          <span>Tạo Mới Nhanh</span>
+          <span>{translate('common.quickCreate')}</span>
         </div>
       }
       footer={null}
@@ -136,9 +137,9 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
             form.resetFields();
           }}
           options={[
-            { label: 'Công việc (Task)', value: 'task', icon: <CheckSquareOutlined /> },
-            { label: 'Dự án (Project)', value: 'project', icon: <ProjectOutlined /> },
-            { label: 'Nhân sự (Resource)', value: 'resource', icon: <TeamOutlined /> },
+            { label: translate('common.task2'), value: 'task', icon: <CheckSquareOutlined /> },
+            { label: translate('common.project3'), value: 'project', icon: <ProjectOutlined /> },
+            { label: translate('common.resource'), value: 'resource', icon: <TeamOutlined /> },
           ]}
           block
           size="middle"
@@ -151,19 +152,19 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
           <>
             <Form.Item
               name="title"
-              label="Tiêu đề công việc"
-              rules={[{ required: true, message: 'Vui lòng nhập tên công việc' }]}
+              label={translate('tasks.form.title')}
+              rules={[{ required: true, message: translate('common.enterTheTaskName') }]}
             >
-              <Input placeholder="Ví dụ: Thiết kế Database & API Endpoint" />
+              <Input placeholder={translate('common.exampleDesignTheDatabaseAndApi')} />
             </Form.Item>
 
             <Form.Item
               name="projectId"
-              label="Thuộc Dự án"
-              rules={[{ required: true, message: 'Vui lòng chọn dự án' }]}
+              label={translate('common.project2')}
+              rules={[{ required: true, message: translate('tasks.form.projectRequired') }]}
             >
               <Select
-                placeholder="Chọn dự án"
+                placeholder={translate('tasks.form.projectPlaceholder')}
                 showSearch
                 optionFilterProp="label"
                 options={projects.map((p) => ({
@@ -174,30 +175,30 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
             </Form.Item>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-              <Form.Item name="priority" label="Mức độ ưu tiên" initialValue="medium">
+              <Form.Item name="priority" label={translate('common.priority2')} initialValue="medium">
                 <Select>
-                  <Option value="low">Thấp (Low)</Option>
-                  <Option value="medium">Trung bình (Medium)</Option>
-                  <Option value="high">Cao (High)</Option>
-                  <Option value="urgent">Khẩn cấp (Urgent)</Option>
+                  <Option value="low">{translate('common.low')}</Option>
+                  <Option value="medium">{translate('common.medium')}</Option>
+                  <Option value="high">{translate('enums.priority.high')}</Option>
+                  <Option value="urgent">{translate('common.urgent')}</Option>
                 </Select>
               </Form.Item>
 
-              <Form.Item name="estimatedHours" label="Số giờ ước tính (h)" initialValue={8}>
+              <Form.Item name="estimatedHours" label={translate('common.estimatedHours')} initialValue={8}>
                 <InputNumber min={1} max={500} style={{ width: '100%' }} />
               </Form.Item>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-              <Form.Item name="assignee" label="Người thực hiện (Tùy chọn)">
+              <Form.Item name="assignee" label={translate('common.assigneeOptional')}>
                 <Select
-                  placeholder="Chưa phân công"
+                  placeholder={translate('optimizationReview.unassigned')}
                   allowClear
                   showSearch
                   optionFilterProp="label"
                   options={resources.map((r) => {
-                    const userName = r.user?.name || r.name || r.userName || 'Nhân sự';
-                    const userRole = r.position || r.user?.role || 'Thành viên';
+                    const userName = r.user?.name || r.name || r.userName || translate('optimizationReview.person');
+                    const userRole = r.position || r.user?.role || translate('enums.role.member');
                     const userId = r.user?._id || r.userId || r._id;
                     return {
                       value: userId,
@@ -207,13 +208,13 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
                 />
               </Form.Item>
 
-              <Form.Item name="dueDate" label="Hạn chót (Deadline)">
+              <Form.Item name="dueDate" label={translate('common.deadline')}>
                 <DatePicker style={{ width: '100%' }} />
               </Form.Item>
             </div>
 
-            <Form.Item name="description" label="Mô tả chi tiết">
-              <TextArea rows={3} placeholder="Mô tả yêu cầu và tiêu chí hoàn thành..." />
+            <Form.Item name="description" label={translate('tasks.form.description')}>
+              <TextArea rows={3} placeholder={translate('common.describeRequirementsAndAcceptanceCriteria')} />
             </Form.Item>
           </>
         )}
@@ -223,18 +224,18 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
           <>
             <Form.Item
               name="name"
-              label="Tên dự án"
-              rules={[{ required: true, message: 'Vui lòng nhập tên dự án' }]}
+              label={translate('projects.form.name')}
+              rules={[{ required: true, message: translate('projects.form.nameRequired') }]}
             >
-              <Input placeholder="Ví dụ: Nâng cấp Hệ thống ERP Doanh Nghiệp" />
+              <Input placeholder={translate('common.exampleUpgradeEnterpriseErp')} />
             </Form.Item>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
-              <Form.Item name="code" label="Mã dự án (Code)">
+              <Form.Item name="code" label={translate('common.projectCode')}>
                 <Input placeholder="ERP-2026" />
               </Form.Item>
 
-              <Form.Item name="budget" label="Ngân sách (VNĐ)" initialValue={50000000}>
+              <Form.Item name="budget" label={translate('common.budgetVnd')} initialValue={50000000}>
                 <InputNumber
                   min={0}
                   step={10000000}
@@ -245,12 +246,12 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
               </Form.Item>
             </div>
 
-            <Form.Item name="dateRange" label="Thời gian thực hiện (Bắt đầu - Kết thúc)">
+            <Form.Item name="dateRange" label={translate('common.startAndEndDates')}>
               <DatePicker.RangePicker style={{ width: '100%' }} />
             </Form.Item>
 
-            <Form.Item name="description" label="Mục tiêu dự án">
-              <TextArea rows={3} placeholder="Mô tả phạm vi và mục tiêu tổng thể..." />
+            <Form.Item name="description" label={translate('common.projectGoals')}>
+              <TextArea rows={3} placeholder={translate('common.describeTheScopeAndGoals')} />
             </Form.Item>
           </>
         )}
@@ -260,10 +261,10 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
           <>
             <Form.Item
               name="name"
-              label="Họ và tên nhân sự"
-              rules={[{ required: true, message: 'Vui lòng nhập tên nhân sự' }]}
+              label={translate('common.fullName')}
+              rules={[{ required: true, message: translate('common.enterAName') }]}
             >
-              <Input placeholder="Ví dụ: Nguyễn Văn A" />
+              <Input placeholder={translate('common.exampleAlexNguyen')} />
             </Form.Item>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
@@ -271,14 +272,14 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
                 name="email"
                 label="Email"
                 rules={[
-                  { required: true, message: 'Vui lòng nhập email' },
-                  { type: 'email', message: 'Email không hợp lệ' },
+                  { required: true, message: translate('auth.required.email') },
+                  { type: 'email', message: translate('auth.required.emailInvalid') },
                 ]}
               >
                 <Input placeholder="nguyenvana@company.com" />
               </Form.Item>
 
-              <Form.Item name="role" label="Chức danh" initialValue="Developer">
+              <Form.Item name="role" label={translate('common.jobTitle')} initialValue="Developer">
                 <Select>
                   <Option value="Frontend Developer">Frontend Developer</Option>
                   <Option value="Backend Developer">Backend Developer</Option>
@@ -294,12 +295,12 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
               <Form.Item
                 name="department"
-                label="Phòng ban"
+                label={translate('resources.dept.tab')}
                 initialValue={departments[0]?.name || 'Engineering'}
-                rules={[{ required: true, message: 'Vui lòng chọn phòng ban' }]}
+                rules={[{ required: true, message: translate('resources.deptRequired') }]}
               >
                 <Select
-                  placeholder="Chọn phòng ban"
+                  placeholder={translate('resources.pickDepartment')}
                   options={
                     departments.length > 0
                       ? departments.map((d) => ({ value: d.name, label: d.name }))
@@ -313,7 +314,7 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
                 />
               </Form.Item>
 
-              <Form.Item name="maxCapacity" label="Công suất tuần (Giờ)" initialValue={40}>
+              <Form.Item name="maxCapacity" label={translate('common.weeklyCapacityHours')} initialValue={40}>
                 <InputNumber min={10} max={60} style={{ width: '100%' }} />
               </Form.Item>
             </div>
@@ -321,9 +322,9 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
         )}
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 24 }}>
-          <Button onClick={onClose}>Hủy</Button>
+          <Button onClick={onClose}>{translate('optimizationReview.cancel')}</Button>
           <Button type="primary" htmlType="submit" loading={loading}>
-            Tạo Ngay
+            {translate('common.create2')}
           </Button>
         </div>
       </Form>

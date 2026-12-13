@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useState } from 'react';
 import {
   Modal,
@@ -49,9 +50,9 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
       link.click();
       document.body.removeChild(link);
       window.URL.revokeObjectURL(url);
-      message.success('Đã tải xuống file Excel mẫu chuẩn Base Wework');
+      message.success(translate('tasks.excelTemplateDownloaded'));
     } catch {
-      message.error('Lỗi khi tải file mẫu');
+      message.error(translate('tasks.unableToDownloadTemplate'));
     }
   };
 
@@ -67,9 +68,9 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
       setPreviewItems(res.data.data.items || []);
       setFileList([file]);
       setCurrentStep(1);
-      message.success(`Đã phân tích ${res.data.data.count} dòng công việc!`);
+      message.success(translate('tasks.parsedTaskRows', { value1: res.data.data.count }));
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể phân tích file Excel');
+      message.error(err.response?.data?.message || translate('tasks.unableToParseExcelFile'));
       setFileList([]);
     } finally {
       setLoadingPreview(false);
@@ -80,11 +81,11 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
   // Thực hiện import
   const handleConfirmImport = async () => {
     if (!selectedProject) {
-      message.warning('Vui lòng chọn dự án tiếp nhận công việc!');
+      message.warning(translate('tasks.chooseTheDestinationProject'));
       return;
     }
     if (!fileList[0]) {
-      message.warning('Vui lòng tải file Excel lên trước!');
+      message.warning(translate('tasks.uploadAnExcelFileFirst'));
       return;
     }
 
@@ -95,11 +96,11 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
 
     try {
       const res = await taskService.importExcel(formData);
-      message.success(res.data.message || 'Đã nhập công việc thành công!');
+      message.success(res.data.message || translate('tasks.tasksImported'));
       handleClose();
       if (onImportSuccess) onImportSuccess();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi nhập công việc từ Excel');
+      message.error(err.response?.data?.message || translate('tasks.unableToImportTasksFromExcel'));
     } finally {
       setImporting(false);
     }
@@ -115,31 +116,31 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
 
   const columns = [
     {
-      title: 'Dòng',
+      title: translate('tasks.row'),
       dataIndex: 'rowIndex',
       key: 'rowIndex',
       width: 65,
       render: (v) => <Text type="secondary">#{v}</Text>,
     },
     {
-      title: 'Nhóm công việc',
+      title: translate('tasks.csv.group'),
       dataIndex: 'groupName',
       key: 'groupName',
       width: 140,
       render: (v) => <Tag color="blue">{v || 'Chung'}</Tag>,
     },
     {
-      title: 'Phân cấp',
+      title: translate('tasks.hierarchy'),
       key: 'level',
       width: 110,
       render: (_, r) => {
-        if (r.subtaskLevel === 2) return <Tag color="purple">Việc con cấp 2</Tag>;
-        if (r.subtaskLevel === 1) return <Tag color="cyan">Việc con cấp 1</Tag>;
-        return <Tag color="geekblue">Việc cha</Tag>;
+        if (r.subtaskLevel === 2) return <Tag color="purple">{translate('tasks.level2Subtask')}</Tag>;
+        if (r.subtaskLevel === 1) return <Tag color="cyan">{translate('tasks.level1Subtask')}</Tag>;
+        return <Tag color="geekblue">{translate('tasks.parentTask2')}</Tag>;
       },
     },
     {
-      title: 'Tiêu đề công việc',
+      title: translate('tasks.form.title'),
       dataIndex: 'title',
       key: 'title',
       render: (v, r) => (
@@ -150,14 +151,14 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
       ),
     },
     {
-      title: 'Người làm',
+      title: translate('tasks.assignee'),
       dataIndex: 'assigneeEmail',
       key: 'assigneeEmail',
       width: 150,
-      render: (v) => v || <Text type="secondary" italic>(Chưa gán)</Text>,
+      render: (v) => v || <Text type="secondary" italic>{translate('tasks.unassigned')}</Text>,
     },
     {
-      title: 'Độ ưu tiên',
+      title: translate('tasks.filterPriority'),
       dataIndex: 'priority',
       key: 'priority',
       width: 90,
@@ -167,7 +168,7 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
       },
     },
     {
-      title: 'Giờ ước tính',
+      title: translate('tasks.csv.estimatedHours'),
       dataIndex: 'estimatedHours',
       key: 'estimatedHours',
       width: 90,
@@ -183,7 +184,7 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
       title={
         <Space>
           <FileExcelOutlined style={{ color: '#10b981', fontSize: 22 }} />
-          <span>Nhập công việc từ file Excel (.xlsx) — Chuẩn Base Wework</span>
+          <span>{translate('tasks.importTasksFromExcelXlsx')}</span>
         </Space>
       }
       width={860}
@@ -194,8 +195,8 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
         onChange={setCurrentStep}
         style={{ marginBottom: 20, marginTop: 8 }}
         items={[
-          { title: 'Tải file mẫu & Hướng dẫn' },
-          { title: 'Xem trước dữ liệu' },
+          { title: translate('tasks.templateAndInstructions') },
+          { title: translate('tasks.previewData') },
         ]}
       />
 
@@ -204,17 +205,17 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
           <Alert
             type="info"
             showIcon
-            message="Quy chuẩn định dạng file Excel Base Wework"
+            message={translate('tasks.excelFormattingRules')}
             description={
               <ul style={{ margin: '6px 0 0 0', paddingLeft: 18, fontSize: 13 }}>
                 <li>
-                  <strong>Nhóm công việc:</strong> Dòng văn bản in đậm, kết thúc bằng dấu <code>:</code> (Ví dụ: <code>Thiết kế UI/UX:</code>).
+                  <strong>{translate('tasks.taskGroup')}</strong> {translate('tasks.useABoldRowEndingWith')} <code>:</code> {translate('tasks.example')} <code>{translate('tasks.uiUxDesign')}</code>).
                 </li>
                 <li>
-                  <strong>Công việc con (Subtasks):</strong> Đặt ngay dưới công việc cha, có tiền tố <code># </code> cho việc con cấp 1 và <code>## </code> cho việc con cấp 2.
+                  <strong>{translate('tasks.subtasks4')}</strong> {translate('tasks.placeDirectlyBelowTheParentTaskUse')} <code># </code> {translate('tasks.forLevel1And')} <code>## </code> {translate('tasks.forLevel2')}
                 </li>
                 <li>
-                  <strong>Người thực hiện & Người theo dõi:</strong> Điền chính xác Email hoặc Họ tên nhân sự trong hệ thống.
+                  <strong>{translate('tasks.assigneesAndFollowers')}</strong> {translate('tasks.enterAnExactEmailAddressOrFull')}
                 </li>
               </ul>
             }
@@ -234,17 +235,16 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
             }}
           >
             <div>
-              <Text strong style={{ fontSize: 14 }}>File mẫu chuẩn Base Wework (.xlsx)</Text>
+              <Text strong style={{ fontSize: 14 }}>{translate('tasks.excelTemplateXlsx')}</Text>
               <div>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Tải file template đã cấu hình sẵn các cột dữ liệu để điền nhanh. Chọn dự án trước thì
-                  mẫu có thêm cột trường tùy chỉnh của dự án đó.
+                  {translate('tasks.downloadAPreconfiguredTemplateWithSampleRows')}
                 </Text>
               </div>
             </div>
             <Space>
               <Select
-                placeholder="Dự án (không bắt buộc)"
+                placeholder={translate('tasks.projectOptional')}
                 allowClear
                 style={{ width: 200 }}
                 value={selectedProject}
@@ -255,14 +255,14 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
                 }))}
               />
               <Button type="primary" icon={<DownloadOutlined />} onClick={handleDownloadTemplate}>
-                Tải file mẫu
+                {translate('tasks.downloadTemplate')}
               </Button>
             </Space>
           </div>
 
           <div style={{ marginBottom: 16 }}>
             <Text strong style={{ display: 'block', marginBottom: 8 }}>
-              Tải file Excel công việc của bạn lên:
+              {translate('tasks.uploadYourExcelTaskFile')}
             </Text>
             <Dragger
               accept=".xlsx,.xls"
@@ -276,10 +276,10 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
                 <InboxOutlined style={{ color: '#0284c7', fontSize: 44 }} />
               </p>
               <p className="ant-upload-text" style={{ fontWeight: 600 }}>
-                Kéo thả file Excel vào đây hoặc click để chọn file
+                {translate('tasks.dropAnExcelFileHereOrClick')}
               </p>
               <p className="ant-upload-hint" style={{ color: '#888' }}>
-                Hỗ trợ định dạng .xlsx, .xls (Dung lượng tối đa 10MB)
+                {translate('tasks.supportsXlsxAndXls')}
               </p>
             </Dragger>
           </div>
@@ -291,10 +291,10 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
           <div style={{ display: 'flex', gap: 16, alignItems: 'center', marginBottom: 16 }}>
             <div style={{ flex: 1 }}>
               <Text strong style={{ display: 'block', marginBottom: 6 }}>
-                Chọn dự án tiếp nhận công việc (*):
+                {translate('tasks.destinationProjectRequired')}
               </Text>
               <Select
-                placeholder="Chọn dự án..."
+                placeholder={translate('tasks.chooseProject')}
                 style={{ width: '100%' }}
                 value={selectedProject}
                 onChange={setSelectedProject}
@@ -306,10 +306,10 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
             </div>
             <div>
               <Text type="secondary" style={{ display: 'block', marginBottom: 6 }}>
-                Tổng số dòng phân tích được:
+                {translate('tasks.rowsParsed')}
               </Text>
               <Tag color="success" style={{ fontSize: 14, padding: '4px 10px' }}>
-                {previewItems.length} công việc
+                {previewItems.length} {translate('overview.taskUnit')}
               </Tag>
             </div>
           </div>
@@ -325,9 +325,9 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
           />
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Button onClick={() => setCurrentStep(0)}>Quay lại tải file khác</Button>
+            <Button onClick={() => setCurrentStep(0)}>{translate('tasks.uploadADifferentFile')}</Button>
             <Space>
-              <Button onClick={handleClose}>Đóng</Button>
+              <Button onClick={handleClose}>{translate('common.close')}</Button>
               <Button
                 type="primary"
                 icon={<CheckCircleOutlined />}
@@ -339,7 +339,7 @@ export default function TaskExcelImportModal({ open, onClose, projects = [], onI
                   fontWeight: 600,
                 }}
               >
-                Tiến hành Nhập công việc
+                {translate('tasks.importTasks')}
               </Button>
             </Space>
           </div>

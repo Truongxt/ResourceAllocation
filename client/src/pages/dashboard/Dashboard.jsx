@@ -16,10 +16,10 @@ import DashboardTaskAndHours from './components/DashboardTaskAndHours';
 import ManagementOverview from './components/ManagementOverview';
 import './Dashboard.css';
 
-const DAILY_GUIDE_STEPS = [
-  { title: 'Rà soát cảnh báo', desc: 'Kiểm tra khối Cần xử lý để phát hiện việc trễ hạn, bị chặn hoặc nhân sự vượt 100% định mức.' },
-  { title: 'Xử lý trực tiếp', desc: 'Bấm vào từng dòng cảnh báo hoặc tên dự án để mở thẳng danh sách đã lọc sẵn.' },
-  { title: 'Tối ưu phân bổ', desc: 'Khi nhiều việc chưa giao hoặc lệch tải giữa phòng ban, bấm Lập phương án phân bổ.' },
+const dailyGuideSteps = (t) => [
+  { title: t('dashboard.reviewAlerts'), desc: t('dashboard.guideAlerts') },
+  { title: t('dashboard.takeAction'), desc: t('dashboard.guideAction') },
+  { title: t('dashboard.planAllocation'), desc: t('dashboard.guidePlan') },
 ];
 
 export default function Dashboard() {
@@ -86,7 +86,7 @@ export default function Dashboard() {
             </Typography.Title>
             <span className="dashboard-freshness-chip">
               <span className="dashboard-live-dot" aria-hidden="true" />
-              {t('dashboard.realtime', { defaultValue: 'Thời gian thực' })}
+              {t('dashboard.realtime')}
             </span>
           </div>
           <p className="dashboard-header-desc">
@@ -95,9 +95,9 @@ export default function Dashboard() {
         </div>
         <Space wrap className="dashboard-header-actions">
           <PageGuideButton
-            title="Hướng dẫn điều hành nhanh"
-            lead="Quy trình rà soát tiến độ và xử lý điểm nghẽn nguồn lực hàng ngày:"
-            steps={DAILY_GUIDE_STEPS}
+            title={t('dashboard.dashboardGuide')}
+            lead={t('dashboard.guideIntro')}
+            steps={dailyGuideSteps(t)}
           />
           <Button
             icon={<RefreshCw size={15} strokeWidth={1.85} className={loading ? 'spin-icon' : ''} />}

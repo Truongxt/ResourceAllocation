@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { useState, useEffect } from 'react';
 import { Form, Input, Button, Row, Col, Typography, Avatar, Tag, Select, message, Space, Divider } from 'antd';
 import {
@@ -48,14 +49,14 @@ export default function MyProfileTab({ user, updateProfile }) {
           .filter((u) => u._id !== user?._id)
           .map((u) => ({
             value: u._id,
-            label: `${u.name} (${u.jobTitle || (u.role === 'admin' ? 'Quản trị viên' : 'Quản lý')})`,
+            label: `${u.name} (${u.jobTitle || (u.role === 'admin' ? translate('enums.role.admin') : translate('projectDetail.manager'))})`,
           }));
 
         // Đảm bảo nếu user.manager đã có giá trị thì luôn xuất hiện trong danh sách options
         const currentMgrId = user?.manager?._id || (typeof user?.manager === 'string' ? user?.manager : null);
         if (currentMgrId && !managerOptions.some((m) => m.value === currentMgrId)) {
-          const mgrName = user.manager?.name || 'Người quản lý';
-          const mgrTitle = user.manager?.jobTitle || 'Quản lý';
+          const mgrName = user.manager?.name || translate('settings.manager');
+          const mgrTitle = user.manager?.jobTitle || translate('projectDetail.manager');
           managerOptions.unshift({
             value: currentMgrId,
             label: `${mgrName} (${mgrTitle})`,
@@ -83,12 +84,12 @@ export default function MyProfileTab({ user, updateProfile }) {
       };
       const result = await updateProfile(payload);
       if (result.success) {
-        message.success(result.message || 'Đã cập nhật hồ sơ thành công!');
+        message.success(result.message || translate('settings.profileUpdated'));
       } else {
-        message.error(result.message || 'Lỗi khi cập nhật hồ sơ');
+        message.error(result.message || translate('settings.unableToUpdateProfile'));
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Có lỗi xảy ra');
+      message.error(err.response?.data?.message || translate('settings.somethingWentWrong'));
     } finally {
       setSubmitting(false);
     }
@@ -127,7 +128,7 @@ export default function MyProfileTab({ user, updateProfile }) {
               {user?.name}
             </Title>
             <Text type="secondary" style={{ fontSize: 13, display: 'block', marginBottom: 12 }}>
-              {user?.jobTitle || user?.position || 'Thành viên hệ thống'}
+              {user?.jobTitle || user?.position || translate('settings.teamMember')}
             </Text>
 
             <Space size={6} wrap style={{ justifyContent: 'center', marginBottom: 16 }}>
@@ -137,7 +138,7 @@ export default function MyProfileTab({ user, updateProfile }) {
               </Tag>
               <Tag color="success">
                 <CheckCircleFilled style={{ marginRight: 4 }} />
-                Đang hoạt động
+                {translate('settings.active')}
               </Tag>
             </Space>
 
@@ -145,29 +146,29 @@ export default function MyProfileTab({ user, updateProfile }) {
 
             <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13 }}>
               <div>
-                <Text type="secondary">Mã định danh:</Text>
+                <Text type="secondary">{translate('settings.accountId')}</Text>
                 <div style={{ fontWeight: 600, color: isDark ? '#f8fafc' : '#0f172a' }}>
                   {user?._id?.substring(0, 10).toUpperCase() || 'BASE-001'}
                 </div>
               </div>
               <div>
-                <Text type="secondary">Tổ chức / Doanh nghiệp:</Text>
+                <Text type="secondary">{translate('settings.organization')}</Text>
                 <div style={{ fontWeight: 600, color: isDark ? '#f8fafc' : '#0f172a' }}>
                   {user?.companyName || 'Công ty Công nghệ RAO'}
                 </div>
               </div>
               <div>
-                <Text type="secondary">Phòng ban trực thuộc:</Text>
+                <Text type="secondary">{translate('settings.department2')}</Text>
                 <div style={{ fontWeight: 600, color: isDark ? '#f8fafc' : '#0f172a' }}>
-                  {user?.department || 'Kỹ thuật & Công nghệ'}
+                  {user?.department || translate('settings.engineeringAndTechnology')}
                 </div>
               </div>
               <div>
-                <Text type="secondary">Quản lý trực tiếp:</Text>
+                <Text type="secondary">{translate('settings.directManager2')}</Text>
                 <div style={{ fontWeight: 600, color: isDark ? '#60a5fa' : '#2563eb' }}>
                   {user?.manager?.name
-                    ? `${user.manager.name} (${user.manager.jobTitle || 'Quản lý'})`
-                    : (managers.find((m) => m.value === (user?.manager?._id || user?.manager))?.label || 'Chưa thiết lập')}
+                    ? `${user.manager.name} (${user.manager.jobTitle || translate('projectDetail.manager')})`
+                    : (managers.find((m) => m.value === (user?.manager?._id || user?.manager))?.label || translate('settings.notSet'))}
                 </div>
               </div>
             </div>
@@ -187,10 +188,10 @@ export default function MyProfileTab({ user, updateProfile }) {
           >
             <div style={{ marginBottom: 20 }}>
               <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700 }}>
-                Tài khoản và vị trí công tác
+                {translate('settings.accountAndPosition')}
               </Title>
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Cập nhật hồ sơ của bạn trên OptiWork.
+                {translate('settings.updateYourOptiworkProfile')}
               </Text>
             </div>
 
@@ -202,7 +203,7 @@ export default function MyProfileTab({ user, updateProfile }) {
                     label={t('auth.name') || 'Họ và tên'}
                     rules={[{ required: true, message: t('auth.required.name') || 'Vui lòng nhập họ tên' }]}
                   >
-                    <Input prefix={<UserOutlined style={{ color: '#94a3b8' }} />} placeholder="Nguyễn Văn A" />
+                    <Input prefix={<UserOutlined style={{ color: '#94a3b8' }} />} placeholder={translate('auth.namePlaceholder')} />
                   </Form.Item>
                 </Col>
 
@@ -221,8 +222,8 @@ export default function MyProfileTab({ user, updateProfile }) {
                 </Col>
 
                 <Col xs={24} sm={12}>
-                  <Form.Item name="jobTitle" label="Vị trí công việc / Chức danh">
-                    <Input prefix={<IdcardOutlined style={{ color: '#94a3b8' }} />} placeholder="VD: Trưởng phòng Kỹ thuật" />
+                  <Form.Item name="jobTitle" label={translate('settings.jobTitle')}>
+                    <Input prefix={<IdcardOutlined style={{ color: '#94a3b8' }} />} placeholder={translate('settings.exampleEngineeringManager')} />
                   </Form.Item>
                 </Col>
               </Row>
@@ -237,15 +238,15 @@ export default function MyProfileTab({ user, updateProfile }) {
                 <Col xs={24} sm={12}>
                   {/* Chỉ đọc: `companyName` là khóa phân lập dữ liệu giữa các công ty —
                       đổi nó là chuyển tài khoản sang công ty khác, server từ chối. */}
-                  <Form.Item name="companyName" label="Tên công ty / Doanh nghiệp">
+                  <Form.Item name="companyName" label={translate('settings.companyName')}>
                     <Input prefix={<BankOutlined style={{ color: '#94a3b8' }} />} disabled />
                   </Form.Item>
                 </Col>
               </Row>
 
-              <Form.Item name="manager" label="Người quản lý trực tiếp (Direct Manager)">
+              <Form.Item name="manager" label={translate('settings.directManager')}>
                 <Select
-                  placeholder="Chọn người quản lý trực tiếp của bạn..."
+                  placeholder={translate('settings.chooseYourDirectManager')}
                   allowClear
                   showSearch
                   optionFilterProp="label"

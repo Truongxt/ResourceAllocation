@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * GIAO DIỆN BẢNG DANH SÁCH CÔNG VIỆC (Task Table View Component)
@@ -106,7 +107,7 @@ export default function TaskTableView({
                   }}
                 >
                   <FileDoneOutlined style={{ fontSize: 10 }} />
-                  Có kết quả
+                  {translate('tasks.resultAvailable')}
                 </Tag>
               )}
 
@@ -124,7 +125,7 @@ export default function TaskTableView({
                   }}
                 >
                   <SyncOutlined style={{ fontSize: 9 }} />
-                  Lặp lại
+                  {translate('tasks.repeat2')}
                 </Tag>
               )}
             </div>
@@ -168,7 +169,7 @@ export default function TaskTableView({
               <div className="task-mobile-status">{tableColumns.find((col) => col.key === 'status').render(record.status)}{tableColumns.find((col) => col.key === 'priority').render(record.priority)}</div>
               <div>{tableColumns.find((col) => col.key === 'assignee').render(record.assignee)}</div>
               <div>{tableColumns.find((col) => col.key === 'endDate').render(record.endDate, record)}</div>
-              <div aria-label="Tiến độ">{tableColumns.find((col) => col.key === 'progress').render(record.progress, record)}</div>
+              <div aria-label={translate('gantt.progress')}>{tableColumns.find((col) => col.key === 'progress').render(record.progress, record)}</div>
               <div className="task-mobile-actions">{tableColumns.find((col) => col.key === 'actions').render(null, record)}</div>
             </div>}
           </div>
@@ -201,7 +202,7 @@ export default function TaskTableView({
       ),
     },
     {
-      title: 'Hạn chót',
+      title: translate('tasks.csv.endDate'),
       dataIndex: 'endDate',
       key: 'endDate',
       width: 130,
@@ -219,7 +220,7 @@ export default function TaskTableView({
             </Text>
             {isOverdue && (
               <Tag color="error" style={{ fontSize: 9, margin: 0, padding: '0 4px', lineHeight: '16px' }}>
-                Trễ
+                {translate('tasks.overdue3')}
               </Tag>
             )}
           </div>
@@ -291,7 +292,7 @@ export default function TaskTableView({
                 <span>KH: {planned}%</span>
                 {isDelayed && (
                   <Tag color="error" style={{ fontSize: 9, margin: 0, padding: '0 3px', lineHeight: '14px' }}>
-                    Chậm {planned - progress}%
+                    {translate('projects.behind2')} {planned - progress}%
                   </Tag>
                 )}
               </div>
@@ -309,10 +310,10 @@ export default function TaskTableView({
         <Space size={4}>
           {(canEditTask(record) || onOpenDeadline) && (
             <Dropdown trigger={['click']} menu={{ items: [
-              ...(canEditTask(record) ? [{ key: 'duplicate', label: 'Nhân bản công việc', icon: <CopyOutlined />, onClick: () => onDuplicate?.(record) }] : []),
-              ...(onOpenDeadline ? [{ key: 'deadline', label: 'Gia hạn thời hạn', icon: <ClockCircleOutlined />, onClick: () => onOpenDeadline(record) }] : []),
+              ...(canEditTask(record) ? [{ key: 'duplicate', label: translate('tasks.duplicateTask3'), icon: <CopyOutlined />, onClick: () => onDuplicate?.(record) }] : []),
+              ...(onOpenDeadline ? [{ key: 'deadline', label: translate('tasks.extendDeadline2'), icon: <ClockCircleOutlined />, onClick: () => onOpenDeadline(record) }] : []),
             ] }}>
-              <Button type="text" aria-label={`Thao tác khác: ${record.title}`} icon={<MoreOutlined />} />
+              <Button type="text" aria-label={translate('tasks.moreActionsFor', { value1: record.title })} icon={<MoreOutlined />} />
             </Dropdown>
           )}
           {canEditTask(record) && (
@@ -321,7 +322,7 @@ export default function TaskTableView({
                 type="text"
                 size="small"
                 icon={<EditOutlined />}
-                aria-label={`Sửa: ${record.title}`}
+                aria-label={translate('tasks.edit2', { value1: record.title })}
                 onClick={() => onOpenEdit(record)}
               />
             </Tooltip>
@@ -336,7 +337,7 @@ export default function TaskTableView({
                 cancelText={t('common.cancel') || 'Hủy'}
                 okButtonProps={{ danger: true }}
               >
-                <Button type="text" size="small" danger aria-label={`Xóa: ${record.title}`} icon={<DeleteOutlined />} />
+                <Button type="text" size="small" danger aria-label={translate('tasks.delete3', { value1: record.title })} icon={<DeleteOutlined />} />
               </Popconfirm>
             </Tooltip>
           )}

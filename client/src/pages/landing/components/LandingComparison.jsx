@@ -1,22 +1,23 @@
-const rows = [
-  ['Phân công', 'Gợi ý bằng GA và CSP', 'Giao việc trong dự án', 'Gán thành viên vào thẻ'],
-  ['Tiến độ', 'Gantt và đường găng', 'Timeline và sprint', 'Bảng và danh sách'],
-  ['Nguồn lực', 'Kỹ năng và định mức tuần', 'Lập kế hoạch theo nhóm', 'Thành viên và hạn chót'],
+import { t as translate } from 'i18next';
+const getRows = () => [
+  [translate('landing.assignment'), translate('landing.gaAndCspSuggestions'), translate('landing.assignWithinProjects'), translate('landing.addMembersToCards')],
+  [translate('gantt.progress'), translate('landing.ganttAndCriticalPath'), translate('landing.timelineAndSprints'), translate('landing.boardsAndLists')],
+  [translate('landing.resources'), translate('landing.skillsAndWeeklyCapacity'), translate('landing.teamPlanning'), translate('landing.membersAndDueDates')],
 ];
 
 export default function LandingComparison() {
   return (
     <section id="comparison" className="ow-section">
-      <h2>So sánh cách quản lý công việc</h2>
-      <div className="ow-comparison" tabIndex={0} role="region" aria-label="So sánh OptiWork, Jira và Trello">
+      <h2>{translate('landing.compareWorkManagementTools')}</h2>
+      <div className="ow-comparison" tabIndex={0} role="region" aria-label={translate('landing.compareOptiworkJiraAndTrello')}>
         <table>
-          <thead><tr><th>Quy trình</th><th>OptiWork</th><th>Jira</th><th>Trello</th></tr></thead>
-          <tbody>{rows.map(([label, ...values]) => (
+          <thead><tr><th>{translate('landing.workflow')}</th><th>OptiWork</th><th>Jira</th><th>Trello</th></tr></thead>
+          <tbody>{getRows().map(([label, ...values]) => (
             <tr key={label}><th scope="row">{label}</th>{values.map(value => <td key={value}>{value}</td>)}</tr>
           ))}</tbody>
         </table>
       </div>
-      <p>Với OptiWork, quản lý có thể lập kế hoạch trên web và thành viên theo dõi công việc trên ứng dụng di động.</p>
+      <p>{translate('landing.managersCanPlanOnTheWebWhile')}</p>
     </section>
   );
 }

@@ -8,12 +8,22 @@
  *   2. Lựa chọn có được nhớ lại không.
  */
 import { describe, it, expect, vi, beforeEach, afterAll } from 'vitest';
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
+import dayjs from 'dayjs';
+import CalendarHeader from '../src/pages/calendar/CalendarHeader';
+import { shortWeekday } from '../src/i18n/format';
 import userEvent from '@testing-library/user-event';
 import i18n, { LANG_STORAGE_KEY } from '../src/i18n';
 import { renderWithProviders, authState } from './helpers.jsx';
 
 const { auth } = vi.hoisted(() => ({ auth: { current: null } }));
+
+vi.mock('../src/services/taskService', () => ({
+  default: { getReminders: async () => ({ data: { success: true, data: { counts: {} } } }) },
+}));
+vi.mock('../src/services/authService', () => ({
+  default: { getCompanyManagers: async () => ({ data: { managers: [] } }) },
+}));
 
 vi.mock('../src/context/AuthContext', async (importOriginal) => ({
   ...(await importOriginal()),
@@ -83,9 +93,27 @@ describe('Đổi ngôn ngữ', () => {
     // Hai chỗ: mục menu ở sidebar và tiêu đề trang ở header — tiếng Anh gọi cả
     // hai là "Projects", nên đếm thay vì đòi duy nhất một phần tử.
     expect(screen.getAllByText('Projects').length).toBe(2);
+    expect(screen.getByText('Calendar')).toBeVisible();
+    expect(screen.getByText('Skill self-assessment')).toBeVisible();
+    expect(screen.getByText('Account & access')).toBeVisible();
     expect(screen.queryByRole('heading', { name: 'Quản lý dự án' })).toBeNull();
     expect(screen.queryByText('Dự án')).toBeNull();
     expect(screen.getByRole('button', { name: 'VI' })).toBeInTheDocument();
+  });
+
+  it('đổi tháng và thứ theo ngôn ngữ mà vẫn giữ tuần bắt đầu từ thứ hai', async () => {
+    const date = dayjs('2026-12-13');
+    const header = (mode) => <CalendarHeader currentDate={date} viewMode={mode} userRole="member" />;
+    const { rerender } = renderWithProviders(header('month'));
+    expect(screen.getByText('Tháng 12, 2026')).toBeVisible();
+    expect(shortWeekday(0)).toBe('CN');
+    await act(() => i18n.changeLanguage('en'));
+    expect(screen.getByText('December 2026')).toBeVisible();
+    expect(shortWeekday(0)).toBe('Sun');
+    rerender(header('week'));
+    expect(screen.getByText('07/12 - 13/12/2026')).toBeVisible();
+    await act(() => i18n.changeLanguage('vi'));
+    expect(screen.getByText('07/12 - 13/12/2026')).toBeVisible();
   });
 
   it('nhớ lựa chọn để lần mở sau vẫn đúng ngôn ngữ', async () => {
@@ -106,9 +134,7 @@ describe('Đổi ngôn ngữ', () => {
     expect(screen.getByText('Administrator')).toBeInTheDocument();
   });
 
-  // Bốn ca trên chỉ chạm vào khung ứng dụng. Ca này chạm vào một trang nghiệp vụ
-  // thật: tiêu đề thẻ, nhãn form, và thông báo lỗi validation — nhóm cuối dễ bị
-  // bỏ sót nhất vì chúng không hiện ra cho tới khi người dùng thao tác sai.
+  // Kiểm tra cả thông báo validation, vốn chỉ hiện khi người dùng thao tác sai.
   it('trang nghiệp vụ đổi cả nhãn form lẫn thông báo lỗi', async () => {
     const user = userEvent.setup();
     renderWithProviders(<Settings />, { route: '/settings' });

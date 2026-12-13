@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -147,9 +148,9 @@ export default function ProjectDetail() {
         ...prev,
         permissions: res.data?.data?.permissions || updated,
       }));
-      message.success('Đã cập nhật cài đặt phân quyền thành công');
+      message.success(translate('projects.permissionsUpdated'));
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể cập nhật phân quyền');
+      message.error(err.response?.data?.message || translate('projects.unableToUpdatePermissions'));
     }
   };
 
@@ -161,9 +162,9 @@ export default function ProjectDetail() {
     try {
       await projectService.updateWorkflowConfig(id, { [section]: next });
       setProject((prev) => ({ ...prev, [section]: next }));
-      message.success('Đã cập nhật cấu hình luồng công việc');
+      message.success(translate('projects.workflowSettingsUpdated'));
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể cập nhật cấu hình');
+      message.error(err.response?.data?.message || translate('projects.unableToUpdateSettings'));
     }
   };
 
@@ -175,7 +176,7 @@ export default function ProjectDetail() {
       setProject(res.data?.data?.project || res.data?.data);
       setProgressMetrics(res.data?.data?.progressMetrics || null);
     } catch (error) {
-      setLoadError(error.response?.data?.message || t('projectDetail.loadFailed') || 'Không thể tải chi tiết dự án');
+      setLoadError(error.response?.data?.message || t('projectDetail.loadFailed') || translate('projects.unableToLoadProjectDetails'));
     } finally {
       setLoading(false);
     }
@@ -259,7 +260,7 @@ export default function ProjectDetail() {
       setMemberModalOpen(false);
       await load();
     } catch (error) {
-      message.error(error.response?.data?.message || t('projectDetail.memberSaveFailed') || 'Lỗi khi lưu thành viên');
+      message.error(error.response?.data?.message || t('projectDetail.memberSaveFailed') || translate('projects.unableToSaveMember'));
     } finally {
       setSubmitting(false);
     }
@@ -272,7 +273,7 @@ export default function ProjectDetail() {
       message.success(t('projectDetail.memberRemoved') || 'Đã xóa thành viên');
       await load();
     } catch (error) {
-      message.error(error.response?.data?.message || t('projectDetail.memberRemoveFailed') || 'Lỗi khi xóa thành viên');
+      message.error(error.response?.data?.message || t('projectDetail.memberRemoveFailed') || translate('projects.unableToRemoveMember'));
     }
   };
 
@@ -291,23 +292,23 @@ export default function ProjectDetail() {
 
   const handleSubmitQuickDeadline = async () => {
     if (!quickDeadlineTask || !quickDeadlineDate) {
-      message.warning('Vui lòng chọn thời hạn mới');
+      message.warning(translate('tasks.selectANewDeadline'));
       return;
     }
     setQuickDeadlineSubmitting(true);
     try {
       await taskService.updateDeadline(quickDeadlineTask._id, {
         newEndDate: quickDeadlineDate.toISOString(),
-        reason: quickDeadlineReason || 'Gia hạn theo yêu cầu tiến độ',
+        reason: quickDeadlineReason || translate('tasks.extensionRequestedToMeetTheSchedule'),
       });
-      message.success('Đã gia hạn thời hạn thành công!');
+      message.success(translate('tasks.deadlineExtended'));
       setQuickDeadlineModalOpen(false);
       setQuickDeadlineTask(null);
       setQuickDeadlineDate(null);
       setQuickDeadlineReason('');
       await load();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi gia hạn thời hạn');
+      message.error(err.response?.data?.message || translate('tasks.unableToExtendDeadline'));
     } finally {
       setQuickDeadlineSubmitting(false);
     }
@@ -404,7 +405,7 @@ export default function ProjectDetail() {
       setTaskModalOpen(false);
       await load();
     } catch (err) {
-      message.error(err.response?.data?.message || t('tasks.saveFailed') || 'Lỗi lưu công việc');
+      message.error(err.response?.data?.message || t('tasks.saveFailed') || translate('projects.unableToSaveTask'));
     } finally {
       setTaskSubmitting(false);
     }
@@ -416,7 +417,7 @@ export default function ProjectDetail() {
       message.success(t('tasks.deleted') || 'Đã xóa công việc');
       await load();
     } catch (err) {
-      message.error(err.response?.data?.message || t('tasks.deleteFailed') || 'Lỗi khi xóa công việc');
+      message.error(err.response?.data?.message || t('tasks.deleteFailed') || translate('projects.unableToDeleteTask'));
     }
   };
 
@@ -438,7 +439,7 @@ export default function ProjectDetail() {
           type="error"
           showIcon
           message={t('projectDetail.cannotOpen') || 'Không thể mở dự án'}
-          description={loadError || t('projectDetail.notFound') || 'Không tìm thấy dự án'}
+          description={loadError || t('projectDetail.notFound') || translate('projects.projectNotFound')}
         />
       </div>
     );
@@ -453,7 +454,7 @@ export default function ProjectDetail() {
           <Avatar src={record.user?.avatar || undefined} icon={<UserOutlined />} style={{ backgroundColor: '#0284c7' }} />
           <div>
             <Text strong style={{ display: 'block', fontSize: 13 }}>
-              {record.user?.name || t('projectDetail.unknownUser') || 'Thành viên'}
+              {record.user?.name || t('projectDetail.unknownUser') || translate('enums.role.member')}
             </Text>
             <Text type="secondary" style={{ fontSize: 12 }}>{record.user?.email || ''}</Text>
           </div>
@@ -568,7 +569,7 @@ export default function ProjectDetail() {
         ),
     },
     {
-      title: 'Thời hạn (Deadline)',
+      title: translate('projects.deadline'),
       key: 'deadline',
       width: 220,
       render: (_, record) => {
@@ -577,7 +578,7 @@ export default function ProjectDetail() {
         const isOverdue = hasEnd && record.status !== 'done' && dayjs(record.endDate).isBefore(dayjs());
 
         if (!hasStart && !hasEnd) {
-          return <Text type="secondary" style={{ fontSize: 12 }}>Chưa đặt hạn</Text>;
+          return <Text type="secondary" style={{ fontSize: 12 }}>{translate('projects.noDeadline')}</Text>;
         }
 
         return (
@@ -595,7 +596,7 @@ export default function ProjectDetail() {
             </div>
             {isOverdue && (
               <Tag color="error" style={{ fontSize: 10, borderRadius: 4, margin: 0, width: 'fit-content' }}>
-                Quá hạn
+                {translate('reports.performance.columns.overdue')}
               </Tag>
             )}
           </div>
@@ -640,7 +641,7 @@ export default function ProjectDetail() {
                 <span>KH: {planned}%</span>
                 {isDelayed && (
                   <Tag color="error" style={{ fontSize: 9, margin: 0, padding: '0 3px', lineHeight: '14px' }}>
-                    Chậm {planned - progress}%
+                    {translate('projects.behind2')} {planned - progress}%
                   </Tag>
                 )}
               </div>
@@ -661,7 +662,7 @@ export default function ProjectDetail() {
 
         return (
           <Space size={2} onClick={(e) => e.stopPropagation()}>
-            <Tooltip title="Xem chi tiết">
+            <Tooltip title={translate('common.viewDetails2')}>
               <Button
                 type="text"
                 size="small"
@@ -670,7 +671,7 @@ export default function ProjectDetail() {
               />
             </Tooltip>
             {perms.canEditDeadline && (
-              <Tooltip title="Gia hạn thời hạn (Deadline)">
+              <Tooltip title={translate('projects.extendDeadline')}>
                 <Button
                   type="text"
                   size="small"
@@ -691,7 +692,7 @@ export default function ProjectDetail() {
             )}
             {canDelete && (
               <Popconfirm
-                title="Xác nhận xóa công việc này?"
+                title={translate('projects.deleteThisTask')}
                 onConfirm={() => handleDeleteTask(record._id)}
                 okText={t('common.delete') || 'Xóa'}
                 cancelText={t('common.cancel') || 'Hủy'}
@@ -786,7 +787,7 @@ export default function ProjectDetail() {
                 icon={<AppstoreOutlined style={{ color: '#3b82f6' }} />}
                 onClick={() => setTaskGroupModalOpen(true)}
               >
-                Nhóm công việc ({taskGroups.length})
+                {translate('projects.taskGroups')}{taskGroups.length})
               </Button>
             )}
             <Button icon={<ReloadOutlined />} onClick={() => { load(); loadTaskGroups(); }}>
@@ -825,10 +826,10 @@ export default function ProjectDetail() {
                     style={{ fontSize: 10, margin: 0, padding: '0 5px', borderRadius: 4 }}
                   >
                     {progressMetrics.scheduleStatus === 'delayed'
-                      ? `Chậm ${Math.abs(progressMetrics.variance)}%`
+                      ? translate('projects.behind', { value1: Math.abs(progressMetrics.variance) })
                       : progressMetrics.scheduleStatus === 'ahead'
-                      ? `Vượt ${progressMetrics.variance}%`
-                      : 'Đúng hạn'}
+                      ? translate('projects.ahead', { value1: progressMetrics.variance })
+                      : translate('reports.performance.columns.onTime')}
                   </Tag>
                 )}
               </div>
@@ -910,7 +911,7 @@ export default function ProjectDetail() {
                       </Descriptions.Item>
                       <Descriptions.Item label={t('gantt.period') || 'Thời gian'}>
                         {project.kind === 'team'
-                          ? `${project.startDate ? `Từ ${formatDate(project.startDate)} · ` : ''}Thường xuyên (phòng ban vận hành)`
+                          ? translate('projects.ongoingOperations', { value1: project.startDate ? translate('projects.from', { value1: formatDate(project.startDate) }) : '' })
                           : `${formatDate(project.startDate)} → ${formatDate(project.endDate)}`}
                       </Descriptions.Item>
                       <Descriptions.Item label={t('projects.budget') || 'Ngân sách'}>
@@ -970,7 +971,7 @@ export default function ProjectDetail() {
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                             <Text strong style={{ fontSize: 12 }}>
-                              Tiến độ Kế hoạch vs Thực tế (Bài 86)
+                              {translate('projects.plannedVsActualProgress')}
                             </Text>
                             <Tag
                               color={
@@ -983,22 +984,22 @@ export default function ProjectDetail() {
                               style={{ margin: 0 }}
                             >
                               {progressMetrics.scheduleStatus === 'delayed'
-                                ? `Chậm tiến độ (${Math.abs(progressMetrics.variance)}%)`
+                                ? translate('projects.behindSchedule', { value1: Math.abs(progressMetrics.variance) })
                                 : progressMetrics.scheduleStatus === 'ahead'
-                                ? `Vượt tiến độ (${progressMetrics.variance}%)`
-                                : 'Đúng tiến độ'}
+                                ? translate('projects.aheadOfSchedule', { value1: progressMetrics.variance })
+                                : translate('projects.onSchedule')}
                             </Tag>
                           </div>
 
                           <div style={{ marginBottom: 10 }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginBottom: 2 }}>
-                              <Text type="secondary">Tiến độ thực tế hiện tại</Text>
+                              <Text type="secondary">{translate('projects.currentProgress')}</Text>
                               <span style={{ fontWeight: 600, color: '#0284c7' }}>{progressMetrics.actualProgress}%</span>
                             </div>
                             <Progress percent={progressMetrics.actualProgress} strokeColor="#0284c7" size="small" />
 
                             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 11, marginBottom: 2, marginTop: 6 }}>
-                              <Text type="secondary">Kế hoạch lẽ ra phải đạt tới hôm nay</Text>
+                              <Text type="secondary">{translate('projects.expectedProgressByToday')}</Text>
                               <span style={{ fontWeight: 600, color: '#f59e0b' }}>{progressMetrics.plannedProgress}%</span>
                             </div>
                             <Progress percent={progressMetrics.plannedProgress} strokeColor="#f59e0b" size="small" />
@@ -1006,23 +1007,23 @@ export default function ProjectDetail() {
 
                           <Row gutter={8} style={{ fontSize: 11, paddingTop: 8, borderTop: `1px dashed ${isDark ? '#3f3f46' : '#e2e8f0'}` }}>
                             <Col span={8}>
-                              <Text type="secondary" style={{ display: 'block', fontSize: 10 }}>Chỉ số SPI:</Text>
+                              <Text type="secondary" style={{ display: 'block', fontSize: 10 }}>{translate('projects.schedulePerformanceIndex')}</Text>
                               <Text strong style={{ color: progressMetrics.spi >= 1 ? '#10b981' : '#ef4444' }}>
                                 {progressMetrics.spi}
                               </Text>
                             </Col>
                             <Col span={8}>
-                              <Text type="secondary" style={{ display: 'block', fontSize: 10 }}>Độ lệch tiến độ:</Text>
+                              <Text type="secondary" style={{ display: 'block', fontSize: 10 }}>{translate('projects.scheduleVariance')}</Text>
                               <Text strong style={{ color: progressMetrics.daysDiff < 0 ? '#ef4444' : '#10b981' }}>
                                 {progressMetrics.daysDiff < 0
-                                  ? `Chậm ~${Math.abs(progressMetrics.daysDiff)} ngày`
+                                  ? translate('projects.aboutDaysBehind', { value1: Math.abs(progressMetrics.daysDiff) })
                                   : progressMetrics.daysDiff > 0
-                                  ? `Vượt ~${progressMetrics.daysDiff} ngày`
-                                  : 'Đúng hạn'}
+                                  ? translate('projects.aboutDaysAhead', { value1: progressMetrics.daysDiff })
+                                  : translate('reports.performance.columns.onTime')}
                               </Text>
                             </Col>
                             <Col span={8}>
-                              <Text type="secondary" style={{ display: 'block', fontSize: 10 }}>Dự kiến xong:</Text>
+                              <Text type="secondary" style={{ display: 'block', fontSize: 10 }}>{translate('projects.estimatedCompletion')}</Text>
                               <Text strong>
                                 {progressMetrics.estimatedFinishDate
                                   ? dayjs(progressMetrics.estimatedFinishDate).format('DD/MM/YYYY')
@@ -1045,9 +1046,9 @@ export default function ProjectDetail() {
               <div className="saas-card" style={{ overflow: 'hidden', padding: 20 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 12 }}>
                   <div>
-                    <Title level={5} style={{ margin: 0 }}>Danh sách công việc dự án</Title>
+                    <Title level={5} style={{ margin: 0 }}>{translate('projects.projectTasks')}</Title>
                     <Text type="secondary" style={{ fontSize: 12 }}>
-                      Nhấp vào công việc để xem chi tiết, điều chỉnh tiến độ hoặc gia hạn hạn chót hoàn thành
+                      {translate('projects.selectATaskToViewDetailsUpdate')}
                     </Text>
                   </div>
                   <Space>
@@ -1056,7 +1057,7 @@ export default function ProjectDetail() {
                         icon={<AppstoreOutlined style={{ color: '#3b82f6' }} />}
                         onClick={() => setTaskGroupModalOpen(true)}
                       >
-                        Nhóm công việc ({taskGroups.length})
+                        {translate('projects.taskGroups')}{taskGroups.length})
                       </Button>
                     )}
                     {/* Quản lý dự án, hoặc thành viên khi dự án cho phép — khớp createDeniedReason ở server.
@@ -1092,8 +1093,8 @@ export default function ProjectDetail() {
                         transition: 'all 0.2s',
                       }}
                     >
-                      <div style={{ fontSize: 12, fontWeight: 600 }}>Tất cả nhóm</div>
-                      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{tasks.length} công việc</div>
+                      <div style={{ fontSize: 12, fontWeight: 600 }}>{translate('projects.allGroups')}</div>
+                      <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{tasks.length} {translate('overview.taskUnit')}</div>
                     </div>
                     {taskGroups.map((g) => {
                       const isSelected = selectedTaskGroupId === g._id;
@@ -1116,7 +1117,7 @@ export default function ProjectDetail() {
                             <span style={{ fontSize: 12, fontWeight: 600, color: g.color || '#3b82f6' }}>{g.name}</span>
                             {g.isOpen === false && (
                               <Tag color="default" style={{ fontSize: 9, margin: 0, padding: '0 4px', lineHeight: '14px' }}>
-                                Đóng
+                                {translate('common.close')}
                               </Tag>
                             )}
                           </div>
@@ -1127,7 +1128,7 @@ export default function ProjectDetail() {
                             style={{ margin: '3px 0' }}
                           />
                           <div style={{ fontSize: 10, color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between' }}>
-                            <span>{g.completedTasks || 0}/{g.totalTasks || 0} việc</span>
+                            <span>{g.completedTasks || 0}/{g.totalTasks || 0} {translate('resources.tasks2')}</span>
                             <span style={{ fontWeight: 600 }}>{g.progress || 0}%</span>
                           </div>
                         </div>
@@ -1197,7 +1198,7 @@ export default function ProjectDetail() {
             label: (
               <span>
                 <ProfileOutlined style={{ marginRight: 6 }} />
-                Trường tùy chỉnh
+                {translate('projects.customFields')}
               </span>
             ),
             children: (
@@ -1206,7 +1207,7 @@ export default function ProjectDetail() {
                 onSaved={(saved) => {
                   // Server trả dự án chưa populate quản lý/thành viên: chỉ lấy phần vừa đổi.
                   setProject((prev) => ({ ...prev, customFields: saved.customFields }));
-                  message.success('Đã lưu trường tùy chỉnh');
+                  message.success(translate('projects.customFieldsSaved'));
                 }}
               />
             ),
@@ -1216,7 +1217,7 @@ export default function ProjectDetail() {
             label: (
               <span>
                 <SafetyCertificateOutlined style={{ marginRight: 6 }} />
-                Phân quyền thao tác
+                {translate('projects.taskPermissions')}
               </span>
             ),
             children: (
@@ -1225,8 +1226,8 @@ export default function ProjectDetail() {
                   type="info"
                   showIcon
                   icon={<KeyOutlined />}
-                  message="Phân quyền đối với thao tác trong công việc (Chuẩn Base Wework)"
-                  description="Cấu hình các quyền hạn bổ sung (tương ứng với chìa khóa phân quyền) cho người thực hiện, người theo dõi và thành viên trong dự án này."
+                  message={translate('projects.taskActionPermissions')}
+                  description={translate('projects.setAdditionalPermissionsForThePeopleInvolved')}
                 />
 
                 {/* Luồng công việc: Thất bại & Đánh giá kết quả */}
@@ -1234,7 +1235,7 @@ export default function ProjectDetail() {
                   title={(
                     <Space>
                       <KeyOutlined style={{ color: '#0284c7' }} />
-                      <Text strong>Luồng công việc</Text>
+                      <Text strong>{translate('projects.workflow')}</Text>
                     </Space>
                   )}
                   className="saas-card"
@@ -1243,10 +1244,9 @@ export default function ProjectDetail() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: '8px 0' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép đánh dấu công việc Thất bại</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.allowTasksToBeMarkedAsFailed')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Công việc không hoàn thành được sẽ đóng lại kèm lý do, và được đếm riêng
-                          trong báo cáo thay vì nằm mãi ở trạng thái quá hạn
+                          {translate('projects.failedTasksCloseWithAReasonAnd')}
                         </Text>
                       </div>
                       <Switch
@@ -1258,19 +1258,19 @@ export default function ProjectDetail() {
 
                     {project.failureConfig?.enabled && (
                       <div style={{ paddingLeft: 12, borderLeft: '2px solid var(--border-color, #e2e8f0)' }}>
-                        <Text strong style={{ display: 'block', marginBottom: 6 }}>Ngoài Quản trị viên và Quản lý dự án, ai được đánh dấu?</Text>
+                        <Text strong style={{ display: 'block', marginBottom: 6 }}>{translate('projects.whoElseCanMarkATaskAs')}</Text>
                         <Select
                           mode="multiple"
                           allowClear
                           disabled={!canManageThisProject}
                           style={{ width: '100%', maxWidth: 420 }}
-                          placeholder="Mặc định: chỉ Quản trị viên và Quản lý dự án"
+                          placeholder={translate('projects.defaultIsAdministratorsAndProjectManagersOnly')}
                           value={project.failureConfig?.allowedRoles || []}
                           onChange={(value) => handleUpdateWorkflowConfig('failureConfig', { allowedRoles: value })}
                           options={[
-                            { value: 'assigner', label: 'Người giao việc' },
-                            { value: 'assignee', label: 'Người thực hiện' },
-                            { value: 'follower', label: 'Người theo dõi' },
+                            { value: 'assigner', label: translate('projects.assigners') },
+                            { value: 'assignee', label: translate('tasks.csv.assignee') },
+                            { value: 'follower', label: translate('tasks.followers4') },
                           ]}
                         />
                       </div>
@@ -1280,10 +1280,9 @@ export default function ProjectDetail() {
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16 }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Bắt buộc đánh giá trước khi hoàn thành</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.requireReviewBeforeCompletion')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người thực hiện báo xong thì công việc chuyển sang Chờ đánh giá; chỉ người
-                          đánh giá mới kết luận Hoàn thành hay trả lại
+                          {translate('projects.tasksSubmittedAsDoneMoveToReview')}
                         </Text>
                       </div>
                       <Switch
@@ -1296,13 +1295,13 @@ export default function ProjectDetail() {
                     {project.reviewConfig?.enabled && (
                       <div style={{ paddingLeft: 12, borderLeft: '2px solid var(--border-color, #e2e8f0)', display: 'flex', flexDirection: 'column', gap: 12 }}>
                         <div>
-                          <Text strong style={{ display: 'block', marginBottom: 6 }}>Người đánh giá</Text>
+                          <Text strong style={{ display: 'block', marginBottom: 6 }}>{translate('tasks.review.reviewers')}</Text>
                           <Select
                             mode="multiple"
                             allowClear
                             disabled={!canManageThisProject}
                             style={{ width: '100%', maxWidth: 420 }}
-                            placeholder="Bỏ trống: chỉ Quản trị viên và Quản lý dự án duyệt"
+                            placeholder={translate('projects.leaveBlankForAdministratorsAndProjectManagers')}
                             value={(project.reviewConfig?.reviewers || []).map((r) => r?._id || r)}
                             onChange={(value) => handleUpdateWorkflowConfig('reviewConfig', { reviewers: value })}
                             options={members.map((m) => ({
@@ -1312,7 +1311,7 @@ export default function ProjectDetail() {
                           />
                         </div>
                         <div>
-                          <Text strong style={{ display: 'block', marginBottom: 6 }}>Thời hạn đánh giá (giờ)</Text>
+                          <Text strong style={{ display: 'block', marginBottom: 6 }}>{translate('tasks.review.slaHours')}</Text>
                           <InputNumber
                             min={1}
                             max={720}
@@ -1321,7 +1320,7 @@ export default function ProjectDetail() {
                             onChange={(value) => value && handleUpdateWorkflowConfig('reviewConfig', { slaHours: value })}
                           />
                           <Text type="secondary" style={{ fontSize: 13, marginLeft: 12 }}>
-                            Quá hạn này, công việc hiện cảnh báo trong danh sách chờ đánh giá
+                            {translate('projects.afterThisDeadlineAWarningAppearsIn')}
                           </Text>
                         </div>
                       </div>
@@ -1331,16 +1330,16 @@ export default function ProjectDetail() {
 
                 {/* Group 1: Quyền hạn của Người thực hiện (Assignee) */}
                 <Card
-                  title={<Space><KeyOutlined style={{ color: '#0284c7' }} /><Text strong>Quyền hạn của Người thực hiện (Assignee)</Text></Space>}
+                  title={<Space><KeyOutlined style={{ color: '#0284c7' }} /><Text strong>{translate('projects.assigneePermissions')}</Text></Space>}
                   className="saas-card"
                   size="small"
                 >
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: '8px 0' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép chỉnh sửa / gia hạn deadline</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.editOrExtendDeadlines')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người thực hiện được phép cập nhật thời hạn hoàn thành công việc hoặc xin gia hạn
+                          {translate('projects.assigneesMayChangeDeadlinesOrRequestAn')}
                         </Text>
                       </div>
                       <Switch
@@ -1352,9 +1351,9 @@ export default function ProjectDetail() {
                     <Divider style={{ margin: 0 }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép sửa tiêu đề và mô tả công việc</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.editTaskTitlesAndDescriptions')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người thực hiện được thay đổi nội dung tiêu đề và thông tin chi tiết nhiệm vụ
+                          {translate('projects.assigneesMayEditTaskTitlesAndDetails')}
                         </Text>
                       </div>
                       <Switch
@@ -1366,9 +1365,9 @@ export default function ProjectDetail() {
                     <Divider style={{ margin: 0 }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép bàn giao / chuyển giao công việc</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.reassignTasks')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người thực hiện có thể gán lại công việc này cho thành viên khác phụ trách
+                          {translate('projects.assigneesMayTransferTasksToAnotherMember')}
                         </Text>
                       </div>
                       <Switch
@@ -1380,9 +1379,9 @@ export default function ProjectDetail() {
                     <Divider style={{ margin: 0 }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép xóa công việc</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.deleteTasks')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người thực hiện có quyền xóa bỏ công việc khỏi dự án
+                          {translate('projects.assigneesMayDeleteTasksFromTheProject')}
                         </Text>
                       </div>
                       <Switch
@@ -1396,16 +1395,16 @@ export default function ProjectDetail() {
 
                 {/* Group 2: Quyền hạn của Người tạo & Người theo dõi */}
                 <Card
-                  title={<Space><KeyOutlined style={{ color: '#10b981' }} /><Text strong>Quyền hạn của Người tạo & Người theo dõi (Followers)</Text></Space>}
+                  title={<Space><KeyOutlined style={{ color: '#10b981' }} /><Text strong>{translate('projects.creatorAndFollowerPermissions')}</Text></Space>}
                   className="saas-card"
                   size="small"
                 >
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: '8px 0' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép Người tạo xóa công việc của mình</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.allowCreatorsToDeleteTheirTasks')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người tạo ra công việc được quyền xóa công việc nếu chưa hoàn thành hoặc không còn cần thiết
+                          {translate('projects.creatorsMayRemoveUnfinishedOrObsoleteTasks')}
                         </Text>
                       </div>
                       <Switch
@@ -1417,9 +1416,9 @@ export default function ProjectDetail() {
                     <Divider style={{ margin: 0 }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép Người theo dõi đánh dấu hoàn thành</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.allowFollowersToCompleteTasks')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người theo dõi có quyền chuyển trạng thái công việc sang hoàn thành (done)
+                          {translate('projects.followersMayMarkTasksAsDone')}
                         </Text>
                       </div>
                       <Switch
@@ -1431,9 +1430,9 @@ export default function ProjectDetail() {
                     <Divider style={{ margin: 0 }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép Người theo dõi quản lý Checklist</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.allowFollowersToManageChecklists')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người theo dõi có quyền thêm mới, tích hoàn thành hoặc xóa các mục trong checklist
+                          {translate('projects.followersMayAddCheckOffOrRemove')}
                         </Text>
                       </div>
                       <Switch
@@ -1445,9 +1444,9 @@ export default function ProjectDetail() {
                     <Divider style={{ margin: 0 }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép Người theo dõi bình luận & trao đổi</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.allowFollowersToComment')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người theo dõi có quyền gửi nhận xét, phản hồi và tệp đính kèm trong công việc
+                          {translate('projects.followersMayShareCommentsRepliesAndAttachments')}
                         </Text>
                       </div>
                       <Switch
@@ -1461,16 +1460,16 @@ export default function ProjectDetail() {
 
                 {/* Group 3: Quyền hạn của Thành viên & Khách */}
                 <Card
-                  title={<Space><TeamOutlined style={{ color: '#f59e0b' }} /><Text strong>Quyền hạn của Thành viên & Khách trong dự án</Text></Space>}
+                  title={<Space><TeamOutlined style={{ color: '#f59e0b' }} /><Text strong>{translate('projects.projectMemberAndGuestPermissions')}</Text></Space>}
                   className="saas-card"
                   size="small"
                 >
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 16, padding: '8px 0' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép Thành viên xem toàn bộ công việc trong dự án</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.allowMembersToViewAllProjectTasks')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Nếu tắt, thành viên chỉ nhìn thấy các công việc được giao cho mình, do mình tạo hoặc đang theo dõi
+                          {translate('projects.whenDisabledMembersOnlySeeTasksThey')}
                         </Text>
                       </div>
                       <Switch
@@ -1482,9 +1481,9 @@ export default function ProjectDetail() {
                     <Divider style={{ margin: 0 }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép Thành viên tạo công việc mới</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.allowMembersToCreateTasks')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Bất kỳ thành viên nào trong dự án cũng có thể tạo công việc mới
+                          {translate('projects.anyProjectMemberMayCreateTasks')}
                         </Text>
                       </div>
                       <Switch
@@ -1496,9 +1495,9 @@ export default function ProjectDetail() {
                     <Divider style={{ margin: 0 }} />
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                       <div>
-                        <Text strong style={{ display: 'block' }}>Cho phép Khách (Guest) tạo công việc</Text>
+                        <Text strong style={{ display: 'block' }}>{translate('projects.allowGuestsToCreateTasks')}</Text>
                         <Text type="secondary" style={{ fontSize: 13 }}>
-                          Người dùng có vai trò khách trong dự án được phép tạo công việc
+                          {translate('projects.projectGuestsMayCreateTasks')}
                         </Text>
                       </div>
                       <Switch
@@ -1648,29 +1647,29 @@ export default function ProjectDetail() {
         title={
           <Space>
             <ClockCircleOutlined style={{ color: '#f59e0b' }} />
-            <span>Gia hạn thời hạn hoàn thành (Deadline)</span>
+            <span>{translate('tasks.extendDeadline')}</span>
           </Space>
         }
         onOk={handleSubmitQuickDeadline}
         confirmLoading={quickDeadlineSubmitting}
-        okText="Lưu gia hạn"
-        cancelText="Hủy"
+        okText={translate('tasks.saveExtension')}
+        cancelText={translate('optimizationReview.cancel')}
       >
         <div style={{ padding: '12px 0' }}>
           <div style={{ marginBottom: 12 }}>
             <Text strong style={{ display: 'block', marginBottom: 2 }}>
-              Công việc: {quickDeadlineTask?.title}
+              {translate('tasks.task')} {quickDeadlineTask?.title}
             </Text>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Hạn chót hiện tại:{' '}
+              {translate('projects.currentDeadline')}{' '}
               {quickDeadlineTask?.endDate
                 ? dayjs(quickDeadlineTask.endDate).format('DD/MM/YYYY HH:mm')
-                : 'Chưa thiết lập'}
+                : translate('settings.notSet')}
             </Text>
           </div>
           <div style={{ marginBottom: 12 }}>
             <Text strong style={{ display: 'block', marginBottom: 6 }}>
-              Thời hạn mới (*):
+              {translate('tasks.newDeadlineRequired')}
             </Text>
             <DatePicker
               showTime={{ format: 'HH:mm' }}
@@ -1678,16 +1677,16 @@ export default function ProjectDetail() {
               style={{ width: '100%' }}
               value={quickDeadlineDate}
               onChange={setQuickDeadlineDate}
-              placeholder="Chọn ngày và giờ hoàn thành mới"
+              placeholder={translate('tasks.selectANewDateAndTime')}
             />
           </div>
           <div>
             <Text strong style={{ display: 'block', marginBottom: 6 }}>
-              Lý do điều chỉnh thời hạn:
+              {translate('tasks.reasonForChange')}
             </Text>
             <TextArea
               rows={3}
-              placeholder="Nhập lý do gia hạn hoặc ghi chú tiến độ..."
+              placeholder={translate('projects.enterAReasonOrProgressUpdate')}
               value={quickDeadlineReason}
               onChange={(e) => setQuickDeadlineReason(e.target.value)}
             />

@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Alert, Button, Spin, Typography, message } from 'antd';
@@ -24,7 +25,7 @@ export default function MagicLogin() {
     const token = (searchParams.get('token') || '').trim();
     if (!token) {
       setStatus('error');
-      setErrorMessage('Liên kết đăng nhập thiếu mã xác thực. Vui lòng đăng nhập bằng email và mật khẩu.');
+      setErrorMessage(translate('auth.theLoginLinkIsMissingAToken'));
       return;
     }
 
@@ -42,12 +43,12 @@ export default function MagicLogin() {
       const result = await loginWithMagicToken(token);
       if (cancelled) return;
       if (result?.success) {
-        message.success(result.message || 'Đăng nhập nhanh thành công!');
+        message.success(result.message || translate('auth.signedInSuccessfully'));
         navigate('/', { replace: true });
       } else {
         setStatus('error');
         setErrorMessage(
-          result?.message || 'Liên kết đăng nhập không hợp lệ, đã được sử dụng hoặc đã hết hạn.'
+          result?.message || translate('auth.theLoginLinkIsInvalidExpiredOr')
         );
       }
     })();
@@ -64,8 +65,8 @@ export default function MagicLogin() {
           <AppLogo size={36} subtitle="" />
         </Link>
         <div>
-          <h1>Đăng nhập nhanh vào không gian làm việc</h1>
-          <p>Xác thực liên kết mời từ email để truy cập thẳng vào trang chủ hệ thống.</p>
+          <h1>{translate('auth.signInToYourWorkspace')}</h1>
+          <p>{translate('auth.verifyTheEmailInvitationToAccessYour')}</p>
         </div>
         <span className="auth-context-footer">OptiWork Platform</span>
       </aside>
@@ -76,10 +77,10 @@ export default function MagicLogin() {
             <div style={{ padding: '24px 0' }}>
               <Spin size="large" />
               <Title level={3} style={{ marginTop: 20, marginBottom: 8 }}>
-                Đang xác thực liên kết đăng nhập...
+                {translate('auth.verifyingLoginLink')}
               </Title>
               <Text type="secondary">
-                Hệ thống đang tự động đăng nhập tài khoản của bạn và chuyển vào trang chủ.
+                {translate('auth.signingYouInAndOpeningYourDashboard')}
               </Text>
             </div>
           ) : (
@@ -100,7 +101,7 @@ export default function MagicLogin() {
                 <SafetyCertificateOutlined style={{ fontSize: 26 }} />
               </div>
               <Title level={3} style={{ margin: '0 0 12px 0' }}>
-                Không thể đăng nhập bằng liên kết này
+                {translate('auth.unableToSignInWithThisLink')}
               </Title>
               <Alert
                 title={errorMessage}
@@ -121,7 +122,7 @@ export default function MagicLogin() {
                   background: 'var(--brand-primary)',
                 }}
               >
-                Đi tới trang đăng nhập
+                {translate('auth.goToLogin')}
               </Button>
             </div>
           )}

@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { useState, useEffect } from 'react';
 import { Table, Button, Tag, Space, Typography, Modal, Form, Input, message, Popconfirm, Row, Col } from 'antd';
 import {
@@ -44,33 +45,33 @@ export default function GroupsTab() {
     try {
       if (editingDept) {
         await departmentService.update(editingDept._id, values);
-        message.success('Đã cập nhật nhóm / phòng ban');
+        message.success(translate('settings.groupOrDepartmentUpdated'));
       } else {
         await departmentService.create(values);
-        message.success('Đã tạo nhóm / phòng ban mới');
+        message.success(translate('settings.groupOrDepartmentCreated'));
       }
       setModalOpen(false);
       form.resetFields();
       setEditingDept(null);
       loadDepartments();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Có lỗi xảy ra khi lưu phòng ban');
+      message.error(err.response?.data?.message || translate('settings.unableToSaveDepartment'));
     }
   };
 
   const handleDelete = async (id) => {
     try {
       await departmentService.remove(id);
-      message.success('Đã xóa phòng ban thành công');
+      message.success(translate('settings.departmentDeleted'));
       loadDepartments();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể xóa phòng ban đang có nhân sự');
+      message.error(err.response?.data?.message || translate('settings.removeAllMembersBeforeDeletingThisDepartment'));
     }
   };
 
   const columns = [
     {
-      title: 'Tên Nhóm / Phòng ban',
+      title: translate('settings.groupOrDepartmentName2'),
       key: 'name',
       render: (_, record) => (
         <Space size={12}>
@@ -82,33 +83,33 @@ export default function GroupsTab() {
               {record.name}
             </Text>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              {record.description || 'Không có mô tả'}
+              {record.description || translate('settings.noDescription')}
             </Text>
           </div>
         </Space>
       ),
     },
     {
-      title: 'Số thành viên',
+      title: translate('settings.memberCount'),
       dataIndex: 'memberCount',
       key: 'memberCount',
       width: 140,
       render: (count) => (
         <Tag color="blue" icon={<TeamOutlined />}>
-          {count || 0} nhân sự
+          {count || 0} {translate('overview.peopleUnit')}
         </Tag>
       ),
     },
     {
-      title: 'Trạng thái',
+      title: translate('common.status'),
       dataIndex: 'isActive',
       key: 'isActive',
       width: 130,
       render: (isActive) =>
-        isActive !== false ? <Tag color="success">Đang hoạt động</Tag> : <Tag color="default">Tạm dừng</Tag>,
+        isActive !== false ? <Tag color="success">{translate('settings.active')}</Tag> : <Tag color="default">{translate('enums.projectStatus.on_hold')}</Tag>,
     },
     {
-      title: 'Thao tác',
+      title: translate('settings.actions'),
       key: 'actions',
       width: 140,
       render: (_, record) => (
@@ -127,11 +128,11 @@ export default function GroupsTab() {
             }}
           />
           <Popconfirm
-            title="Xóa phòng ban này?"
-            description="Chỉ có thể xóa phòng ban khi không còn nhân sự trực thuộc."
+            title={translate('settings.deleteThisDepartment')}
+            description={translate('settings.onlyEmptyDepartmentsCanBeDeleted')}
             onConfirm={() => handleDelete(record._id)}
-            okText="Xóa"
-            cancelText="Hủy"
+            okText={translate('common.delete')}
+            cancelText={translate('optimizationReview.cancel')}
           >
             <Button type="text" size="small" danger icon={<DeleteOutlined />} />
           </Popconfirm>
@@ -155,16 +156,16 @@ export default function GroupsTab() {
           <div>
             <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
               <ApartmentOutlined style={{ color: '#2563eb' }} />
-              <span>Cơ Cấu Nhóm & Phòng Ban (Base Groups)</span>
+              <span>{translate('settings.groupsAndDepartments')}</span>
             </Title>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Tổ chức nhân sự theo các phòng ban, đội ngũ chức năng và phân bổ công việc theo nhóm
+              {translate('settings.organizePeopleIntoTeamsAndDepartments')}
             </Text>
           </div>
 
           <Space>
             <Button icon={<ReloadOutlined />} onClick={loadDepartments}>
-              Tải lại
+              {translate('common.reload')}
             </Button>
             <Button
               type="primary"
@@ -176,7 +177,7 @@ export default function GroupsTab() {
               }}
               style={{ background: '#2563eb' }}
             >
-              Thêm Nhóm / Phòng ban
+              {translate('settings.addGroupOrDepartment')}
             </Button>
           </Space>
         </div>
@@ -200,7 +201,7 @@ export default function GroupsTab() {
         title={
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 16, fontWeight: 700 }}>
             <ApartmentOutlined style={{ color: '#2563eb' }} />
-            <span>{editingDept ? 'Chỉnh Sửa Phòng Ban' : 'Thêm Nhóm / Phòng Ban Mới'}</span>
+            <span>{editingDept ? translate('settings.editDepartment') : translate('settings.newGroupOrDepartment')}</span>
           </div>
         }
         footer={null}
@@ -208,18 +209,18 @@ export default function GroupsTab() {
         width={480}
       >
         <Form form={form} layout="vertical" onFinish={handleSave} style={{ marginTop: 16 }}>
-          <Form.Item name="name" label="Tên nhóm / phòng ban" rules={[{ required: true, message: 'Vui lòng nhập tên phòng ban' }]}>
-            <Input placeholder="VD: Khối Kỹ thuật & Công nghệ" />
+          <Form.Item name="name" label={translate('settings.groupOrDepartmentName')} rules={[{ required: true, message: translate('resources.dept.nameRequired') }]}>
+            <Input placeholder={translate('settings.exampleEngineeringAndTechnology')} />
           </Form.Item>
 
-          <Form.Item name="description" label="Mô tả chức năng">
-            <TextArea rows={3} placeholder="Mô tả nhiệm vụ và phạm vi chuyên môn..." />
+          <Form.Item name="description" label={translate('resources.dept.description')}>
+            <TextArea rows={3} placeholder={translate('settings.describeResponsibilitiesAndExpertise')} />
           </Form.Item>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 20 }}>
-            <Button onClick={() => setModalOpen(false)}>Hủy</Button>
+            <Button onClick={() => setModalOpen(false)}>{translate('optimizationReview.cancel')}</Button>
             <Button type="primary" htmlType="submit" style={{ background: '#2563eb' }}>
-              {editingDept ? 'Lưu thay đổi' : 'Tạo mới'}
+              {editingDept ? translate('common.saveChanges') : translate('common.create')}
             </Button>
           </div>
         </Form>

@@ -37,12 +37,12 @@ export default function DashboardKpiCards({ proj = {}, task = {}, res = {}, t })
       tone: 'info',
       badge: (
         <span className="kpi-chip kpi-chip-neutral">
-          {totalProjects} {t('workspace.projectTotal', { count: totalProjects }).replace(/[0-9]/g, '').trim() || 'dự án'}
+          {t('workspace.projectTotal', { count: totalProjects })}
         </span>
       ),
       percent: avgProgress,
       strokeColor: 'var(--brand-primary)',
-      subLabel: `Tiến độ TB`,
+      subLabel: t('dashboard.avgProgress'),
       subValue: `${avgProgress}%`,
     },
     {
@@ -54,12 +54,12 @@ export default function DashboardKpiCards({ proj = {}, task = {}, res = {}, t })
       tone: 'success',
       badge: (
         <span className="kpi-chip kpi-chip-neutral">
-          {doneTasks} {t('workspace.taskDone', { count: doneTasks }).replace(/[0-9]/g, '').trim() || 'hoàn tất'}
+          {t('workspace.taskDone', { count: doneTasks })}
         </span>
       ),
       percent: taskCompletionRate,
       strokeColor: 'var(--status-success)',
-      subLabel: 'Tỷ lệ hoàn tất',
+      subLabel: t('dashboard.completionRate'),
       subValue: `${taskCompletionRate}%`,
     },
     {
@@ -72,18 +72,18 @@ export default function DashboardKpiCards({ proj = {}, task = {}, res = {}, t })
       badge: overloadedCount > 0 ? (
         <span className="kpi-chip kpi-chip-danger">
           <AlertCircle size={12} style={{ marginRight: 4 }} />
-          {overloadedCount} quá tải
+          {t('dashboard.overloadedCount', { count: overloadedCount })}
         </span>
       ) : (
         <span className="kpi-chip kpi-chip-success">
           <CheckCircle2 size={12} style={{ marginRight: 4 }} />
-          Tải ổn định
+          {t('dashboard.stableWorkload')}
         </span>
       ),
       percent: totalResources > 0 ? Math.round((availableResources / totalResources) * 100) : 0,
       strokeColor: overloadedCount > 0 ? 'var(--status-danger)' : 'var(--status-success)',
-      subLabel: 'Sẵn sàng',
-      subValue: `${availableResources}/${totalResources} người`,
+      subLabel: t('enums.availability.available'),
+      subValue: t('dashboard.availablePeople', { available: availableResources, count: totalResources }),
     },
     {
       id: 'utilization',
@@ -94,11 +94,11 @@ export default function DashboardKpiCards({ proj = {}, task = {}, res = {}, t })
       icon: Gauge,
       tone: avgUtilization > 100 ? 'danger' : avgUtilization >= 75 ? 'warning' : 'info',
       badge: avgUtilization > 100 ? (
-        <span className="kpi-chip kpi-chip-danger">Quá tải</span>
+        <span className="kpi-chip kpi-chip-danger">{t('resources.overloaded')}</span>
       ) : avgUtilization >= 75 ? (
-        <span className="kpi-chip kpi-chip-warning">Tải cao</span>
+        <span className="kpi-chip kpi-chip-warning">{t('dashboard.highWorkload')}</span>
       ) : (
-        <span className="kpi-chip kpi-chip-neutral">Cân bằng</span>
+        <span className="kpi-chip kpi-chip-neutral">{t('dashboard.balanced')}</span>
       ),
       percent: Math.min(avgUtilization, 100),
       strokeColor:
@@ -107,7 +107,7 @@ export default function DashboardKpiCards({ proj = {}, task = {}, res = {}, t })
           : avgUtilization >= 75
           ? 'var(--status-warning)'
           : 'var(--brand-primary)',
-      subLabel: 'Đã phân công',
+      subLabel: t('dashboard.assigned'),
       subValue: `${totalWorkload}/${totalCapacity}h`,
     },
   ];

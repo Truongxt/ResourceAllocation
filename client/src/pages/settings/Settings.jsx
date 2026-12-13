@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * PHÂN HỆ QUẢN LÝ TÀI KHOẢN TOÀN DIỆN (Base Account Platform)
@@ -63,7 +64,7 @@ export default function Settings() {
     },
     {
       key: 'skills',
-      label: <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 600 }}><StarOutlined /> Năng lực của tôi</span>,
+      label: <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 600 }}><StarOutlined /> {translate('settings.mySkills')}</span>,
       children: <MySkillAssessmentTab />,
     },
     {
@@ -71,7 +72,7 @@ export default function Settings() {
       label: (
         <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 600 }}>
           <LockOutlined />
-          <span>Bảo mật & Phiên đăng nhập</span>
+          <span>{translate('settings.securityAndSessions')}</span>
         </span>
       ),
       children: (
@@ -87,7 +88,7 @@ export default function Settings() {
       label: (
         <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 600 }}>
           <MailOutlined />
-          <span>Tùy chọn Email</span>
+          <span>{translate('settings.emailPreferences')}</span>
         </span>
       ),
       children: <EmailPreferencesTab user={user} />,
@@ -97,7 +98,7 @@ export default function Settings() {
       label: (
         <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 600 }}>
           <CalendarOutlined />
-          <span>Lịch làm việc & Nghỉ phép</span>
+          <span>{translate('settings.workScheduleAndLeave')}</span>
         </span>
       ),
       children: <MyLeavesCard />,
@@ -109,7 +110,7 @@ export default function Settings() {
             label: (
               <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 600 }}>
                 <TeamOutlined />
-                <span>Danh bạ Tài khoản (Base Directory)</span>
+                <span>{translate('settings.accountDirectory2')}</span>
                 <Badge count="Admin" style={{ backgroundColor: '#0284c7', fontSize: 10 }} />
               </span>
             ),
@@ -120,7 +121,7 @@ export default function Settings() {
             label: (
               <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 600 }}>
                 <AppstoreOutlined />
-                <span>Phân quyền Thao tác & Ứng dụng</span>
+                <span>{translate('settings.appPermissions')}</span>
                 <Badge count="Admin" style={{ backgroundColor: '#2563eb', fontSize: 10 }} />
               </span>
             ),
@@ -135,7 +136,7 @@ export default function Settings() {
             label: (
               <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13.5, fontWeight: 600 }}>
                 <ApartmentOutlined />
-                <span>Nhóm & Phòng ban (Groups)</span>
+                <span>{translate('settings.groupsAndDepartments2')}</span>
               </span>
             ),
             children: <GroupsTab />,

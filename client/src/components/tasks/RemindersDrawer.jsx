@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * BASE WEWORK — Reminders Drawer (Nhắc nhở công việc cần hoàn thành)
@@ -60,23 +61,20 @@ import {
   HistoryOutlined,
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
-import 'dayjs/locale/vi';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import taskService from '../../services/taskService';
 import TaskResultModal from './TaskResultModal';
-
-dayjs.locale('vi');
 
 const { Text, Title, Paragraph } = Typography;
 const { TextArea } = Input;
 
 // Map mức độ ưu tiên
 const PRIORITY_CONFIG = {
-  critical: { label: 'Khẩn cấp', color: '#ef4444', bg: '#fef2f2', border: '#fca5a5' },
-  high: { label: 'Cao', color: '#f59e0b', bg: '#fffbeb', border: '#fcd34d' },
-  medium: { label: 'Trung bình', color: '#3b82f6', bg: '#eff6ff', border: '#93c5fd' },
-  low: { label: 'Thấp', color: '#64748b', bg: '#f8fafc', border: '#cbd5e1' },
+  critical: { get label() { return translate('enums.priority.critical'); }, color: '#ef4444', bg: '#fef2f2', border: '#fca5a5' },
+  high: { get label() { return translate('enums.priority.high'); }, color: '#f59e0b', bg: '#fffbeb', border: '#fcd34d' },
+  medium: { get label() { return translate('enums.priority.medium'); }, color: '#3b82f6', bg: '#eff6ff', border: '#93c5fd' },
+  low: { get label() { return translate('enums.priority.low'); }, color: '#64748b', bg: '#f8fafc', border: '#cbd5e1' },
 };
 
 export default function RemindersDrawer({
@@ -124,7 +122,7 @@ export default function RemindersDrawer({
       }
     } catch (err) {
       console.error('Lỗi khi tải Reminders:', err);
-      message.error('Không thể tải danh sách nhắc việc');
+      message.error(translate('tasks.unableToLoadReminders'));
     } finally {
       setLoading(false);
     }
@@ -143,13 +141,13 @@ export default function RemindersDrawer({
     if (e && e.stopPropagation) e.stopPropagation();
     try {
       await taskService.updateStatus(task._id, 'done');
-      message.success(`Đã hoàn thành công việc "${task.title}"!`);
+      message.success(translate('tasks.completed', { value1: task.title }));
       // Bắn event để cập nhật badge ở Header & các trang khác
       window.dispatchEvent(new CustomEvent('reminders:updated'));
       loadReminders();
       if (onTaskUpdated) onTaskUpdated();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể cập nhật trạng thái');
+      message.error(err.response?.data?.message || translate('tasks.unableToUpdateStatus'));
     }
   };
 
@@ -176,15 +174,15 @@ export default function RemindersDrawer({
     try {
       await taskService.updateDeadline(snoozeTask._id, {
         newEndDate: values.newEndDate.toDate(),
-        reason: values.reason?.trim() || 'Gia hạn theo yêu cầu công việc',
+        reason: values.reason?.trim() || translate('tasks.extensionRequestedForThisTask'),
       });
-      message.success(`Đã dời hạn công việc đến ${values.newEndDate.format('DD/MM/YYYY HH:mm')}`);
+      message.success(translate('tasks.deadlineMovedTo', { value1: values.newEndDate.format('DD/MM/YYYY HH:mm') }));
       setSnoozeModalOpen(false);
       window.dispatchEvent(new CustomEvent('reminders:updated'));
       loadReminders();
       if (onTaskUpdated) onTaskUpdated();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể dời hạn công việc');
+      message.error(err.response?.data?.message || translate('tasks.unableToRescheduleTask'));
     } finally {
       setSnoozeSubmitting(false);
     }
@@ -215,7 +213,7 @@ export default function RemindersDrawer({
           icon={<WarningOutlined />}
           style={{ fontWeight: 600, borderRadius: 6, margin: 0 }}
         >
-          Quá hạn {Math.abs(diffDays)} ngày ({end.format('DD/MM')})
+          {translate('reports.performance.columns.overdue')} {Math.abs(diffDays)} {translate('tasks.days')}{end.format('DD/MM')})
         </Tag>
       );
     } else if (diffDays === 0) {
@@ -225,7 +223,7 @@ export default function RemindersDrawer({
           icon={<ClockCircleOutlined />}
           style={{ fontWeight: 700, borderRadius: 6, margin: 0 }}
         >
-          Hôm nay ({end.format('HH:mm')})
+          {translate('tasks.today2')}{end.format('HH:mm')})
         </Tag>
       );
     } else if (diffDays === 1) {
@@ -235,7 +233,7 @@ export default function RemindersDrawer({
           icon={<CalendarOutlined />}
           style={{ fontWeight: 600, borderRadius: 6, margin: 0 }}
         >
-          Ngày mai ({end.format('DD/MM')})
+          {translate('tasks.tomorrow2')}{end.format('DD/MM')})
         </Tag>
       );
     } else {
@@ -245,7 +243,7 @@ export default function RemindersDrawer({
           icon={<CalendarOutlined />}
           style={{ fontWeight: 500, borderRadius: 6, margin: 0 }}
         >
-          Còn {diffDays} ngày ({end.format('DD/MM')})
+          {translate('tasks.remaining')} {diffDays} {translate('tasks.days')}{end.format('DD/MM')})
         </Tag>
       );
     }
@@ -288,12 +286,12 @@ export default function RemindersDrawer({
     if (activeTab !== 'schedule') return null;
 
     const groups = {
-      overdue: { title: 'Đã quá hạn', tasks: [], color: '#ef4444' },
-      today: { title: 'Hôm nay', tasks: [], color: '#f59e0b' },
-      tomorrow: { title: 'Ngày mai', tasks: [], color: '#3b82f6' },
-      thisWeek: { title: 'Tuần này', tasks: [], color: '#0284c7' },
-      nextWeek: { title: 'Tuần tới', tasks: [], color: '#06b6d4' },
-      later: { title: 'Xa hơn', tasks: [], color: '#64748b' },
+      overdue: { title: translate('tasks.overdue'), tasks: [], color: '#ef4444' },
+      today: { title: translate('tasks.today'), tasks: [], color: '#f59e0b' },
+      tomorrow: { title: translate('tasks.tomorrow'), tasks: [], color: '#3b82f6' },
+      thisWeek: { title: translate('optimizationReview.thisWeek'), tasks: [], color: '#0284c7' },
+      nextWeek: { title: translate('optimizationReview.nextWeek'), tasks: [], color: '#06b6d4' },
+      later: { title: translate('tasks.later'), tasks: [], color: '#64748b' },
     };
 
     const now = dayjs();
@@ -357,7 +355,7 @@ export default function RemindersDrawer({
       >
         {/* Top: Checkbox, Title & Priority */}
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-          <Tooltip title="Đánh dấu hoàn thành ngay">
+          <Tooltip title={translate('tasks.markAsComplete')}>
             <Checkbox
               checked={false}
               onChange={(e) => handleQuickComplete(task, e)}
@@ -446,7 +444,7 @@ export default function RemindersDrawer({
           <div>{getDeadlineBadge(task.endDate)}</div>
 
           <Space size="small" onClick={(e) => e.stopPropagation()}>
-            <Tooltip title="Dời hạn hoàn thành">
+            <Tooltip title={translate('tasks.rescheduleTask')}>
               <Button
                 size="small"
                 icon={<FieldTimeOutlined />}
@@ -459,11 +457,11 @@ export default function RemindersDrawer({
                   background: isDark ? 'rgba(245, 158, 11, 0.1)' : '#fffbeb',
                 }}
               >
-                Dời hạn
+                {translate('tasks.reschedule')}
               </Button>
             </Tooltip>
 
-            <Tooltip title="Báo cáo kết quả">
+            <Tooltip title={translate('tasks.reportResults')}>
               <Button
                 size="small"
                 icon={<FileDoneOutlined />}
@@ -476,11 +474,11 @@ export default function RemindersDrawer({
                   background: isDark ? 'rgba(16, 185, 129, 0.1)' : '#ecfdf5',
                 }}
               >
-                Báo cáo
+                {translate('nav.reports')}
               </Button>
             </Tooltip>
 
-            <Tooltip title="Xem chi tiết">
+            <Tooltip title={translate('common.viewDetails2')}>
               <Button
                 size="small"
                 type="text"
@@ -520,15 +518,15 @@ export default function RemindersDrawer({
               </div>
               <div>
                 <Text strong style={{ fontSize: 16, display: 'block', lineHeight: 1.2 }}>
-                  Nhắc việc (Reminders)
+                  {translate('tasks.reminders')}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 11 }}>
-                  Chuẩn Base Wework • Chỉ công việc có deadline
+                  {translate('tasks.onlyTasksWithDeadlinesAreShown')}
                 </Text>
               </div>
             </Space>
 
-            <Tooltip title="Làm mới danh sách">
+            <Tooltip title={translate('tasks.refreshList')}>
               <Button
                 type="text"
                 shape="circle"
@@ -556,7 +554,7 @@ export default function RemindersDrawer({
         {/* Thanh tìm kiếm nhanh */}
         <div style={{ marginBottom: 12 }}>
           <Input
-            placeholder="Tìm theo tên công việc, dự án..."
+            placeholder={translate('tasks.searchTasksAndProjects')}
             prefix={<SearchOutlined style={{ color: '#94a3b8' }} />}
             allowClear
             value={searchText}
@@ -580,7 +578,7 @@ export default function RemindersDrawer({
               label: (
                 <Space size={6}>
                   <FireOutlined style={{ color: '#f43f5e' }} />
-                  <span>Quan trọng</span>
+                  <span>{translate('settings.important')}</span>
                   <Badge
                     count={data.counts.important}
                     overflowCount={99}
@@ -601,7 +599,7 @@ export default function RemindersDrawer({
               label: (
                 <Space size={6}>
                   <ClockCircleOutlined style={{ color: '#f59e0b' }} />
-                  <span>Hôm nay</span>
+                  <span>{translate('tasks.today')}</span>
                   <Badge
                     count={data.counts.today}
                     overflowCount={99}
@@ -622,7 +620,7 @@ export default function RemindersDrawer({
               label: (
                 <Space size={6}>
                   <ExclamationCircleOutlined style={{ color: '#ef4444' }} />
-                  <span>Muộn</span>
+                  <span>{translate('tasks.late')}</span>
                   <Badge
                     count={data.counts.overdue}
                     overflowCount={99}
@@ -643,7 +641,7 @@ export default function RemindersDrawer({
               label: (
                 <Space size={6}>
                   <ScheduleOutlined style={{ color: '#0284c7' }} />
-                  <span>Lịch biểu</span>
+                  <span>{translate('tasks.schedule')}</span>
                   <Badge
                     count={data.counts.total}
                     overflowCount={99}
@@ -677,15 +675,15 @@ export default function RemindersDrawer({
             }}
           >
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Bộ lọc Lịch biểu:
+              {translate('tasks.scheduleFilter')}
             </Text>
             <Segmented
               size="small"
               value={scheduleMode}
               onChange={setScheduleMode}
               options={[
-                { value: 'all', label: `Tất cả (${data.counts.total})` },
-                { value: 'important_only', label: `Chỉ mục Quan trọng (${data.counts.important})` },
+                { value: 'all', label: translate('tasks.all', { value1: data.counts.total }) },
+                { value: 'important_only', label: translate('tasks.importantOnly', { value1: data.counts.important }) },
               ]}
             />
           </div>
@@ -695,17 +693,17 @@ export default function RemindersDrawer({
         <div style={{ flex: 1, overflowY: 'auto', paddingRight: 4 }}>
           {loading ? (
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: 240 }}>
-              <Spin tip="Đang tải danh sách nhắc nhở..." />
+              <Spin tip={translate('tasks.loadingReminders')} />
             </div>
           ) : filteredTasks.length === 0 ? (
             <Empty
               description={
                 <div style={{ padding: '24px 0' }}>
                   <Text strong style={{ fontSize: 14, display: 'block', color: isDark ? '#cbd5e1' : '#475569' }}>
-                    Không có công việc nào trong mục này
+                    {translate('tasks.noTasksInThisSection')}
                   </Text>
                   <Text type="secondary" style={{ fontSize: 12 }}>
-                    Tất cả công việc đúng hạn hoặc bạn đã hoàn thành xuất sắc nhiệm vụ!
+                    {translate('tasks.allTasksAreOnTimeOrAlready')}
                   </Text>
                 </div>
               }
@@ -756,7 +754,7 @@ export default function RemindersDrawer({
           }}
         >
           <Text type="secondary" style={{ fontSize: 11 }}>
-            Số trên huy hiệu ứng dụng = Số công việc mục <strong>Quan trọng (±7 ngày)</strong>
+            {translate('tasks.theAppBadgeCountsTasksMarked')} <strong>{translate('tasks.important7Days')}</strong>
           </Text>
         </div>
       </Drawer>
@@ -766,7 +764,7 @@ export default function RemindersDrawer({
         title={
           <Space>
             <FieldTimeOutlined style={{ color: '#f59e0b', fontSize: 18 }} />
-            <span>Dời hạn hoàn thành công việc</span>
+            <span>{translate('tasks.changeTaskDeadline')}</span>
           </Space>
         }
         open={snoozeModalOpen}
@@ -776,43 +774,43 @@ export default function RemindersDrawer({
       >
         <Form form={snoozeForm} layout="vertical" onFinish={handleSnoozeSubmit} style={{ marginTop: 12 }}>
           <div style={{ marginBottom: 14 }}>
-            <Text type="secondary" style={{ fontSize: 12 }}>Công việc:</Text>
+            <Text type="secondary" style={{ fontSize: 12 }}>{translate('tasks.task')}</Text>
             <Text strong style={{ display: 'block', fontSize: 14 }}>{snoozeTask?.title}</Text>
             {snoozeTask?.endDate && (
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Hạn hiện tại: {dayjs(snoozeTask.endDate).format('DD/MM/YYYY HH:mm')}
+                {translate('tasks.currentDeadline')} {dayjs(snoozeTask.endDate).format('DD/MM/YYYY HH:mm')}
               </Text>
             )}
           </div>
 
           <Form.Item
             name="newEndDate"
-            label="Thời hạn hoàn thành mới (Deadline)"
-            rules={[{ required: true, message: 'Vui lòng chọn thời hạn mới' }]}
+            label={translate('tasks.newDeadline')}
+            rules={[{ required: true, message: translate('tasks.selectANewDeadline') }]}
           >
             <DatePicker
               showTime={{ format: 'HH:mm' }}
               format="DD/MM/YYYY HH:mm"
               style={{ width: '100%' }}
-              placeholder="Chọn ngày và giờ hoàn thành mới"
+              placeholder={translate('tasks.selectANewDateAndTime')}
             />
           </Form.Item>
 
           <Form.Item
             name="reason"
-            label="Lý do điều chỉnh hạn"
-            rules={[{ required: true, message: 'Vui lòng nhập lý do điều chỉnh hạn' }]}
+            label={translate('tasks.reasonForRescheduling')}
+            rules={[{ required: true, message: translate('tasks.enterAReason') }]}
           >
             <TextArea
               rows={3}
-              placeholder="Nhập lý do dời hạn (vd: Đợi phản hồi khách hàng, phát sinh thêm yêu cầu...)"
+              placeholder={translate('tasks.enterAReasonEGAwaitingClient')}
               maxLength={500}
               showCount
             />
           </Form.Item>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 16 }}>
-            <Button onClick={() => setSnoozeModalOpen(false)}>Hủy</Button>
+            <Button onClick={() => setSnoozeModalOpen(false)}>{translate('optimizationReview.cancel')}</Button>
             <Button
               type="primary"
               htmlType="submit"
@@ -822,7 +820,7 @@ export default function RemindersDrawer({
                 borderColor: '#d97706',
               }}
             >
-              Lưu thay đổi hạn
+              {translate('tasks.saveDeadline')}
             </Button>
           </div>
         </Form>

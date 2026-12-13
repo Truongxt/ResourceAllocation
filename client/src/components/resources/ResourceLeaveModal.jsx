@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * MODAL QUẢN LÝ LỊCH NGHỈ PHÉP NHÂN SỰ (Resource Leave Modal Component)
@@ -52,7 +53,7 @@ export default function ResourceLeaveModal({
       .map((p) => ({
         startDate: p.range[0].startOf('day').toISOString(),
         endDate: p.range[1].endOf('day').toISOString(),
-        reason: p.reason?.trim() || 'Nghỉ phép',
+        reason: p.reason?.trim() || translate('resources.onLeave'),
       }));
 
     onSubmit(unavailablePeriods);

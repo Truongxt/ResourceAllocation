@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import AppLogo from '../../../components/common/AppLogo';
@@ -8,24 +9,24 @@ export default function LandingFooter({ isAuthenticated, setActiveTab }) {
       <div className="ow-container">
         <div className="ow-section">
           <div>
-            <h2>Đồ án tốt nghiệp</h2>
-            <p>Nghiên cứu và xây dựng hệ thống quản lý luồng công việc đa dự án và tự động hóa phân bổ nguồn lực bằng thuật toán di truyền kết hợp thỏa mãn ràng buộc.</p>
-            <p>Trần Xuân Trường · Công nghệ thông tin</p>
+            <h2>{translate('landing.graduationProject')}</h2>
+            <p>{translate('landing.researchAndDevelopmentOfAMultiProject')}</p>
+            <p>{translate('landing.author')}</p>
             <small>React · Node.js · MongoDB · React Native Expo</small>
           </div>
           <div className="ow-actions">
             <Link className="ow-button" to={isAuthenticated ? '/dashboard' : '/register'}>
-              {isAuthenticated ? 'Vào làm việc' : 'Tạo tài khoản'} <ArrowRight size={18} />
+              {isAuthenticated ? translate('landing.openWorkspace') : translate('auth.createAccount')} <ArrowRight size={18} />
             </Link>
             <Link to="/benchmark">Benchmark Studio</Link>
           </div>
         </div>
-        <nav aria-label="Chân trang">
+        <nav aria-label={translate('landing.footer')}>
           <a href="#start"><AppLogo size="sm" /></a>
           <a href="#features" onClick={() => setActiveTab('gantt')}>Gantt</a>
-          <a href="#features" onClick={() => setActiveTab('skills')}>Kỹ năng</a>
-          <a href="#features" onClick={() => setActiveTab('analytics')}>Báo cáo</a>
-          <a href="#sandbox">Mô phỏng</a>
+          <a href="#features" onClick={() => setActiveTab('skills')}>{translate('workspace.skills')}</a>
+          <a href="#features" onClick={() => setActiveTab('analytics')}>{translate('nav.reports')}</a>
+          <a href="#sandbox">{translate('landing.simulation')}</a>
         </nav>
       </div>
     </footer>

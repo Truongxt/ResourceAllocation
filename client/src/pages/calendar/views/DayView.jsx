@@ -1,3 +1,5 @@
+import 'dayjs/locale/vi';
+import i18n, { t as translate } from 'i18next';
 import React, { useMemo } from 'react';
 import dayjs from 'dayjs';
 import { Typography, Tag, Progress, Avatar, Row, Col, Space, Tooltip, Empty } from 'antd';
@@ -22,44 +24,44 @@ const STATUS_CONFIG = {
     bg: 'rgba(16, 185, 129, 0.12)',
     border: '#10b981',
     text: '#10b981',
-    label: 'Hoàn thành',
+    get label() { return translate('enums.projectStatus.completed'); },
     icon: <CheckCircleOutlined />,
   },
   in_progress: {
     bg: 'rgba(6, 182, 212, 0.12)',
     border: '#06b6d4',
     text: '#06b6d4',
-    label: 'Đang làm',
+    get label() { return translate('enums.taskStatus.in_progress'); },
     icon: <SyncOutlined spin />,
   },
   review: {
     bg: 'rgba(139, 92, 246, 0.12)',
     border: '#0284c7',
     text: '#0284c7',
-    label: 'Chờ duyệt',
+    get label() { return translate('reports.performance.columns.pendingReview'); },
     icon: <ClockCircleOutlined />,
   },
   blocked: {
     bg: 'rgba(239, 68, 68, 0.12)',
     border: '#ef4444',
     text: '#ef4444',
-    label: 'Bị nghẽn',
+    get label() { return translate('calendar.blocked2'); },
     icon: <StopOutlined />,
   },
   todo: {
     bg: 'rgba(100, 116, 139, 0.12)',
     border: '#64748b',
     text: '#94a3b8',
-    label: 'Cần làm',
+    get label() { return translate('enums.taskStatus.todo'); },
     icon: <ClockCircleOutlined />,
   },
 };
 
 const PRIORITY_CONFIG = {
-  critical: { color: 'error', label: 'Khẩn cấp' },
-  high: { color: 'warning', label: 'Cao' },
-  medium: { color: 'processing', label: 'Trung bình' },
-  low: { color: 'default', label: 'Thấp' },
+  critical: { color: 'error', get label() { return translate('enums.priority.critical'); } },
+  high: { color: 'warning', get label() { return translate('enums.priority.high'); } },
+  medium: { color: 'processing', get label() { return translate('enums.priority.medium'); } },
+  low: { color: 'default', get label() { return translate('enums.priority.low'); } },
 };
 
 export default function DayView({ currentDate, tasks = [], onTaskClick }) {
@@ -121,10 +123,10 @@ export default function DayView({ currentDate, tasks = [], onTaskClick }) {
           </div>
           <div>
             <Title level={4} style={{ margin: 0, fontWeight: 700, letterSpacing: '-0.02em' }}>
-              {currentDate.format('dddd, [ngày] DD [tháng] MM, YYYY')}
+              {currentDate.locale(i18n.language).format(translate('calendar.dayFormat'))}
             </Title>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Chi tiết các công việc và tiến độ triển khai trong ngày
+              {translate('calendar.tasksAndProgressForThisDay')}
             </Text>
           </div>
         </div>
@@ -132,7 +134,7 @@ export default function DayView({ currentDate, tasks = [], onTaskClick }) {
         <Space size="large" wrap>
           <div style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Tổng công việc
+              {translate('tasks.stats.total')}
             </Text>
             <div style={{ fontSize: 20, fontWeight: 800, color: isDark ? '#f8fafc' : '#0f172a' }}>
               {stats.total}
@@ -140,7 +142,7 @@ export default function DayView({ currentDate, tasks = [], onTaskClick }) {
           </div>
           <div style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Đang làm
+              {translate('enums.taskStatus.in_progress')}
             </Text>
             <div style={{ fontSize: 20, fontWeight: 800, color: '#06b6d4' }}>
               {stats.inProgress}
@@ -148,7 +150,7 @@ export default function DayView({ currentDate, tasks = [], onTaskClick }) {
           </div>
           <div style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Đã xong
+              {translate('reports.completed')}
             </Text>
             <div style={{ fontSize: 20, fontWeight: 800, color: '#10b981' }}>
               {stats.done}
@@ -156,7 +158,7 @@ export default function DayView({ currentDate, tasks = [], onTaskClick }) {
           </div>
           <div style={{ textAlign: 'right' }}>
             <Text type="secondary" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-              Tổng giờ ước tính
+              {translate('reports.totalEstimatedHours')}
             </Text>
             <div style={{ fontSize: 20, fontWeight: 800, color: '#f59e0b' }}>
               {stats.totalHours}h
@@ -195,10 +197,10 @@ export default function DayView({ currentDate, tasks = [], onTaskClick }) {
             <CalendarOutlined />
           </div>
           <Title level={5} style={{ margin: 0, color: isDark ? '#cbd5e1' : '#475569' }}>
-            Không có công việc nào trong ngày này
+            {translate('calendar.noTasksForThisDay')}
           </Title>
           <Text type="secondary" style={{ fontSize: 13, marginTop: 4 }}>
-            Hãy chọn ngày khác hoặc tạo công việc mới để bắt đầu lên kế hoạch
+            {translate('calendar.selectAnotherDayOrCreateATask')}
           </Text>
         </div>
       ) : (
@@ -272,7 +274,7 @@ export default function DayView({ currentDate, tasks = [], onTaskClick }) {
                   {/* Cột 2: Tiến độ & Thời gian */}
                   <Col xs={24} sm={12} md={6}>
                     <div style={{ marginBottom: 4, display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-                      <Text type="secondary">Tiến độ công việc</Text>
+                      <Text type="secondary">{translate('reports.taskProgress')}</Text>
                       <Text strong>{t.progress || 0}%</Text>
                     </div>
                     <Progress
@@ -283,8 +285,8 @@ export default function DayView({ currentDate, tasks = [], onTaskClick }) {
                     />
                     <div style={{ marginTop: 8, fontSize: 12, color: isDark ? '#94a3b8' : '#64748b' }}>
                       <ClockCircleOutlined style={{ marginRight: 6 }} />
-                      Ước tính: <Text strong>{t.estimatedHours || 0}h</Text>
-                      {t.actualHours > 0 && <span> • Thực tế: <Text strong>{t.actualHours}h</Text></span>}
+                      {translate('tasks.estimated')} <Text strong>{t.estimatedHours || 0}h</Text>
+                      {t.actualHours > 0 && <span> {translate('calendar.actual')} <Text strong>{t.actualHours}h</Text></span>}
                     </div>
                   </Col>
 
@@ -303,10 +305,10 @@ export default function DayView({ currentDate, tasks = [], onTaskClick }) {
                       </Avatar>
                       <div>
                         <Text strong style={{ fontSize: 13, display: 'block' }}>
-                          {t.assignee?.name || 'Chưa gán người'}
+                          {t.assignee?.name || translate('calendar.unassigned2')}
                         </Text>
                         <Text type="secondary" style={{ fontSize: 11 }}>
-                          {t.assignee?.department || t.assignee?.email || 'Thành viên'}
+                          {t.assignee?.department || t.assignee?.email || translate('enums.role.member')}
                         </Text>
                       </div>
                     </div>

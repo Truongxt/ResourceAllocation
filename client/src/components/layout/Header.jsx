@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { message, Layout, Badge, Dropdown, Avatar, Switch, List, Typography, Button, Space, Tooltip, Empty, Breadcrumb, Tag } from 'antd';
@@ -42,7 +43,7 @@ const { Text, Title } = Typography;
 function OverlayLoadFailed({ open, onClose }) {
   useEffect(() => {
     if (!open) return;
-    message.error('Không tải được phần này. Vui lòng tải lại trang.');
+    message.error(translate('nav.unableToLoadThisSectionPleaseReload'));
     onClose?.();
   }, [open, onClose]);
   return null;
@@ -186,7 +187,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
     {
       key: 'settings',
       icon: <SettingOutlined />,
-      label: 'Base Account & Cài đặt',
+      label: t('nav.accountSettings'),
       onClick: () => navigate('/account'),
     },
     {
@@ -306,7 +307,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
             type="text"
             className="header-menu-toggle"
             icon={<MenuOutlined />}
-            aria-label="Mở menu điều hướng"
+            aria-label={t('nav.openNavigationMenu')}
             aria-expanded={menuOpen}
             onClick={onOpenMenu}
           />}
@@ -424,7 +425,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
           </Dropdown>
 
           {/* Language Switch */}
-          <Tooltip title={`${t('header.switchLanguage') || 'Đổi ngôn ngữ'}: ${nextLanguage.label}`}>
+          <Tooltip title={t('header.switchLanguage')}>
             <Button
               type="text"
               size="small"
@@ -468,11 +469,11 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
           </Tooltip>
 
           {/* Base Wework: Reminders Clock Button */}
-          <Tooltip title="Nhắc nhở công việc (Reminders)">
+          <Tooltip title={t('nav.taskReminders2')}>
             <button
               type="button"
               onClick={() => setRemindersOpen(true)}
-              aria-label="Nhắc nhở công việc"
+              aria-label={t('nav.taskReminders')}
               style={{
                 width: 34,
                 height: 34,
@@ -535,7 +536,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
           <Dropdown menu={{ items: userMenuItems }} trigger={['click']} placement="bottomRight">
             <button
               type="button"
-              aria-label="Menu tài khoản"
+              aria-label={t('nav.accountMenu')}
               className="header-account-menu"
               style={{
                 font: 'inherit',

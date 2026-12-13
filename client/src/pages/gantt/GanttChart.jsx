@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -529,12 +530,12 @@ export default function GanttChart() {
         </div>
         <Space wrap>
           <PageGuideButton
-            title="Hướng dẫn biểu đồ Gantt"
-            lead="Đọc đường găng (CPM), quan hệ phụ thuộc và kéo thả lịch trình:"
+            title={translate('gantt.ganttChartGuide')}
+            lead={translate('gantt.exploreTheCriticalPathDependenciesAndScheduling')}
             steps={[
-              { title: 'Điều chỉnh lịch trực tiếp', desc: 'Kéo thân thanh để dời ngày hoặc kéo 2 mép đầu/cuối của thanh công việc để đổi thời lượng.' },
-              { title: 'Phân tích Đường găng', desc: 'Tích chọn Đường găng (CPM) để làm nổi bật chuỗi công việc dài nhất quyết định ngày kết thúc dự án.' },
-              { title: 'Phát hiện xung đột', desc: 'Mũi tên phụ thuộc chuyển đỏ đứt nét khi công việc sau xếp bắt đầu trước khi việc trước kết thúc.' },
+              { title: translate('gantt.adjustTheSchedule'), desc: translate('gantt.dragABarToMoveATask') },
+              { title: translate('gantt.criticalPathAnalysis'), desc: translate('gantt.selectCriticalPathCpmToHighlightThe') },
+              { title: translate('gantt.identifyConflicts'), desc: translate('gantt.aDashedRedArrowIndicatesATask') },
             ]}
           />
           <Segmented

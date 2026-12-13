@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { useState, useEffect, useCallback } from 'react';
 import {
   Modal,
@@ -30,15 +31,15 @@ import { useTheme } from '../../context/ThemeContext';
 const { Text } = Typography;
 
 const COLOR_PRESETS = [
-  { color: '#3b82f6', label: 'Xanh dương' },
+  { color: '#3b82f6', get label() { return translate('tasks.blue'); } },
   { color: '#1e3a8a', label: 'Xanh Navy' },
-  { color: '#10b981', label: 'Xanh lá' },
-  { color: '#f59e0b', label: 'Hổ phách' },
-  { color: '#ef4444', label: 'Đỏ' },
-  { color: '#ec4899', label: 'Hồng' },
+  { color: '#10b981', get label() { return translate('tasks.green'); } },
+  { color: '#f59e0b', get label() { return translate('tasks.amber'); } },
+  { color: '#ef4444', get label() { return translate('tasks.red'); } },
+  { color: '#ec4899', get label() { return translate('tasks.pink'); } },
   { color: '#475569', label: 'Xanh Slate' },
-  { color: '#06b6d4', label: 'Xanh lơ' },
-  { color: '#64748b', label: 'Xám chì' },
+  { color: '#06b6d4', get label() { return translate('tasks.cyan'); } },
+  { color: '#64748b', get label() { return translate('tasks.slate'); } },
 ];
 
 export default function TaskGroupManagerModal({
@@ -73,7 +74,7 @@ export default function TaskGroupManagerModal({
       setGroups(list);
       if (onGroupsUpdated) onGroupsUpdated(list);
     } catch {
-      message.error('Không thể tải danh sách nhóm công việc');
+      message.error(translate('tasks.unableToLoadTaskGroups'));
     } finally {
       setLoading(false);
     }
@@ -91,7 +92,7 @@ export default function TaskGroupManagerModal({
   // Thêm nhóm mới
   const handleCreate = async () => {
     if (!newName.trim()) {
-      message.warning('Vui lòng nhập tên nhóm công việc');
+      message.warning(translate('tasks.enterATaskGroupName'));
       return;
     }
     setCreating(true);
@@ -101,11 +102,11 @@ export default function TaskGroupManagerModal({
         color: newColor,
         project: projectId,
       });
-      message.success('Đã thêm nhóm công việc mới');
+      message.success(translate('tasks.taskGroupAdded'));
       setNewName('');
       loadGroups();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi tạo nhóm công việc');
+      message.error(err.response?.data?.message || translate('tasks.unableToCreateTaskGroup'));
     } finally {
       setCreating(false);
     }
@@ -121,7 +122,7 @@ export default function TaskGroupManagerModal({
   // Lưu sửa đổi
   const handleSaveEdit = async () => {
     if (!editName.trim()) {
-      message.warning('Tên nhóm không được để trống');
+      message.warning(translate('tasks.groupNameIsRequired'));
       return;
     }
     setSavingEdit(true);
@@ -130,11 +131,11 @@ export default function TaskGroupManagerModal({
         name: editName.trim(),
         color: editColor,
       });
-      message.success('Đã cập nhật nhóm công việc');
+      message.success(translate('tasks.taskGroupUpdated'));
       setEditingId(null);
       loadGroups();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi cập nhật nhóm công việc');
+      message.error(err.response?.data?.message || translate('tasks.unableToUpdateTaskGroup'));
     } finally {
       setSavingEdit(false);
     }
@@ -144,10 +145,10 @@ export default function TaskGroupManagerModal({
   const handleDelete = async (id) => {
     try {
       await taskGroupService.delete(id);
-      message.success('Đã xóa nhóm công việc (các task sẽ chuyển về Chưa phân nhóm)');
+      message.success(translate('tasks.groupDeletedItsTasksAreNowUngrouped'));
       loadGroups();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi xóa nhóm công việc');
+      message.error(err.response?.data?.message || translate('tasks.unableToDeleteTaskGroup'));
     }
   };
 
@@ -155,10 +156,10 @@ export default function TaskGroupManagerModal({
   const handleToggleOpen = async (item) => {
     try {
       const res = await taskGroupService.toggleOpen(item._id);
-      message.success(res.data?.message || 'Đã cập nhật trạng thái nhóm');
+      message.success(res.data?.message || translate('tasks.groupStatusUpdated'));
       loadGroups();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể cập nhật trạng thái');
+      message.error(err.response?.data?.message || translate('tasks.unableToUpdateStatus'));
     }
   };
 
@@ -171,14 +172,14 @@ export default function TaskGroupManagerModal({
       onCancel={onClose}
       footer={[
         <Button key="close" type="primary" onClick={onClose}>
-          Đóng
+          {translate('common.close')}
         </Button>,
       ]}
       title={
         <Space>
           <AppstoreOutlined style={{ color: '#3b82f6' }} />
           <span>
-            Quản lý Nhóm công việc {projectName ? `— ${projectName}` : ''}
+            {translate('tasks.manageTaskGroups')} {projectName ? `— ${projectName}` : ''}
           </span>
         </Space>
       }
@@ -197,11 +198,11 @@ export default function TaskGroupManagerModal({
           }}
         >
           <Text strong style={{ fontSize: 13, display: 'block', marginBottom: 8 }}>
-            + Thêm nhóm công việc mới vào dự án
+            {translate('tasks.addTaskGroupToProject')}
           </Text>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 10 }}>
             <Input
-              placeholder="VD: Giai đoạn 1: Thiết kế UI, Sprint 1, Kiểm thử QA..."
+              placeholder={translate('tasks.exampleUiDesignSprint1')}
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               onPressEnter={handleCreate}
@@ -214,13 +215,13 @@ export default function TaskGroupManagerModal({
               loading={creating}
               style={{ borderRadius: 6 }}
             >
-              Thêm nhóm
+              {translate('tasks.addGroup')}
             </Button>
           </div>
 
           {/* Preset màu sắc */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>Màu nhận diện:</span>
+            <span style={{ fontSize: 12, color: 'var(--text-secondary)' }}>{translate('tasks.color2')}</span>
             {COLOR_PRESETS.map((p) => (
               <button
                 type="button"
@@ -254,10 +255,10 @@ export default function TaskGroupManagerModal({
                 cursor: 'pointer',
                 background: 'transparent',
               }}
-              title="Màu tùy chỉnh"
+              title={translate('tasks.customColor')}
             />
             <Tag color={newColor} style={{ marginLeft: 6, borderRadius: 4, fontSize: 11 }}>
-              Xem trước
+              {translate('tasks.reassign.preview')}
             </Tag>
           </div>
         </Card>
@@ -265,21 +266,21 @@ export default function TaskGroupManagerModal({
         {/* Danh sách nhóm hiện có */}
         <div style={{ marginBottom: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Text strong style={{ fontSize: 13 }}>
-            Danh sách nhóm công việc ({groups.length})
+            {translate('tasks.taskGroups')}{groups.length})
           </Text>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Nhóm được hiển thị theo thứ tự phân loại trong công việc
+            {translate('tasks.groupsAreShownInTheirConfiguredOrder')}
           </Text>
         </div>
 
         {loading ? (
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
-            <Spin tip="Đang tải danh sách nhóm..." />
+            <Spin tip={translate('tasks.loadingGroups')} />
           </div>
         ) : groups.length === 0 ? (
           <Empty
             image={Empty.PRESENTED_IMAGE_SIMPLE}
-            description="Dự án này chưa có nhóm công việc nào. Bạn hãy thêm nhóm đầu tiên ở trên nhé!"
+            description={translate('tasks.noGroupsYetAddAGroupAbove')}
             style={{ margin: '24px 0' }}
           />
         ) : (
@@ -317,20 +318,20 @@ export default function TaskGroupManagerModal({
                           onClick={handleSaveEdit}
                           loading={savingEdit}
                         >
-                          Lưu
+                          {translate('common.save')}
                         </Button>
                         <Button
                           size="small"
                           icon={<CloseOutlined />}
                           onClick={() => setEditingId(null)}
                         >
-                          Hủy
+                          {translate('optimizationReview.cancel')}
                         </Button>
                       </div>
 
                       {/* Chọn màu khi sửa */}
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>Màu:</span>
+                        <span style={{ fontSize: 11, color: 'var(--text-secondary)' }}>{translate('tasks.color')}</span>
                         {COLOR_PRESETS.map((p) => (
                           <button
                             type="button"
@@ -402,7 +403,7 @@ export default function TaskGroupManagerModal({
                     </Text>
                     {item.isOpen === false && (
                       <Tag color="default" style={{ fontSize: 10, borderRadius: 4, margin: 0 }}>
-                        Đã đóng
+                        {translate('tasks.closed')}
                       </Tag>
                     )}
                   </Space>
@@ -417,13 +418,13 @@ export default function TaskGroupManagerModal({
                         strokeColor={item.color || '#3b82f6'}
                       />
                       <Text type="secondary" style={{ fontSize: 11, whiteSpace: 'nowrap' }}>
-                        {item.completedTasks || 0}/{item.totalTasks || 0} việc
+                        {item.completedTasks || 0}/{item.totalTasks || 0} {translate('resources.tasks2')}
                       </Text>
                     </div>
 
                     <Space size={4}>
                       {/* Đóng / Mở nhóm (Bài 60) */}
-                      <Tooltip title={item.isOpen !== false ? 'Tạm đóng nhóm công việc' : 'Mở lại nhóm công việc'}>
+                      <Tooltip title={item.isOpen !== false ? translate('tasks.closeTaskGroup') : translate('tasks.reopenTaskGroup')}>
                         <Button
                           size="small"
                           type={item.isOpen !== false ? 'default' : 'dashed'}
@@ -436,11 +437,11 @@ export default function TaskGroupManagerModal({
                           }}
                           onClick={() => handleToggleOpen(item)}
                         >
-                          {item.isOpen !== false ? 'Đang mở' : 'Tạm đóng'}
+                          {item.isOpen !== false ? translate('tasks.open') : translate('tasks.closeTemporarily')}
                         </Button>
                       </Tooltip>
 
-                      <Tooltip title="Chỉnh sửa tên & màu sắc">
+                      <Tooltip title={translate('tasks.editNameAndColor')}>
                         <Button
                           type="text"
                           size="small"
@@ -449,14 +450,14 @@ export default function TaskGroupManagerModal({
                         />
                       </Tooltip>
                       <Popconfirm
-                        title="Xóa nhóm công việc này?"
-                        description="Các công việc thuộc nhóm này sẽ được chuyển thành 'Chưa phân nhóm'. Bạn có chắc muốn xóa?"
-                        okText="Xóa"
-                        cancelText="Hủy"
+                        title={translate('tasks.deleteThisGroup')}
+                        description={translate('tasks.tasksInThisGroupWillBecomeUngrouped')}
+                        okText={translate('common.delete')}
+                        cancelText={translate('optimizationReview.cancel')}
                         okButtonProps={{ danger: true }}
                         onConfirm={() => handleDelete(item._id)}
                       >
-                        <Tooltip title="Xóa nhóm">
+                        <Tooltip title={translate('tasks.deleteGroup')}>
                           <Button
                             type="text"
                             size="small"

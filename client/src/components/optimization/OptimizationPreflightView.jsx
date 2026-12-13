@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * PRE-FLIGHT READINESS & WORKFLOW GUIDE (Optimization Preflight View)
@@ -47,9 +48,9 @@ export default function OptimizationPreflightView({
   const capacityRatio = totalCapHours > 0 ? Math.min(100, Math.round((totalEstHours / totalCapHours) * 100)) : 0;
 
   const algoLabels = {
-    genetic: { name: 'Genetic Algorithm (GA)', desc: 'Tiến hóa sinh học đa mục tiêu, tìm điểm cân bằng Pareto tối ưu' },
-    csp: { name: 'Constraint Satisfaction Problem (CSP)', desc: 'Thỏa mãn ràng buộc cứng: kỹ năng, định mức tải và deadline' },
-    hybrid: { name: 'Hybrid (CSP Solver + GA)', desc: 'CSP lọc không gian nghiệm sạch, GA tối ưu hóa sâu đa mục tiêu' },
+    genetic: { name: 'Genetic Algorithm (GA)', desc: translate('optimization.multiObjectiveSearchForABalanceBetween') },
+    csp: { name: 'Constraint Satisfaction Problem (CSP)', desc: translate('optimization.checksHardConstraintsOnSkillsCapacityAnd') },
+    hybrid: { name: 'Hybrid (CSP Solver + GA)', desc: translate('optimization.cspNarrowsTheSearchSpaceBeforeGa') },
   };
 
   return (
@@ -71,7 +72,7 @@ export default function OptimizationPreflightView({
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}>
               <Title level={4} style={{ margin: 0, fontWeight: 600 }}>
-                Dữ liệu đầu vào
+                {translate('optimization.inputData')}
               </Title>
               {isReady ? (
                 <Tag
@@ -85,20 +86,20 @@ export default function OptimizationPreflightView({
                     gap: 4,
                   }}
                 >
-                  <CheckCircleOutlined /> Sẵn sàng chạy
+                  <CheckCircleOutlined /> {translate('optimization.readyToRun')}
                 </Tag>
               ) : (
                 <Tag color="warning" style={{ borderRadius: 12, padding: '2px 10px', fontWeight: 550 }}>
-                  Cần bổ sung dữ liệu
+                  {translate('optimization.moreDataNeeded')}
                 </Tag>
               )}
             </div>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Phạm vi tối ưu:{' '}
+              {translate('optimization.scope')}{' '}
               <Text strong style={{ color: 'var(--brand-accent)' }}>
-                {projectName || 'Toàn bộ dự án công ty'}
+                {projectName || translate('optimization.allCompanyProjects')}
               </Text>{' '}
-              · Thuật toán{' '}
+              {translate('optimization.algorithm2')}{' '}
               <Tag color="blue" style={{ borderRadius: 6, margin: 0, fontWeight: 600 }}>
                 {algoLabels[algorithm]?.name || algorithm}
               </Tag>
@@ -121,7 +122,7 @@ export default function OptimizationPreflightView({
               borderRadius: 10,
             }}
           >
-            {running ? 'Đang chạy giải thuật...' : 'Chạy tối ưu hóa'}
+            {running ? translate('optimization.runningAlgorithm') : translate('activityLogs.action.RUN_OPTIMIZATION')}
           </Button>
         </div>
 
@@ -130,7 +131,7 @@ export default function OptimizationPreflightView({
             type="warning"
             showIcon
             style={{ marginTop: 16, borderRadius: 8 }}
-            message="Lưu ý trước khi thực hiện:"
+            message={translate('optimization.beforeYouStart')}
             description={
               <ul style={{ margin: 0, paddingLeft: 18 }}>
                 {issues.map((iss, idx) => (
@@ -162,7 +163,7 @@ export default function OptimizationPreflightView({
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                 <Text type="secondary" style={{ fontSize: 13, fontWeight: 550 }}>
-                  Công việc
+                  {translate('optimizationReview.task')}
                 </Text>
                 <div style={{ width: 28, height: 28, borderRadius: 6, background: 'rgba(2, 132, 199, 0.12)', color: 'var(--brand-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <ScheduleOutlined />
@@ -174,7 +175,7 @@ export default function OptimizationPreflightView({
             </div>
             <div style={{ marginTop: 12 }}>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                <span style={{ color: unassignedTasks > 0 ? '#f59e0b' : '#10b981', fontWeight: 600 }}>{unassignedTasks}</span> việc chưa gán
+                <span style={{ color: unassignedTasks > 0 ? '#f59e0b' : '#10b981', fontWeight: 600 }}>{unassignedTasks}</span> {translate('optimization.unassignedTasks')}
               </Text>
             </div>
           </div>
@@ -198,7 +199,7 @@ export default function OptimizationPreflightView({
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                 <Text type="secondary" style={{ fontSize: 13, fontWeight: 550 }}>
-                  Nhân sự khả dụng
+                  {translate('optimization.availablePeople')}
                 </Text>
                 <div style={{ width: 28, height: 28, borderRadius: 6, background: 'rgba(6, 182, 212, 0.12)', color: '#06b6d4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <TeamOutlined />
@@ -210,7 +211,7 @@ export default function OptimizationPreflightView({
             </div>
             <div style={{ marginTop: 12 }}>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Sẵn sàng nhận phân bổ
+                {translate('optimization.readyForAssignment')}
               </Text>
             </div>
           </div>
@@ -234,7 +235,7 @@ export default function OptimizationPreflightView({
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                 <Text type="secondary" style={{ fontSize: 13, fontWeight: 550 }}>
-                  Giờ công / Định mức
+                  {translate('optimization.hoursCapacity')}
                 </Text>
                 <div style={{ width: 28, height: 28, borderRadius: 6, background: 'rgba(16, 185, 129, 0.12)', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <ClockCircleOutlined />
@@ -247,7 +248,7 @@ export default function OptimizationPreflightView({
             <div style={{ marginTop: 10 }}>
               <Progress percent={capacityRatio} size="small" strokeColor="#10b981" showInfo={false} />
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 2 }}>
-                <Text type="secondary" style={{ fontSize: 10 }}>Tỷ lệ tải dự kiến</Text>
+                <Text type="secondary" style={{ fontSize: 10 }}>{translate('optimization.estimatedUtilization')}</Text>
                 <Text strong style={{ fontSize: 10, color: capacityRatio > 90 ? '#ef4444' : '#10b981' }}>{capacityRatio}%</Text>
               </div>
             </div>
@@ -272,7 +273,7 @@ export default function OptimizationPreflightView({
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                 <Text type="secondary" style={{ fontSize: 13, fontWeight: 550 }}>
-                  Kỹ năng yêu cầu
+                  {translate('optimization.requiredSkills')}
                 </Text>
                 <div style={{ width: 28, height: 28, borderRadius: 6, background: 'rgba(245, 158, 11, 0.12)', color: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <AimOutlined />
@@ -284,7 +285,7 @@ export default function OptimizationPreflightView({
             </div>
             <div style={{ marginTop: 12 }}>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Ma trận kỹ năng đối sánh
+                {translate('optimization.skillMatchingMatrix')}
               </Text>
             </div>
           </div>
@@ -303,10 +304,10 @@ export default function OptimizationPreflightView({
       >
         <div style={{ marginBottom: 16 }}>
           <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 550 }}>
-            Các bước phân bổ nguồn lực
+            {translate('optimization.allocationSteps')}
           </Title>
           <Text type="secondary" style={{ fontSize: 12 }}>
-            Hệ thống tự động thực thi chu trình khép kín đảm bảo tính khả thi và cân bằng tối ưu
+            {translate('optimization.reviewTheInputsComparePlansAndCheck')}
           </Text>
         </div>
 
@@ -339,10 +340,10 @@ export default function OptimizationPreflightView({
                 >
                   1
                 </span>
-                <Text strong style={{ fontSize: 13 }}>Quét dữ liệu</Text>
+                <Text strong style={{ fontSize: 13 }}>{translate('optimization.readInputs')}</Text>
               </div>
               <Paragraph type="secondary" style={{ fontSize: 12, margin: 0, lineHeight: 1.5 }}>
-                Đọc ma trận kỹ năng, giờ công ước tính, hạn chót và định mức tải của từng thành viên.
+                {translate('optimization.readSkillsEstimatedHoursDeadlinesAndIndividual')}
               </Paragraph>
             </div>
           </Col>
@@ -375,10 +376,10 @@ export default function OptimizationPreflightView({
                 >
                   2
                 </span>
-                <Text strong style={{ fontSize: 13 }}>Tìm phương án</Text>
+                <Text strong style={{ fontSize: 13 }}>{translate('optimization.findAPlan')}</Text>
               </div>
               <Paragraph type="secondary" style={{ fontSize: 12, margin: 0, lineHeight: 1.5 }}>
-                Thuật toán GA / CSP mô phỏng qua hàng trăm thế hệ để tìm phương án phân công tối ưu.
+                {translate('optimization.useGaOrCspToFindAn')}
               </Paragraph>
             </div>
           </Col>
@@ -411,10 +412,10 @@ export default function OptimizationPreflightView({
                 >
                   3
                 </span>
-                <Text strong style={{ fontSize: 13 }}>Đánh giá KPI</Text>
+                <Text strong style={{ fontSize: 13 }}>{translate('optimization.evaluateResults')}</Text>
               </div>
               <Paragraph type="secondary" style={{ fontSize: 12, margin: 0, lineHeight: 1.5 }}>
-                Đo lường điểm thích nghi (Fitness), độ lệch tải, độ khớp kỹ năng và biểu đồ tiến hóa.
+                {translate('optimization.compareFitnessWorkloadDeviationSkillMatchAnd')}
               </Paragraph>
             </div>
           </Col>
@@ -447,10 +448,10 @@ export default function OptimizationPreflightView({
                 >
                   4
                 </span>
-                <Text strong style={{ fontSize: 13 }}>Áp dụng an toàn</Text>
+                <Text strong style={{ fontSize: 13 }}>{translate('optimization.applyChanges')}</Text>
               </div>
               <Paragraph type="secondary" style={{ fontSize: 12, margin: 0, lineHeight: 1.5 }}>
-                Xem trước chi tiết từng công việc; Áp dụng 1-chạm hoặc Hoàn tác (Rollback) bất kỳ lúc nào.
+                {translate('optimization.previewEachChangeApplyThePlanOr')}
               </Paragraph>
             </div>
           </Col>
@@ -474,7 +475,7 @@ export default function OptimizationPreflightView({
               <Text strong style={{ fontSize: 13, color: 'var(--text-primary)' }}>Genetic Algorithm (GA)</Text>
             </div>
             <Text type="secondary" style={{ fontSize: 12, display: 'block', lineHeight: 1.5 }}>
-              Giải thuật tiến hóa tự nhiên với đột biến và lai ghép. Phù hợp giải phóng các điểm nghẽn và tìm điểm cân bằng Pareto tốt nhất giữa chi phí, kỹ năng và tải.
+              {translate('optimization.evolutionarySearchUsingMutationAndCrossoverTo')}
             </Text>
           </div>
         </Col>
@@ -494,7 +495,7 @@ export default function OptimizationPreflightView({
               <Text strong style={{ fontSize: 13, color: 'var(--text-primary)' }}>CSP Solver</Text>
             </div>
             <Text type="secondary" style={{ fontSize: 12, display: 'block', lineHeight: 1.5 }}>
-              Bài toán Thỏa mãn Ràng buộc cứng. Đảm bảo 100% không phân công sai kỹ năng bắt buộc, không trùng lịch và không vượt quá số giờ tối đa cho phép.
+              {translate('optimization.checksMandatorySkillAndCapacityConstraints')}
             </Text>
           </div>
         </Col>
@@ -514,7 +515,7 @@ export default function OptimizationPreflightView({
               <Text strong style={{ fontSize: 13, color: '#10b981' }}>Hybrid (CSP + GA)</Text>
             </div>
             <Text type="secondary" style={{ fontSize: 12, display: 'block', lineHeight: 1.5 }}>
-              Sức mạnh kết hợp: CSP thu hẹp không gian tìm kiếm loại bỏ nghiệm xấu, sau đó GA tối ưu hóa sâu để đạt giải pháp phân bổ hoàn hảo nhất.
+              {translate('optimization.cspFiltersTheSearchSpaceBeforeGa')}
             </Text>
           </div>
         </Col>

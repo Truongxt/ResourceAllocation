@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useState, useEffect } from 'react';
 import { Modal, Form, Input, InputNumber, Button, Checkbox, Space, Typography, Card, Divider, message } from 'antd';
 import { CheckCircleOutlined, PlusOutlined, DeleteOutlined, LinkOutlined, FileTextOutlined } from '@ant-design/icons';
@@ -61,11 +62,11 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
       };
 
       await taskService.reportResult(task._id, payload);
-      message.success('Đã cập nhật báo cáo kết quả công việc thành công!');
+      message.success(translate('tasks.resultsUpdated'));
       onClose();
       if (onSuccess) onSuccess();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể lưu báo cáo kết quả');
+      message.error(err.response?.data?.message || translate('tasks.unableToSaveResults'));
     } finally {
       setSubmitting(false);
     }
@@ -79,7 +80,7 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
       title={
         <Space>
           <CheckCircleOutlined style={{ color: '#10b981', fontSize: 20 }} />
-          <span>Báo cáo Kết quả Công việc & Hoàn thành</span>
+          <span>{translate('tasks.reportTaskResults')}</span>
         </Space>
       }
       width={640}
@@ -87,7 +88,7 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
     >
       <div style={{ marginBottom: 16 }}>
         <Text type="secondary" style={{ fontSize: 13 }}>
-          Công việc: <strong style={{ color: 'var(--text-primary)' }}>{task?.title}</strong>
+          {translate('tasks.task')} <strong style={{ color: 'var(--text-primary)' }}>{task?.title}</strong>
         </Text>
       </div>
 
@@ -97,14 +98,14 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
           label={
             <Space>
               <FileTextOutlined style={{ color: '#0284c7' }} />
-              <span style={{ fontWeight: 600 }}>Tóm tắt kết quả thực hiện</span>
+              <span style={{ fontWeight: 600 }}>{translate('tasks.resultsSummary')}</span>
             </Space>
           }
-          rules={[{ required: true, message: 'Vui lòng nhập tóm tắt kết quả công việc' }]}
+          rules={[{ required: true, message: translate('tasks.enterASummary') }]}
         >
           <TextArea
             rows={4}
-            placeholder="Mô tả kết quả đạt được, sản phẩm đầu ra, ghi chú bàn giao hoặc link tài liệu liên quan..."
+            placeholder={translate('tasks.describeResultsAndDeliverables')}
             maxLength={3000}
             showCount
           />
@@ -112,8 +113,8 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
 
         <Form.Item
           name="actualHours"
-          label={<span style={{ fontWeight: 600 }}>Số giờ làm thực tế đã thực hiện (giờ)</span>}
-          rules={[{ required: true, message: 'Vui lòng nhập số giờ thực tế' }]}
+          label={<span style={{ fontWeight: 600 }}>{translate('tasks.hoursWorked')}</span>}
+          rules={[{ required: true, message: translate('tasks.enterActualHours') }]}
         >
           <InputNumber min={0} step={0.5} style={{ width: '100%' }} placeholder="VD: 8" />
         </Form.Item>
@@ -124,7 +125,7 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
             <Divider style={{ margin: '14px 0 10px 0' }} />
             <div style={{ marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
               <span style={{ fontWeight: 600, color: '#0284c7' }}>
-                Tiêu chí kết quả nghiệm thu yêu cầu (Base Wework - Bài 77):
+                {translate('tasks.requiredAcceptanceCriteria')}
               </span>
             </div>
             <CustomFieldInputs project={project} target="result" />
@@ -136,11 +137,11 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
         <div style={{ marginBottom: 8 }}>
           <Space>
             <LinkOutlined style={{ color: '#3b82f6' }} />
-            <span style={{ fontWeight: 600 }}>Liên kết sản phẩm / Minh chứng đầu ra (Links)</span>
+            <span style={{ fontWeight: 600 }}>{translate('tasks.deliverableOrEvidenceLinks')}</span>
           </Space>
           <div>
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Thêm đường link tài liệu Figma, Google Drive, GitHub PR, Jira, hoặc tài liệu bàn giao.
+              {translate('tasks.addFigmaGoogleDriveOrOtherDocument')}
             </Text>
           </div>
         </div>
@@ -164,13 +165,13 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
                       name={[name, 'title']}
                       style={{ marginBottom: 0, flex: 1, minWidth: 160 }}
                     >
-                      <Input placeholder="Tên tài liệu (VD: Figma Wireframe)" />
+                      <Input placeholder={translate('tasks.documentNameEGFigmaWireframe')} />
                     </Form.Item>
                     <Form.Item
                       {...restField}
                       name={[name, 'url']}
                       style={{ marginBottom: 0, flex: 2, minWidth: 260 }}
-                      rules={[{ type: 'url', message: 'URL không đúng định dạng' }]}
+                      rules={[{ type: 'url', message: translate('tasks.invalidUrl') }]}
                     >
                       <Input placeholder="https://..." />
                     </Form.Item>
@@ -189,7 +190,7 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
                 icon={<PlusOutlined />}
                 style={{ width: '100%' }}
               >
-                Thêm đường dẫn kết quả
+                {translate('tasks.addLink')}
               </Button>
             </div>
           )}
@@ -198,13 +199,13 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
         <Form.Item name="markAsDone" valuePropName="checked" style={{ marginBottom: 20 }}>
           <Checkbox>
             <span style={{ fontWeight: 600, color: '#10b981' }}>
-              Đánh dấu hoàn thành 100% công việc (Chuyển trạng thái sang Done)
+              {translate('tasks.markTaskAs100Complete')}
             </span>
           </Checkbox>
         </Form.Item>
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-          <Button onClick={onClose}>Hủy bỏ</Button>
+          <Button onClick={onClose}>{translate('tasks.cancel')}</Button>
           <Button
             type="primary"
             htmlType="submit"
@@ -215,7 +216,7 @@ export default function TaskResultModal({ open, onClose, task, onSuccess }) {
               fontWeight: 600,
             }}
           >
-            Lưu báo cáo kết quả
+            {translate('tasks.saveResults')}
           </Button>
         </div>
       </Form>

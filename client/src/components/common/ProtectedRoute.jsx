@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { LockOutlined } from '@ant-design/icons';
@@ -68,13 +69,13 @@ export default function ProtectedRoute({ children, roles, app, module }) {
   // Check app admin authorization (Owner, Admin hoặc người dùng được cấp App Admin cho phân hệ này)
   if (app && !hasAppAccess(app)) {
     const appNames = {
-      optimize: 'Base Optimize+ (Tối ưu hóa nguồn lực)',
-      analytics: 'Base Analytics+ (Báo cáo & Phân tích)',
-      resource: 'Base Resource+ (Hồ sơ nguồn lực)',
-      work: 'Base Work+ (Quản lý dự án & công việc)',
-      schedule: 'Base Schedule+ (Lịch làm việc)',
+      optimize: translate('common.optimizeResourceAllocation'),
+      analytics: translate('common.analyticsReportsAndAnalytics'),
+      resource: translate('common.resourceResourceProfiles'),
+      work: translate('common.workProjectsAndTasks'),
+      schedule: translate('common.scheduleCalendar'),
     };
-    const appLabel = appNames[app] || `ứng dụng ${app}`;
+    const appLabel = appNames[app] || translate('common.app', { value1: app });
 
     return (
       <div className="app-empty-state" style={{ minHeight: '65vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '40px 20px' }}>
@@ -97,10 +98,10 @@ export default function ProtectedRoute({ children, roles, app, module }) {
           <LockOutlined />
         </div>
         <h3 className="empty-state-title" style={{ fontSize: 20, fontWeight: 700, margin: '0 0 10px 0', color: 'var(--text-primary, #0f172a)' }}>
-          Chưa được phân quyền Quản trị ứng dụng (App Admin)
+          {translate('common.appAdministratorAccessRequired')}
         </h3>
         <p className="empty-state-text" style={{ color: 'var(--text-secondary, #64748b)', maxWidth: 500, margin: '0 auto 24px auto', fontSize: 14, lineHeight: 1.6 }}>
-          Tài khoản của bạn chưa được cấp quyền Quản trị ứng dụng (App Admin) cho phân hệ <strong>{appLabel}</strong>. Vui lòng liên hệ Quản trị viên cấp cao (Owner) để được cấp quyền sử dụng.
+          {translate('common.youDoNotHaveAppAdministratorRights')} <strong>{appLabel}</strong>{translate('common.contactTheOwnerToRequestAccess')}
         </p>
         {/* `navigate` chứ không phải `window.location.href`: đây là SPA, gán
             location bắt trình duyệt tải lại toàn bộ bundle và dựng lại phiên. */}

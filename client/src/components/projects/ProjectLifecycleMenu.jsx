@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Dropdown, Modal, DatePicker, Typography, Space, message } from 'antd';
@@ -66,17 +67,17 @@ export default function ProjectLifecycleMenu({ project, canArchive = true, canDu
     } else {
       // Chuyển Dự án => Phòng ban
       Modal.confirm({
-        title: `Chuyển dự án "${project.name}" thành Phòng ban?`,
-        content: 'Theo chuẩn Base Wework (Bài 63), khi chuyển thành Phòng ban, hệ thống sẽ gỡ ngày kết thúc và theo dõi công việc thường nhật vô thời hạn.',
-        okText: 'Chuyển thành Phòng ban',
-        cancelText: 'Hủy',
+        title: translate('projects.convertIntoADepartment', { value1: project.name }),
+        content: translate('projects.convertingAProjectToADepartmentRemoves'),
+        okText: translate('projects.convertToDepartment'),
+        cancelText: translate('optimizationReview.cancel'),
         onOk: async () => {
           try {
             await projectService.convertKind(project._id, { targetKind: 'team' });
-            message.success('Đã chuyển thành Phòng ban thành công');
+            message.success(translate('projects.convertedToDepartment'));
             onChanged?.();
           } catch (error) {
-            message.error(error.response?.data?.message || 'Lỗi khi chuyển loại');
+            message.error(error.response?.data?.message || translate('projects.unableToConvert'));
           }
         },
       });
@@ -85,7 +86,7 @@ export default function ProjectLifecycleMenu({ project, canArchive = true, canDu
 
   const submitTeamToProject = async () => {
     if (!dateRange || !dateRange[0] || !dateRange[1]) {
-      message.warning('Vui lòng chọn ngày bắt đầu và ngày kết thúc cho dự án');
+      message.warning(translate('projects.chooseAStartAndEndDate'));
       return;
     }
     setConverting(true);
@@ -95,11 +96,11 @@ export default function ProjectLifecycleMenu({ project, canArchive = true, canDu
         startDate: dateRange[0].toISOString(),
         endDate: dateRange[1].toISOString(),
       });
-      message.success('Đã chuyển thành Dự án có thời hạn thành công (Base Wework Bài 63)');
+      message.success(translate('projects.convertedToFixedTermProject'));
       setConvertModalOpen(false);
       onChanged?.();
     } catch (error) {
-      message.error(error.response?.data?.message || 'Lỗi khi chuyển loại');
+      message.error(error.response?.data?.message || translate('projects.unableToConvert'));
     } finally {
       setConverting(false);
     }
@@ -125,7 +126,7 @@ export default function ProjectLifecycleMenu({ project, canArchive = true, canDu
     const convertItem = {
       key: 'convertKind',
       icon: <SwapOutlined />,
-      label: project.kind === 'team' ? 'Chuyển thành Dự án có thời hạn' : 'Chuyển thành Phòng ban',
+      label: project.kind === 'team' ? translate('projects.convertToFixedTermProject2') : translate('projects.convertToDepartment'),
     };
     const archiveItems = canArchive ? [{ key: 'archive', icon: <InboxOutlined />, label: t('projects.lifecycle.archive') }] : [];
     items = [convertItem, ...(copyItems.length ? copyItems : []), ...(archiveItems.length ? [{ type: 'divider' }, ...archiveItems] : [])];
@@ -151,17 +152,17 @@ export default function ProjectLifecycleMenu({ project, canArchive = true, canDu
         title={
           <Space>
             <SwapOutlined style={{ color: '#2563eb' }} />
-            <span>Chuyển thành Dự án có thời hạn (Base Wework Bài 63)</span>
+            <span>{translate('projects.convertToFixedTermProject')}</span>
           </Space>
         }
-        okText="Xác nhận chuyển loại"
-        cancelText="Hủy"
+        okText={translate('projects.confirmConversion')}
+        cancelText={translate('optimizationReview.cancel')}
         onOk={submitTeamToProject}
         confirmLoading={converting}
       >
         <div style={{ marginTop: 12 }}>
           <Text style={{ display: 'block', marginBottom: 12, color: 'var(--text-secondary)' }}>
-            Theo quy tắc Base Wework, Dự án cần có ngày bắt đầu và kết thúc cụ thể để đo lường tiến độ và cảnh báo chậm hạn. Vui lòng thiết lập thời hạn cho dự án <strong>"{project.name}"</strong>:
+            {translate('projects.aProjectRequiresAStartDateAnd')} <strong>"{project.name}"</strong>:
           </Text>
           <DatePicker.RangePicker
             format="DD/MM/YYYY"

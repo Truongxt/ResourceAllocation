@@ -1,3 +1,5 @@
+import { shortWeekday } from '../../i18n/format';
+import { t as translate } from 'i18next';
 import { useState, useEffect } from 'react';
 import {
   Modal,
@@ -51,7 +53,7 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
       const res = await recurringTaskService.getAll();
       setRecurringTasks(res.data.data.recurringTasks || []);
     } catch {
-      message.error('Lỗi khi tải danh sách công việc lặp lại');
+      message.error(translate('tasks.unableToLoadRecurringTasks'));
     } finally {
       setLoading(false);
     }
@@ -103,12 +105,12 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
       };
 
       await recurringTaskService.create(payload);
-      message.success('Đã thiết lập công việc lặp lại thành công!');
+      message.success(translate('tasks.recurringTaskSaved'));
       form.resetFields();
       setActiveTab('list');
       loadRecurringTasks();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi lưu cấu hình lặp lại');
+      message.error(err.response?.data?.message || translate('tasks.unableToSaveSchedule'));
     } finally {
       setSubmitting(false);
     }
@@ -118,11 +120,11 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
   const handleRunNow = async (id) => {
     try {
       const res = await recurringTaskService.runNow(id);
-      message.success(res.data.message || 'Đã sinh công việc mới thành công!');
+      message.success(res.data.message || translate('tasks.taskGenerated'));
       loadRecurringTasks();
       if (onTaskGenerated) onTaskGenerated();
     } catch {
-      message.error('Lỗi kích hoạt sinh công việc');
+      message.error(translate('tasks.unableToGenerateTask'));
     }
   };
 
@@ -130,54 +132,54 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
   const handleDelete = async (id) => {
     try {
       await recurringTaskService.remove(id);
-      message.success('Đã xóa cấu hình lặp lại');
+      message.success(translate('tasks.scheduleRemoved'));
       loadRecurringTasks();
     } catch {
-      message.error('Lỗi xóa cấu hình');
+      message.error(translate('tasks.unableToDeleteSchedule'));
     }
   };
 
   const listColumns = [
     {
-      title: 'Tên công việc',
+      title: translate('tasks.csv.title'),
       dataIndex: 'title',
       key: 'title',
       render: (v) => <strong>{v}</strong>,
     },
     {
-      title: 'Dự án',
+      title: translate('common.project'),
       dataIndex: 'project',
       key: 'project',
       render: (p) => p?.name || '---',
     },
     {
-      title: 'Chu kỳ',
+      title: translate('tasks.frequency'),
       key: 'frequency',
       render: (_, r) => {
         const map = {
-          daily: 'Hàng ngày',
-          weekly: `Hàng tuần (${r.daysOfWeek?.map((d) => (d === 0 ? 'CN' : `T${d + 1}`)).join(', ') || 'T2'})`,
-          monthly: `Hàng tháng (ngày ${r.dayOfMonth})`,
-          quarterly: `Hàng quý (ngày ${r.dayOfMonth})`,
-          yearly: `Hàng năm`,
+          daily: translate('tasks.daily'),
+          weekly: translate('tasks.weekly2', { value1: r.daysOfWeek?.map(shortWeekday).join(', ') || shortWeekday(1) }),
+          monthly: translate('tasks.monthlyDay', { value1: r.dayOfMonth }),
+          quarterly: translate('tasks.quarterlyDay', { value1: r.dayOfMonth }),
+          yearly: translate('tasks.yearly'),
         };
         return <Tag color="blue">{map[r.frequency] || r.frequency}</Tag>;
       },
     },
     {
-      title: 'Người làm',
+      title: translate('tasks.assignee'),
       dataIndex: 'assignee',
       key: 'assignee',
-      render: (a) => a?.name || <Text type="secondary">(Chưa gán)</Text>,
+      render: (a) => a?.name || <Text type="secondary">{translate('tasks.unassigned')}</Text>,
     },
     {
-      title: 'Lần sinh tiếp theo',
+      title: translate('tasks.nextOccurrence'),
       dataIndex: 'nextRunDate',
       key: 'nextRunDate',
-      render: (d) => (d ? dayjs(d).format('DD/MM/YYYY HH:mm') : <Text type="secondary">Hết hạn</Text>),
+      render: (d) => (d ? dayjs(d).format('DD/MM/YYYY HH:mm') : <Text type="secondary">{translate('tasks.expired')}</Text>),
     },
     {
-      title: 'Thao tác',
+      title: translate('settings.actions'),
       key: 'action',
       render: (_, r) => (
         <Space size="middle">
@@ -190,7 +192,7 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
             Sinh ngay
           </Button>
           <Popconfirm
-            title="Bạn có chắc chắn muốn xóa cấu hình này?"
+            title={translate('tasks.deleteThisSchedule')}
             onConfirm={() => handleDelete(r._id)}
           >
             <Button size="small" type="text" danger icon={<DeleteOutlined />} />
@@ -208,7 +210,7 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
       title={
         <Space>
           <SyncOutlined style={{ color: '#0284c7', fontSize: 20 }} />
-          <span>Quản lý Công việc Lặp lại (Recurring Tasks) — Chuẩn Base Wework</span>
+          <span>{translate('tasks.manageRecurringTasks')}</span>
         </Space>
       }
       width={840}
@@ -223,7 +225,7 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
             label: (
               <Space>
                 <UnorderedListOutlined />
-                <span>Danh sách đã thiết lập ({recurringTasks.length})</span>
+                <span>{translate('tasks.schedules')}{recurringTasks.length})</span>
               </Space>
             ),
             children: (
@@ -235,7 +237,7 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
                     onClick={() => setActiveTab('create')}
                     style={{ background: '#0284c7' }}
                   >
-                    Thêm công việc lặp lại
+                    {translate('tasks.addRecurringTask')}
                   </Button>
                 </div>
                 <Table
@@ -254,35 +256,35 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
             label: (
               <Space>
                 <PlusOutlined />
-                <span>Thiết lập chu kỳ mới</span>
+                <span>{translate('tasks.newSchedule')}</span>
               </Space>
             ),
             children: (
               <Form form={form} layout="vertical" onFinish={handleCreateSubmit}>
                 <Form.Item
                   name="title"
-                  label={<span style={{ fontWeight: 600 }}>Tên công việc lặp lại (*)</span>}
-                  rules={[{ required: true, message: 'Vui lòng nhập tên công việc' }]}
+                  label={<span style={{ fontWeight: 600 }}>{translate('tasks.recurringTaskNameRequired')}</span>}
+                  rules={[{ required: true, message: translate('common.enterTheTaskName') }]}
                 >
-                  <Input placeholder="VD: Báo cáo tổng kết khảo sát hàng tuần" />
+                  <Input placeholder={translate('tasks.exampleWeeklySurveyReport')} />
                 </Form.Item>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                   <Form.Item
                     name="project"
-                    label={<span style={{ fontWeight: 600 }}>Dự án (*)</span>}
-                    rules={[{ required: true, message: 'Vui lòng chọn dự án' }]}
+                    label={<span style={{ fontWeight: 600 }}>{translate('tasks.projectRequired')}</span>}
+                    rules={[{ required: true, message: translate('tasks.form.projectRequired') }]}
                   >
                     <Select
-                      placeholder="Chọn dự án..."
+                      placeholder={translate('tasks.chooseProject')}
                       options={projects.map((p) => ({ value: p._id, label: p.name }))}
                     />
                   </Form.Item>
 
-                  <Form.Item name="assignee" label={<span style={{ fontWeight: 600 }}>Người thực hiện</span>}>
+                  <Form.Item name="assignee" label={<span style={{ fontWeight: 600 }}>{translate('tasks.csv.assignee')}</span>}>
                     <Select
                       allowClear
-                      placeholder="Chọn người phụ trách..."
+                      placeholder={translate('tasks.chooseAssignee')}
                       options={resources.map((r) => ({
                         value: r.user?._id || r.userId || r._id,
                         label: r.user?.name || r.userName || r.position,
@@ -292,28 +294,28 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 16 }}>
-                  <Form.Item name="frequency" label={<span style={{ fontWeight: 600 }}>Chu kỳ lặp</span>}>
+                  <Form.Item name="frequency" label={<span style={{ fontWeight: 600 }}>{translate('tasks.repeat')}</span>}>
                     <Select
                       options={[
-                        { value: 'daily', label: 'Hàng ngày' },
-                        { value: 'weekly', label: 'Hàng tuần' },
-                        { value: 'monthly', label: 'Hàng tháng' },
-                        { value: 'quarterly', label: 'Hàng quý' },
-                        { value: 'yearly', label: 'Hàng năm' },
+                        { value: 'daily', label: translate('tasks.daily') },
+                        { value: 'weekly', label: translate('tasks.weekly') },
+                        { value: 'monthly', label: translate('tasks.monthly') },
+                        { value: 'quarterly', label: translate('tasks.quarterly') },
+                        { value: 'yearly', label: translate('tasks.yearly') },
                       ]}
                     />
                   </Form.Item>
 
                   <Form.Item
                     name="interval"
-                    label={<span style={{ fontWeight: 600 }}>Vòng lặp (mỗi N chu kỳ)</span>}
+                    label={<span style={{ fontWeight: 600 }}>{translate('tasks.repeatEveryNPeriods')}</span>}
                   >
                     <InputNumber min={1} style={{ width: '100%' }} />
                   </Form.Item>
 
                   <Form.Item
                     name="durationHours"
-                    label={<span style={{ fontWeight: 600 }}>Thời hạn sau khi sinh (giờ)</span>}
+                    label={<span style={{ fontWeight: 600 }}>{translate('tasks.hoursUntilDue')}</span>}
                   >
                     <InputNumber min={1} style={{ width: '100%' }} placeholder="VD: 8" />
                   </Form.Item>
@@ -322,17 +324,17 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
                 {frequencyVal === 'weekly' && (
                   <Form.Item
                     name="daysOfWeek"
-                    label={<span style={{ fontWeight: 600 }}>Các ngày lặp lại trong tuần</span>}
+                    label={<span style={{ fontWeight: 600 }}>{translate('tasks.repeatOn')}</span>}
                   >
                     <Checkbox.Group
                       options={[
-                        { label: 'Thứ 2', value: 1 },
-                        { label: 'Thứ 3', value: 2 },
-                        { label: 'Thứ 4', value: 3 },
-                        { label: 'Thứ 5', value: 4 },
-                        { label: 'Thứ 6', value: 5 },
-                        { label: 'Thứ 7', value: 6 },
-                        { label: 'Chủ nhật', value: 0 },
+                        { label: translate('tasks.monday'), value: 1 },
+                        { label: translate('tasks.tuesday'), value: 2 },
+                        { label: translate('tasks.wednesday'), value: 3 },
+                        { label: translate('tasks.thursday'), value: 4 },
+                        { label: translate('tasks.friday'), value: 5 },
+                        { label: translate('tasks.saturday'), value: 6 },
+                        { label: translate('tasks.sunday'), value: 0 },
                       ]}
                     />
                   </Form.Item>
@@ -341,7 +343,7 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
                 {['monthly', 'quarterly'].includes(frequencyVal) && (
                   <Form.Item
                     name="dayOfMonth"
-                    label={<span style={{ fontWeight: 600 }}>Ngày trong tháng (1 - 31)</span>}
+                    label={<span style={{ fontWeight: 600 }}>{translate('tasks.dayOfMonth131')}</span>}
                   >
                     <InputNumber min={1} max={31} style={{ width: '100%' }} />
                   </Form.Item>
@@ -350,27 +352,27 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
                   <Form.Item
                     name="startDate"
-                    label={<span style={{ fontWeight: 600 }}>Ngày bắt đầu chu kỳ (*)</span>}
-                    rules={[{ required: true, message: 'Chọn ngày bắt đầu' }]}
+                    label={<span style={{ fontWeight: 600 }}>{translate('tasks.startDateRequired')}</span>}
+                    rules={[{ required: true, message: translate('tasks.chooseStartDate') }]}
                   >
                     <DatePicker style={{ width: '100%' }} format="DD/MM/YYYY" />
                   </Form.Item>
 
-                  <Form.Item name="endDate" label={<span style={{ fontWeight: 600 }}>Ngày kết thúc chu kỳ (tuỳ chọn)</span>}>
-                    <DatePicker style={{ width: '100%' }} format="DD/MM/YYYY" placeholder="Không bắt buộc" />
+                  <Form.Item name="endDate" label={<span style={{ fontWeight: 600 }}>{translate('tasks.endDateOptional')}</span>}>
+                    <DatePicker style={{ width: '100%' }} format="DD/MM/YYYY" placeholder={translate('tasks.optional')} />
                   </Form.Item>
                 </div>
 
                 <div style={{ marginBottom: 16 }}>
                   <Button icon={<CalendarOutlined />} onClick={handleCalculatePreview}>
-                    Xem trước 10 lần sinh sắp tới
+                    {translate('tasks.previewNext10Occurrences')}
                   </Button>
                 </div>
 
                 {previewDates.length > 0 && (
                   <Card
                     size="small"
-                    title={<span style={{ fontSize: 13, color: '#0284c7' }}>Lịch trình 10 lần sinh tự động tiếp theo:</span>}
+                    title={<span style={{ fontSize: 13, color: '#0284c7' }}>{translate('tasks.next10ScheduledOccurrences')}</span>}
                     style={{ marginBottom: 16, background: 'var(--bg-secondary)' }}
                   >
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -384,14 +386,14 @@ export default function RecurringTaskModal({ open, onClose, projects = [], resou
                 )}
 
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
-                  <Button onClick={() => setActiveTab('list')}>Quay lại</Button>
+                  <Button onClick={() => setActiveTab('list')}>{translate('common.back')}</Button>
                   <Button
                     type="primary"
                     htmlType="submit"
                     loading={submitting}
                     style={{ background: '#0284c7' }}
                   >
-                    Lưu thiết lập lặp lại
+                    {translate('tasks.saveSchedule')}
                   </Button>
                 </div>
               </Form>
