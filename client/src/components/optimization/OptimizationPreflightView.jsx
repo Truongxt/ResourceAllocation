@@ -69,9 +69,9 @@ export default function OptimizationPreflightView({
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 16 }}>
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-              <Title level={4} style={{ margin: 0, fontWeight: 800 }}>
-                Tổng quan Dữ liệu & Mức độ Sẵn sàng
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}>
+              <Title level={4} style={{ margin: 0, fontWeight: 600 }}>
+                Dữ liệu đầu vào
               </Title>
               {isReady ? (
                 <Tag
@@ -79,7 +79,7 @@ export default function OptimizationPreflightView({
                   style={{
                     borderRadius: 12,
                     padding: '2px 10px',
-                    fontWeight: 700,
+                    fontWeight: 550,
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 4,
@@ -88,18 +88,18 @@ export default function OptimizationPreflightView({
                   <CheckCircleOutlined /> Sẵn sàng chạy
                 </Tag>
               ) : (
-                <Tag color="warning" style={{ borderRadius: 12, padding: '2px 10px', fontWeight: 700 }}>
+                <Tag color="warning" style={{ borderRadius: 12, padding: '2px 10px', fontWeight: 550 }}>
                   Cần bổ sung dữ liệu
                 </Tag>
               )}
             </div>
             <Text type="secondary" style={{ fontSize: 13 }}>
               Phạm vi tối ưu:{' '}
-              <Text strong style={{ color: '#0284c7' }}>
+              <Text strong style={{ color: 'var(--brand-accent)' }}>
                 {projectName || 'Toàn bộ dự án công ty'}
               </Text>{' '}
-              • Thuật toán đang chọn:{' '}
-              <Tag color="purple" style={{ borderRadius: 6, margin: 0, fontWeight: 600 }}>
+              · Thuật toán{' '}
+              <Tag color="blue" style={{ borderRadius: 6, margin: 0, fontWeight: 600 }}>
                 {algoLabels[algorithm]?.name || algorithm}
               </Tag>
             </Text>
@@ -117,11 +117,11 @@ export default function OptimizationPreflightView({
               boxShadow: isReady ? '0 4px 14px rgba(99, 102, 241, 0.4)' : undefined,
               height: 44,
               padding: '0 24px',
-              fontWeight: 700,
+              fontWeight: 550,
               borderRadius: 10,
             }}
           >
-            {running ? 'Đang chạy giải thuật...' : 'Chạy Tối ưu hóa ngay'}
+            {running ? 'Đang chạy giải thuật...' : 'Chạy tối ưu hóa'}
           </Button>
         </div>
 
@@ -161,19 +161,19 @@ export default function OptimizationPreflightView({
           >
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <Text type="secondary" style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                <Text type="secondary" style={{ fontSize: 13, fontWeight: 550 }}>
                   Công việc
                 </Text>
-                <div style={{ width: 28, height: 28, borderRadius: 6, background: 'rgba(2, 132, 199, 0.12)', color: '#0284c7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <div style={{ width: 28, height: 28, borderRadius: 6, background: 'rgba(2, 132, 199, 0.12)', color: 'var(--brand-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <ScheduleOutlined />
                 </div>
               </div>
-              <div style={{ fontSize: 26, fontWeight: 800, color: '#0284c7', lineHeight: 1 }} className="tabular-nums">
+              <div style={{ fontSize: 26, fontWeight: 600, color: 'var(--brand-accent)', lineHeight: 1 }} className="tabular-nums">
                 {totalTasks}
               </div>
             </div>
             <div style={{ marginTop: 12 }}>
-              <Text type="secondary" style={{ fontSize: 11 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 <span style={{ color: unassignedTasks > 0 ? '#f59e0b' : '#10b981', fontWeight: 600 }}>{unassignedTasks}</span> việc chưa gán
               </Text>
             </div>
@@ -197,19 +197,19 @@ export default function OptimizationPreflightView({
           >
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <Text type="secondary" style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                <Text type="secondary" style={{ fontSize: 13, fontWeight: 550 }}>
                   Nhân sự khả dụng
                 </Text>
                 <div style={{ width: 28, height: 28, borderRadius: 6, background: 'rgba(6, 182, 212, 0.12)', color: '#06b6d4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <TeamOutlined />
                 </div>
               </div>
-              <div style={{ fontSize: 26, fontWeight: 800, color: '#06b6d4', lineHeight: 1 }} className="tabular-nums">
+              <div style={{ fontSize: 26, fontWeight: 600, color: '#06b6d4', lineHeight: 1 }} className="tabular-nums">
                 {totalResources}
               </div>
             </div>
             <div style={{ marginTop: 12 }}>
-              <Text type="secondary" style={{ fontSize: 11 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 Sẵn sàng nhận phân bổ
               </Text>
             </div>
@@ -233,14 +233,14 @@ export default function OptimizationPreflightView({
           >
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <Text type="secondary" style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                <Text type="secondary" style={{ fontSize: 13, fontWeight: 550 }}>
                   Giờ công / Định mức
                 </Text>
                 <div style={{ width: 28, height: 28, borderRadius: 6, background: 'rgba(16, 185, 129, 0.12)', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <ClockCircleOutlined />
                 </div>
               </div>
-              <div style={{ fontSize: 22, fontWeight: 800, color: '#10b981', lineHeight: 1 }} className="tabular-nums">
+              <div style={{ fontSize: 22, fontWeight: 600, color: '#10b981', lineHeight: 1 }} className="tabular-nums">
                 {totalEstHours}h <span style={{ fontSize: 13, color: '#94a3b8', fontWeight: 600 }}>/ {totalCapHours}h</span>
               </div>
             </div>
@@ -271,19 +271,19 @@ export default function OptimizationPreflightView({
           >
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <Text type="secondary" style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                <Text type="secondary" style={{ fontSize: 13, fontWeight: 550 }}>
                   Kỹ năng yêu cầu
                 </Text>
                 <div style={{ width: 28, height: 28, borderRadius: 6, background: 'rgba(245, 158, 11, 0.12)', color: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <AimOutlined />
                 </div>
               </div>
-              <div style={{ fontSize: 26, fontWeight: 800, color: '#f59e0b', lineHeight: 1 }} className="tabular-nums">
+              <div style={{ fontSize: 26, fontWeight: 600, color: '#f59e0b', lineHeight: 1 }} className="tabular-nums">
                 {skillsCount}
               </div>
             </div>
             <div style={{ marginTop: 12 }}>
-              <Text type="secondary" style={{ fontSize: 11 }}>
+              <Text type="secondary" style={{ fontSize: 12 }}>
                 Ma trận kỹ năng đối sánh
               </Text>
             </div>
@@ -302,8 +302,8 @@ export default function OptimizationPreflightView({
         }}
       >
         <div style={{ marginBottom: 16 }}>
-          <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700 }}>
-            Quy trình Tối ưu hóa Nguồn lực 4 Bước
+          <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 550 }}>
+            Các bước phân bổ nguồn lực
           </Title>
           <Text type="secondary" style={{ fontSize: 12 }}>
             Hệ thống tự động thực thi chu trình khép kín đảm bảo tính khả thi và cân bằng tối ưu
@@ -328,13 +328,13 @@ export default function OptimizationPreflightView({
                     width: 24,
                     height: 24,
                     borderRadius: '50%',
-                    background: '#0284c7',
+                    background: 'var(--brand-accent)',
                     color: '#fff',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontSize: 12,
-                    fontWeight: 800,
+                    fontWeight: 600,
                   }}
                 >
                   1
@@ -370,12 +370,12 @@ export default function OptimizationPreflightView({
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontSize: 12,
-                    fontWeight: 800,
+                    fontWeight: 600,
                   }}
                 >
                   2
                 </span>
-                <Text strong style={{ fontSize: 13 }}>Tính toán AI</Text>
+                <Text strong style={{ fontSize: 13 }}>Tìm phương án</Text>
               </div>
               <Paragraph type="secondary" style={{ fontSize: 12, margin: 0, lineHeight: 1.5 }}>
                 Thuật toán GA / CSP mô phỏng qua hàng trăm thế hệ để tìm phương án phân công tối ưu.
@@ -406,7 +406,7 @@ export default function OptimizationPreflightView({
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontSize: 12,
-                    fontWeight: 800,
+                    fontWeight: 600,
                   }}
                 >
                   3
@@ -442,7 +442,7 @@ export default function OptimizationPreflightView({
                     alignItems: 'center',
                     justifyContent: 'center',
                     fontSize: 12,
-                    fontWeight: 800,
+                    fontWeight: 600,
                   }}
                 >
                   4

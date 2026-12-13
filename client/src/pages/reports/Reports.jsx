@@ -278,9 +278,9 @@ export default function Reports() {
   ];
 
   return (
-    <div style={{ maxWidth: 1400 }}>
+    <div className="workspace-page">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
+      <div className="page-heading">
         <div>
           <Title level={3} style={{ marginBottom: 4 }}>{t('reports.title')}</Title>
           <Text type="secondary">{t('reports.subtitle')}</Text>
@@ -339,6 +339,7 @@ export default function Reports() {
               children: (
                 <div className="saas-card" style={{ overflow: 'hidden' }}>
                   <Table
+                    scroll={{ x: 800 }}
                     columns={resourceColumns}
                     dataSource={utilData?.resources || []}
                     rowKey="id"
@@ -392,6 +393,7 @@ export default function Reports() {
               children: (
                 <Card styles={{ body: { padding: 0 } }}>
                   <Table
+                    scroll={{ x: 740 }}
                     columns={projectColumns}
                     dataSource={taskData?.byProject || []}
                     rowKey="projectId"

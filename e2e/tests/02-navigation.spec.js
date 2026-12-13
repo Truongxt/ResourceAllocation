@@ -19,11 +19,11 @@ const PAGES = [
   ['/dashboard', 'Tổng quan', 'Cần xử lý'],
   ['/projects', 'Quản lý Dự án', 'Phòng ban (Departments)'],
   ['/tasks', 'Quản lý Công việc', 'Tất cả công việc'],
-  ['/calendar', 'Tổng quan', 'Hôm nay'],
+  ['/calendar', 'Lịch công việc', 'Hôm nay'],
   // Trang Nhân sự mở sẵn tab "Năng suất & Cân bằng tải"
   ['/resources', 'Quản lý Nhân sự', 'Tổng quy mô nguồn lực'],
   ['/optimization', 'Tối ưu hóa Phân bổ', 'Cấu hình Thuật toán'],
-  ['/benchmark', 'Tổng quan', 'Benchmark Studio'],
+  ['/benchmark', 'Benchmark Studio', 'Chọn tập dữ liệu thử nghiệm'],
   ['/gantt', 'Gantt Chart', 'Sơ đồ Gantt'],
   ['/reports', 'Báo cáo', 'Resource Histogram'],
   ['/activity-logs', 'Nhật ký Hoạt động', 'Activity Logs'],

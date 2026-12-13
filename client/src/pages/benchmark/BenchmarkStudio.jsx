@@ -4,7 +4,6 @@ import {
   Row,
   Col,
   Button,
-  Radio,
   Table,
   Tag,
   Typography,
@@ -22,7 +21,6 @@ import {
   DownloadOutlined,
   CheckCircleOutlined,
   RiseOutlined,
-  DatabaseOutlined,
   FileTextOutlined,
   FieldTimeOutlined,
   ClockCircleOutlined,
@@ -45,31 +43,31 @@ const { Title, Text, Paragraph } = Typography;
 const DATASET_PRESETS = [
   {
     key: 'small',
-    label: 'Tập Nhỏ (Small)',
+    label: 'Tập nhỏ',
     tasks: 20,
     resources: 5,
-    desc: 'Thử nghiệm tính toán cơ bản & xác thực ràng buộc',
+    desc: 'Kiểm tra nhanh các ràng buộc.',
   },
   {
     key: 'medium',
-    label: 'Tập Vừa (Medium)',
+    label: 'Tập vừa',
     tasks: 100,
     resources: 20,
-    desc: 'Quy mô phòng ban thực tế (Khuyên dùng cho luận văn)',
+    desc: 'Mô phỏng một phòng ban.',
   },
   {
     key: 'large',
-    label: 'Tập Lớn (Large / Stress-test)',
+    label: 'Tập lớn',
     tasks: 500,
     resources: 60,
-    desc: 'Đo lường tính co giãn (Scalability) của thuật toán',
+    desc: 'Đo tốc độ xử lý khi có nhiều việc.',
   },
   {
     key: 'live',
-    label: 'Dữ liệu Thực tế (Live DB)',
+    label: 'Dữ liệu thực tế',
     tasks: 'DB',
     resources: 'DB',
-    desc: 'Dữ liệu các công việc & nhân sự hiện tại trong hệ thống',
+    desc: 'Dùng công việc và nhân sự hiện có.',
   },
 ];
 
@@ -316,10 +314,10 @@ export default function BenchmarkStudio() {
       <div className="page-heading benchmark-header">
         <div>
           <Title level={3} className="benchmark-title">
-            Benchmark Studio — Thực nghiệm &amp; Đối chứng Giải thuật
+            Benchmark Studio
           </Title>
           <Paragraph className="benchmark-subtitle">
-            Đánh giá định lượng 4 giải thuật phân bổ nguồn lực: Greedy Baseline, CSP Solver, Genetic Algorithm (GA) và Hybrid (CSP → GA)
+            So sánh Greedy, CSP, GA và Hybrid trên cùng một tập dữ liệu.
           </Paragraph>
         </div>
         <PageGuideButton
@@ -333,68 +331,30 @@ export default function BenchmarkStudio() {
         />
       </div>
 
-      {/* Dataset Selection Card */}
-      <Card
-        className="benchmark-config-card"
-        title={
-          <Space size={8}>
-            <DatabaseOutlined style={{ color: '#0284c7' }} />
-            <span>1. Chọn Tập Dữ liệu Thử nghiệm (Test Dataset)</span>
-          </Space>
-        }
-      >
-        <Row gutter={[16, 20]} align="middle">
-          <Col xs={24} lg={18}>
-            <div className="benchmark-dataset-grid">
-              {presets.map((preset) => {
-                const isSelected = selectedDataset === preset.key;
-                return (
-                  <div
-                    key={preset.key}
-                    onClick={() => setSelectedDataset(preset.key)}
-                    className={`bento-dataset-card ${isSelected ? 'active' : ''}`}
-                  >
-                    <div>
-                      <div className="bento-card-title-row">
-                        <span className="bento-card-title">{preset.label}</span>
-                        {isSelected && (
-                          <Tag color="indigo" style={{ margin: 0, borderRadius: 4, fontWeight: 700, fontSize: 10 }}>
-                            ĐANG CHỌN
-                          </Tag>
-                        )}
-                      </div>
-                      <div className="bento-card-tags">
-                        <Tag color="blue" style={{ borderRadius: 4, fontWeight: 600 }}>
-                          <CheckCircleOutlined style={{ marginRight: 4 }} />
-                          {preset.tasks} Tasks
-                        </Tag>
-                        <Tag color="cyan" style={{ borderRadius: 4, fontWeight: 600 }}>
-                          <TeamOutlined style={{ marginRight: 4 }} />
-                          {preset.resources} Nhân sự
-                        </Tag>
-                      </div>
-                    </div>
-                    <div className="bento-card-desc">{preset.desc}</div>
-                  </div>
-                );
-              })}
-            </div>
-          </Col>
-
-          <Col xs={24} lg={6} style={{ textAlign: 'right' }}>
-            <Button
-              type="primary"
-              size="large"
-              icon={<ThunderboltOutlined />}
-              onClick={handleRunBenchmark}
-              loading={running}
-              className="benchmark-run-btn"
-              block
-            >
-              {running ? 'Đang chạy thực nghiệm...' : 'Chạy Thực Nghiệm'}
-            </Button>
-          </Col>
-        </Row>
+      <Card className="benchmark-config-card" title="Chọn tập dữ liệu thử nghiệm">
+        <div className="benchmark-dataset-grid" role="radiogroup" aria-label="Tập dữ liệu thử nghiệm">
+          {presets.map(preset => (
+            <label className="benchmark-dataset" key={preset.key}>
+              <input
+                type="radio"
+                name="dataset"
+                value={preset.key}
+                checked={selectedDataset === preset.key}
+                onChange={() => setSelectedDataset(preset.key)}
+                disabled={running}
+              />
+              <strong>{preset.label}</strong>
+              <span>{preset.key === 'live' ? 'Từ hệ thống' : preset.tasks + ' việc · ' + preset.resources + ' người'}</span>
+              <small>{preset.desc}</small>
+            </label>
+          ))}
+        </div>
+        <div className="benchmark-run">
+          <Button type="primary" size="large" icon={<ThunderboltOutlined />}
+            onClick={handleRunBenchmark} loading={running}>
+            {running ? 'Đang chạy thực nghiệm…' : 'Chạy thực nghiệm'}
+          </Button>
+        </div>
       </Card>
 
       {/* Results View */}

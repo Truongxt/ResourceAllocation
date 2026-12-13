@@ -1,7 +1,7 @@
 /* Shared typography, surfaces and compatibility tokens. */
 
 @import './designTokens.css';
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import '@fontsource-variable/geist';
 
 :root {
   /* Backward-compatible variables mapped to clean tokens */
@@ -87,25 +87,42 @@
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   background-color: var(--surface-canvas);
   color: var(--text-primary);
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
-  letter-spacing: -0.011em;
+  letter-spacing: normal;
+}
+
+button, input, select, textarea { font-family: inherit; }
+.app-brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  vertical-align: middle;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+.app-brand-logo strong { font-weight: 680; letter-spacing: -.045em; }
+.app-brand-logo small { display: block; color: var(--text-tertiary); }
+[data-theme="dark"] .app-brand-logo img { filter: brightness(1.65); }
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
 }
 
 /* Typography Hierarchy Helpers */
 .font-display {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Geist Variable', sans-serif;
   letter-spacing: -0.025em;
   font-weight: 600;
 }
 
 .hero-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Geist Variable', sans-serif;
   font-size: 24px;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -114,7 +131,7 @@ body {
 }
 
 .section-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Geist Variable', sans-serif;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -373,7 +390,7 @@ body {
   gap: 5px;
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.3;
 }
@@ -633,8 +650,7 @@ body {
 .workspace-content h1,
 .workspace-content h2,
 .workspace-content h3,
-.workspace-content h4,
-.workspace-content .ant-typography {
+.workspace-content h4 {
   text-wrap: balance;
 }
 
@@ -644,7 +660,6 @@ body {
   border-color: var(--border-subtle) !important;
   border-radius: var(--radius-lg) !important;
   box-shadow: var(--shadow-card) !important;
-  overflow: clip;
 }
 
 .workspace-content .ant-card-head {
@@ -659,7 +674,7 @@ body {
   letter-spacing: -0.015em;
 }
 
-.workspace-content .ant-card-body { padding: 18px; }
+
 
 .workspace-content .ant-input,
 .workspace-content .ant-input-affix-wrapper,

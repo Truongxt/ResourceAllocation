@@ -79,7 +79,7 @@ export default function CalendarPage() {
         setModalOpen(true);
     };
     return (
-        <div style={{ padding: '0 4px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="workspace-page calendar-page">
             <CalendarHeader
                 currentDate={currentDate}
                 viewMode={viewMode}
@@ -95,7 +95,11 @@ export default function CalendarPage() {
 
             <Spin spinning={loading}>
                 {viewMode === 'month' && <MonthView currentDate={currentDate} tasks={tasks} onTaskClick={handleTaskClick} />}
-                {viewMode === 'week' && <WeekView currentDate={currentDate} tasks={tasks} onTaskClick={handleTaskClick} />}
+                {viewMode === 'week' && (
+                    <div className="calendar-week" tabIndex={0} role="region" aria-label="Lịch tuần">
+                        <WeekView currentDate={currentDate} tasks={tasks} onTaskClick={handleTaskClick} />
+                    </div>
+                )}
                 {viewMode === 'day' && <DayView currentDate={currentDate} tasks={tasks} onTaskClick={handleTaskClick} />}
             </Spin>
 

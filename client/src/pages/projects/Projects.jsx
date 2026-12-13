@@ -366,11 +366,11 @@ export default function Projects() {
   const handleDeleteDepartment = async (id) => {
     try {
       await departmentService.remove(id);
-      message.success('Đã xóa Department thành công');
+      message.success('Đã xóa phòng ban thành công');
       await loadDepartments();
       await loadProjects();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể xóa Department');
+      message.error(err.response?.data?.message || 'Không thể xóa phòng ban');
     }
   };
 
@@ -531,7 +531,7 @@ export default function Projects() {
       },
     },
     {
-      title: 'Phân nhóm Department',
+      title: 'Phòng ban',
       dataIndex: 'department',
       key: 'department',
       width: 150,
@@ -634,7 +634,7 @@ export default function Projects() {
   // Table Columns for Departments
   const deptColumns = [
     {
-      title: 'Tên Department / Phân nhóm',
+      title: 'Tên phòng ban',
       dataIndex: 'name',
       key: 'name',
       render: (text, record) => (
@@ -666,7 +666,7 @@ export default function Projects() {
       ),
     },
     {
-      title: 'Quản lý Department',
+      title: 'Quản lý phòng ban',
       dataIndex: 'managers',
       key: 'managers',
       width: 240,
@@ -731,7 +731,7 @@ export default function Projects() {
       align: 'right',
       render: (_, record) => (
         <Space size="small">
-          <Tooltip title="Xem các dự án trong Department">
+          <Tooltip title="Xem các dự án trong phòng ban">
             <Button
               type="text"
               size="small"
@@ -744,7 +744,7 @@ export default function Projects() {
           </Tooltip>
           {canManageDepartment && (
             <>
-              <Tooltip title="Chỉnh sửa Department">
+              <Tooltip title="Chỉnh sửa phòng ban">
                 <Button
                   type="text"
                   size="small"
@@ -756,8 +756,8 @@ export default function Projects() {
                 />
               </Tooltip>
               <Popconfirm
-                title="Xác nhận xóa Department?"
-                description="Các dự án thuộc Department này sẽ được chuyển về Chưa phân nhóm."
+                title="Xác nhận xóa phòng ban?"
+                description="Các dự án thuộc phòng ban này sẽ được chuyển về Chưa phân nhóm."
                 onConfirm={() => handleDeleteDepartment(record._id)}
                 okText="Xóa"
                 cancelText="Hủy"
@@ -791,7 +791,7 @@ export default function Projects() {
           </Title>
           <Text type="secondary" style={{ fontSize: 13 }}>
             {activeTab === 'projects'
-              ? 'Quản lý danh sách dự án, phân nhóm theo Department và theo dõi tiến độ công việc'
+              ? 'Theo dõi tiến độ dự án theo phòng ban.'
               : 'Quản lý các khối, phòng ban cấp cha và các dự án trực thuộc theo chuẩn Base Wework'}
           </Text>
         </div>
@@ -831,7 +831,7 @@ export default function Projects() {
             </>
           )}
 
-          {/* Nút Tạo Department chuẩn Base Wework - xuất hiện ở cả 2 nơi */}
+          {/* Nút Tạo phòng ban chuẩn Base Wework - xuất hiện ở cả 2 nơi */}
           {canManageDepartment && (
             <Button
               icon={<ApartmentOutlined />}
@@ -845,7 +845,7 @@ export default function Projects() {
                 fontWeight: 600,
               }}
             >
-              Tạo Department
+              Tạo phòng ban
             </Button>
           )}
 
@@ -918,15 +918,15 @@ export default function Projects() {
                 />
               </Col>
               <Col xs={12} md={5}>
-                {/* Bộ lọc Phân nhóm Department */}
+                {/* Bộ lọc Phòng ban */}
                 <Select
                   style={{ width: '100%' }}
-                  placeholder="Tất cả Department"
+                  placeholder="Tất cả phòng ban"
                   value={filters.department || undefined}
                   onChange={(val) => setFilters((p) => ({ ...p, department: val || '' }))}
                   allowClear
                   options={[
-                    { value: '', label: 'Tất cả Department' },
+                    { value: '', label: 'Tất cả phòng ban' },
                     { value: 'unassigned', label: '— Chưa phân nhóm —' },
                     ...departments.map((d) => ({
                       value: d._id,
@@ -1232,7 +1232,7 @@ export default function Projects() {
                       }}
                       size="middle"
                     >
-                      Tạo Department
+                      Tạo phòng ban
                     </Button>
                   )}
                 </Space>
@@ -1285,21 +1285,21 @@ export default function Projects() {
           </Form.Item>
 
           <Row gutter={16}>
-            {/* 2. Phân nhóm Department */}
+            {/* 2. Phòng ban */}
             <Col xs={24} md={12}>
               <Form.Item
                 name="department"
                 label={
                   <Space>
                     <ApartmentOutlined style={{ color: '#0284c7' }} />
-                    <span style={{ fontWeight: 600 }}>Phân nhóm Department</span>
+                    <span style={{ fontWeight: 600 }}>Phòng ban</span>
                   </Space>
                 }
                 extra="Phòng ban / khối quản lý trực tiếp dự án"
               >
                 <Select
                   allowClear
-                  placeholder="-- Chọn Phân nhóm Department --"
+                  placeholder="-- Chọn Phòng ban --"
                   options={[
                     { value: null, label: '— Chưa phân nhóm —' },
                     ...departments.map((d) => ({

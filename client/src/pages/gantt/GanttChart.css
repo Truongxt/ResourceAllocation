@@ -1,3 +1,15 @@
+.gantt-group-controls { width: 100%; justify-content: flex-end; }
+@media screen and (max-width: 1199px) {
+  .gantt-group-controls { justify-content: flex-start; }
+}
+@media screen and (max-width: 700px) {
+  .gantt-page .gantt-sidebar { min-width: 0; width: 36%; flex-shrink: 0; }
+  .gantt-page .gantt-sidebar-row, .gantt-page .gantt-sidebar-header { padding-inline: 8px; overflow: hidden; }
+  .gantt-sidebar-row > .ant-space, .gantt-sidebar-row .ant-space-item { min-width: 0; }
+  .gantt-sidebar-row .ant-space-item { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gantt-group-controls .ant-segmented-item-label { padding-inline: 7px; font-size: 13px; }
+  .gantt-group-controls .ant-segmented-group { flex-wrap: wrap; }
+}
 /* ===== Gantt Viewport ===== */
 .gantt-viewport {
   display: flex;

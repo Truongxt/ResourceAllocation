@@ -183,10 +183,10 @@
     }
   },
   "nav": {
-    "overview": "OVERVIEW",
-    "workspace": "PROJECT MANAGEMENT",
-    "analytics": "OPTIMIZATION & REPORTS",
-    "system": "SYSTEM",
+    "overview": "Overview",
+    "workspace": "Project management",
+    "analytics": "Optimization & reports",
+    "system": "System",
     "dashboard": "Dashboard",
     "projects": "Projects",
     "tasks": "Tasks",
@@ -200,6 +200,10 @@
   },
   "pageTitle": {
     "/": "Dashboard",
+    "/dashboard": "Dashboard",
+    "/calendar": "Calendar",
+    "/benchmark": "Benchmark Studio",
+    "/account": "Account",
     "/projects": "Projects",
     "/tasks": "Tasks",
     "/resources": "Resources",
@@ -271,10 +275,10 @@
       "terms": "I agree to be contacted, to receive solution advice, and to the OptiWork platform terms of use.",
       "options": {
         "products": [
-          "OptiWork Work+: AI staffing & work management",
-          "OptiWork Schedule+: Multi-view task calendar (day/week/month)",
-          "OptiWork Optimize+: Dual CSP & genetic algorithm optimization",
-          "OptiWork Analytics+: Workload, FTE & budget analytics"
+          "Work+ · Task management",
+          "Schedule+ · Work calendar",
+          "Optimize+ · Allocation",
+          "Analytics+ · Workload and budget"
         ],
         "jobTitles": [
           "CEO / Founder / Chairperson",
@@ -560,15 +564,15 @@
     },
     "algo": {
       "genetic": {
-        "label": "🧬 Genetic algorithm",
+        "label": "Genetic algorithm",
         "desc": "Multi-objective GA, searches broadly for a good overall solution"
       },
       "csp": {
-        "label": "🔗 CSP solver",
+        "label": "CSP solver",
         "desc": "Backtracking + AC-3, guarantees hard constraints are satisfied"
       },
       "hybrid": {
-        "label": "⚡ Hybrid (CSP → GA)",
+        "label": "Hybrid (CSP → GA)",
         "desc": "CSP prunes the domains, then GA optimizes within them"
       }
     },

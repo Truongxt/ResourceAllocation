@@ -222,23 +222,13 @@ export default function ActivityLogs() {
   };
 
   return (
-    <div style={{ maxWidth: 1400, margin: '0 auto' }}>
-      {/* Unified Header with Inline Live Telemetry */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: 12,
-          marginBottom: 16,
-        }}
-      >
+    <div className="workspace-page">
+      <div className="page-heading">
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <h1 style={{ fontSize: 20, fontWeight: 700, margin: 0, letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
+            <Typography.Title level={3}>
               {t('activityLogs.title', 'Nhật ký Hoạt động')}
-            </h1>
+            </Typography.Title>
             {stats && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                 <span className="pill-badge status-pill-neutral tabular-nums">
@@ -301,7 +291,7 @@ export default function ActivityLogs() {
             gap: 12,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', flex: 1 }}>
+          <div className="activity-filters">
             <Input
               prefix={<SearchOutlined style={{ color: 'var(--text-tertiary)' }} />}
               placeholder={t('activityLogs.searchPlaceholder', 'Tìm theo mô tả, người dùng, IP...')}
@@ -361,6 +351,7 @@ export default function ActivityLogs() {
         <Table
           size="middle"
           columns={columns}
+          scroll={{ x: 860 }}
           dataSource={logs}
           rowKey="_id"
           loading={loading}

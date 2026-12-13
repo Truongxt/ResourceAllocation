@@ -279,13 +279,13 @@ export default function Optimization() {
   return (
     <div className="workspace-page optimization-page">
       {/* Tiêu đề trang */}
-      <div style={{ marginBottom: 24 }}>
-        <Title level={3} style={{ marginBottom: 4 }}>
-          {t('optimization.title') || 'Tối Ưu Hóa Nguồn Lực'}
-        </Title>
-        <Text type="secondary">
-          {t('optimization.subtitle') || 'Tự động phân công công việc thông minh dựa trên GA, CSP và Hybrid'}
-        </Text>
+      <div className="page-heading">
+        <div>
+          <Title level={3}>
+            {t('optimization.title')}
+          </Title>
+          <Text type="secondary">{t('optimization.subtitle')}</Text>
+        </div>
       </div>
 
       {/* Hiện cả khi Hybrid vẫn ra được phương án: pha CSP có thể đã phát hiện

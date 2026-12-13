@@ -90,7 +90,7 @@ function AppLayout({ children }) {
       >
         <Header collapsed={collapsed} isMobile={isMobile} menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
         <Content
-          className="app-content"
+          className="app-content workspace-content"
           id="main-content"
           role="main"
           tabIndex={-1}

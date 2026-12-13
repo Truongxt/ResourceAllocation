@@ -183,10 +183,10 @@
     }
   },
   "nav": {
-    "overview": "TỔNG QUAN",
-    "workspace": "QUẢN LÝ DỰ ÁN",
-    "analytics": "TỐI ƯU & BÁO CÁO",
-    "system": "HỆ THỐNG",
+    "overview": "Tổng quan",
+    "workspace": "Quản lý dự án",
+    "analytics": "Tối ưu và báo cáo",
+    "system": "Hệ thống",
     "dashboard": "Dashboard",
     "projects": "Dự án",
     "tasks": "Công việc",
@@ -200,10 +200,14 @@
   },
   "pageTitle": {
     "/": "Dashboard",
-    "/projects": "Quản lý Dự án",
-    "/tasks": "Quản lý Công việc",
-    "/resources": "Quản lý Nhân sự",
-    "/optimization": "Tối ưu hóa Phân bổ",
+    "/dashboard": "Tổng quan",
+    "/calendar": "Lịch công việc",
+    "/benchmark": "Benchmark Studio",
+    "/account": "Tài khoản",
+    "/projects": "Quản lý dự án",
+    "/tasks": "Quản lý công việc",
+    "/resources": "Quản lý nhân sự",
+    "/optimization": "Tối ưu hóa phân bổ",
     "/gantt": "Gantt Chart",
     "/reports": "Báo cáo",
     "/activity-logs": "Nhật ký Hoạt động",
@@ -271,10 +275,10 @@
       "terms": "Tôi xác nhận đồng ý với mục đích giao tiếp, nhận thông tin tư vấn giải pháp và các điều khoản sử dụng của nền tảng OptiWork.",
       "options": {
         "products": [
-          "OptiWork Work+: Phân bổ nhân sự & Quản trị công việc AI",
-          "OptiWork Schedule+: Lịch biểu tác vụ đa góc nhìn (Day/Week/Month)",
-          "OptiWork Optimize+: Tối ưu hóa thuật toán kép CSP & Di truyền (GA)",
-          "OptiWork Analytics+: Phân tích khối lượng công việc, FTE & Ngân sách"
+          "Work+ · Quản lý công việc",
+          "Schedule+ · Lịch công việc",
+          "Optimize+ · Tối ưu phân bổ",
+          "Analytics+ · Tải và ngân sách"
         ],
         "jobTitles": [
           "CEO / Founder / Chủ tịch",
@@ -438,7 +442,7 @@
       "tags": "Thẻ (Tags)",
       "tagsHint": "Phân cách bằng dấu phẩy, ví dụ: AI, Backend, Web"
     },
-    "title": "Quản lý Dự án",
+    "title": "Quản lý dự án",
     "noProjects": "Chưa có dự án nào",
     "createProject": "Tạo dự án",
     "editProject": "Chỉnh sửa dự án",
@@ -482,10 +486,10 @@
     }
   },
   "optimization": {
-    "title": "Tối ưu hóa Phân bổ Nguồn lực",
-    "subtitle": "Áp dụng thuật toán Genetic Algorithm (GA) & CSP Solver để tự động phân bổ nhân sự cân bằng workload, tối đa skill match và hạn chế burnout",
-    "config": "Cấu hình Thuật toán",
-    "configTitle": "Cấu hình Thuật toán",
+    "title": "Tối ưu hóa phân bổ nguồn lực",
+    "subtitle": "Tìm phương án phù hợp với kỹ năng và số giờ làm việc của từng người.",
+    "config": "Cấu hình thuật toán",
+    "configTitle": "Cấu hình thuật toán",
     "chooseAlgo": "Thuật toán tối ưu",
     "allProjects": "Tất cả dự án",
     "pickAlgorithm": "Chọn thuật toán tối ưu",
@@ -560,15 +564,15 @@
     },
     "algo": {
       "genetic": {
-        "label": "🧬 Genetic Algorithm",
+        "label": "Genetic Algorithm",
         "desc": "Multi-objective GA, tìm giải pháp tối ưu toàn diện"
       },
       "csp": {
-        "label": "🔗 CSP Solver",
+        "label": "CSP Solver",
         "desc": "Backtracking + AC-3, đảm bảo thoả mãn ràng buộc cứng"
       },
       "hybrid": {
-        "label": "⚡ Hybrid (CSP → GA)",
+        "label": "Hybrid (CSP → GA)",
         "desc": "Kết hợp CSP lọc miền giá trị + GA tối ưu hóa"
       }
     },
@@ -629,7 +633,7 @@
     "selectAtLeastTwo": "Vui lòng chọn ít nhất 2 phương án để so sánh"
   },
   "resources": {
-    "title": "Quản lý Nhân sự & Phòng ban",
+    "title": "Quản lý nhân sự & phòng ban",
     "subtitle": "Quản lý đội ngũ nhân sự, ma trận kỹ năng và phân bổ phòng ban",
     "add": "Thêm nhân sự",
     "createTitle": "Thêm nhân sự mới",
@@ -895,8 +899,8 @@
     }
   },
   "reports": {
-    "title": "Báo cáo & Thống kê Nguồn lực",
-    "subtitle": "Phân tích Resource Histogram, Nguy cơ kiệt sức (Burnout Risk) và Báo cáo tiến độ đa dự án",
+    "title": "Báo cáo & thống kê nguồn lực",
+    "subtitle": "Theo dõi mức sử dụng nguồn lực, nguy cơ quá tải và tiến độ từng dự án.",
     "exportCsv": "Xuất CSV",
     "printPdf": "In / PDF",
     "peopleCount": "{{count}} người",
@@ -993,7 +997,7 @@
   },
   "gantt": {
     "title": "Sơ đồ Gantt (Gantt Chart)",
-    "subtitle": "Theo dõi trực quan timeline, tiến độ và phân bổ công việc theo thời gian thực",
+    "subtitle": "Xem tiến độ, mốc bàn giao và các công việc phụ thuộc nhau.",
     "print": "In báo cáo",
     "searchPlaceholder": "Tìm kiếm công việc trên Gantt...",
     "allProjects": "Tất cả dự án",
@@ -1136,8 +1140,8 @@
       "overloaded": "Quá tải",
       "capacity": "Còn khả năng nhận việc"
     },
-    "authHeadline": "Một nơi để sắp xếp công việc và đội ngũ.",
-    "authHint": "Theo dõi dự án, phân công công việc và điều chỉnh tải nhân sự trong cùng một không gian.",
+    "authHeadline": "Kế hoạch tuần của cả nhóm.",
+    "authHint": "Xem tiến độ dự án và điều chỉnh phân công theo lịch làm việc của từng người.",
     "backHome": "Trang giới thiệu",
     "loginHint": "Đăng nhập để tiếp tục công việc của bạn.",
     "registerHint": "Thông tin của bạn và nhóm làm việc.",

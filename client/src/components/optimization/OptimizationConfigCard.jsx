@@ -68,9 +68,9 @@ export default function OptimizationConfigCard({
         <Text
           type="secondary"
           style={{
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
-            textTransform: 'uppercase',
+
             display: 'flex',
             alignItems: 'center',
             gap: 6,
@@ -78,7 +78,7 @@ export default function OptimizationConfigCard({
           }}
         >
           <ControlOutlined style={{ color: '#0284c7' }} />
-          <span>{t('optimization.presetTitle') || 'Cấu hình mẫu (Presets)'}</span>
+          <span>{t('optimization.presetTitle') || 'Cấu hình mẫu'}</span>
         </Text>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           <Button
@@ -93,7 +93,7 @@ export default function OptimizationConfigCard({
                 overallocationWeight: 0.2,
               }))
             }
-            style={{ fontSize: 11, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ fontSize: 12, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             Cân bằng tải
           </Button>
@@ -109,7 +109,7 @@ export default function OptimizationConfigCard({
                 overallocationWeight: 0.1,
               }))
             }
-            style={{ fontSize: 11, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ fontSize: 12, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             Khớp kỹ năng
           </Button>
@@ -125,7 +125,7 @@ export default function OptimizationConfigCard({
                 overallocationWeight: 0.1,
               }))
             }
-            style={{ fontSize: 11, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ fontSize: 12, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             Tiết kiệm chi phí
           </Button>
@@ -141,7 +141,7 @@ export default function OptimizationConfigCard({
                 overallocationWeight: 0.2,
               }))
             }
-            style={{ fontSize: 11, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ fontSize: 12, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
             Toàn diện
           </Button>
@@ -197,7 +197,7 @@ export default function OptimizationConfigCard({
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 2 }}>
                 <Text style={{ fontSize: 12 }}>Population Size</Text>
                 <Tooltip title="Quy mô quần thể: số lượng phương án phân công trong mỗi thế hệ (khuyên dùng: 50 - 200).">
-                  <InfoCircleOutlined style={{ color: '#94a3b8', fontSize: 11, marginLeft: 4 }} />
+                  <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12, marginLeft: 4 }} />
                 </Tooltip>
               </div>
               <InputNumber
@@ -212,7 +212,7 @@ export default function OptimizationConfigCard({
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 2 }}>
                 <Text style={{ fontSize: 12 }}>Max Generations</Text>
                 <Tooltip title="Số thế hệ tối đa: số vòng lặp lai ghép và đột biến để tìm lời giải hội tụ (50 - 2000).">
-                  <InfoCircleOutlined style={{ color: '#94a3b8', fontSize: 11, marginLeft: 4 }} />
+                  <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12, marginLeft: 4 }} />
                 </Tooltip>
               </div>
               <InputNumber
@@ -230,7 +230,7 @@ export default function OptimizationConfigCard({
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 2 }}>
                 <Text style={{ fontSize: 12 }}>Crossover Rate</Text>
                 <Tooltip title="Xác suất lai ghép: trao đổi phân công giữa 2 phương án cha mẹ (0.7 - 0.9).">
-                  <InfoCircleOutlined style={{ color: '#94a3b8', fontSize: 11, marginLeft: 4 }} />
+                  <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12, marginLeft: 4 }} />
                 </Tooltip>
               </div>
               <InputNumber
@@ -246,7 +246,7 @@ export default function OptimizationConfigCard({
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 2 }}>
                 <Text style={{ fontSize: 12 }}>Mutation Rate</Text>
                 <Tooltip title="Xác suất đột biến: thay đổi phân công ngẫu nhiên để tránh bế tắc cực trị cục bộ (0.05 - 0.15).">
-                  <InfoCircleOutlined style={{ color: '#94a3b8', fontSize: 11, marginLeft: 4 }} />
+                  <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12, marginLeft: 4 }} />
                 </Tooltip>
               </div>
               <InputNumber
@@ -278,7 +278,7 @@ export default function OptimizationConfigCard({
                 <div style={{ width: `${(wCost / totalWeight) * 100}%`, background: '#f59e0b' }} title="Chi phí" />
                 <div style={{ width: `${(wOverload / totalWeight) * 100}%`, background: '#ef4444' }} title="Chống quá tải" />
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#94a3b8', marginTop: 4 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'var(--text-tertiary)', marginTop: 4 }}>
                 <span style={{ color: '#3b82f6' }}>● Tải {Math.round((wWorkload / totalWeight) * 100)}%</span>
                 <span style={{ color: '#10b981' }}>● Skill {Math.round((wSkill / totalWeight) * 100)}%</span>
                 <span style={{ color: '#f59e0b' }}>● Phí {Math.round((wCost / totalWeight) * 100)}%</span>

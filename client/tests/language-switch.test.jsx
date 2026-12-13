@@ -76,14 +76,14 @@ describe('Đổi ngôn ngữ', () => {
     renderChrome();
 
     expect(screen.getByText('Dự án')).toBeInTheDocument();
-    expect(screen.getByText('Quản lý Dự án')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Quản lý dự án' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'EN' }));
 
     // Hai chỗ: mục menu ở sidebar và tiêu đề trang ở header — tiếng Anh gọi cả
     // hai là "Projects", nên đếm thay vì đòi duy nhất một phần tử.
     expect(screen.getAllByText('Projects').length).toBe(2);
-    expect(screen.queryByText('Quản lý Dự án')).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Quản lý dự án' })).toBeNull();
     expect(screen.queryByText('Dự án')).toBeNull();
     expect(screen.getByRole('button', { name: 'VI' })).toBeInTheDocument();
   });

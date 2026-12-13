@@ -125,7 +125,7 @@ export default function Register() {
         <span className="auth-context-footer">OptiWork Platform</span>
       </aside>
       <section className="auth-form-area">
-        <div className="base-auth-card">
+        <div className="base-auth-card auth-register">
           {isEmailOtpStep ? (
             <EmailOtpStep
               purpose="register"
@@ -191,7 +191,7 @@ export default function Register() {
 
             {/* Email & Số điện thoại */}
             <Row gutter={12}>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="email"
                   label={t('auth.register.email')}
@@ -206,7 +206,7 @@ export default function Register() {
                   />
                 </Form.Item>
               </Col>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="phone"
                   label={t('auth.register.phone')}
@@ -222,7 +222,7 @@ export default function Register() {
 
             {/* Vị trí công việc & Tên công ty (Đúng chuẩn Base.vn) */}
             <Row gutter={12}>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="jobTitle"
                   label={t('auth.register.jobTitle')}
@@ -241,7 +241,7 @@ export default function Register() {
                   />
                 </Form.Item>
               </Col>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="companyName"
                   label={t('auth.register.companyName')}
@@ -257,7 +257,7 @@ export default function Register() {
 
             {/* Khu vực & Quy mô nhân sự */}
             <Row gutter={12}>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="location"
                   label={t('auth.register.location')}
@@ -275,7 +275,7 @@ export default function Register() {
                   />
                 </Form.Item>
               </Col>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="companySize"
                   label={t('auth.register.companySize')}
@@ -300,7 +300,7 @@ export default function Register() {
 
             {/* Khởi tạo mật khẩu đăng nhập */}
             <Row gutter={12}>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="password"
                   label={t('auth.register.password')}
@@ -315,7 +315,7 @@ export default function Register() {
                   />
                 </Form.Item>
               </Col>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="confirmPassword"
                   label={t('auth.register.confirmPassword')}
@@ -350,7 +350,7 @@ export default function Register() {
               ]}
               style={{ marginBottom: 20 }}
             >
-              <Checkbox style={{ color: '#94a3b8', fontSize: 12.5, lineHeight: 1.4 }}>
+              <Checkbox style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.4 }}>
                 {t('auth.register.terms')}
               </Checkbox>
             </Form.Item>

@@ -116,7 +116,7 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
             <ProjectOutlined />
           </div>
           <div>
-            <span style={{ fontSize: 16, fontWeight: 700, fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
+            <span style={{ fontSize: 16, fontWeight: 700 }}>
               Chi tiết công việc
             </span>
           </div>
@@ -126,7 +126,7 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
       <div style={{ padding: '6px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
         {/* Header Task Title & Project */}
         <div>
-          <Title level={4} style={{ margin: '0 0 8px 0', fontWeight: 800, fontFamily: 'Plus Jakarta Sans, sans-serif', letterSpacing: '-0.015em' }}>
+          <Title level={4} style={{ margin: '0 0 8px 0', fontWeight: 800, letterSpacing: '-0.015em' }}>
             {task.title}
           </Title>
           <Space size="small" wrap>

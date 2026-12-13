@@ -24,8 +24,8 @@ const STATUS_CONFIG = {
     },
     review: {
         bg: 'rgba(139, 92, 246, 0.12)',
-        border: '#0284c7',
-        text: '#0284c7',
+        border: 'var(--brand-primary)',
+        text: 'var(--brand-primary)',
         icon: <ClockCircleOutlined style={{ fontSize: 11 }} />,
     },
     blocked: {
@@ -91,7 +91,7 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
             <div
                 style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(7, 1fr)',
+                    gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
                     background: isDark ? 'rgba(255, 255, 255, 0.02)' : '#f8fafc',
                     borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #e2e8f0',
                 }}
@@ -109,7 +109,8 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
                             letterSpacing: '0.04em',
                         }}
                     >
-                        {name}
+                        <span className="weekday-full">{name}</span>
+                        <span className="weekday-short">{idx === 6 ? 'CN' : 'T' + (idx + 2)}</span>
                     </div>
                 ))}
             </div>
@@ -118,8 +119,8 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
             <div
                 style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(7, 1fr)',
-                    gridAutoRows: 'minmax(115px, auto)',
+                    gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
+                    gridAutoRows: 'minmax(clamp(76px, 10vw, 115px), auto)',
                     background: isDark ? 'rgba(255, 255, 255, 0.04)' : '#e2e8f0',
                     gap: '1px', // Tạo đường viền giữa các ô bằng CSS Grid gap
                 }}
@@ -157,9 +158,8 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
                                         borderRadius: '50%',
                                         fontSize: 12,
                                         fontWeight: isToday ? 800 : 600,
-                                        background: isToday ? '#0284c7' : 'transparent',
+                                        background: isToday ? 'var(--brand-primary)' : 'transparent',
                                         color: isToday ? '#ffffff' : (isDark ? '#f1f5f9' : '#1e293b'),
-                                        boxShadow: isToday ? '0 0 10px rgba(99, 102, 241, 0.5)' : 'none',
                                     }}
                                 >
                                     {day.date()}
@@ -225,7 +225,7 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
                                         style={{
                                             fontSize: 10,
                                             fontWeight: 700,
-                                            color: '#0284c7',
+                                            color: 'var(--brand-primary)',
                                             padding: '1px 6px',
                                             cursor: 'pointer',
                                         }}

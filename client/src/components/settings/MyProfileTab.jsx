@@ -117,7 +117,7 @@ export default function MyProfileTab({ user, updateProfile }) {
                 background: 'var(--brand-primary)',
                 fontSize: 36,
                 marginBottom: 16,
-                boxShadow: '0 6px 18px rgba(37, 99, 235, 0.35)',
+                boxShadow: 'none',
               }}
             >
               {user?.name?.[0]?.toUpperCase()}
@@ -187,10 +187,10 @@ export default function MyProfileTab({ user, updateProfile }) {
           >
             <div style={{ marginBottom: 20 }}>
               <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700 }}>
-                Thông tin tài khoản & Vị trí công tác
+                Tài khoản và vị trí công tác
               </Title>
               <Text type="secondary" style={{ fontSize: 13 }}>
-                Cập nhật thông tin nhận diện cá nhân của bạn trên toàn bộ ứng dụng Base Platform
+                Cập nhật hồ sơ của bạn trên OptiWork.
               </Text>
             </div>
 

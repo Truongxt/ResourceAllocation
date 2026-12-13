@@ -87,7 +87,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
   } = useSocket();
 
   const { t, i18n } = useTranslation();
-  const currentTitle = t(`pageTitle.${location.pathname}`, { defaultValue: 'Tổng quan' });
+  const currentTitle = t(`pageTitle.${location.pathname}`, { defaultValue: location.pathname.startsWith('/projects/') ? t('nav.projects') : t('workspace.overview') });
   const nextLanguage = LANGUAGES.find((l) => l.code !== i18n.language) || LANGUAGES[0];
 
   const [searchOpen, setSearchOpen] = useState(false);
@@ -330,8 +330,8 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 8,
-            height: 32,
-            width: 210,
+            height: 36,
+            width: 'clamp(200px, 22vw, 360px)',
             padding: '0 10px',
             borderRadius: 8,
             background: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f1f5f9',
@@ -342,7 +342,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
           }}
           className="header-search-trigger"
         >
-          <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: isDark ? '#94a3b8' : '#64748b', fontSize: 12 }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-tertiary)', fontSize: 14 }}>
             <SearchOutlined style={{ fontSize: 13, color: '#0284c7' }} />
             <span>{t('header.searchPlaceholder', { defaultValue: 'Tìm kiếm...' })}</span>
           </span>
@@ -358,12 +358,12 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
               lineHeight: 1.2,
             }}
           >
-            ⌘K
+            {/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}
           </kbd>
         </button>
 
         {/* Right: Quick Controls, Quick Create & Profile */}
-        <Space className="header-controls" size="middle" align="center">
+        <Space className="header-controls" size={8} align="center">
           {/* Quick Create Button */}
           <Dropdown
             menu={{
