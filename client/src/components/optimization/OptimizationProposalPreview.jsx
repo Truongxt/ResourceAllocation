@@ -75,6 +75,8 @@ export default function OptimizationProposalPreview({ resultId, onApply, constra
           <Space wrap>
             <Tag color="blue">{label('changed', { count: data.changedCount })}</Tag>
             <Tag>{label('unchanged', { count: data.unchangedCount })}</Tag>
+            {data.recurringLockedCount > 0 && <Tag color="purple">{label('recurringLocked', { count: data.recurringLockedCount })}</Tag>}
+            {data.recurringCoverCount > 0 && <Tag color="gold">{label('recurringCover', { count: data.recurringCoverCount })}</Tag>}
             {data.blockedCount > 0 && <Tag color="error">{label('blocked', { count: data.blockedCount })}</Tag>}
           </Space>
           {data.blockedCount > 0 && <Alert type="error" showIcon title={label('invalidPlan')} />}
@@ -87,6 +89,8 @@ export default function OptimizationProposalPreview({ resultId, onApply, constra
               { title: label('proposed'), dataIndex: 'proposedName', render: (name) => <Text strong>{name || '—'}</Text> },
               { title: label('change'), dataIndex: 'change', render: (change, row) => <Space orientation="vertical" size={2}>
                 <Tag color={row.issue ? 'error' : change === 'unchanged' ? 'default' : 'blue'}>{label(`changes.${change}`)}</Tag>
+                {row.isRecurring && change === 'unchanged' && <Tag color="purple">{label('recurringFixedTag')}</Tag>}
+                {row.recurringCover && <Tag color="gold">{label('recurringCoverTag')}</Tag>}
                 {row.issue && <Text type="danger">{label(`issues.${row.issue}`)}</Text>}
               </Space> },
               { title: label('skillMatch'), dataIndex: 'skillMatch', render: (match) => match == null ? '—' : `${Math.round(match)}%` },

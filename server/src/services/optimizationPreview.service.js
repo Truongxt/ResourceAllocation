@@ -1,5 +1,6 @@
 const { createHash } = require('node:crypto');
 const { reportingPeriod, workloadInPeriod } = require('../analytics/workloadPeriod');
+const { isResourceAvailableForTask } = require('../algorithms/scoring');
 
 const idOf = (value) => String(value?._id || value || '');
 const ACTIVE = ['todo', 'in_progress', 'review'];
@@ -30,12 +31,18 @@ function buildOptimizationPreview(result, tasks, resources, now = new Date()) {
     if (currentUser) affectedUsers.add(currentUser);
     if (proposedUser) affectedUsers.add(proposedUser);
     if (!issue) proposed.set(taskId, proposedUser);
+    const isRecurring = Boolean(task?.recurringTaskId);
+    const currentResource = currentUser ? byUser.get(currentUser) : null;
+    const recurringCover = Boolean(
+      isRecurring && currentUser && proposedUser && currentUser !== proposedUser &&
+      currentResource && !isResourceAvailableForTask(currentResource, task)
+    );
     return {
       key: `${taskId}-${index}`, taskId, proposedResourceId: idOf(assignment.resource), title: task?.title || assignment.taskTitle,
       currentName: task?.assignee?.name || byUser.get(currentUser)?.user?.name || null,
       proposedName: resource?.user?.name || assignment.resourceName || null,
       change: issue ? 'invalid' : currentUser === proposedUser ? 'unchanged' : currentUser ? 'reassigned' : 'assigned',
-      issue, estimatedHours: task?.estimatedHours ?? assignment.estimatedHours ?? 0,
+      issue, isRecurring, recurringCover, estimatedHours: task?.estimatedHours ?? assignment.estimatedHours ?? 0,
       skillMatch: Number.isFinite(assignment.skillMatch) ? assignment.skillMatch : null,
     };
   });
@@ -74,6 +81,8 @@ function buildOptimizationPreview(result, tasks, resources, now = new Date()) {
   return {
     assignments, workloads, changedCount, blockedCount,
     unchangedCount: assignments.filter((a) => a.change === 'unchanged').length,
+    recurringLockedCount: assignments.filter((a) => a.isRecurring && a.change === 'unchanged').length,
+    recurringCoverCount: assignments.filter((a) => a.recurringCover).length,
     canApply: result.status === 'completed' && !result.isApplied && assignments.length > 0 && !blockedCount && changedCount > 0,
     previewToken: createHash('sha256').update(JSON.stringify(snapshot)).digest('hex'),
   };
@@ -86,7 +95,7 @@ async function loadOptimizationPreview(result) {
   const companyName = company === 'Công ty Công nghệ RAO' ? { $in: [company, null] } : company;
   const [tasks, rawResources] = await Promise.all([
     Task.find({ companyName, $or: [{ status: { $in: ACTIVE } }, { _id: { $in: result.assignments.map((a) => a.task).filter(Boolean) } }] })
-      .select('title assignee status estimatedHours startDate endDate requiredSkills difficultyLevel project dependencies').populate('assignee', 'name').lean(),
+      .select('title assignee status estimatedHours startDate endDate requiredSkills difficultyLevel project dependencies recurringTaskId').populate('assignee', 'name').lean(),
     Resource.find({ companyName }).select('user position isActive maxCapacity fte unavailablePeriods skills availability currentWorkload hourlyRate')
       .populate('user', 'name isActive').lean(),
   ]);

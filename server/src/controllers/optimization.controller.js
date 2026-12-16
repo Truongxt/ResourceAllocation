@@ -12,6 +12,7 @@ const { logActivity } = require('../services/activityLog.service');
 const { syncResourceWorkload } = require('../services/workload.service');
 const { projectScopeError, resultScopeError } = require('../services/optimizeScope');
 const { loadOptimizationPreview } = require('../services/optimizationPreview.service');
+const { isResourceAvailableForTask, lockedAssigneeIndex } = require('../algorithms/scoring');
 
 /** Công ty của người gọi — dùng chung cho cả phân lập lẫn phạm vi dữ liệu. */
 const companyOf = (user) => (user && user.companyName) || 'Công ty Công nghệ RAO';
@@ -48,7 +49,7 @@ const denyResult = (req, res, result) => {
 /**
  * Helper: Load tasks & resources for optimization
  */
-const loadOptimizationData = async (projectId, user) => {
+const loadOptimizationData = async (projectId, user, { keepRecurringAssignees = true } = {}) => {
   // Chỉ lấy công việc cấp gốc (parentTask: null) để tránh tính trùng (double-counting) giờ của việc cha và việc con
   const taskFilter = {
     status: { $in: ['todo', 'in_progress', 'review'] },
@@ -114,12 +115,18 @@ const loadOptimizationData = async (projectId, user) => {
     }
   }
 
-  const [tasks, rawResources] = await Promise.all([
-    Task.find(taskFilter).select('title estimatedHours requiredSkills startDate endDate project status dependencies assignee'),
+  const [rawTasks, rawResources] = await Promise.all([
+    Task.find(taskFilter)
+      .select('title estimatedHours requiredSkills startDate endDate project status dependencies assignee recurringTaskId')
+      .lean(),
     Resource.find(resourceFilter)
       .populate('user', 'name email isActive')
       .select('user position department skills maxCapacity fte hourlyRate availability unavailablePeriods currentWorkload'),
   ]);
+
+  const tasks = keepRecurringAssignees
+    ? rawTasks
+    : rawTasks.map((t) => (t.recurringTaskId ? { ...t, _unlockRecurring: true } : t));
 
   // Loại bỏ nhân sự có tài khoản User đã bị vô hiệu hóa (User.isActive === false)
   const resources = rawResources.filter((r) => !r.user || r.user.isActive !== false);
@@ -205,9 +212,10 @@ const runGeneticAlgorithm = async (req, res, next) => {
       costWeight,
       overallocationWeight,
     } = req.body;
+    const keepRecurringAssignees = req.body.keepRecurringAssignees !== false;
     if (denyProject(req, res, projectId)) return;
 
-    const { tasks, resources } = await loadOptimizationData(projectId, req.user);
+    const { tasks, resources } = await loadOptimizationData(projectId, req.user, { keepRecurringAssignees });
 
     if (!tasks.length) {
       return res.status(400).json({ success: false, message: 'Không có công việc cần tối ưu hóa (tasks phải ở trạng thái todo/in_progress/review)' });
@@ -277,9 +285,10 @@ const runGeneticAlgorithm = async (req, res, next) => {
 const runCSPSolver = async (req, res, next) => {
   try {
     const { projectId, maxIterations, timeout, minSkillMatchThreshold } = req.body;
+    const keepRecurringAssignees = req.body.keepRecurringAssignees !== false;
     if (denyProject(req, res, projectId)) return;
 
-    const { tasks, resources } = await loadOptimizationData(projectId, req.user);
+    const { tasks, resources } = await loadOptimizationData(projectId, req.user, { keepRecurringAssignees });
 
     if (!tasks.length) {
       return res.status(400).json({ success: false, message: 'Không có công việc cần tối ưu hóa' });
@@ -329,9 +338,10 @@ const runCSPSolver = async (req, res, next) => {
  */
 const runHybrid = async (req, res, next) => {
   try {
-    const { projectId, ...gaParams } = req.body;
+    const { projectId, keepRecurringAssignees: rawKeepRecurring, ...gaParams } = req.body;
+    const keepRecurringAssignees = rawKeepRecurring !== false;
     if (denyProject(req, res, projectId)) return;
-    const { tasks, resources } = await loadOptimizationData(projectId, req.user);
+    const { tasks, resources } = await loadOptimizationData(projectId, req.user, { keepRecurringAssignees });
 
     if (!tasks.length || !resources.length) {
       return res.status(400).json({ success: false, message: 'Không đủ dữ liệu' });
@@ -1053,6 +1063,21 @@ const getOptimizationReadiness = async (req, res, next) => {
     const { tasks, resources } = await loadOptimizationData(projectId, req.user);
 
     const unassignedTasks = tasks.filter((t) => !t.assignee).length;
+    let recurringLockedTasks = 0;
+    let recurringCoverTasks = 0;
+    tasks.forEach((t) => {
+      if (!t.recurringTaskId || !t.assignee || t.status === 'review') return;
+      const lockedIdx = lockedAssigneeIndex(t, resources, { keepRecurringAssignees: true });
+      if (lockedIdx >= 0) {
+        recurringLockedTasks++;
+      } else {
+        const assigneeId = String(t.assignee?._id || t.assignee);
+        const ownerRes = resources.find((r) => String(r.userId || r.user?._id || r.user || r._id) === assigneeId);
+        if (ownerRes && !isResourceAvailableForTask(ownerRes, t)) {
+          recurringCoverTasks++;
+        }
+      }
+    });
     const totalEstimatedHours = tasks.reduce((sum, t) => sum + (t.estimatedHours || 0), 0);
     const totalCapacityHours = resources.reduce((sum, r) => sum + (r.maxCapacity ?? 40) * (r.fte ?? 1), 0);
     const uniqueSkillsRequired = new Set();
@@ -1072,6 +1097,8 @@ const getOptimizationReadiness = async (req, res, next) => {
       data: {
         totalTasks: tasks.length,
         unassignedTasks,
+        recurringLockedTasks,
+        recurringCoverTasks,
         totalEstimatedHours,
         totalResources: resources.length,
         totalCapacityHours,

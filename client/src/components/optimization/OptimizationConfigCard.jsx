@@ -22,7 +22,7 @@ import { t as translate } from 'i18next';
  *   - @param {Function} t - Hàm dịch ngôn ngữ i18n
  */
 
-import { Typography, Select, Button, Space, Divider, Row, Col, InputNumber, Slider, Tooltip, Tag } from 'antd';
+import { Typography, Select, Button, Space, Divider, Row, Col, InputNumber, Slider, Tooltip, Tag, Switch } from 'antd';
 import {
   PlayCircleOutlined,
   SettingOutlined,
@@ -43,6 +43,7 @@ export default function OptimizationConfigCard({
   params,
   setParams,
   projects = [],
+  readiness = null,
   allowAllProjects = true,
   running = false,
   onRun,
@@ -187,6 +188,50 @@ export default function OptimizationConfigCard({
             label: `${p.code ? p.code + ' - ' : ''}${p.name}`,
           }))}
         />
+      </div>
+
+      {/* Bảo vệ người phụ trách cố định của công việc lặp lại */}
+      <div
+        style={{
+          marginBottom: 16,
+          padding: '10px 12px',
+          borderRadius: 8,
+          background: 'var(--bg-subtle, #f8fafc)',
+          border: '1px solid var(--border-color, #e2e8f0)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Text strong style={{ fontSize: 12.5 }}>
+              {t('optimization.keepRecurringAssignees')}
+            </Text>
+            <Tooltip title={t('optimization.keepRecurringAssigneesHint')}>
+              <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12 }} />
+            </Tooltip>
+          </div>
+          <Switch
+            size="small"
+            checked={params.keepRecurringAssignees !== false}
+            onChange={(checked) => setParams((p) => ({ ...p, keepRecurringAssignees: checked }))}
+          />
+        </div>
+        <Text type="secondary" style={{ display: 'block', fontSize: 11.5, marginTop: 4, lineHeight: 1.45 }}>
+          {t('optimization.keepRecurringAssigneesDesc')}
+        </Text>
+        {(readiness?.recurringLockedTasks > 0 || readiness?.recurringCoverTasks > 0) && (
+          <Space size={6} wrap style={{ marginTop: 8 }}>
+            {readiness.recurringLockedTasks > 0 && (
+              <Tag color={params.keepRecurringAssignees !== false ? 'purple' : 'default'} style={{ margin: 0, fontSize: 11 }}>
+                {t('optimization.recurringLockedBadge', { count: readiness.recurringLockedTasks })}
+              </Tag>
+            )}
+            {readiness.recurringCoverTasks > 0 && (
+              <Tag color="gold" style={{ margin: 0, fontSize: 11 }}>
+                {t('optimization.recurringCoverBadge', { count: readiness.recurringCoverTasks })}
+              </Tag>
+            )}
+          </Space>
+        )}
       </div>
 
       {/* Các tham số tiến hóa GA (Chỉ hiển thị khi dùng GA hoặc Hybrid) */}

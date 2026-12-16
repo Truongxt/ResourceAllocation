@@ -51,6 +51,7 @@ export default function Optimization() {
   const [projects, setProjects] = useState([]);
   const [params, setParams] = useState({
     projectId: '',
+    keepRecurringAssignees: true,
     populationSize: 100,
     maxGenerations: 500,
     crossoverRate: 0.8,
@@ -162,6 +163,7 @@ export default function Optimization() {
         algorithm,
         projectId: params.projectId || undefined,
         config: {
+          keepRecurringAssignees: params.keepRecurringAssignees !== false,
           populationSize: params.populationSize,
           generations: params.maxGenerations,
           crossoverRate: params.crossoverRate,
@@ -331,6 +333,7 @@ export default function Optimization() {
             params={params}
             setParams={setParams}
             projects={projects}
+            readiness={readiness}
             allowAllProjects={!managedOnly}
             running={running}
             onRun={handleRun}

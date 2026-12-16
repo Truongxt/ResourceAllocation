@@ -53,13 +53,28 @@ function isResourceAvailableForTask(resource, task) {
 }
 
 /**
- * Nếu công việc đang ở trạng thái 'review' (người thực hiện đã làm xong, đang chờ duyệt)
- * và người đó nằm trong danh sách nhân sự, trả về chỉ số của họ để giữ nguyên người làm.
+ * Trả về chỉ số nhân sự bị khóa cứng cho một công việc, hoặc -1 nếu thuật toán được tự do phân bổ:
+ *   1. Công việc ở trạng thái 'review' (người làm đã nộp kết quả, chờ duyệt): luôn giữ nguyên người làm.
+ *   2. Công việc lặp lại (`recurringTaskId`) đã chỉ định `assignee` (mặc định bật `keepRecurringAssignees`):
+ *      giữ nguyên người phụ trách cố định nếu họ đang khả dụng trong khoảng ngày của công việc;
+ *      nếu người đó đang nghỉ phép / không khả dụng thì tự động mở khóa (-1) để tìm người trực thay.
  */
-function lockedAssigneeIndex(task, resources) {
-  if (!task || task.status !== 'review' || !task.assignee) return -1;
+function lockedAssigneeIndex(task, resources, options = {}) {
+  if (!task || !task.assignee) return -1;
   const assigneeId = String(task.assignee?._id || task.assignee);
-  return resources.findIndex((r) => String(r.userId || r.user?._id || r.user || r._id) === assigneeId);
+  const idx = resources.findIndex(
+    (r) => String(r.userId || r.user?._id || r.user || r._id) === assigneeId
+  );
+  if (idx < 0) return -1;
+
+  if (task.status === 'review') return idx;
+
+  const keepRecurring = options.keepRecurringAssignees ?? !task._unlockRecurring;
+  if (keepRecurring && task.recurringTaskId) {
+    return isResourceAvailableForTask(resources[idx], task) ? idx : -1;
+  }
+
+  return -1;
 }
 
 /**
