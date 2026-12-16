@@ -89,12 +89,13 @@ async function runComparativeBenchmark(tasks, resources, options = {}) {
 
   // 4. Run Hybrid (CSP Domain Filter -> GA)
   try {
+    const hybridStart = Date.now();
     const hybridCsp = new CSPSolver();
     const feasibleDomains = hybridCsp.buildFeasibleDomains(tasks, resources);
 
     // Miền đi qua `optimize`, không qua constructor: trước đây truyền `feasibleDomains`
     // vào constructor — nơi không ai đọc — nên cột này chỉ là GA với tỉ lệ khác.
-    // Cùng tỉ lệ lai ghép/đột biến với cột GA, để chênh lệch giữa hai cột chỉ do bước lọc miền.
+    // Cùng tỉ lệ lai ghép/đột biến với cột GA, để chênh lệch giữa hai cột chỉ do pha Hybrid.
     const hybridGa = new GeneticAlgorithm({
       populationSize,
       maxGenerations,
@@ -102,17 +103,18 @@ async function runComparativeBenchmark(tasks, resources, options = {}) {
       mutationRate: 0.1,
     });
     const hybridRes = await hybridGa.optimize(tasks, resources, { domains: feasibleDomains });
+    const hybridElapsed = Date.now() - hybridStart;
     results.hybrid = {
       name: 'Hybrid (CSP → GA)',
       algorithm: 'hybrid',
-      executionTime: Math.max(1, hybridRes.executionTime || 1),
+      executionTime: Math.max(1, hybridElapsed || hybridRes.executionTime || 1),
       fitness: parseFloat((hybridRes.bestFitness || hybridRes.fitness || 0).toFixed(4)),
       skillMatchRate: parseFloat((hybridRes.metrics?.averageSkillMatch || 0).toFixed(1)),
       workloadStdDev: parseFloat((hybridRes.metrics?.workloadVariance || 0).toFixed(2)),
       overallocationCount: hybridRes.metrics?.overallocatedResources || 0,
       contextSwitches: hybridRes.metrics?.contextSwitches ?? 0,
       totalCost: hybridRes.metrics?.totalCost || 0,
-      constraintViolations: 0,
+      constraintViolations: hybridRes.metrics?.overallocatedResources > 0 ? 1 : 0,
       assignedCount: hybridRes.assignments?.length || 0,
       convergenceHistory: (hybridRes.convergenceHistory || []).slice(-30),
       generations: hybridRes.generations || 0,

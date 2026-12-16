@@ -179,10 +179,205 @@ function computePeakLoads(solution, tasks, numResources, resources = []) {
 }
 
 /**
+ * Tiền tính toán (precompute) cấu trúc tải theo tuần, lịch rảnh và chi phí
+ * dùng chung cho hàng nghìn lượt gọi `computeFitness` trong GA / Hybrid.
+ *
+ * Vì tải theo tuần là phép cộng tuyến tính (`weeklyLoadOf` cộng dồn từng task vào
+ * từng mốc tuần và `unscheduledHours`), tách phần trải ngày (`new Date`, vòng lặp
+ * từng ngày làm việc) ra tính MỘT LẦN trước khi tiến hóa cho kết quả fitness tương
+ * đương tuyệt đối nhưng nhanh hơn hàng chục lần và không tạo rác bộ nhớ (GC).
+ */
+function prepareFitnessContext(tasks, resources) {
+  const numTasks = tasks.length;
+  const numResources = resources.length;
+
+  const weekKeyToIndex = new Map();
+  const getWeekIdx = (weekKey) => {
+    let idx = weekKeyToIndex.get(weekKey);
+    if (idx === undefined) {
+      idx = weekKeyToIndex.size;
+      weekKeyToIndex.set(weekKey, idx);
+    }
+    return idx;
+  };
+
+  // 1. Tải đã cam kết (committedTasks) của từng nhân sự
+  const committedWeekly = new Array(numResources);
+  for (let r = 0; r < numResources; r++) {
+    const committed = resources[r] && resources[r].committedTasks;
+    const load = committed && committed.length ? weeklyLoadOf(committed) : null;
+    committedWeekly[r] = load;
+    if (load) {
+      for (const weekKey of load.weeks.keys()) getWeekIdx(weekKey);
+    }
+  }
+
+  // 2. Nhu cầu theo tuần của từng task (dùng `weeklyDemandOf` để khớp `effortOf`)
+  const taskWeekIdx = new Array(numTasks);
+  const taskWeekHrs = new Array(numTasks);
+  const taskUnsched = new Float64Array(numTasks);
+  const taskEfforts = new Float64Array(numTasks);
+
+  for (let t = 0; t < numTasks; t++) {
+    taskEfforts[t] = effortOf(tasks[t]);
+    const dem = weeklyDemandOf(tasks[t]);
+    taskUnsched[t] = dem.unscheduledHours;
+    const len = dem.weeks.size;
+    const idxs = new Int32Array(len);
+    const hrs = new Float64Array(len);
+    let k = 0;
+    for (const [weekKey, hours] of dem.weeks.entries()) {
+      idxs[k] = getWeekIdx(weekKey);
+      hrs[k] = hours;
+      k++;
+    }
+    taskWeekIdx[t] = idxs;
+    taskWeekHrs[t] = hrs;
+  }
+
+  const numWeeks = weekKeyToIndex.size;
+  const baseWeekLoads = new Float64Array(numResources * numWeeks);
+  const baseUnsched = new Float64Array(numResources);
+  const capacities = new Float64Array(numResources);
+  const rates = new Float64Array(numResources);
+
+  for (let r = 0; r < numResources; r++) {
+    capacities[r] = capacityOf(resources[r]);
+    rates[r] = resources[r].hourlyRate || 0;
+    const load = committedWeekly[r];
+    if (load) {
+      baseUnsched[r] = load.unscheduledHours;
+      const offset = r * numWeeks;
+      for (const [weekKey, hours] of load.weeks.entries()) {
+        baseWeekLoads[offset + weekKeyToIndex.get(weekKey)] = hours;
+      }
+    }
+  }
+
+  // 3. Ma trận khả dụng (H3) theo cặp (task, resource)
+  const availMatrix = new Uint8Array(numTasks * numResources);
+  for (let t = 0; t < numTasks; t++) {
+    const rowOffset = t * numResources;
+    for (let r = 0; r < numResources; r++) {
+      availMatrix[rowOffset + r] = isResourceAvailableForTask(resources[r], tasks[t]) ? 1 : 0;
+    }
+  }
+
+  // Bộ đệm tái sử dụng cho mỗi lần chấm điểm (synchronous, không cấp phát lại)
+  return {
+    numTasks,
+    numResources,
+    numWeeks,
+    taskWeekIdx,
+    taskWeekHrs,
+    taskUnsched,
+    taskEfforts,
+    baseWeekLoads,
+    baseUnsched,
+    capacities,
+    rates,
+    availMatrix,
+    weekBuf: new Float64Array(numResources * numWeeks),
+    unschedBuf: new Float64Array(numResources),
+    peakBuf: new Float64Array(numResources),
+    violatedBuf: new Uint8Array(numResources),
+  };
+}
+
+/**
  * Fitness tổng hợp 4 mục tiêu, thang 0..1:
  *   F = w₁·f_workload + w₂·f_skill + w₃·f_cost + w₄·f_overalloc
+ *
+ * Tham số tùy chọn `ctx` (từ `prepareFitnessContext`) bật nhánh tính nhanh không
+ * tạo Date/Map lặp lại, cho cùng kết quả toán học với nhánh mặc định.
  */
-function computeFitness(solution, tasks, resources, skillMatrix, maxCost, weights = DEFAULT_WEIGHTS) {
+function computeFitness(solution, tasks, resources, skillMatrix, maxCost, weights = DEFAULT_WEIGHTS, ctx = null) {
+  if (ctx) {
+    const {
+      numResources,
+      numWeeks,
+      taskWeekIdx,
+      taskWeekHrs,
+      taskUnsched,
+      taskEfforts,
+      baseWeekLoads,
+      baseUnsched,
+      capacities,
+      rates,
+      availMatrix,
+      weekBuf,
+      unschedBuf,
+      peakBuf,
+      violatedBuf,
+    } = ctx;
+
+    const numTasks = solution.length;
+    weekBuf.set(baseWeekLoads);
+    unschedBuf.set(baseUnsched);
+    violatedBuf.fill(0);
+
+    let totalSkillMatch = 0;
+    let totalCost = 0;
+
+    for (let t = 0; t < numTasks; t++) {
+      const r = solution[t];
+      if (r === undefined || r === null) continue;
+
+      totalSkillMatch += skillMatrix[t][r];
+      totalCost += rates[r] * taskEfforts[t];
+
+      if (!availMatrix[t * numResources + r]) {
+        violatedBuf[r] = 1;
+      }
+
+      const wIdxs = taskWeekIdx[t];
+      const wHrs = taskWeekHrs[t];
+      const offset = r * numWeeks;
+      for (let k = 0; k < wIdxs.length; k++) {
+        weekBuf[offset + wIdxs[k]] += wHrs[k];
+      }
+      const u = taskUnsched[t];
+      if (u > 0) unschedBuf[r] += u;
+    }
+
+    let sumPeak = 0;
+    let maxWorkload = 1;
+    let violatedCount = 0;
+    for (let r = 0; r < numResources; r++) {
+      let peak = unschedBuf[r];
+      const offset = r * numWeeks;
+      for (let w = 0; w < numWeeks; w++) {
+        const val = weekBuf[offset + w];
+        if (val > peak) peak = val;
+      }
+      peakBuf[r] = peak;
+      sumPeak += peak;
+      if (peak > maxWorkload) maxWorkload = peak;
+      if (peak > capacities[r]) violatedBuf[r] = 1;
+      if (violatedBuf[r]) violatedCount++;
+    }
+
+    const avgWorkload = sumPeak / numResources;
+    let varianceSum = 0;
+    for (let r = 0; r < numResources; r++) {
+      const diff = peakBuf[r] - avgWorkload;
+      varianceSum += diff * diff;
+    }
+    const stdDev = Math.sqrt(varianceSum / numResources);
+    const fWorkload = Math.max(0, 1 - stdDev / maxWorkload);
+    const fSkill = totalSkillMatch / numTasks;
+    const fCost = maxCost > 0 ? Math.max(0, 1 - totalCost / maxCost) : 1;
+    const fOveralloc = 1 - violatedCount / numResources;
+
+    const fitness =
+      weights.workloadBalance * fWorkload +
+      weights.skillMatch * fSkill +
+      weights.cost * fCost +
+      weights.overallocation * fOveralloc;
+
+    return Math.max(0, Math.min(1, fitness));
+  }
+
   const numResources = resources.length;
   const peakLoads = computePeakLoads(solution, tasks, numResources, resources);
 
@@ -327,6 +522,7 @@ module.exports = {
   computeWorkloads,
   computePeakLoads,
   weeklyDemandOf,
+  prepareFitnessContext,
   computeFitness,
   computeMetrics,
   computeContextSwitches,
