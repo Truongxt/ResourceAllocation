@@ -124,7 +124,6 @@ export default function Resources() {
 
   const [resourceForm] = Form.useForm();
   const [skillsForm] = Form.useForm();
-  const [leaveForm] = Form.useForm();
   const [departmentForm] = Form.useForm();
 
   // Thang level của Resource là enum 1-4 ở schema; dùng chung nguồn nhãn với ô
@@ -249,15 +248,6 @@ export default function Resources() {
 
   const openLeaveModal = (res) => {
     setEditingResource(res);
-    leaveForm.setFieldsValue({
-      periods: (res.unavailablePeriods || [])
-        .slice()
-        .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
-        .map((p) => ({
-          range: [dayjs(p.startDate), dayjs(p.endDate)],
-          reason: p.reason || '',
-        })),
-    });
     setLeaveModalOpen(true);
   };
 
@@ -265,18 +255,20 @@ export default function Resources() {
     if (!editingResource) return;
     setSubmitting(true);
     try {
-      const unavailablePeriods = (values.periods || [])
-        .filter((p) => p?.range?.length === 2)
-        .map((p) => ({
-          startDate: p.range[0].startOf('day').toISOString(),
-          endDate: p.range[1].endOf('day').toISOString(),
-          reason: p.reason?.trim() || '',
-        }));
+      const unavailablePeriods = Array.isArray(values)
+        ? values
+        : (values?.periods || [])
+            .filter((p) => p?.range?.length === 2)
+            .map((p) => ({
+              startDate: p.range[0].startOf('day').toISOString(),
+              endDate: p.range[1].endOf('day').toISOString(),
+              reason: p.reason?.trim() || '',
+            }));
 
       await resourceService.update(editingResource._id, { unavailablePeriods });
       message.success(t('resources.leaveSaved'));
       setLeaveModalOpen(false);
-      await loadResources();
+      await Promise.all([loadResources(), loadProductivity()]);
     } catch (err) {
       message.error(err.response?.data?.message || t('resources.leaveSaveFailed'));
     } finally {
