@@ -17,6 +17,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import Card from '../../components/common/Card';
 import Button from '../../components/common/Button';
+import EmailOtpCard from '../../components/auth/EmailOtpCard';
 import {
   getApiBaseUrl,
   setApiBaseUrl,
@@ -29,13 +30,16 @@ import {
 const detectedHostIp = getDetectedHostIp();
 
 export default function LoginScreen({ navigation }) {
-  const { login } = useAuth();
+  const { login, verifyEmailOTP, resendEmailOTP } = useAuth();
   const { theme } = useTheme();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  // Email OTP state
+  const [otpStep, setOtpStep] = useState(null);
 
   // Cấu hình máy chủ API
   const [currentServerUrl, setCurrentServerUrl] = useState(getApiBaseUrl());
@@ -59,6 +63,18 @@ export default function LoginScreen({ navigation }) {
       const res = await login(email.trim(), password);
       if (!res.success) {
         Alert.alert('Đăng nhập thất bại', res.message);
+      } else if (res.requiresEmailOTP) {
+        setOtpStep({
+          tempToken: res.tempToken,
+          email: res.email || email.trim(),
+          expiresInSeconds: res.expiresInSeconds || 300,
+          resendCooldownSeconds: res.resendCooldownSeconds || 60,
+        });
+      } else if (res.requires2FA) {
+        Alert.alert(
+          'Yêu cầu xác thực 2FA',
+          'Tài khoản này đang bật xác thực 2FA (Authenticator). Vui lòng đăng nhập trên Web hoặc tắt 2FA để dùng OTP email.'
+        );
       }
     } catch (err) {
       const targetUrl = getApiBaseUrl();
@@ -73,6 +89,32 @@ export default function LoginScreen({ navigation }) {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleVerifyOtp = async (code) => {
+    if (!otpStep?.tempToken) return;
+    setLoading(true);
+    try {
+      const res = await verifyEmailOTP(otpStep.tempToken, code);
+      if (!res.success) {
+        Alert.alert('Xác thực thất bại', res.message);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResendOtp = async () => {
+    if (!otpStep?.tempToken) return { success: false, message: 'Phiên OTP không hợp lệ' };
+    const res = await resendEmailOTP(otpStep.tempToken);
+    if (res.success && res.tempToken) {
+      setOtpStep((prev) => ({
+        ...prev,
+        tempToken: res.tempToken,
+        resendCooldownSeconds: res.resendCooldownSeconds || 60,
+      }));
+    }
+    return res;
   };
 
   const openServerModal = () => {
@@ -154,7 +196,19 @@ export default function LoginScreen({ navigation }) {
           </Text>
         </View>
 
-        {/* Login Card */}
+        {/* Login Card or Email OTP Card */}
+        {otpStep ? (
+          <EmailOtpCard
+            purpose="login"
+            email={otpStep.email}
+            initialCooldown={otpStep.resendCooldownSeconds}
+            expiresInSeconds={otpStep.expiresInSeconds}
+            loading={loading}
+            onVerify={handleVerifyOtp}
+            onResend={handleResendOtp}
+            onBack={() => setOtpStep(null)}
+          />
+        ) : (
         <Card style={styles.card}>
           <Text style={[styles.formTitle, { color: theme.colors.text }]}>
             Đăng nhập hệ thống
@@ -277,6 +331,7 @@ export default function LoginScreen({ navigation }) {
             <Ionicons name="settings-outline" size={14} color={theme.colors.primaryLight} />
           </TouchableOpacity>
         </Card>
+        )}
 
         {/* Footer */}
         <View style={styles.footer}>

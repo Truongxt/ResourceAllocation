@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * MODAL TẠO MỚI / CHỈNH SỬA CÔNG VIỆC (Task Form Modal Component)
@@ -52,17 +53,17 @@ import './TaskFormModal.css';
 const { TextArea } = Input;
 
 const DEPENDENCY_TYPE_OPTIONS = [
-  { value: 'finish_to_start', label: 'FS — xong trước, mới bắt đầu' },
-  { value: 'start_to_start', label: 'SS — bắt đầu cùng lúc' },
-  { value: 'finish_to_finish', label: 'FF — kết thúc cùng lúc' },
-  { value: 'start_to_finish', label: 'SF — bắt đầu trước, mới kết thúc' },
+  { value: 'finish_to_start', get label() { return translate('tasks.fsFinishToStart'); } },
+  { value: 'start_to_start', get label() { return translate('tasks.ssStartToStart'); } },
+  { value: 'finish_to_finish', get label() { return translate('tasks.ffFinishToFinish'); } },
+  { value: 'start_to_finish', get label() { return translate('tasks.sfStartToFinish'); } },
 ];
 
 const TASK_DIFFICULTY_OPTIONS = [
-  { value: 'easy', label: 'Dễ (Cấp 1 — Junior)' },
-  { value: 'medium', label: 'Vừa (Cấp 2 — Tiêu chuẩn)' },
-  { value: 'hard', label: 'Khó (Cấp 3 — Senior)' },
-  { value: 'expert', label: 'Rất khó (Cấp 4 — Chuyên gia)' },
+  { value: 'easy', get label() { return translate('tasks.easyLevel1Junior'); } },
+  { value: 'medium', get label() { return translate('tasks.mediumLevel2Standard'); } },
+  { value: 'hard', get label() { return translate('tasks.hardLevel3Senior'); } },
+  { value: 'expert', get label() { return translate('tasks.veryHardLevel4Expert'); } },
 ];
 
 export default function TaskFormModal({
@@ -152,29 +153,29 @@ export default function TaskFormModal({
       (assigneeResource.utilizationRate && assigneeResource.utilizationRate > 100);
 
     let type = 'success';
-    let message = 'Năng lực phù hợp với độ khó công việc';
+    let message = translate('tasks.skillsMatchTheTaskDifficulty');
 
     if (isOverloaded) {
       type = 'error';
-      message = `Cảnh báo quá tải: Nhân sự này đang hoạt động ở mức ${assigneeResource.utilizationRate || '>100'}% công suất. Đề xuất san tải hoặc chọn nhân sự khác đang rảnh!`;
+      message = translate('tasks.overloadWarningThisPersonIsAtCapacity', { value1: assigneeResource.utilizationRate || '>100' });
     } else if (missingSkills.length > 0) {
       type = 'warning';
-      message = `Chưa đạt kỹ năng yêu cầu đã duyệt: ${missingSkills.map((skill) => skill.name).join(', ')}. Hãy kiểm tra người được giao hoặc điều chỉnh yêu cầu.`;
+      message = translate('tasks.missingApprovedSkillsReviewTheAssigneeOr', { value1: missingSkills.map((skill) => skill.name).join(', ') });
     } else if (diffLevel > maxSkillLevel) {
       type = 'warning';
-      message = `Cảnh báo năng lực: Độ khó công việc (Level ${diffLevel}) vượt mức kỹ năng cao nhất của nhân sự (Level ${maxSkillLevel}). Cần người có kinh nghiệm kèm cặp!`;
+      message = translate('tasks.taskDifficultyLevelExceedsTheHighestSkill', { value1: diffLevel, value2: maxSkillLevel });
     } else if (maxSkillLevel >= diffLevel) {
       type = 'success';
-      message = `Phù hợp lý tưởng: Trình độ kỹ năng (Level ${maxSkillLevel}) đáp ứng trọn vẹn độ khó công việc (Level ${diffLevel}).`;
+      message = translate('tasks.skillLevelMeetsTheRequiredDifficultyLevel', { value1: maxSkillLevel, value2: diffLevel });
     }
 
     return { type, message, isOverloaded };
   }, [assigneeResource, diffLevel, selectedRequiredSkills]);
 
   const permissionFeatures = [];
-  if (canEditDeadline) permissionFeatures.push('Gia hạn / Sửa thời hạn');
-  if (canEditTitleDesc) permissionFeatures.push('Sửa tiêu đề & mô tả');
-  if (canChangeAssignee) permissionFeatures.push('Bàn giao công việc');
+  if (canEditDeadline) permissionFeatures.push(translate('tasks.editOrExtendDeadline'));
+  if (canEditTitleDesc) permissionFeatures.push(translate('tasks.editTitleAndDescription'));
+  if (canChangeAssignee) permissionFeatures.push(translate('tasks.reassign.title'));
 
   return (
     <Modal
@@ -198,7 +199,7 @@ export default function TaskFormModal({
           message={t('tasks.memberNotice.title') || 'Thông báo phân quyền'}
           description={
             editingTask
-              ? `Bạn đang cập nhật công việc với vai trò ${taskPerms?.roleLabel || 'Thành viên'}. Quyền hạn được cấp trong dự án: Tiến độ & giờ thực tế${permissionFeatures.length > 0 ? `, ${permissionFeatures.join(', ')}` : ''}.`
+              ? translate('tasks.youAreEditingAsYourProjectPermissions', { value1: taskPerms?.roleLabel || translate('enums.role.member'), value2: permissionFeatures.length > 0 ? `, ${permissionFeatures.join(', ')}` : '' })
               : (t('tasks.memberNotice.body') || 'Bạn đang đăng nhập với quyền thành viên. Bạn chỉ có thể cập nhật tiến độ công việc được giao.')
           }
         />
@@ -219,15 +220,15 @@ export default function TaskFormModal({
         }}
         style={{ marginTop: 16 }}
       >
-        <h3 className="task-form-section-title">Thông tin chính</h3>
-        <p className="task-form-section-hint">Nhập thông tin công việc. Chỉ mở cấu hình nâng cao khi cần thêm yêu cầu phân bổ.</p>
+        <h3 className="task-form-section-title">{translate('tasks.basicInformation')}</h3>
+        <p className="task-form-section-hint">{translate('tasks.enterTaskDetailsUseAdvancedSettingsFor')}</p>
         {/* Tiêu đề công việc */}
         <Form.Item
           name="title"
           label={t('tasks.form.title') || 'Tiêu đề công việc'}
           rules={[{ required: true, message: t('tasks.form.titleRequired') || 'Vui lòng nhập tiêu đề' }]}
         >
-          <Input placeholder="Thiết kế giao diện bảng Kanban..." disabled={!canEditTitleDesc} />
+          <Input placeholder={translate('tasks.designAKanbanBoard')} disabled={!canEditTitleDesc} />
         </Form.Item>
 
         {/* Dự án & Trạng thái */}
@@ -263,7 +264,7 @@ export default function TaskFormModal({
                 name="assignees"
                 label={
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-                    <span>Giao nhiều người (Base Wework)</span>
+                    <span>{translate('tasks.assignToMultiplePeople2')}</span>
                     <Button
                       type="link"
                       size="small"
@@ -273,16 +274,16 @@ export default function TaskFormModal({
                         form.setFieldsValue({ assignees: undefined });
                       }}
                     >
-                      ← Giao 1 người
+                      {translate('tasks.assignToOnePerson')}
                     </Button>
                   </div>
                 }
-                rules={[{ required: true, message: 'Vui lòng chọn ít nhất 1 nhân sự' }]}
-                extra="Hệ thống sẽ tự động tạo việc riêng cho từng người."
+                rules={[{ required: true, message: translate('tasks.chooseAtLeastOnePerson') }]}
+                extra={translate('tasks.aSeparateTaskWillBeCreatedFor')}
               >
                 <Select
                   mode="multiple"
-                  placeholder="Tick chọn các nhân sự..."
+                  placeholder={translate('tasks.selectPeople')}
                   allowClear
                   maxTagCount="responsive"
                   options={resources.map((r) => ({
@@ -315,7 +316,7 @@ export default function TaskFormModal({
                           form.setFieldsValue({ assignee: undefined });
                         }}
                       >
-                        + Giao nhiều người
+                        {translate('tasks.assignToMultiplePeople')}
                       </Button>
                     )}
                   </div>
@@ -347,7 +348,7 @@ export default function TaskFormModal({
             </Form.Item>
           </Col>
           <Col xs={24} sm={12} md={7}>
-            <Form.Item name="difficulty" label="Độ khó công việc" initialValue="medium">
+            <Form.Item name="difficulty" label={translate('tasks.taskDifficulty')} initialValue="medium">
               <Select options={TASK_DIFFICULTY_OPTIONS} disabled={!canManageTasks} />
             </Form.Item>
           </Col>
@@ -365,7 +366,7 @@ export default function TaskFormModal({
 
         {/* Mô tả và trường tùy chỉnh bắt buộc luôn hiển thị. */}
         <Form.Item name="description" label={t('tasks.form.description') || 'Mô tả chi tiết'}>
-          <TextArea rows={3} placeholder="Mô tả công việc..." disabled={!canEditTitleDesc} />
+          <TextArea rows={3} placeholder={translate('tasks.taskDescription')} disabled={!canEditTitleDesc} />
         </Form.Item>
         <CustomFieldInputs project={currentProj} disabled={!canEditTitleDesc} />
 
@@ -389,7 +390,7 @@ export default function TaskFormModal({
             style={{ width: '100%' }}
             disabled={!canEditDeadline}
             disabledDate={(current) => isDateOutsideParent(current, selectedParentTask)}
-            placeholder={['Ngày & giờ bắt đầu', 'Hạn chót & giờ hoàn thành']}
+            placeholder={[translate('tasks.startDateAndTime2'), translate('tasks.dueDateAndTime2')]}
           />
         </Form.Item>
 
@@ -414,8 +415,8 @@ export default function TaskFormModal({
         {/* Native disclosure keeps every advanced field mounted and registered for validation. */}
         <details className="task-form-advanced" ref={advancedRef}>
           <summary>
-            <span className="task-form-section-title">Cấu hình nâng cao</span>
-            <span className="task-form-section-hint">Nhóm việc, người theo dõi, kỹ năng & công việc tiền nhiệm</span>
+            <span className="task-form-section-title">{translate('tasks.advancedSettings')}</span>
+            <span className="task-form-section-hint">{translate('tasks.groupsFollowersSkillsAndPredecessors')}</span>
           </summary>
           <div className="task-form-advanced-content">
         {/* Base Wework: Nhóm công việc & Công việc cha */}
@@ -425,7 +426,7 @@ export default function TaskFormModal({
               name="taskGroup"
               label={
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
-                  <span>Nhóm công việc (Task Group)</span>
+                  <span>{translate('tasks.taskGroup2')}</span>
                   {selectedProject && onManageTaskGroups && (
                     <Button
                       type="link"
@@ -436,21 +437,21 @@ export default function TaskFormModal({
                         onManageTaskGroups(selectedProject);
                       }}
                     >
-                      + Quản lý nhóm
+                      {translate('tasks.manageGroups')}
                     </Button>
                   )}
                 </div>
               }
               extra={
                 !selectedProject
-                  ? 'Chọn dự án trước để chọn nhóm công việc'
+                  ? translate('tasks.selectAProjectBeforeChoosingATask')
                   : taskGroups.length === 0
-                  ? 'Dự án này chưa có nhóm nào. Bấm "+ Quản lý nhóm" ở trên để tạo.'
+                  ? translate('tasks.noGroupsYetChooseManageGroupsAbove')
                   : undefined
               }
             >
               <Select
-                placeholder={taskGroups.length === 0 ? 'Chưa có nhóm nào...' : 'Chọn nhóm công việc...'}
+                placeholder={taskGroups.length === 0 ? translate('tasks.noGroupsYet') : translate('tasks.chooseATaskGroup')}
                 allowClear
                 disabled={!canManageTasks || !selectedProject}
                 options={(taskGroups || []).map((g) => ({
@@ -467,11 +468,11 @@ export default function TaskFormModal({
           <Col xs={24} sm={12}>
             <Form.Item
               name="parentTask"
-              label="Công việc cha (Nếu là việc con)"
-              extra={selectedProject ? undefined : 'Chọn dự án trước'}
+              label={translate('tasks.parentTaskForSubtasks')}
+              extra={selectedProject ? undefined : translate('tasks.chooseAProjectFirst')}
             >
               <Select
-                placeholder="Chọn công việc cha (Subtask)..."
+                placeholder={translate('tasks.selectParentTask')}
                 allowClear
                 disabled={!canManageTasks || !selectedProject}
                 options={dependencyOptions}
@@ -484,12 +485,12 @@ export default function TaskFormModal({
         {/* Base Wework: Người theo dõi (Followers) */}
         <Form.Item
           name="followers"
-          label="Người theo dõi (Followers)"
-          extra="Những người nhận thông báo khi có bình luận hoặc tiến độ cập nhật"
+          label={translate('tasks.followers2')}
+          extra={translate('tasks.peopleNotifiedOfCommentsOrProgressUpdates')}
         >
           <Select
             mode="multiple"
-            placeholder="Chọn người theo dõi..."
+            placeholder={translate('tasks.selectFollowers')}
             allowClear
             maxTagCount="responsive"
             options={resources.map((r) => ({
@@ -518,7 +519,7 @@ export default function TaskFormModal({
                       {...restField}
                       name={[name, 'name']}
                       rules={[{ required: true, message: t('tasks.form.skillNameRequired') || 'Nhập tên kỹ năng' }]}
-                      label="Tên kỹ năng"
+                      label={translate('resources.skillName')}
 
                     >
                       <AutoComplete
@@ -533,18 +534,18 @@ export default function TaskFormModal({
                     <Form.Item
                       {...restField}
                       name={[name, 'level']}
-                      label="Cấp độ yêu cầu"
+                      label={translate('tasks.requiredLevel')}
                     >
                       <Select
                         options={requiredSkillLevelOptions()}
-                        placeholder="Cấp độ yêu cầu"
+                        placeholder={translate('tasks.requiredLevel')}
                       />
                     </Form.Item>
 
                     <Form.Item
                       {...restField}
                       name={[name, 'weight']}
-                      label="Trọng số (0–1)"
+                      label={translate('tasks.weight01')}
                     >
                       <InputNumber
                         min={0}
@@ -561,7 +562,7 @@ export default function TaskFormModal({
                       danger
                       className="task-form-remove"
                       icon={<MinusCircleOutlined />}
-                      aria-label={`Xóa kỹ năng ${name + 1}`}
+                      aria-label={translate('tasks.removeSkill', { value1: name + 1 })}
                       onClick={() => remove(name)}
                     />
                   </div>
@@ -585,8 +586,8 @@ export default function TaskFormModal({
             label={t('tasks.form.dependencies') || 'Công việc tiền nhiệm'}
             extra={
               selectedProject
-                ? 'Loại quan hệ quyết định mốc nào phải xảy ra trước mốc nào — ảnh hưởng tới đường găng trên sơ đồ Gantt'
-                : 'Vui lòng chọn dự án trước'
+                ? translate('tasks.theRelationshipDeterminesWhichEventMustOccur')
+                : translate('tasks.selectAProjectFirst')
             }
           >
             <Form.List name="dependencies">
@@ -597,14 +598,14 @@ export default function TaskFormModal({
                       <Form.Item
                         {...field}
                         name={[field.name, 'task']}
-                        rules={[{ required: true, message: 'Chọn công việc tiền nhiệm' }]}
-                        label="Công việc tiền nhiệm"
+                        rules={[{ required: true, message: translate('tasks.selectPredecessor') }]}
+                        label={translate('tasks.predecessor')}
                       >
                         <Select
                           showSearch
 
                           disabled={!selectedProject}
-                          placeholder="Công việc tiền nhiệm..."
+                          placeholder={translate('tasks.predecessorTask')}
                           options={dependencyOptions}
                           optionFilterProp="label"
                         />
@@ -613,7 +614,7 @@ export default function TaskFormModal({
                         {...field}
                         name={[field.name, 'type']}
                         initialValue="finish_to_start"
-                        label="Loại quan hệ"
+                        label={translate('tasks.dependencyType')}
                       >
                         <Select
 
@@ -624,9 +625,9 @@ export default function TaskFormModal({
                         type="text"
                         danger
                         className="task-form-remove"
-                        aria-label={`Xóa công việc tiền nhiệm ${field.name + 1}`}
+                        aria-label={translate('tasks.removePredecessor', { value1: field.name + 1 })}
                         onClick={() => remove(field.name)}
-                      >Xóa</Button>
+                      >{translate('common.delete')}</Button>
                     </div>
                   ))}
                   <Button
@@ -635,7 +636,7 @@ export default function TaskFormModal({
                     disabled={!selectedProject}
                     style={{ width: '100%' }}
                   >
-                    Thêm công việc tiền nhiệm
+                    {translate('tasks.addPredecessor')}
                   </Button>
                 </>
               )}

@@ -1,10 +1,10 @@
+import { t as translate } from 'i18next';
 import React, { useState } from 'react';
 import {
   Card,
   Row,
   Col,
   Button,
-  Radio,
   Table,
   Tag,
   Typography,
@@ -22,7 +22,6 @@ import {
   DownloadOutlined,
   CheckCircleOutlined,
   RiseOutlined,
-  DatabaseOutlined,
   FileTextOutlined,
   FieldTimeOutlined,
   ClockCircleOutlined,
@@ -45,31 +44,31 @@ const { Title, Text, Paragraph } = Typography;
 const DATASET_PRESETS = [
   {
     key: 'small',
-    label: 'Tập Nhỏ (Small)',
+    get label() { return translate('benchmark.smallDataset'); },
     tasks: 20,
     resources: 5,
-    desc: 'Thử nghiệm tính toán cơ bản & xác thực ràng buộc',
+    get desc() { return translate('benchmark.quicklyCheckConstraints'); },
   },
   {
     key: 'medium',
-    label: 'Tập Vừa (Medium)',
+    get label() { return translate('benchmark.mediumDataset'); },
     tasks: 100,
     resources: 20,
-    desc: 'Quy mô phòng ban thực tế (Khuyên dùng cho luận văn)',
+    get desc() { return translate('benchmark.simulateADepartment'); },
   },
   {
     key: 'large',
-    label: 'Tập Lớn (Large / Stress-test)',
+    get label() { return translate('benchmark.largeDataset'); },
     tasks: 500,
     resources: 60,
-    desc: 'Đo lường tính co giãn (Scalability) của thuật toán',
+    get desc() { return translate('benchmark.measurePerformanceWithManyTasks'); },
   },
   {
     key: 'live',
-    label: 'Dữ liệu Thực tế (Live DB)',
+    get label() { return translate('benchmark.liveData'); },
     tasks: 'DB',
     resources: 'DB',
-    desc: 'Dữ liệu các công việc & nhân sự hiện tại trong hệ thống',
+    get desc() { return translate('benchmark.useCurrentTasksAndPeople'); },
   },
 ];
 
@@ -95,10 +94,10 @@ export default function BenchmarkStudio() {
       const res = await optimizationService.runBenchmark(payload);
       if (res.data?.success) {
         setBenchmarkData(res.data.data);
-        message.success('Đã hoàn thành thực nghiệm đánh giá đa thuật toán!');
+        message.success(translate('benchmark.benchmarkComplete'));
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi chạy benchmark');
+      message.error(err.response?.data?.message || translate('benchmark.benchmarkFailed'));
     } finally {
       setRunning(false);
     }
@@ -124,7 +123,7 @@ export default function BenchmarkStudio() {
   // Table columns definition
   const tableColumns = [
     {
-      title: 'Chỉ số Đánh giá (Metrics)',
+      title: translate('benchmark.metrics'),
       dataIndex: 'metric',
       key: 'metric',
       width: 250,
@@ -150,7 +149,7 @@ export default function BenchmarkStudio() {
     {
       title: (
         <Space>
-          <span>GA (Di truyền)</span>
+          <span>{translate('benchmark.gaGeneticAlgorithm')}</span>
         </Space>
       ),
       dataIndex: 'genetic',
@@ -162,7 +161,7 @@ export default function BenchmarkStudio() {
         <Space>
           <span>Hybrid (CSP → GA)</span>
           <Tag color="gold" style={{ display: 'inline-flex', alignItems: 'center', gap: 4, borderRadius: 4 }}>
-            <TrophyOutlined /> Đề tài
+            <TrophyOutlined /> {translate('benchmark.research')}
           </Tag>
         </Space>
       ),
@@ -186,10 +185,10 @@ export default function BenchmarkStudio() {
           metric: (
             <Space size={6}>
               <ClockCircleOutlined style={{ color: '#06b6d4' }} />
-              <span>Thời gian thực thi</span>
+              <span>{translate('benchmark.runtime')}</span>
             </Space>
           ),
-          hint: 'Đo bằng nano-giây chuyển sang mili-giây',
+          hint: translate('benchmark.measuredInNanosecondsAndConvertedToMilliseconds'),
           greedy: `${g.executionTime || 0} ms`,
           csp: `${c.executionTime || 0} ms`,
           genetic: `${ga.executionTime || 0} ms`,
@@ -200,10 +199,10 @@ export default function BenchmarkStudio() {
           metric: (
             <Space size={6}>
               <AimOutlined style={{ color: '#0284c7' }} />
-              <span>Điểm Fitness tổng hợp</span>
+              <span>{translate('benchmark.overallFitness')}</span>
             </Space>
           ),
-          hint: 'Hàm mục tiêu chuẩn hóa (0..1) từ scoring.js',
+          hint: translate('benchmark.normalizedObjectiveFromScoringJs01'),
           greedy: <Text strong>{g.fitness || 0}</Text>,
           csp: <Text strong>{c.fitness || 0}</Text>,
           genetic: <Text strong>{ga.fitness || 0}</Text>,
@@ -214,10 +213,10 @@ export default function BenchmarkStudio() {
           metric: (
             <Space size={6}>
               <CheckCircleOutlined style={{ color: '#10b981' }} />
-              <span>Độ khớp kỹ năng TB</span>
+              <span>{translate('benchmark.averageSkillMatch')}</span>
             </Space>
           ),
-          hint: 'Tỉ lệ đáp ứng yêu cầu kỹ năng (%)',
+          hint: translate('benchmark.percentageOfSkillRequirementsMet'),
           greedy: `${g.skillMatchRate || 0}%`,
           csp: `${c.skillMatchRate || 0}%`,
           genetic: `${ga.skillMatchRate || 0}%`,
@@ -228,10 +227,10 @@ export default function BenchmarkStudio() {
           metric: (
             <Space size={6}>
               <ApartmentOutlined style={{ color: '#f59e0b' }} />
-              <span>Độ lệch chuẩn tải (StdDev)</span>
+              <span>{translate('benchmark.workloadStandardDeviation')}</span>
             </Space>
           ),
-          hint: 'Càng nhỏ thể hiện tải phân bổ càng đồng đều',
+          hint: translate('benchmark.lowerValuesIndicateAMoreEvenWorkload'),
           greedy: g.workloadStdDev || 0,
           csp: c.workloadStdDev || 0,
           genetic: ga.workloadStdDev || 0,
@@ -242,10 +241,10 @@ export default function BenchmarkStudio() {
           metric: (
             <Space size={6}>
               <WarningOutlined style={{ color: '#ef4444' }} />
-              <span>Nhân sự bị quá tải (&gt;100%)</span>
+              <span>{translate('benchmark.peopleOverCapacity100')}</span>
             </Space>
           ),
-          hint: 'Số nhân sự có tổng giờ gán vượt quá capacity',
+          hint: translate('benchmark.peopleWhoseAssignedHoursExceedCapacity'),
           greedy: g.overallocationCount || 0,
           csp: c.overallocationCount || 0,
           genetic: ga.overallocationCount || 0,
@@ -256,10 +255,10 @@ export default function BenchmarkStudio() {
           metric: (
             <Space size={6}>
               <TeamOutlined style={{ color: 'var(--brand-primary, #0284c7)' }} />
-              <span>Chuyển ngữ cảnh (S3)</span>
+              <span>{translate('benchmark.contextSwitchingS3')}</span>
             </Space>
           ),
-          hint: 'Σ theo người của (số dự án đang ôm − 1). Càng nhỏ, mỗi người càng ít phải nhảy giữa các dự án',
+          hint: translate('benchmark.sumOfAdditionalProjectsPerPersonLower'),
           greedy: g.contextSwitches ?? 0,
           csp: c.contextSwitches ?? 0,
           genetic: ga.contextSwitches ?? 0,
@@ -270,10 +269,10 @@ export default function BenchmarkStudio() {
           metric: (
             <Space size={6}>
               <RiseOutlined style={{ color: '#0ea5e9' }} />
-              <span>Hội tụ 90% (thế hệ)</span>
+              <span>{translate('optimization.metric.convergenceGeneration')}</span>
             </Space>
           ),
-          hint: 'Thế hệ đầu tiên đạt 90% tổng mức cải thiện fitness của lần chạy. Chỉ áp dụng cho GA và Hybrid',
+          hint: translate('benchmark.firstGenerationToReach90OfThe'),
           greedy: '—',
           csp: '—',
           genetic: `${ga.convergenceGeneration ?? 0} / ${ga.generations ?? 0}`,
@@ -284,10 +283,10 @@ export default function BenchmarkStudio() {
           metric: (
             <Space size={6}>
               <DollarOutlined style={{ color: '#10b981' }} />
-              <span>Tổng chi phí ước tính</span>
+              <span>{translate('optimization.metric.totalCost')}</span>
             </Space>
           ),
-          hint: 'Tổng lương nhân sự = Σ (Giờ làm × Hourly Rate)',
+          hint: translate('benchmark.totalLaborCostSumOfHoursHourly'),
           greedy: formatCurrency(g.totalCost || 0),
           csp: formatCurrency(c.totalCost || 0),
           genetic: formatCurrency(ga.totalCost || 0),
@@ -298,14 +297,14 @@ export default function BenchmarkStudio() {
           metric: (
             <Space size={6}>
               <CloseCircleOutlined style={{ color: '#ef4444' }} />
-              <span>Ràng buộc vi phạm</span>
+              <span>{translate('benchmark.constraintViolations')}</span>
             </Space>
           ),
-          hint: 'Vi phạm ràng buộc cứng (Hard Constraints)',
-          greedy: g.constraintViolations ? <Tag color="error">Có vi phạm</Tag> : <Tag color="success">0</Tag>,
-          csp: c.constraintViolations ? <Tag color="error">Có vi phạm</Tag> : <Tag color="success">0</Tag>,
-          genetic: ga.constraintViolations ? <Tag color="warning">Có quá tải</Tag> : <Tag color="success">0</Tag>,
-          hybrid: <Tag color="success">0 (Thỏa mãn)</Tag>,
+          hint: translate('benchmark.hardConstraintViolations'),
+          greedy: g.constraintViolations ? <Tag color="error">{translate('benchmark.violations')}</Tag> : <Tag color="success">0</Tag>,
+          csp: c.constraintViolations ? <Tag color="error">{translate('benchmark.violations')}</Tag> : <Tag color="success">0</Tag>,
+          genetic: ga.constraintViolations ? <Tag color="warning">{translate('benchmark.overCapacity')}</Tag> : <Tag color="success">0</Tag>,
+          hybrid: <Tag color="success">{translate('benchmark.0Satisfied')}</Tag>,
         },
       ]
     : [];
@@ -316,91 +315,55 @@ export default function BenchmarkStudio() {
       <div className="page-heading benchmark-header">
         <div>
           <Title level={3} className="benchmark-title">
-            Benchmark Studio — Thực nghiệm &amp; Đối chứng Giải thuật
+            Benchmark Studio
           </Title>
           <Paragraph className="benchmark-subtitle">
-            Đánh giá định lượng 4 giải thuật phân bổ nguồn lực: Greedy Baseline, CSP Solver, Genetic Algorithm (GA) và Hybrid (CSP → GA)
+            {translate('benchmark.compareGreedyCspGaAndHybridOn')}
           </Paragraph>
         </div>
         <PageGuideButton
-          title="Hướng dẫn thực nghiệm"
-          lead="Quy trình chạy kiểm chứng khoa học và trích xuất bảng số liệu báo cáo:"
+          title={translate('benchmark.benchmarkGuide')}
+          lead={translate('benchmark.runAnExperimentAndExportTheResults')}
           steps={[
-            { title: 'Chọn quy mô dữ liệu', desc: 'Chọn tập dữ liệu chuẩn (Nhỏ / Vừa / Lớn) hoặc Dữ liệu Thực tế (Live DB).' },
-            { title: 'Đối chiếu chỉ số', desc: 'Bấm Chạy Thực Nghiệm để đo Thời gian chạy (ms), Fitness, Skill Match, Độ lệch tải và Vi phạm ràng buộc.' },
-            { title: 'Trích xuất học thuật', desc: 'Sao chép trực tiếp bảng LaTeX Table hoặc tải File CSV để đưa vào báo cáo luận văn.' },
+            { title: translate('benchmark.chooseTheDatasetSize'), desc: translate('benchmark.chooseASmallMediumOrLargeSample') },
+            { title: translate('optimization.metricsTable'), desc: translate('benchmark.selectRunBenchmarkToMeasureRuntimeFitness') },
+            { title: translate('benchmark.exportResults'), desc: translate('benchmark.copyTheLatexTableOrDownloadA') },
           ]}
         />
       </div>
 
-      {/* Dataset Selection Card */}
-      <Card
-        className="benchmark-config-card"
-        title={
-          <Space size={8}>
-            <DatabaseOutlined style={{ color: '#0284c7' }} />
-            <span>1. Chọn Tập Dữ liệu Thử nghiệm (Test Dataset)</span>
-          </Space>
-        }
-      >
-        <Row gutter={[16, 20]} align="middle">
-          <Col xs={24} lg={18}>
-            <div className="benchmark-dataset-grid">
-              {presets.map((preset) => {
-                const isSelected = selectedDataset === preset.key;
-                return (
-                  <div
-                    key={preset.key}
-                    onClick={() => setSelectedDataset(preset.key)}
-                    className={`bento-dataset-card ${isSelected ? 'active' : ''}`}
-                  >
-                    <div>
-                      <div className="bento-card-title-row">
-                        <span className="bento-card-title">{preset.label}</span>
-                        {isSelected && (
-                          <Tag color="indigo" style={{ margin: 0, borderRadius: 4, fontWeight: 700, fontSize: 10 }}>
-                            ĐANG CHỌN
-                          </Tag>
-                        )}
-                      </div>
-                      <div className="bento-card-tags">
-                        <Tag color="blue" style={{ borderRadius: 4, fontWeight: 600 }}>
-                          <CheckCircleOutlined style={{ marginRight: 4 }} />
-                          {preset.tasks} Tasks
-                        </Tag>
-                        <Tag color="cyan" style={{ borderRadius: 4, fontWeight: 600 }}>
-                          <TeamOutlined style={{ marginRight: 4 }} />
-                          {preset.resources} Nhân sự
-                        </Tag>
-                      </div>
-                    </div>
-                    <div className="bento-card-desc">{preset.desc}</div>
-                  </div>
-                );
-              })}
-            </div>
-          </Col>
-
-          <Col xs={24} lg={6} style={{ textAlign: 'right' }}>
-            <Button
-              type="primary"
-              size="large"
-              icon={<ThunderboltOutlined />}
-              onClick={handleRunBenchmark}
-              loading={running}
-              className="benchmark-run-btn"
-              block
-            >
-              {running ? 'Đang chạy thực nghiệm...' : 'Chạy Thực Nghiệm'}
-            </Button>
-          </Col>
-        </Row>
+      <Card className="benchmark-config-card" title={translate('benchmark.chooseATestDataset')}>
+        <div className="benchmark-dataset-grid" role="radiogroup" aria-label={translate('benchmark.testDataset')}>
+          {presets.map(preset => (
+            <label className="benchmark-dataset" key={preset.key}>
+              <input
+                type="radio"
+                name="dataset"
+                value={preset.key}
+                checked={selectedDataset === preset.key}
+                onChange={() => setSelectedDataset(preset.key)}
+                disabled={running}
+              />
+              <strong>{preset.label}</strong>
+              <span>{preset.key === 'live'
+                ? translate('benchmark.liveDatabase')
+                : translate('benchmark.datasetSize', { tasks: preset.tasks, people: preset.resources })}</span>
+              <small>{preset.desc}</small>
+            </label>
+          ))}
+        </div>
+        <div className="benchmark-run">
+          <Button type="primary" size="large" icon={<ThunderboltOutlined />}
+            onClick={handleRunBenchmark} loading={running}>
+            {running ? translate('benchmark.runningBenchmark') : translate('benchmark.runBenchmark')}
+          </Button>
+        </div>
       </Card>
 
       {/* Results View */}
       {running && (
         <Card className="benchmark-loading-card">
-          <Spin size="large" tip="Đang chạy thực nghiệm đối chứng đồng thời 4 giải thuật..." />
+          <Spin size="large" tip={translate('benchmark.comparingFourAlgorithms')} />
         </Card>
       )}
 
@@ -414,7 +377,7 @@ export default function BenchmarkStudio() {
                   <TrophyOutlined />
                 </div>
                 <div className="champion-info">
-                  <Text className="champion-label">Chất lượng Tối ưu Cao nhất</Text>
+                  <Text className="champion-label">{translate('benchmark.highestFitness')}</Text>
                   <Title level={4} className="champion-name">
                     {benchmarkData.summary?.bestFitnessAlgo}
                   </Title>
@@ -431,12 +394,12 @@ export default function BenchmarkStudio() {
                   <FieldTimeOutlined />
                 </div>
                 <div className="champion-info">
-                  <Text className="champion-label">Tốc độ Xử lý Nhanh nhất</Text>
+                  <Text className="champion-label">{translate('benchmark.fastestRuntime')}</Text>
                   <Title level={4} className="champion-name">
                     {benchmarkData.summary?.fastestAlgo}
                   </Title>
                   <Text className="champion-sub">
-                    Thời gian: <Text strong>{g.executionTime || 1} ms</Text>
+                    {translate('tasks.time')} <Text strong>{g.executionTime || 1} ms</Text>
                   </Text>
                 </div>
               </Card>
@@ -448,7 +411,7 @@ export default function BenchmarkStudio() {
                   <RiseOutlined />
                 </div>
                 <div className="champion-info">
-                  <Text className="champion-label">Cân bằng Tải Tốt nhất</Text>
+                  <Text className="champion-label">{translate('benchmark.bestWorkloadBalance')}</Text>
                   <Title level={4} className="champion-name">
                     {benchmarkData.summary?.bestBalanceAlgo}
                   </Title>
@@ -465,7 +428,7 @@ export default function BenchmarkStudio() {
             className="benchmark-table-card"
             title={
               <Space>
-                <span>2. Bảng Đối Chiếu Chỉ Số Khoa Học</span>
+                <span>{translate('benchmark.2BenchmarkResults')}</span>
                 <Tag color="geekblue">{benchmarkData.datasetLabel}</Tag>
               </Space>
             }
@@ -476,7 +439,7 @@ export default function BenchmarkStudio() {
                   onClick={() =>
                     copyToClipboard(
                       benchmarkData.latexTable,
-                      'Đã copy mã LaTeX Table vào bộ nhớ tạm!'
+                      translate('benchmark.latexTableCopied2')
                     )
                   }
                 >
@@ -487,7 +450,7 @@ export default function BenchmarkStudio() {
                   icon={<DownloadOutlined />}
                   onClick={downloadCsv}
                 >
-                  Xuất File CSV
+                  {translate('benchmark.exportCsv')}
                 </Button>
               </Space>
             }
@@ -509,7 +472,7 @@ export default function BenchmarkStudio() {
                 title={
                   <Space size={8}>
                     <ClockCircleOutlined style={{ color: '#06b6d4' }} />
-                    <span>So sánh Thời gian Thực thi (Runtime ms)</span>
+                    <span>{translate('benchmark.runtimeComparisonMs')}</span>
                   </Space>
                 }
                 className="benchmark-chart-card"
@@ -565,23 +528,23 @@ export default function BenchmarkStudio() {
                 title={
                   <Space size={8}>
                     <FileTextOutlined style={{ color: '#0284c7' }} />
-                    <span>Tóm tắt Kết luận Thực nghiệm cho Luận văn</span>
+                    <span>{translate('benchmark.experimentSummary')}</span>
                   </Space>
                 }
                 className="benchmark-chart-card"
               >
                 <Paragraph className="thesis-summary-text">
-                  Dựa trên kết quả thực nghiệm trên tập dữ liệu <strong>{benchmarkData.summary?.taskCount} công việc và {benchmarkData.summary?.resourceCount} nhân sự</strong>:
+                  {translate('benchmark.resultsFor')} <strong>{benchmarkData.summary?.taskCount} {translate('benchmark.tasksAnd')} {benchmarkData.summary?.resourceCount} {translate('overview.peopleUnit')}</strong>:
                 </Paragraph>
                 <ul className="thesis-bullet-list">
                   <li>
-                    <strong>Thuật toán Hybrid (CSP → GA)</strong> đạt điểm Fitness cao nhất (<strong>{h.fitness}</strong>) và độ khớp kỹ năng đạt <strong>{h.skillMatchRate}%</strong>.
+                    <strong>{translate('benchmark.hybridCspGa')}</strong> {translate('benchmark.achievedTheHighestFitness')}<strong>{h.fitness}</strong>{translate('benchmark.withASkillMatchOf')} <strong>{h.skillMatchRate}%</strong>.
                   </li>
                   <li>
-                    Nhờ có pha lọc miền giá trị CSP, <strong>Hybrid giảm thời gian chạy</strong> so với GA thuần túy từ <strong>{ga.executionTime}ms</strong> xuống còn <strong>{h.executionTime}ms</strong>.
+                    {translate('benchmark.afterCspDomainFiltering')} <strong>{translate('benchmark.hybridReducedRuntime')}</strong> {translate('benchmark.comparedWithGaFrom')} <strong>{ga.executionTime}ms</strong> {translate('benchmark.to')} <strong>{h.executionTime}ms</strong>.
                   </li>
                   <li>
-                    <strong>Greedy Baseline</strong> cho tốc độ nhanh nhất (<strong>{g.executionTime}ms</strong>) nhưng phân bổ lệch tải (StdDev {g.workloadStdDev}) và có nguy cơ quá tải nhân sự.
+                    <strong>Greedy Baseline</strong> {translate('benchmark.wasFastest')}<strong>{g.executionTime}ms</strong>{translate('benchmark.butHadUnevenWorkloadsStandardDeviation')} {g.workloadStdDev}{translate('benchmark.andARiskOfOverloadingStaff')}
                   </li>
                 </ul>
                 <Button
@@ -589,12 +552,12 @@ export default function BenchmarkStudio() {
                   icon={<FileTextOutlined />}
                   onClick={() =>
                     copyToClipboard(
-                      `Kết quả thực nghiệm trên tập ${benchmarkData.summary?.taskCount} tasks cho thấy giải thuật Hybrid (CSP->GA) đạt điểm Fitness tối ưu ${h.fitness}, độ khớp kỹ năng ${h.skillMatchRate}%, giảm thời gian tính toán so với GA từ ${ga.executionTime}ms xuống ${h.executionTime}ms.`,
-                      'Đã copy đoạn văn tóm tắt luận văn!'
+                      translate('benchmark.forTasksHybridCspGaAchievedA', { value1: benchmarkData.summary?.taskCount, value2: h.fitness, value3: h.skillMatchRate, value4: ga.executionTime, value5: h.executionTime }),
+                      translate('benchmark.summaryCopied')
                     )
                   }
                 >
-                  Copy Đoạn Tóm Tắt
+                  {translate('benchmark.copySummary')}
                 </Button>
               </Card>
             </Col>
@@ -603,7 +566,7 @@ export default function BenchmarkStudio() {
           {/* LaTeX Export Preview Accordion */}
           <Card
             className="latex-preview-card"
-            title="3. Mã Nguồn Bảng LaTeX (Sẵn sàng dán vào Overleaf / Luận văn)"
+            title={translate('benchmark.3LatexTableForOverleafOrYour')}
             style={{ marginTop: 16 }}
             extra={
               <Button
@@ -612,11 +575,11 @@ export default function BenchmarkStudio() {
                 onClick={() =>
                   copyToClipboard(
                     benchmarkData.latexTable,
-                    'Đã copy mã LaTeX Table!'
+                    translate('benchmark.latexTableCopied')
                   )
                 }
               >
-                Copy Mã LaTeX
+                {translate('benchmark.copyLatex')}
               </Button>
             }
           >

@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { Suspense, lazy, useState, useEffect, useCallback, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { message, Layout, Badge, Dropdown, Avatar, Switch, List, Typography, Button, Space, Tooltip, Empty, Breadcrumb, Tag } from 'antd';
@@ -42,7 +43,7 @@ const { Text, Title } = Typography;
 function OverlayLoadFailed({ open, onClose }) {
   useEffect(() => {
     if (!open) return;
-    message.error('Không tải được phần này. Vui lòng tải lại trang.');
+    message.error(translate('nav.unableToLoadThisSectionPleaseReload'));
     onClose?.();
   }, [open, onClose]);
   return null;
@@ -87,7 +88,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
   } = useSocket();
 
   const { t, i18n } = useTranslation();
-  const currentTitle = t(`pageTitle.${location.pathname}`, { defaultValue: 'Tổng quan' });
+  const currentTitle = t(`pageTitle.${location.pathname}`, { defaultValue: location.pathname.startsWith('/projects/') ? t('nav.projects') : t('workspace.overview') });
   const nextLanguage = LANGUAGES.find((l) => l.code !== i18n.language) || LANGUAGES[0];
 
   const [searchOpen, setSearchOpen] = useState(false);
@@ -186,7 +187,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
     {
       key: 'settings',
       icon: <SettingOutlined />,
-      label: 'Base Account & Cài đặt',
+      label: t('nav.accountSettings'),
       onClick: () => navigate('/account'),
     },
     {
@@ -306,7 +307,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
             type="text"
             className="header-menu-toggle"
             icon={<MenuOutlined />}
-            aria-label="Mở menu điều hướng"
+            aria-label={t('nav.openNavigationMenu')}
             aria-expanded={menuOpen}
             onClick={onOpenMenu}
           />}
@@ -330,8 +331,8 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: 8,
-            height: 32,
-            width: 210,
+            height: 36,
+            width: 'clamp(200px, 22vw, 360px)',
             padding: '0 10px',
             borderRadius: 8,
             background: isDark ? 'rgba(255, 255, 255, 0.05)' : '#f1f5f9',
@@ -342,7 +343,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
           }}
           className="header-search-trigger"
         >
-          <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: isDark ? '#94a3b8' : '#64748b', fontSize: 12 }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 8, color: 'var(--text-tertiary)', fontSize: 14 }}>
             <SearchOutlined style={{ fontSize: 13, color: '#0284c7' }} />
             <span>{t('header.searchPlaceholder', { defaultValue: 'Tìm kiếm...' })}</span>
           </span>
@@ -358,12 +359,12 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
               lineHeight: 1.2,
             }}
           >
-            ⌘K
+            {/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}
           </kbd>
         </button>
 
         {/* Right: Quick Controls, Quick Create & Profile */}
-        <Space className="header-controls" size="middle" align="center">
+        <Space className="header-controls" size={8} align="center">
           {/* Quick Create Button */}
           <Dropdown
             menu={{
@@ -424,7 +425,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
           </Dropdown>
 
           {/* Language Switch */}
-          <Tooltip title={`${t('header.switchLanguage') || 'Đổi ngôn ngữ'}: ${nextLanguage.label}`}>
+          <Tooltip title={t('header.switchLanguage')}>
             <Button
               type="text"
               size="small"
@@ -468,11 +469,11 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
           </Tooltip>
 
           {/* Base Wework: Reminders Clock Button */}
-          <Tooltip title="Nhắc nhở công việc (Reminders)">
+          <Tooltip title={t('nav.taskReminders2')}>
             <button
               type="button"
               onClick={() => setRemindersOpen(true)}
-              aria-label="Nhắc nhở công việc"
+              aria-label={t('nav.taskReminders')}
               style={{
                 width: 34,
                 height: 34,
@@ -535,7 +536,7 @@ export default function Header({ collapsed, isMobile = false, menuOpen = false, 
           <Dropdown menu={{ items: userMenuItems }} trigger={['click']} placement="bottomRight">
             <button
               type="button"
-              aria-label="Menu tài khoản"
+              aria-label={t('nav.accountMenu')}
               className="header-account-menu"
               style={{
                 font: 'inherit',

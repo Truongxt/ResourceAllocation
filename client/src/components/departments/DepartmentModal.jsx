@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useEffect, useState } from 'react';
 import {
   Modal,
@@ -103,15 +104,15 @@ export default function DepartmentModal({ open, department, onCancel, onSuccess 
 
       if (department) {
         await departmentService.update(department._id, payload);
-        message.success('Cập nhật Department thành công');
+        message.success(translate('departments.departmentUpdated'));
       } else {
         await departmentService.create(payload);
-        message.success('Tạo mới Department thành công');
+        message.success(translate('departments.departmentCreated'));
       }
 
       onSuccess?.();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể lưu Department');
+      message.error(err.response?.data?.message || translate('departments.unableToSaveDepartment'));
     } finally {
       setSubmitting(false);
     }
@@ -122,15 +123,15 @@ export default function DepartmentModal({ open, department, onCancel, onSuccess 
       title={
         <Space>
           <ApartmentOutlined style={{ color: selectedColor, fontSize: 18 }} />
-          <span>{department ? 'Chỉnh sửa Department' : 'Tạo mới 1 Department'}</span>
+          <span>{department ? translate('departments.editDepartment') : translate('departments.newDepartment')}</span>
         </Space>
       }
       open={open}
       onCancel={onCancel}
       onOk={() => form.submit()}
       confirmLoading={submitting}
-      okText={department ? 'Lưu thay đổi' : 'Tạo Department'}
-      cancelText="Hủy"
+      okText={department ? translate('common.saveChanges') : translate('departments.createDepartment')}
+      cancelText={translate('optimizationReview.cancel')}
       width={600}
       destroyOnHidden
     >
@@ -139,42 +140,42 @@ export default function DepartmentModal({ open, department, onCancel, onSuccess 
         showIcon
         icon={<InfoCircleOutlined />}
         style={{ marginBottom: 16 }}
-        message="Chuẩn Base Wework"
-        description="Department là cấp cha của Dự án (project) / phòng ban (team), sẽ chứa toàn bộ phòng ban/dự án thuộc vào department đó và quản lý toàn bộ các mục tiêu trong phân nhóm."
+        message={translate('departments.baseWeworkFormat')}
+        description={translate('departments.departmentsGroupRelatedProjectsUnderOneParent')}
       />
 
       <Form form={form} layout="vertical" onFinish={handleSubmit}>
         <Form.Item
           name="name"
-          label={<Text strong>Tên Department / Phân nhóm</Text>}
+          label={<Text strong>{translate('departments.departmentName')}</Text>}
           rules={[
-            { required: true, message: 'Vui lòng nhập tên Department' },
-            { max: 120, message: 'Tên không vượt quá 120 ký tự' },
+            { required: true, message: translate('departments.enterADepartmentName') },
+            { max: 120, message: translate('departments.useUpTo120Characters') },
           ]}
         >
-          <Input placeholder="Ví dụ: Khối Công nghệ Thông tin, Khối Kinh doanh, Chi nhánh Miền Nam..." />
+          <Input placeholder={translate('departments.exampleEngineeringSales')} />
         </Form.Item>
 
         <Form.Item
           name="code"
-          label={<Text strong>Mã Department</Text>}
-          rules={[{ max: 12, message: 'Mã không vượt quá 12 ký tự' }]}
+          label={<Text strong>{translate('departments.departmentCode')}</Text>}
+          rules={[{ max: 12, message: translate('departments.useUpTo12Characters') }]}
         >
-          <Input placeholder="Ví dụ: IT, SALES, TECH..." style={{ textTransform: 'uppercase' }} />
+          <Input placeholder={translate('departments.exampleItSalesTech')} style={{ textTransform: 'uppercase' }} />
         </Form.Item>
 
         <Form.Item
           name="managers"
           label={
             <Space>
-              <Text strong>Quản lý Department</Text>
-              <Text type="secondary" style={{ fontSize: 12 }}>(Tag @username quản trị phân nhóm)</Text>
+              <Text strong>{translate('departments.departmentManager')}</Text>
+              <Text type="secondary" style={{ fontSize: 12 }}>{translate('departments.tagAManagerWithUsername')}</Text>
             </Space>
           }
         >
           <Select
             mode="multiple"
-            placeholder="Tag tên thành viên là quản trị Department..."
+            placeholder={translate('departments.selectADepartmentManager')}
             showSearch
             optionFilterProp="label"
             options={users.map((u) => ({
@@ -197,7 +198,7 @@ export default function DepartmentModal({ open, department, onCancel, onSuccess 
           />
         </Form.Item>
 
-        <Form.Item label={<Text strong><BgColorsOutlined /> Màu sắc nhận diện</Text>}>
+        <Form.Item label={<Text strong><BgColorsOutlined /> {translate('departments.color')}</Text>}>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
             {COLOR_PRESETS.map((p) => {
               const active = selectedColor === p.value;
@@ -222,8 +223,8 @@ export default function DepartmentModal({ open, department, onCancel, onSuccess 
           </div>
         </Form.Item>
 
-        <Form.Item name="description" label={<Text strong>Mô tả & Mục tiêu</Text>}>
-          <TextArea rows={3} placeholder="Mô tả chức năng, vai trò hoặc mục tiêu chiến lược của Department này..." />
+        <Form.Item name="description" label={<Text strong>{translate('departments.descriptionAndGoals')}</Text>}>
+          <TextArea rows={3} placeholder={translate('departments.describeTheDepartmentSPurposeAndResponsibilities')} />
         </Form.Item>
       </Form>
     </Modal>

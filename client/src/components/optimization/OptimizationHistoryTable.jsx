@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * BẢNG LỊCH SỬ TỐI ƯU HÓA & CHỌN SO SÁNH (Optimization History Table Component)
@@ -72,7 +73,7 @@ export default function OptimizationHistoryTable({
       key: 'scale',
       render: (_, record) => (
         <Text type="secondary">
-          {record.taskCount} tasks • {record.resourceCount} nhân sự
+          {record.taskCount} tasks • {record.resourceCount} {translate('overview.peopleUnit')}
         </Text>
       ),
     },
@@ -88,10 +89,10 @@ export default function OptimizationHistoryTable({
       render: (_, record) => (
         <Space>
           <Tag color={record.status === 'completed' ? 'success' : 'error'}>
-            {record.status === 'completed' ? 'Hoàn thành' : 'Thất bại'}
+            {record.status === 'completed' ? translate('enums.projectStatus.completed') : translate('enums.taskStatus.failed')}
           </Tag>
-          {record.isApplied && !record.isRolledBack && <Tag color="cyan">Đã áp dụng</Tag>}
-          {record.isRolledBack && <Tag color="default">Đã hoàn tác</Tag>}
+          {record.isApplied && !record.isRolledBack && <Tag color="cyan">{translate('optimization.applied')}</Tag>}
+          {record.isRolledBack && <Tag color="default">{translate('optimization.reverted')}</Tag>}
         </Space>
       ),
     },
@@ -109,25 +110,25 @@ export default function OptimizationHistoryTable({
               title={t('optimization.applyConfirm') || 'Áp dụng phương án này?'}
               description={t('optimization.applyConfirmBody') || 'Người thực hiện của các công việc trong hệ thống sẽ được cập nhật.'}
               onConfirm={() => onApply(record._id)}
-              okText="Áp dụng"
-              cancelText="Hủy"
+              okText={translate('common.apply')}
+              cancelText={translate('optimizationReview.cancel')}
             >
               <Button size="small" type="primary" icon={<CheckOutlined />}>
-                Áp dụng
+                {translate('common.apply')}
               </Button>
             </Popconfirm>
           )}
 
           {record.isApplied && !record.isRolledBack && (
             <Popconfirm
-              title="Hoàn tác phân bổ này?"
-              description="Khôi phục lại phân công cũ trước khi phương án này được áp dụng."
+              title={translate('optimization.undoThisAllocation')}
+              description={translate('optimization.restoreTheAssignmentsThatWereInPlace')}
               onConfirm={() => onRollback(record._id)}
-              okText="Hoàn tác"
-              cancelText="Hủy"
+              okText={translate('optimization.undo')}
+              cancelText={translate('optimizationReview.cancel')}
             >
               <Button size="small" danger icon={<RollbackOutlined />}>
-                Hoàn tác
+                {translate('optimization.undo')}
               </Button>
             </Popconfirm>
           )}
@@ -142,7 +143,7 @@ export default function OptimizationHistoryTable({
       extra={
         <Space>
           <Button icon={<ReloadOutlined />} onClick={onReload}>
-            Làm mới
+            {translate('optimizationReview.refresh')}
           </Button>
           <Button
             type="primary"
@@ -151,7 +152,7 @@ export default function OptimizationHistoryTable({
             loading={benchmarkLoading}
             onClick={onCompare}
           >
-            So sánh đối sánh
+            {translate('optimization.comparePlans')}
             {selectedIds.length > 0 ? ` (${selectedIds.length})` : ''}
           </Button>
         </Space>

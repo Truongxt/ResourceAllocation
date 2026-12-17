@@ -1,6 +1,6 @@
-# Trạng thái sửa báo cáo – cập nhật 08/12/2026 (lần 13)
+# Trạng thái sửa báo cáo – cập nhật 08/12/2026 (lần 14)
 
-File làm việc: `docs/218_110_Truong_Tien_TaiLieu_CapNhat_07-12-2026.docx` (bản gốc 21-11 giữ nguyên). File này là bản theo dõi chính; checklist gốc `muc-can-kiem-tra-bao-cao.md` (trong Project) là bản lập ban đầu, số mục theo checklist đó. Bản Markdown đầy đủ: `docs/BaoCao_RAO_DayDu.md` (ảnh trong `docs/media`), xuất từ bản Word ngày 07/12/2026.
+File làm việc hiện hành: `docs/218_110_Truong_Tien_TaiLieu_CapNhat_08-12-2026.docx` (bản 07-12 và bản gốc 21-11 giữ nguyên). File này là bản theo dõi chính; checklist gốc `muc-can-kiem-tra-bao-cao.md` (trong Project) là bản lập ban đầu, số mục theo checklist đó. Bản Markdown đầy đủ: `docs/BaoCao_RAO_DayDu.md` (ảnh trong `docs/media`).
 
 ## Định dạng (lần 8)
 
@@ -106,13 +106,29 @@ Rà tiếp các bảng không phải ca kiểm thử: Bảng 3-2 CompanySettings
 - `docs/paper/ket-qua-thuc-nghiem.md`: giữ nguyên số liệu (nhật ký đợt chạy 20/11, trước commit `3d714c0` sửa Greedy theo tuần), chỉ thêm ghi chú nói rõ file này không phải nguồn số hiện hành. `ket-qua-csp-soft.md` đã khớp bảng S1/S3, không cần sửa.
 - Bài báo SSRC (`.tex`/`.pdf`) không đụng tới; số trong bài là bản chạy riêng nên lệch nhẹ báo cáo (ví dụ Hybrid medium 0,810 so với 0,817).
 
-## Tồn đọng (cập nhật lần 13)
+## Lần 14 – hoàn tất các mục tồn đọng, vẽ lại 3 sơ đồ UML và cập nhật mục lục (08/12/2026)
 
-| Mục | Việc còn lại |
+- **Đồng bộ mã nguồn & kiểm thử Web sau merge `origin/Mr.Tien` (`338c8c8`):** Khắc phục 1 ca lỗi phát sinh từ commit `591616d` (đổi ngưỡng tải `60→50%`): cập nhật mốc test trong `client/tests/overview-panels.test.jsx` (`[0, 49, 50, 85, 86, 100, 101]`) và nhãn chú giải trong `client/src/i18n/locales/vi.json` (`"Cân bằng · 50–85%"`), `client/src/i18n/locales/en.json` (`"Balanced · 50–85%"`). Kết quả chạy lại ngày 08/12/2026: 8/8 bộ logic, 983 khóa i18n, 30/30 tệp Vitest (136/136 ca), Vite build 7.055 module trong 12,68s (chunk chính `808.19 kB`).
+- **Cập nhật trực tiếp 3 sơ đồ UML gốc bằng Visual Paradigm 10 trong `docs/ResourceAllocation_UML_MotKhung.vpp` (1.553 phần tử gốc, `validate_vpp.py` đạt 100%, không dùng hình vẽ Python) và đồng bộ ảnh vào `.docx` & `docs/media/`:**
+  - `Hình 3-19` (`ACT-06`, `docs/media/image21.png`): vẽ lại theo đúng cấu trúc swimlane 2 làn `Người dùng` / `Hệ thống` của Visual Paradigm 10, bổ sung luồng xem trước `GET /api/optimization/:id/preview`, cấp/kiểm tra `previewToken`, nhánh xung đột `409 Conflict`, lưu Snapshot và hoàn tác (`POST /:id/rollback`).
+  - `Hình 3-26` (`SEQ-07`, `docs/media/image28.png`): vẽ lại theo đúng cấu trúc BCE (`Actor`–`Boundary`–`Control`–`Entity`) + khung `alt` của Visual Paradigm 10 cho quy trình nhập Excel 2 pha (`POST /api/tasks/excel/preview` trả `validRows` / `rowErrors`; `POST /api/tasks/excel/import` tìm/tạo `TaskGroup` và lưu `Task`).
+  - `Hình 3-30` (`CLS-01`, `docs/media/image32.png`): cập nhật trực tiếp trong `.vpp` thành đầy đủ **15 lớp Mongoose gốc có thể chỉnh sửa** (thêm `Attachment`, `WorkloadSnapshot`, `JobRun` cùng quan hệ `attachments` và `snapshots`; sửa `CompanySetting` khớp mã nguồn `companyName`, `createProjectPermission`, `createDepartmentPermission`).
+  - **Nhúng ảnh xuất sạch không watermark từ `docs/UML_test_images/`:** Đã đối chiếu toàn bộ 30 sơ đồ UML (`Hình 3-3` đến `Hình 3-32`) và thay mới 10 hình khác biệt/dính watermark gồm **7 sơ đồ Use Case** (`UC-00`..`UC-06`: `image5.png`..`image11.png`) và **3 sơ đồ mới vẽ lại** (`ACT-06`: `image21.png`, `SEQ-07`: `image28.png`, `CLS-01`: `image32.png`) vào `docs/218_110_Truong_Tien_TaiLieu_CapNhat_08-12-2026.docx` (và đồng bộ `docs/media/`); 20 sơ đồ còn lại đã khớp từng byte với bản xuất sạch. Toàn bộ 30/30 sơ đồ UML trong Chương 3 nay đều xuất trực tiếp từ Visual Paradigm, đúng cấu trúc và không còn watermark.
+  - Cập nhật tự động 3 bảng Mục lục / Danh mục hình ảnh / Danh mục bảng biểu và toàn bộ trường dữ liệu trong Microsoft Word COM trên `docs/218_110_Truong_Tien_TaiLieu_CapNhat_08-12-2026.docx` (**137 trang**, `0` lỗi `Error! Bookmark`, đã rà soát trực quan bản PDF xuất ra).
+- **Cập nhật văn bản & bảng biểu trong `docs/218_110_Truong_Tien_TaiLieu_CapNhat_07-12-2026.docx` và `docs/BaoCao_RAO_DayDu.md`:**
+  - Sửa bìa tiếng Việt (`THÁNG 12 NĂM 2026`), bìa tiếng Anh (`DEC 2026`), Lời cảm ơn (`08 tháng 12 năm 2026`).
+  - Cập nhật `Bảng 3-19` (bổ sung `Attachment, WorkloadSnapshot, JobRun` ở dòng `CLS-01`), ghi chú dưới `Hình 3-19`, `Hình 3-26`, `Hình 3-30`, câu mô tả `CompanySetting` ở Chương 4 (bỏ cụm "ngày làm việc" đã cũ, đồng bộ với Bảng 3-2 và mã nguồn), đoạn Chiến lược kiểm thử Web (`30 tệp kiểm thử component`), `Bảng 4-2`, `Bảng 4-14` và dung lượng chunk chính (`808 kB`).
+  - Đối chiếu Phụ lục E trực tiếp với ảnh `image50.png` (`Hình PL-1`): `Truong_Tien_BaoCao.pdf`, mã nộp Turnitin `trn:oid:::1:3726753958`, `Dec 1, 2026, 10:41 AM GMT+7`, `124 Pages`, `33,350 Words`, `5% Overall Similarity` (`3%` Internet, `4%` Publications, `4%` Student Papers).
+  - Tinh chỉnh độ rộng cột các bảng kiểm thử 7 cột (`Bảng 4-4` đến `Bảng 4-9`, `cantSplit` trên từng dòng) để mã ca kiểm thử (`TC_HYB01`, `TC_SEC01`, `TC_WF01`, `TC_HR01`) và tiêu đề cột `Trạng thái` không bị ngắt chữ giữa từ.
+  - Cập nhật tự động 3 bảng Mục lục / Danh mục hình ảnh / Danh mục bảng biểu và toàn bộ trường dữ liệu trong Microsoft Word COM, kiểm tra bản PDF xuất ra (`0` lỗi `Error! Bookmark`).
+
+## Tồn đọng (cập nhật lần 14)
+
+| Mục | Trạng thái / Ghi chú |
 |---|---|
-| C3-4, C3-10, 18 | Vẽ lại Hình 3-19, 3-26 và ảnh CLS-01 trong Visual Paradigm (hiện chỉ có ghi chú) |
-| – | Phụ lục E (Turnitin 5%, ngày nộp 01/12/2026), Hình PL-1 và bìa "tháng 8/2026" chưa kiểm |
-| – | Mục lục Word chưa cập nhật số trang sau các đoạn thêm (Ctrl+A, F9) |
-| – | Seeder không xóa collection Attachment (báo cáo ghi 14 collection là đúng với code) |
-| – | Chưa tinh chỉnh tham số GA; chưa chuẩn thông số của trường |
-| – | Cột thời gian Bảng 4-13 đo khi chạy song song nên chỉ tham khảo |
+| C3-4, C3-10, 18 | **Đã hoàn tất 100%:** Cập nhật trực tiếp 3 sơ đồ gốc `ACT-06`, `SEQ-07`, `CLS-01` (15 lớp) trong `docs/ResourceAllocation_UML_MotKhung.vpp` (30 sơ đồ, 1.553 phần tử gốc, `validate_vpp.py` đạt) và nhúng toàn bộ 10 ảnh xuất sạch không watermark (`UC-00..06`, `ACT-06`, `SEQ-07`, `CLS-01`) từ `docs/UML_test_images/` vào `docs/218_110_Truong_Tien_TaiLieu_CapNhat_08-12-2026.docx` & `docs/media/`. |
+| Phụ lục E & Bìa | Đã kiểm tra khớp `image50.png` (5%, 01/12/2026) và đổi bìa sang tháng 12/2026. |
+| Mục lục Word | Đã cập nhật toàn bộ TOC/LOF/LOT trong `.docx` bằng Word COM (0 lỗi bookmark). |
+| Seeder 14 collection | Đúng với code (Seeder chủ ý không xóa `Attachment`), giữ nguyên không sửa. |
+| Tinh chỉnh GA & mẫu trường | Việc nghiên cứu mở rộng / quy định định dạng riêng của khoa trước khi nộp bản in cuối. |
+| Cột thời gian Bảng 4-13 | Đo khi chạy song song nên giữ ghi chú chỉ dùng để tham khảo. |

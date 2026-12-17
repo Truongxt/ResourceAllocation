@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useEffect, useMemo, useState } from 'react';
 import { Alert, Button, Checkbox, Empty, Input, Select, Space, Table, Tag, Tooltip, Typography } from 'antd';
 import { ArrowDownOutlined, ArrowUpOutlined, DeleteOutlined, PlusOutlined, SaveOutlined } from '@ant-design/icons';
@@ -8,14 +9,14 @@ import { sortedFields } from '../../utils/customFields';
 const { Text } = Typography;
 
 const TYPE_OPTIONS = [
-  { value: 'text', label: 'Văn bản' },
-  { value: 'number', label: 'Số' },
-  { value: 'date', label: 'Ngày' },
-  { value: 'select', label: 'Chọn một' },
+  { value: 'text', get label() { return translate('projects.text'); } },
+  { value: 'number', get label() { return translate('projects.number'); } },
+  { value: 'date', get label() { return translate('gantt.zoom.day'); } },
+  { value: 'select', get label() { return translate('projects.singleChoice'); } },
 ];
 const TARGET_OPTIONS = [
-  { value: 'task', label: 'Thông tin công việc' },
-  { value: 'result', label: 'Kết quả nghiệm thu (Bài 77)' },
+  { value: 'task', get label() { return translate('projects.taskDetails'); } },
+  { value: 'result', get label() { return translate('projects.acceptanceResults2'); } },
 ];
 const typeLabel = (type) => TYPE_OPTIONS.find((o) => o.value === type)?.label || type;
 
@@ -77,7 +78,7 @@ export default function ProjectCustomFields({ project, onSaved }) {
       const res = await projectService.updateCustomFields(project._id, fields);
       onSaved?.(res.data.data.project);
     } catch (err) {
-      setError(err.response?.data?.message || 'Không lưu được trường tùy chỉnh');
+      setError(err.response?.data?.message || translate('projects.unableToSaveCustomFields'));
     } finally {
       setSaving(false);
     }
@@ -86,7 +87,7 @@ export default function ProjectCustomFields({ project, onSaved }) {
   if (!canEdit) {
     const fields = sortedFields(project);
     return fields.length === 0 ? (
-      <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Dự án chưa có trường tùy chỉnh" />
+      <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={translate('projects.noCustomFieldsYet')} />
     ) : (
       <Table
         size="small"
@@ -94,21 +95,21 @@ export default function ProjectCustomFields({ project, onSaved }) {
         pagination={false}
         dataSource={fields}
         columns={[
-          { title: 'Tên trường', dataIndex: 'name', key: 'name' },
+          { title: translate('projects.fieldName'), dataIndex: 'name', key: 'name' },
           {
-            title: 'Áp dụng cho',
+            title: translate('projects.appliesTo'),
             dataIndex: 'target',
             key: 'target',
             render: (target) =>
               target === 'result' ? (
-                <Tag color="green">Kết quả nghiệm thu</Tag>
+                <Tag color="green">{translate('projects.acceptanceResults')}</Tag>
               ) : (
-                <Tag color="blue">Thông tin công việc</Tag>
+                <Tag color="blue">{translate('projects.taskDetails')}</Tag>
               ),
           },
-          { title: 'Kiểu', dataIndex: 'type', key: 'type', render: typeLabel },
-          { title: 'Lựa chọn', dataIndex: 'options', key: 'options', render: (options) => (options || []).map((o) => <Tag key={o}>{o}</Tag>) },
-          { title: 'Bắt buộc', dataIndex: 'required', key: 'required', render: (required) => (required ? 'Có' : '') },
+          { title: translate('projects.type'), dataIndex: 'type', key: 'type', render: typeLabel },
+          { title: translate('projects.options'), dataIndex: 'options', key: 'options', render: (options) => (options || []).map((o) => <Tag key={o}>{o}</Tag>) },
+          { title: translate('projects.required'), dataIndex: 'required', key: 'required', render: (required) => (required ? translate('common.yes') : '') },
         ]}
       />
     );
@@ -117,8 +118,7 @@ export default function ProjectCustomFields({ project, onSaved }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <Text type="secondary" style={{ fontSize: 12 }}>
-        Trường thêm cho mọi công việc của dự án. Tối đa 20 trường. Đổi tên không mất dữ liệu; muốn đổi kiểu
-        thì xóa rồi tạo trường mới.
+        {translate('projects.additionalFieldsApplyToAllTasksIn')}
       </Text>
 
       {draft.map((field, index) => (
@@ -128,7 +128,7 @@ export default function ProjectCustomFields({ project, onSaved }) {
           style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', padding: 10, border: '1px solid rgba(148, 163, 184, 0.3)', borderRadius: 8 }}
         >
           <Input
-            placeholder="Tên trường"
+            placeholder={translate('projects.fieldName')}
             value={field.name}
             maxLength={60}
             onChange={(e) => update(field.draftId, { name: e.target.value })}
@@ -151,7 +151,7 @@ export default function ProjectCustomFields({ project, onSaved }) {
           {field.type === 'select' && (
             <Select
               mode="tags"
-              placeholder="Gõ lựa chọn rồi Enter"
+              placeholder={translate('projects.typeAnOptionAndPressEnter')}
               value={field.options}
               onChange={(options) => update(field.draftId, { options })}
               style={{ minWidth: 220, flex: 1 }}
@@ -160,22 +160,22 @@ export default function ProjectCustomFields({ project, onSaved }) {
             />
           )}
           <Checkbox checked={Boolean(field.required)} onChange={(e) => update(field.draftId, { required: e.target.checked })}>
-            Bắt buộc
+            {translate('projects.required')}
           </Checkbox>
           <Space size={2} style={{ marginLeft: 'auto' }}>
-            <Tooltip title="Đưa lên">
-              <Button size="small" type="text" icon={<ArrowUpOutlined />} aria-label="Đưa lên" disabled={index === 0} onClick={() => move(index, -1)} />
+            <Tooltip title={translate('projects.moveUp')}>
+              <Button size="small" type="text" icon={<ArrowUpOutlined />} aria-label={translate('projects.moveUp')} disabled={index === 0} onClick={() => move(index, -1)} />
             </Tooltip>
-            <Tooltip title="Đưa xuống">
-              <Button size="small" type="text" icon={<ArrowDownOutlined />} aria-label="Đưa xuống" disabled={index === draft.length - 1} onClick={() => move(index, 1)} />
+            <Tooltip title={translate('projects.moveDown')}>
+              <Button size="small" type="text" icon={<ArrowDownOutlined />} aria-label={translate('projects.moveDown')} disabled={index === draft.length - 1} onClick={() => move(index, 1)} />
             </Tooltip>
-            <Tooltip title="Xóa trường">
+            <Tooltip title={translate('projects.deleteField')}>
               <Button
                 size="small"
                 type="text"
                 danger
                 icon={<DeleteOutlined />}
-                aria-label="Xóa trường"
+                aria-label={translate('projects.deleteField')}
                 onClick={() => setDraft((prev) => prev.filter((f) => f.draftId !== field.draftId))}
               />
             </Tooltip>
@@ -183,13 +183,13 @@ export default function ProjectCustomFields({ project, onSaved }) {
         </div>
       ))}
 
-      {draft.length === 0 && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa có trường nào" />}
+      {draft.length === 0 && <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={translate('projects.noFieldsYet')} />}
 
       {removedFields.length > 0 && (
         <Alert
           type="warning"
           showIcon
-          title={`Lưu lại sẽ xóa ${removedFields.map((f) => `"${f.name}"`).join(', ')} và giá trị của nó trên mọi công việc của dự án.`}
+          title={translate('projects.savingWillRemoveAndItsValuesFrom', { value1: removedFields.map((f) => `"${f.name}"`).join(', ') })}
         />
       )}
       {error && <Alert type="error" showIcon title={error} closable onClose={() => setError('')} />}
@@ -200,10 +200,10 @@ export default function ProjectCustomFields({ project, onSaved }) {
           disabled={draft.length >= 20}
           onClick={() => setDraft((prev) => [...prev, toDraft({ name: '', type: 'text', options: [], required: false })])}
         >
-          Thêm trường
+          {translate('projects.addField')}
         </Button>
         <Button type="primary" icon={<SaveOutlined />} loading={saving} onClick={handleSave}>
-          Lưu trường
+          {translate('projects.saveFields')}
         </Button>
       </Space>
     </div>

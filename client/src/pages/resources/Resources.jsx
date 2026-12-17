@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useSearchParams } from 'react-router-dom';
 import MetricStrip from '../../components/common/MetricStrip';
 import PageGuideButton from '../../components/common/PageGuideButton';
@@ -123,7 +124,6 @@ export default function Resources() {
 
   const [resourceForm] = Form.useForm();
   const [skillsForm] = Form.useForm();
-  const [leaveForm] = Form.useForm();
   const [departmentForm] = Form.useForm();
 
   // Thang level của Resource là enum 1-4 ở schema; dùng chung nguồn nhãn với ô
@@ -237,7 +237,7 @@ export default function Resources() {
       const response = await resourceService.getManagerEvaluation(res._id);
       setEditingResource(response.data.data.resource);
       setSkillsModalOpen(true);
-    } catch (err) { message.error(err.response?.data?.message || 'Không tải được bản đánh giá'); }
+    } catch (err) { message.error(err.response?.data?.message || translate('resources.unableToLoadAssessment')); }
   }, []);
 
   useEffect(() => {
@@ -248,15 +248,6 @@ export default function Resources() {
 
   const openLeaveModal = (res) => {
     setEditingResource(res);
-    leaveForm.setFieldsValue({
-      periods: (res.unavailablePeriods || [])
-        .slice()
-        .sort((a, b) => new Date(a.startDate) - new Date(b.startDate))
-        .map((p) => ({
-          range: [dayjs(p.startDate), dayjs(p.endDate)],
-          reason: p.reason || '',
-        })),
-    });
     setLeaveModalOpen(true);
   };
 
@@ -264,18 +255,20 @@ export default function Resources() {
     if (!editingResource) return;
     setSubmitting(true);
     try {
-      const unavailablePeriods = (values.periods || [])
-        .filter((p) => p?.range?.length === 2)
-        .map((p) => ({
-          startDate: p.range[0].startOf('day').toISOString(),
-          endDate: p.range[1].endOf('day').toISOString(),
-          reason: p.reason?.trim() || '',
-        }));
+      const unavailablePeriods = Array.isArray(values)
+        ? values
+        : (values?.periods || [])
+            .filter((p) => p?.range?.length === 2)
+            .map((p) => ({
+              startDate: p.range[0].startOf('day').toISOString(),
+              endDate: p.range[1].endOf('day').toISOString(),
+              reason: p.reason?.trim() || '',
+            }));
 
       await resourceService.update(editingResource._id, { unavailablePeriods });
       message.success(t('resources.leaveSaved'));
       setLeaveModalOpen(false);
-      await loadResources();
+      await Promise.all([loadResources(), loadProductivity()]);
     } catch (err) {
       message.error(err.response?.data?.message || t('resources.leaveSaveFailed'));
     } finally {
@@ -329,7 +322,7 @@ export default function Resources() {
         performanceRating: values.performanceRating,
         performanceNotes: values.performanceNotes,
       });
-      message.success(values.action === 'return' ? 'Đã yêu cầu nhân viên bổ sung minh chứng' : 'Đã phê duyệt năng lực nhân sự');
+      message.success(values.action === 'return' ? translate('resources.employeeAskedForMoreEvidence') : translate('resources.skillsApproved'));
       setEvaluationRevision(value => value + 1);
       setSkillsModalOpen(false);
       await loadResources();
@@ -601,7 +594,7 @@ export default function Resources() {
               style={(record.unavailablePeriods || []).length ? { color: '#f59e0b' } : undefined}
             />
           </Tooltip>
-          <Tooltip title="Bàn giao công việc sang người khác">
+          <Tooltip title={translate('resources.reassignWork')}>
             <Button
               type="text"
               icon={<SwapOutlined />}
@@ -706,12 +699,12 @@ export default function Resources() {
         </div>
         <Space wrap>
           <PageGuideButton
-            title="Hướng dẫn vận hành nhân sự"
-            lead="Quản lý hồ sơ năng lực, định mức giờ và lịch nghỉ nhân sự:"
+            title={translate('resources.resourceManagementGuide')}
+            lead={translate('resources.manageSkillsCapacityAndTimeOff')}
             steps={[
-              { title: 'Định mức & Lịch nghỉ', desc: 'Cập nhật hệ số FTE, giờ tối đa/tuần và Lịch nghỉ để hệ thống trừ ngày vắng khi tính tải.' },
-              { title: 'Thẩm định kỹ năng', desc: 'Bấm Đánh giá kỹ năng để phê duyệt hồ sơ tự đánh giá trước khi chạy giải thuật phân bổ CSP/GA.' },
-              { title: 'Lọc điều phối', desc: 'Dùng bộ lọc nhanh để tách riêng nhóm Đang quá tải hoặc Còn khả năng nhận việc.' },
+              { title: translate('resources.capacityAndLeave'), desc: translate('resources.setFteWeeklyLimitsAndTimeOff') },
+              { title: translate('resources.reviewSkills2'), desc: translate('resources.approveSelfAssessmentsBeforeRunningAllocation') },
+              { title: translate('resources.filterWorkloads'), desc: translate('resources.quickFiltersShowPeopleWhoAreOverloaded') },
             ]}
           />
           {activeTab === 'resources' && (
@@ -895,7 +888,7 @@ export default function Resources() {
           },
           {
             key: 'evaluations',
-            label: <span><CheckCircleOutlined /> Chờ duyệt năng lực {pendingCount != null && <Tag color="orange">{pendingCount}</Tag>}</span>,
+            label: <span><CheckCircleOutlined /> {translate('resources.pendingSkillReviews')} {pendingCount != null && <Tag color="orange">{pendingCount}</Tag>}</span>,
             forceRender: true,
             children: <EvaluationQueue revision={evaluationRevision} onReview={openSkillsModal} onCount={setPendingCount} />,
           },
@@ -903,9 +896,9 @@ export default function Resources() {
             key: 'productivity',
             label: (
               <span>
-                <BarChartOutlined /> Năng suất & Cân bằng tải {productivityData?.summary?.redCount > 0 ? (
+                <BarChartOutlined /> {translate('resources.productivityAndWorkload')} {productivityData?.summary?.redCount > 0 ? (
                   <Tag color="error" style={{ marginLeft: 6, borderRadius: 10, padding: '0 6px' }}>
-                    {productivityData.summary.redCount} quá tải
+                    {productivityData.summary.redCount} {translate('resources.overloaded5')}
                   </Tag>
                 ) : null}
               </span>

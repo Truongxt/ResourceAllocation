@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { useState } from 'react';
 import { Modal, Descriptions, Tag, Select, Slider, Button, Typography, Space, Avatar, message, Divider } from 'antd';
 import {
@@ -19,18 +20,18 @@ import { useAuth } from '../../context/AuthContext';
 const { Title, Text, Paragraph } = Typography;
 
 const STATUS_OPTIONS = [
-  { value: 'todo', label: 'Cần làm (To do)', color: 'default' },
-  { value: 'in_progress', label: 'Đang làm (In Progress)', color: 'cyan' },
-  { value: 'review', label: 'Chờ duyệt (In Review)', color: 'purple' },
-  { value: 'done', label: 'Hoàn thành (Done)', color: 'success' },
-  { value: 'blocked', label: 'Bị nghẽn (Blocked)', color: 'error' },
+  { value: 'todo', get label() { return translate('calendar.toDo'); }, color: 'default' },
+  { value: 'in_progress', get label() { return translate('calendar.inProgress'); }, color: 'cyan' },
+  { value: 'review', get label() { return translate('calendar.inReview'); }, color: 'purple' },
+  { value: 'done', get label() { return translate('calendar.done'); }, color: 'success' },
+  { value: 'blocked', get label() { return translate('calendar.blocked'); }, color: 'error' },
 ];
 
 const PRIORITY_TAGS = {
-  critical: { color: 'error', label: 'Khẩn cấp' },
-  high: { color: 'warning', label: 'Cao' },
-  medium: { color: 'processing', label: 'Trung bình' },
-  low: { color: 'default', label: 'Thấp' },
+  critical: { color: 'error', get label() { return translate('enums.priority.critical'); } },
+  high: { color: 'warning', get label() { return translate('enums.priority.high'); } },
+  medium: { color: 'processing', get label() { return translate('enums.priority.medium'); } },
+  low: { color: 'default', get label() { return translate('enums.priority.low'); } },
 };
 
 export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
@@ -48,10 +49,10 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
     setUpdating(true);
     try {
       await taskService.updateStatus(task._id, newStatus);
-      message.success('Đã cập nhật trạng thái công việc');
+      message.success(translate('tasks.statusUpdated'));
       if (onUpdated) onUpdated();
     } catch {
-      message.error('Không thể cập nhật trạng thái');
+      message.error(translate('tasks.unableToUpdateStatus'));
     } finally {
       setUpdating(false);
     }
@@ -62,10 +63,10 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
     setUpdating(true);
     try {
       await taskService.update(task._id, { progress: val });
-      message.success(`Đã cập nhật tiến độ ${val}%`);
+      message.success(translate('calendar.progressUpdatedTo', { value1: val }));
       if (onUpdated) onUpdated();
     } catch {
-      message.error('Không thể cập nhật tiến độ');
+      message.error(translate('calendar.unableToUpdateProgress'));
     } finally {
       setUpdating(false);
     }
@@ -89,11 +90,11 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
               navigate(`/projects/${task.project._id}`);
             }}
           >
-            Xem Dự án
+            {translate('calendar.viewProject')}
           </Button>
         ),
         <Button key="close" type="primary" onClick={onClose}>
-          Đóng
+          {translate('common.close')}
         </Button>,
       ]}
       width={680}
@@ -116,8 +117,8 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
             <ProjectOutlined />
           </div>
           <div>
-            <span style={{ fontSize: 16, fontWeight: 700, fontFamily: 'Plus Jakarta Sans, sans-serif' }}>
-              Chi tiết công việc
+            <span style={{ fontSize: 16, fontWeight: 700 }}>
+              {translate('tasks.taskDetails')}
             </span>
           </div>
         </div>
@@ -126,7 +127,7 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
       <div style={{ padding: '6px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
         {/* Header Task Title & Project */}
         <div>
-          <Title level={4} style={{ margin: '0 0 8px 0', fontWeight: 800, fontFamily: 'Plus Jakarta Sans, sans-serif', letterSpacing: '-0.015em' }}>
+          <Title level={4} style={{ margin: '0 0 8px 0', fontWeight: 800, letterSpacing: '-0.015em' }}>
             {task.title}
           </Title>
           <Space size="small" wrap>
@@ -137,7 +138,7 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
               </Tag>
             )}
             <Tag color={priority.color} style={{ borderRadius: 6, fontWeight: 600, padding: '2px 8px' }}>
-              Ưu tiên: {priority.label}
+              {translate('calendar.priority')} {priority.label}
             </Tag>
           </Space>
         </div>
@@ -156,7 +157,7 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
         >
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
             <Text strong style={{ fontSize: 13, color: 'var(--text-primary)' }}>
-              Trạng thái thực hiện:
+              {translate('calendar.status')}
             </Text>
             <Select
               value={task.status}
@@ -170,7 +171,7 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
               <Text strong style={{ fontSize: 13, color: 'var(--text-primary)' }}>
-                Tiến độ: <span className="tabular-nums" style={{ color: '#0284c7', fontWeight: 700 }}>{currentProgress}%</span>
+                {translate('tasks.progress2')} <span className="tabular-nums" style={{ color: '#0284c7', fontWeight: 700 }}>{currentProgress}%</span>
               </Text>
             </div>
             <Slider
@@ -193,17 +194,17 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
 
         {/* Thông tin chi tiết */}
         <Descriptions column={{ xs: 1, sm: 2 }} bordered size="middle" style={{ borderRadius: 10, overflow: 'hidden' }}>
-          <Descriptions.Item label="Thời gian thực hiện">
+          <Descriptions.Item label={translate('projects.form.dateRange')}>
             <CalendarOutlined style={{ marginRight: 6, color: '#0284c7' }} />
             <span className="tabular-nums">{start} — {end}</span>
           </Descriptions.Item>
 
-          <Descriptions.Item label="Giờ ước tính / Thực tế">
+          <Descriptions.Item label={translate('calendar.estimatedActualHours')}>
             <ClockCircleOutlined style={{ marginRight: 6, color: '#f59e0b' }} />
             <span className="tabular-nums">{task.estimatedHours || 0}h / {task.actualHours || 0}h</span>
           </Descriptions.Item>
 
-          <Descriptions.Item label="Người thực hiện" span={2}>
+          <Descriptions.Item label={translate('tasks.csv.assignee')} span={2}>
             {task.assignee ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <Avatar
@@ -223,12 +224,12 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
                 </div>
               </div>
             ) : (
-              <Text type="secondary">Chưa giao cho nhân viên nào</Text>
+              <Text type="secondary">{translate('calendar.unassigned')}</Text>
             )}
           </Descriptions.Item>
 
           {task.requiredSkills && task.requiredSkills.length > 0 && (
-            <Descriptions.Item label="Kỹ năng yêu cầu" span={2}>
+            <Descriptions.Item label={translate('optimization.requiredSkills')} span={2}>
               <Space size={[0, 6]} wrap>
                 {task.requiredSkills.map((sk, idx) => (
                   <Tag key={idx} color="purple" style={{ borderRadius: 6, fontWeight: 500 }}>
@@ -240,7 +241,7 @@ export default function TaskDetailModal({ open, task, onClose, onUpdated }) {
           )}
 
           {task.description && (
-            <Descriptions.Item label="Mô tả công việc" span={2}>
+            <Descriptions.Item label={translate('calendar.taskDescription')} span={2}>
               <Paragraph style={{ margin: 0, whiteSpace: 'pre-line', lineHeight: 1.6, color: 'var(--text-secondary)' }}>
                 {task.description}
               </Paragraph>

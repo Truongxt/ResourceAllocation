@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { DatePicker, Form, Input, InputNumber, Select } from 'antd';
 import dayjs from 'dayjs';
 import { sortedFields } from '../../utils/customFields';
@@ -49,7 +50,7 @@ export default function CustomFieldInputs({ project, target = 'task', disabled =
           key={field.key}
           name={['customValues', field.key]}
           label={field.name}
-          rules={field.required ? [{ required: true, message: `Chưa điền "${field.name}"` }] : []}
+          rules={field.required ? [{ required: true, message: translate('tasks.fillIn', { value1: field.name }) }] : []}
         >
           {field.type === 'number' ? (
             <InputNumber style={{ width: '100%' }} disabled={disabled} />

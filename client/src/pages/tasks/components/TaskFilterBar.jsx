@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { Input, Select, Segmented, Button } from 'antd';
 import { SearchOutlined, AppstoreOutlined, UnorderedListOutlined, ReloadOutlined } from '@ant-design/icons';
 import { sortedFields } from '../../../utils/customFields';
@@ -8,7 +9,7 @@ export default function TaskFilterBar({
 }) {
   const hasFilters = Boolean(filters.search || filters.project || filters.priority || Object.values(filters.custom || {}).some(Boolean));
   return (
-    <section className="task-filter-panel" aria-label="Tìm kiếm và lọc công việc">
+    <section className="task-filter-panel" aria-label={translate('tasks.searchAndFilterTasks')}>
       <div className="task-filter-fields">
         <Input
           className="task-filter-search"
@@ -52,7 +53,7 @@ export default function TaskFilterBar({
       </div>
       <div className="task-filter-footer">
         <Segmented
-          aria-label="Chế độ xem công việc"
+          aria-label={translate('tasks.taskView')}
           value={view}
           onChange={setView}
           options={[
@@ -61,9 +62,9 @@ export default function TaskFilterBar({
           ]}
         />
         <div className="task-filter-actions">
-          {hasFilters && <Button type="text" onClick={() => setFilters({ search: '', project: '', priority: '', custom: {} })}>Xóa bộ lọc</Button>}
-          {filters.project && onManageGroups && <Button icon={<AppstoreOutlined />} onClick={() => onManageGroups(filters.project)}>Nhóm công việc</Button>}
-          <Button icon={<ReloadOutlined />} onClick={onReload} loading={loading} aria-label="Tải lại công việc">Tải lại</Button>
+          {hasFilters && <Button type="text" onClick={() => setFilters({ search: '', project: '', priority: '', custom: {} })}>{translate('common.clearFilter')}</Button>}
+          {filters.project && onManageGroups && <Button icon={<AppstoreOutlined />} onClick={() => onManageGroups(filters.project)}>{translate('tasks.csv.group')}</Button>}
+          <Button icon={<ReloadOutlined />} onClick={onReload} loading={loading} aria-label={translate('tasks.reloadTasks')}>{translate('common.reload')}</Button>
         </div>
       </div>
     </section>

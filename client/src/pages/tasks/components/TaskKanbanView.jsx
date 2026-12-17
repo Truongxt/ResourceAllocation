@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * GIAO DIỆN BẢNG KANBAN CÔNG VIỆC (Task Kanban View Component)
@@ -87,7 +88,7 @@ export default function TaskKanbanView({
               </div>
 
               {canManageTasks && (
-                <Tooltip title="Thêm công việc vào cột này">
+                <Tooltip title={translate('tasks.addATaskToThisColumn')}>
                   <Button
                     type="text"
                     size="small"
@@ -188,7 +189,7 @@ export default function TaskKanbanView({
 
                         <Space size={2}>
                           {canEditTask(task) && (
-                            <Tooltip title="Nhân bản">
+                            <Tooltip title={translate('projects.lifecycle.duplicate')}>
                               <Button
                                 type="text"
                                 size="small"
@@ -283,14 +284,14 @@ export default function TaskKanbanView({
                           {hasResult && (
                             <span style={{ color: 'var(--status-success)', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                               <FileDoneOutlined style={{ fontSize: 10 }} />
-                              Kết quả
+                              {translate('tasks.result')}
                             </span>
                           )}
 
                           {task.recurringTaskId && (
                             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
                               <SyncOutlined style={{ fontSize: 9 }} />
-                              Định kỳ
+                              {translate('tasks.recurring')}
                             </span>
                           )}
                         </div>
@@ -351,7 +352,7 @@ export default function TaskKanbanView({
                                 fontWeight: 700,
                               }}
                             >
-                              QUÁ HẠN
+                              {translate('tasks.overdue2')}
                             </span>
                           )}
                         </div>
@@ -379,7 +380,7 @@ export default function TaskKanbanView({
                             }}
                           />
                           <Text type="secondary" style={{ fontSize: 12 }}>
-                            {task.assignee?.name || t('common.unassigned') || 'Chưa gán'}
+                            {task.assignee?.name || t('common.unassigned') || translate('tasks.unassigned2')}
                           </Text>
                         </div>
                         <span className="tabular-nums" style={{ fontSize: 11, color: 'var(--text-tertiary)', fontWeight: 500 }}>

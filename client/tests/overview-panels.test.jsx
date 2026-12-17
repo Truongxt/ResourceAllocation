@@ -22,7 +22,7 @@ describe('Overview panels', () => {
   });
 
   it('keeps workload threshold boundaries distinct and counts skills rather than people', () => {
-    renderWithProviders(<ResourcesOverview resources={[0, 59, 60, 85, 86, 100, 101].map((utilizationRate, index) => ({
+    renderWithProviders(<ResourcesOverview resources={[0, 49, 50, 85, 86, 100, 101].map((utilizationRate, index) => ({
       _id: String(index), utilizationRate,
       skills: index === 0 ? [{ evaluationStatus: 'self_assessed' }, { evaluationStatus: 'self_assessed' }, { evaluationStatus: 'approved' }] : [],
     }))} />);

@@ -1,130 +1,86 @@
-import { Button } from 'antd';
-import {
-  ArrowRightOutlined,
-  ApartmentOutlined,
-  SlidersOutlined,
-  SafetyCertificateOutlined,
-  LoginOutlined,
-} from '@ant-design/icons';
+import { shortWeekday } from '../../../i18n/format';
+import { t as translate } from 'i18next';
+import { useState } from 'react';
+import { ArrowRight, ArrowDown, CalendarDays, CodeXml, PenTool, ScanSearch, Server } from 'lucide-react';
 
-const PLATFORM_PILLARS = [
-  { label: 'Động cơ giải thuật', value: 'GA · CSP · Hybrid' },
-  { label: 'Ràng buộc cứng', value: '4 điều kiện' },
-  { label: 'Mục tiêu tối ưu', value: '4 trọng số' },
+const roles = [
+  { get name() { return translate('projectDetail.memberRole.designer'); }, icon: PenTool, hours: 32, color: 'iris' },
+  { name: 'Frontend', icon: CodeXml, hours: 48, color: 'blue' },
+  { name: 'Backend', icon: Server, hours: 36, color: 'mint' },
+  { get name() { return translate('projectDetail.memberRole.tester'); }, icon: ScanSearch, hours: 24, color: 'apricot' },
 ];
+const tasks = [
+  { role: 0, start: 1, span: 2, get title() { return translate('landing.wireframes'); } },
+  { role: 0, start: 3, span: 2, get title() { return translate('landing.screenDesign'); } },
+  { role: 1, start: 2, span: 3, get title() { return translate('landing.buildCheckoutPage'); } },
+  { role: 2, start: 1, span: 3, get title() { return translate('landing.integratePaymentApi'); } },
+  { role: 2, start: 4, span: 2, get title() { return translate('landing.syncOrders'); } },
+  { role: 3, start: 3, span: 2, get title() { return translate('landing.apiTesting'); } },
+];
+const review = { start: 5, span: 1, get title() { return translate('landing.uiReview'); } };
 
-const WORKFLOW_STEPS = [
-  {
-    step: '01',
-    title: 'Chuẩn hóa năng lực & định mức tuần',
-    desc: 'Quản lý ma trận kỹ năng (cấp 1–4), định mức giờ/tuần (FTE) và lịch nghỉ phép của từng phòng ban.',
-    tag: 'Dữ liệu đầu vào',
-    icon: ApartmentOutlined,
-  },
-  {
-    step: '02',
-    title: 'Sàng lọc ràng buộc & tối ưu đa mục tiêu',
-    desc: 'Kết hợp CSP Solver và Giải thuật Di truyền (GA) để cân bằng tải tuần, khớp kỹ năng và tiết kiệm chi phí.',
-    tag: 'CSP + GA',
-    icon: SlidersOutlined,
-  },
-  {
-    step: '03',
-    title: 'Xem trước, so sánh & áp dụng có kiểm soát',
-    desc: 'Đánh giá chỉ số Fitness, đối chiếu các phương án và chỉ cập nhật phân công khi quản lý xác nhận.',
-    tag: 'An toàn & hoàn tác',
-    icon: SafetyCertificateOutlined,
-  },
-];
+function WeekPreview() {
+  const [proposed, setProposed] = useState(false);
+  const plan = [...tasks, { ...review, role: proposed ? 3 : 1 }];
+  return (
+    <figure className="ow-preview">
+      <div className="ow-plan">
+        <div className="ow-plan-tools">
+          <h2><CalendarDays size={21} /> {translate('landing.teamSchedule')} <span>{translate('landing.sampleWeek')}</span></h2>
+          <div className="ow-switch" role="group" aria-label={translate('landing.allocationPlan')}>
+            <button aria-pressed={!proposed} onClick={() => setProposed(false)}>{translate('optimizationReview.before')}</button>
+            <button aria-pressed={proposed} onClick={() => setProposed(true)}>{translate('landing.proposed')}</button>
+          </div>
+        </div>
+        <div className="ow-dates">
+          <span>{translate('projectDetail.role')}</span>
+          {[translate('landing.monday'), translate('landing.tuesday'), translate('landing.wednesday'), translate('landing.thursday'), translate('landing.friday')].map(day => <span key={day}>{day}</span>)}
+        </div>
+        {roles.map(({ name, color, icon: Icon, hours }, index) => {
+          const load = hours + (proposed ? [0, -8, 0, 8][index] : 0);
+          return (
+            <div key={name} className={'ow-lane ow-' + color}>
+              <div className="ow-role">
+                <Icon size={17} />{name}
+                <span className={load > 40 ? 'is-over' : ''}>{load}/40 h</span>
+              </div>
+              <div className="ow-track">
+                {plan.filter(task => task.role === index).map(({ title, start, span }) => (
+                  <div key={title} className="ow-task" style={{ gridColumn: start + ' / span ' + span }}>
+                    {title}<small>{span === 1 ? shortWeekday(start) : shortWeekday(start) + ' – ' + shortWeekday(start + span - 1)}</small>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+        <div className="ow-note" aria-live="polite">
+          {proposed
+            ? translate('landing.moved8HoursOfUiReviewTo')
+            : translate('landing.frontendIs8HoursOverCapacitySelect')}
+        </div>
+      </div>
+      <figcaption>{translate('landing.staffAndProjectDataAreOnlyAvailable')}</figcaption>
+    </figure>
+  );
+}
 
 export default function LandingHero({ isAuthenticated, navigate, scrollToSection }) {
   return (
-    <section className="product-intro">
-      <div className="product-intro-copy">
-        <span className="product-intro-eyebrow">
-          Nền tảng Quản trị Dự án &amp; Nguồn lực
-        </span>
-        <h1>Điều phối nguồn lực.<br />Chính xác từng dự án.</h1>
-        <p>
-          Hỗ trợ lập kế hoạch dự án, cân bằng tải công việc theo từng tuần và gợi ý
-          phương án phân công phù hợp với năng lực đội ngũ trước khi áp dụng thực tế.
-        </p>
-        <div className="product-intro-actions">
-          <Button
-            type="primary"
-            size="large"
-            onClick={() => navigate(isAuthenticated ? '/dashboard' : '/login')}
-          >
-            {isAuthenticated ? 'Mở không gian làm việc' : 'Đăng nhập hệ thống'} <ArrowRightOutlined />
-          </Button>
-          <Button
-            type="default"
-            size="large"
-            onClick={() => scrollToSection('features')}
-          >
-            Khám phá tính năng →
-          </Button>
-        </div>
-        <p className="product-intro-note">
-          Quản lý WBS &amp; Gantt CPM · Ma trận kỹ năng · Tối ưu phân công GA / CSP · Benchmark Studio
-        </p>
-      </div>
-
-      <figure className="intro-overview-card" aria-label="Tổng quan cơ chế hoạt động của OptiWork">
-        <figcaption className="intro-overview-header">
-          <div>
-            <strong>Tổng quan cơ chế vận hành</strong>
-            <span>Giới thiệu quy trình tối ưu hóa nguồn lực trong hệ thống</span>
+    <section className="ow-hero">
+      <div className="ow-intro">
+        <h1>{translate('landing.planYourTeamSWork')}<br /><span>{translate('landing.balanceTheLoad')}</span></h1>
+        <div>
+          <p>{translate('landing.seeWhoSOverloadedFindTheRight')}</p>
+          <div className="ow-actions">
+            <button className="ow-button" onClick={() => navigate(isAuthenticated ? '/dashboard' : '/login')}>
+              {isAuthenticated ? translate('landing.openWorkspace2') : translate('auth.loginTitle')} <ArrowRight size={18} />
+            </button>
+            <button className="ow-text" onClick={() => scrollToSection('features')}>{translate('landing.exploreFeatures')} <ArrowDown size={16} /></button>
           </div>
-          <span className="intro-overview-badge">Giới thiệu</span>
-        </figcaption>
-
-        <div className="intro-pillars-strip">
-          {PLATFORM_PILLARS.map((item) => (
-            <div className="intro-pillar-cell" key={item.label}>
-              <span>{item.label}</span>
-              <strong>{item.value}</strong>
-            </div>
-          ))}
         </div>
-
-        <div className="intro-steps-list">
-          {WORKFLOW_STEPS.map((item) => {
-            const StepIcon = item.icon;
-            return (
-              <div className="intro-step-row" key={item.step}>
-                <div className="intro-step-index" aria-hidden="true">
-                  <StepIcon />
-                </div>
-                <div className="intro-step-body">
-                  <div className="intro-step-top">
-                    <strong>
-                      <span className="intro-step-num">Bước {item.step}</span>
-                      {item.title}
-                    </strong>
-                    <span className="intro-step-tag">{item.tag}</span>
-                  </div>
-                  <p>{item.desc}</p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="intro-overview-footer">
-          <span className="intro-footer-hint">
-            <LoginOutlined />
-            Dữ liệu nhân sự và dự án chỉ hiển thị sau khi đăng nhập tài khoản nội bộ.
-          </span>
-          <button
-            type="button"
-            className="intro-footer-link"
-            onClick={() => scrollToSection('sandbox')}
-          >
-            Xem mô phỏng →
-          </button>
-        </div>
-      </figure>
+      </div>
+      <WeekPreview />
     </section>
   );
 }

@@ -1,36 +1,32 @@
-/* ==========================================================================
-   OPTIWORK ENTERPRISE DESIGN TOKENS
-   Disciplined Slate & Cobalt System — High Contrast, Low Noise, Zero AI Slop
-   ========================================================================== */
-
+/* Shared UI colours and spacing */
 :root {
   /* 1. Surface Hierarchy (Light Mode Default — Crisp Figure/Ground Contrast) */
-  --surface-canvas: #f1f5f9;
+  --surface-canvas: #f5f6f8;
   --surface-ground: #ffffff;
   --surface-card: #ffffff;
-  --surface-elevated: #f8fafc;
+  --surface-elevated: #f9fafb;
   --surface-overlay: #ffffff;
-  --surface-sunken: #f1f5f9;
-  --surface-hover: #f1f5f9;
-  --surface-active: #eff6ff;
+  --surface-sunken: #f5f6f8;
+  --surface-hover: #f5f6f8;
+  --surface-active: #edf1ff;
 
   /* 2. Borders & Dividers (Defined Structural Hairlines) */
-  --border-subtle: #dbe3ef;
+  --border-subtle: #dfe2e8;
   --border-highlight: #94a3b8;
-  --border-focus: #1d4ed8;
-  --border-top-glow: #dbe3ef;
+  --border-focus: #234fe4;
+  --border-top-glow: #dfe2e8;
 
   /* 3. Typography & Ink Hierarchy */
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-tertiary: #64748b;
+  --text-primary: #171b26;
+  --text-secondary: #414858;
+  --text-tertiary: #646c7c;
   --text-muted: #94a3b8;
 
   /* 4. Single Dominant Brand Accent & Restrained Semantic Palette */
-  --brand-primary: #1d4ed8;
+  --brand-primary: #234fe4;
   --brand-primary-hover: #2563eb;
-  --brand-accent: #1d4ed8;
-  --brand-gradient: #1d4ed8;
+  --brand-accent: #234fe4;
+  --brand-gradient: #234fe4;
 
   --status-success: #059669;
   --status-success-bg: #ecfdf5;
@@ -38,8 +34,8 @@
   --status-warning-bg: #fffbeb;
   --status-danger: #dc2626;
   --status-danger-bg: #fef2f2;
-  --status-info: #1d4ed8;
-  --status-info-bg: #eff6ff;
+  --status-info: #234fe4;
+  --status-info-bg: #edf1ff;
 
   /* 5. Geometry & Elevation (Crisp, Grounded, No Neon Glow) */
   --radius-sm: 6px;
@@ -91,7 +87,7 @@
   --space-5: 20px;
   --space-6: 24px;
   --font-size-xs: 11px;
-  --font-size-sm: 12.5px;
+  --font-size-sm: 13px;
   --font-size-base: 14px;
   --font-size-lg: 16px;
   --font-size-xl: 18px;
@@ -121,10 +117,10 @@
   --border-focus: #3b82f6;
   --border-top-glow: rgba(255, 255, 255, 0.09);
 
-  --text-primary: #f8fafc;
+  --text-primary: #f9fafb;
   --text-secondary: #cbd5e1;
   --text-tertiary: #94a3b8;
-  --text-muted: #64748b;
+  --text-muted: #646c7c;
 
   --brand-primary: #2563eb;
   --brand-primary-hover: #3b82f6;

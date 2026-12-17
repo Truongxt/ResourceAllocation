@@ -17,6 +17,11 @@ const LOCALES = { vi: 'vi-VN', en: 'en-US' };
 /** Locale BCP-47 tương ứng ngôn ngữ hiện tại. */
 export const currentLocale = () => LOCALES[i18n.language] || LOCALES.vi;
 
+/** Day.js and recurring rules use 0 for Sunday. */
+export const shortWeekday = (day) => i18n.language === 'en'
+  ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][day]
+  : day === 0 ? 'CN' : 'T' + (day + 1);
+
 export const formatNumber = (value, options) =>
   new Intl.NumberFormat(currentLocale(), options).format(value || 0);
 

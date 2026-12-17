@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Alert,
@@ -68,7 +69,7 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
       setTaskPreview(data);
       setSelectedTaskIds((data?.tasks || []).map((t) => t._id));
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không xem trước được danh sách công việc bàn giao');
+      message.error(err.response?.data?.message || translate('resources.unableToPreviewTasks'));
       setTaskPreview(null);
     } finally {
       setTasksLoading(false);
@@ -94,7 +95,7 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
         setSelectedProjectIds(allIds);
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không xem trước được danh sách dự án');
+      message.error(err.response?.data?.message || translate('resources.unableToPreviewProjects'));
       setProjectPreview(null);
     } finally {
       setProjectsLoading(false);
@@ -118,11 +119,11 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
   const handleSubmit = async () => {
     if (activeTab === 'tasks') {
       if (!toUserId) {
-        message.warning('Vui lòng chọn nhân sự mới tiếp nhận');
+        message.warning(translate('resources.selectAReplacement2'));
         return;
       }
       if (!selectedTaskIds.length) {
-        message.warning('Không có công việc nào được chọn');
+        message.warning(translate('resources.noTasksSelected'));
         return;
       }
 
@@ -136,22 +137,22 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
           actionType: taskAction,
           reason: reason.trim(),
         });
-        message.success(`Đã xử lý hàng loạt ${res.data?.data?.movedCount || selectedTaskIds.length} công việc`);
+        message.success(translate('resources.processedTasks', { value1: res.data?.data?.movedCount || selectedTaskIds.length }));
         if (onDone) onDone();
         onClose();
       } catch (err) {
-        message.error(err.response?.data?.message || 'Thao tác không thành công');
+        message.error(err.response?.data?.message || translate('resources.actionFailed'));
       } finally {
         setSubmitting(false);
       }
     } else {
       // Tab Projects
       if (['replace_manager', 'demote_to_member', 'replace_member'].includes(projectAction) && !toUserId) {
-        message.warning('Vui lòng chọn nhân sự thay thế');
+        message.warning(translate('resources.selectAReplacement'));
         return;
       }
       if (!selectedProjectIds.length) {
-        message.warning('Không có dự án/phòng ban nào được chọn');
+        message.warning(translate('resources.noProjectsOrDepartmentsSelected'));
         return;
       }
 
@@ -164,11 +165,11 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
           actionType: projectAction,
           reason: reason.trim(),
         });
-        message.success(res.data?.message || `Đã cập nhật ${selectedProjectIds.length} dự án/phòng ban`);
+        message.success(res.data?.message || translate('resources.updatedProjectsOrDepartments', { value1: selectedProjectIds.length }));
         if (onDone) onDone();
         onClose();
       } catch (err) {
-        message.error(err.response?.data?.message || 'Cập nhật dự án không thành công');
+        message.error(err.response?.data?.message || translate('resources.unableToUpdateProjects'));
       } finally {
         setSubmitting(false);
       }
@@ -185,10 +186,10 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
 
   // Projects list for table
   const displayedProjects = (projectAction === 'replace_manager' || projectAction === 'demote_to_member')
-    ? (projectPreview?.managedProjects || []).map((p) => ({ ...p, userRole: 'Quản lý dự án (PM)' }))
+    ? (projectPreview?.managedProjects || []).map((p) => ({ ...p, userRole: translate('projects.projectManager') }))
     : [
-        ...(projectPreview?.managedProjects || []).map((p) => ({ ...p, userRole: 'Quản lý dự án (PM)' })),
-        ...(projectPreview?.memberProjects || []).map((p) => ({ ...p, userRole: 'Thành viên' })),
+        ...(projectPreview?.managedProjects || []).map((p) => ({ ...p, userRole: translate('projects.projectManager') })),
+        ...(projectPreview?.memberProjects || []).map((p) => ({ ...p, userRole: translate('enums.role.member') })),
       ];
 
   const canSubmit = activeTab === 'tasks'
@@ -201,25 +202,25 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
       onCancel={onClose}
       onOk={handleSubmit}
       width={820}
-      okText="Thực hiện tác vụ hàng loạt"
-      cancelText="Hủy"
+      okText={translate('resources.applyBulkAction')}
+      cancelText={translate('optimizationReview.cancel')}
       okButtonProps={{ loading: submitting, disabled: !canSubmit }}
       title={(
         <Space>
           <SwapOutlined style={{ color: '#3b82f6' }} />
-          <span>Tác vụ hàng loạt & Bàn giao vai trò: {fromName} (Base Wework Bài 75)</span>
+          <span>{translate('resources.bulkActionsAndHandover')} {fromName} {translate('resources.baseWework')}</span>
         </Space>
       )}
     >
       <Space orientation="vertical" size={14} style={{ width: '100%' }}>
         <Descriptions column={2} size="small" bordered>
-          <Descriptions.Item label="Nhân sự cần bàn giao / thay thế">{fromName}</Descriptions.Item>
-          <Descriptions.Item label="Nhân sự mới tiếp nhận">
+          <Descriptions.Item label={translate('resources.personBeingReplaced')}>{fromName}</Descriptions.Item>
+          <Descriptions.Item label={translate('resources.newAssignee')}>
             <Select
               showSearch
               allowClear
               style={{ width: '100%' }}
-              placeholder="Chọn người nhận..."
+              placeholder={translate('resources.chooseARecipient')}
               value={toUserId}
               onChange={setToUserId}
               options={recipients}
@@ -227,11 +228,11 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
             />
           </Descriptions.Item>
           {activeTab === 'tasks' && (
-            <Descriptions.Item label="Lọc theo dự án" span={2}>
+            <Descriptions.Item label={translate('resources.filterByProject')} span={2}>
               <Select
                 allowClear
                 style={{ width: '100%' }}
-                placeholder="Tất cả dự án"
+                placeholder={translate('optimization.allProjects')}
                 value={projectId}
                 onChange={setProjectId}
                 options={projects.map((p) => ({ value: p._id, label: p.name }))}
@@ -246,7 +247,7 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
           rows={2}
           value={reason}
           onChange={(e) => setReason(e.target.value)}
-          placeholder="Lý do bàn giao (ví dụ: nhân sự thôi việc, điều chuyển phòng ban, bổ nhiệm quản lý mới...)"
+          placeholder={translate('resources.reasonForHandoverEGDepartureOr')}
           maxLength={500}
         />
 
@@ -259,30 +260,30 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
               label: (
                 <Space>
                   <CheckSquareOutlined />
-                  <span>Công việc ({taskPreview?.total || 0})</span>
+                  <span>{translate('resources.tasks')}{taskPreview?.total || 0})</span>
                 </Space>
               ),
               children: (
                 <Space orientation="vertical" size={12} style={{ width: '100%' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                    <Text strong style={{ fontSize: 13 }}>Hành động:</Text>
+                    <Text strong style={{ fontSize: 13 }}>{translate('resources.action')}</Text>
                     <Radio.Group value={taskAction} onChange={(e) => setTaskAction(e.target.value)}>
-                      <Radio.Button value="replace_assignee">Thay thế người nhận việc</Radio.Button>
-                      <Radio.Button value="replace_creator">Thay thế người giao việc</Radio.Button>
-                      <Radio.Button value="add_follower">+ Thêm người theo dõi</Radio.Button>
+                      <Radio.Button value="replace_assignee">{translate('resources.replaceAssignee')}</Radio.Button>
+                      <Radio.Button value="replace_creator">{translate('resources.replaceAssigner')}</Radio.Button>
+                      <Radio.Button value="add_follower">{translate('resources.addFollower')}</Radio.Button>
                     </Radio.Group>
                   </div>
 
                   {tasksLoading ? (
                     <Skeleton active paragraph={{ rows: 4 }} />
                   ) : !taskPreview || !taskPreview.tasks?.length ? (
-                    <Empty description="Không có công việc nào phù hợp để thao tác" />
+                    <Empty description={translate('resources.noEligibleTasks')} />
                   ) : (
                     <>
                       <Alert
                         type="info"
                         showIcon
-                        message={`${taskPreview.total} công việc · ${taskPreview.totalEstimatedHours} giờ ước tính`}
+                        message={translate('resources.tasksEstimatedHours', { value1: taskPreview.total, value2: taskPreview.totalEstimatedHours })}
                         description={taskPreview.excludedNote}
                       />
                       <Table
@@ -296,21 +297,21 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
                           onChange: setSelectedTaskIds,
                         }}
                         columns={[
-                          { title: 'Công việc', dataIndex: 'title', ellipsis: true },
+                          { title: translate('optimizationReview.task'), dataIndex: 'title', ellipsis: true },
                           {
-                            title: 'Dự án',
+                            title: translate('common.project'),
                             dataIndex: ['project', 'name'],
                             width: 170,
                             ellipsis: true,
                           },
                           {
-                            title: 'Trạng thái',
+                            title: translate('common.status'),
                             dataIndex: 'status',
                             width: 120,
                             render: (status) => <Tag>{taskStatusLabel(status)}</Tag>,
                           },
                           {
-                            title: 'Giờ',
+                            title: translate('resources.hours'),
                             dataIndex: 'estimatedHours',
                             width: 65,
                             align: 'right',
@@ -327,32 +328,32 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
               label: (
                 <Space>
                   <ProjectOutlined />
-                  <span>Dự án & Phòng ban ({displayedProjects.length})</span>
+                  <span>{translate('resources.projectsAndDepartments')}{displayedProjects.length})</span>
                 </Space>
               ),
               children: (
                 <Space orientation="vertical" size={12} style={{ width: '100%' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-                    <Text strong style={{ fontSize: 13 }}>Hành động:</Text>
+                    <Text strong style={{ fontSize: 13 }}>{translate('resources.action')}</Text>
                     <Radio.Group value={projectAction} onChange={(e) => setProjectAction(e.target.value)}>
-                      <Radio.Button value="replace_manager">Thay thế Quản lý (PM)</Radio.Button>
-                      <Radio.Button value="demote_to_member">Hạ Quản lý xuống Thành viên</Radio.Button>
-                      <Radio.Button value="replace_member">Thay thế Thành viên</Radio.Button>
-                      <Radio.Button value="remove_member" danger>Xóa khỏi Dự án/Phòng ban</Radio.Button>
+                      <Radio.Button value="replace_manager">{translate('resources.replaceManager')}</Radio.Button>
+                      <Radio.Button value="demote_to_member">{translate('resources.changeManagerToMember')}</Radio.Button>
+                      <Radio.Button value="replace_member">{translate('resources.replaceMember')}</Radio.Button>
+                      <Radio.Button value="remove_member" danger>{translate('resources.removeFromProjectOrDepartment')}</Radio.Button>
                     </Radio.Group>
                   </div>
 
                   {projectsLoading ? (
                     <Skeleton active paragraph={{ rows: 4 }} />
                   ) : !displayedProjects.length ? (
-                    <Empty description="Nhân sự này không tham gia quản lý hay thành viên trong dự án/phòng ban nào" />
+                    <Empty description={translate('resources.thisPersonDoesNotManageOrBelong')} />
                   ) : (
                     <>
                       <Alert
                         type="info"
                         showIcon
-                        message={`Tìm thấy ${displayedProjects.length} dự án / phòng ban`}
-                        description="Chọn các dự án bạn muốn áp dụng hành động hàng loạt ở trên."
+                        message={translate('resources.foundProjectsOrDepartments', { value1: displayedProjects.length })}
+                        description={translate('resources.chooseProjectsToUpdate')}
                       />
                       <Table
                         size="small"
@@ -365,19 +366,19 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
                           onChange: setSelectedProjectIds,
                         }}
                         columns={[
-                          { title: 'Tên dự án / phòng ban', dataIndex: 'name', ellipsis: true },
+                          { title: translate('projects.projectOrDepartmentName'), dataIndex: 'name', ellipsis: true },
                           {
-                            title: 'Loại',
+                            title: translate('resources.type'),
                             dataIndex: 'kind',
                             width: 120,
                             render: (kind) => (
                               <Tag color={kind === 'team' ? 'purple' : 'blue'}>
-                                {kind === 'team' ? 'Phòng ban' : 'Dự án'}
+                                {kind === 'team' ? translate('resources.dept.tab') : translate('common.project')}
                               </Tag>
                             ),
                           },
                           {
-                            title: 'Vai trò hiện tại',
+                            title: translate('resources.currentRole'),
                             dataIndex: 'userRole',
                             width: 170,
                             render: (role) => (
@@ -385,7 +386,7 @@ export default function BulkReassignModal({ open, onClose, fromResource, resourc
                             ),
                           },
                           {
-                            title: 'Tiến độ',
+                            title: translate('gantt.progress'),
                             dataIndex: 'progress',
                             width: 80,
                             align: 'right',

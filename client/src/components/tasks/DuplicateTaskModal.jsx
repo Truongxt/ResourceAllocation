@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useState, useEffect } from 'react';
 import { Modal, Form, Input, Select, Checkbox, Space, Typography, Card, Divider, Alert, Row, Col, Button, message } from 'antd';
 import { CopyOutlined, InfoCircleOutlined, CheckSquareOutlined } from '@ant-design/icons';
@@ -30,7 +31,7 @@ export default function DuplicateTaskModal({ open, onClose, task, projects = [],
       const currentProjId = task.project?._id || task.project;
       setSelectedProjectId(currentProjId);
       form.setFieldsValue({
-        newTitle: `${task.title} (Bản sao)`,
+        newTitle: `${task.title} (${translate('tasks.copySuffix')})`,
         targetProjectId: currentProjId,
         targetTaskGroupId: task.taskGroup?._id || task.taskGroup || null,
         keepAssignee: true,
@@ -86,11 +87,11 @@ export default function DuplicateTaskModal({ open, onClose, task, projects = [],
       };
 
       await taskService.duplicate(task._id, payload);
-      message.success('Nhân bản công việc thành công!');
+      message.success(translate('tasks.taskDuplicated'));
       onClose();
       if (onSuccess) onSuccess();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể nhân bản công việc');
+      message.error(err.response?.data?.message || translate('tasks.unableToDuplicateTask'));
     } finally {
       setSubmitting(false);
     }
@@ -106,7 +107,7 @@ export default function DuplicateTaskModal({ open, onClose, task, projects = [],
       title={
         <Space>
           <CopyOutlined style={{ color: '#3b82f6', fontSize: 20 }} />
-          <span>Nhân bản công việc (Base Wework)</span>
+          <span>{translate('tasks.duplicateTask')}</span>
         </Space>
       }
     >
@@ -118,21 +119,21 @@ export default function DuplicateTaskModal({ open, onClose, task, projects = [],
       >
         <Form.Item
           name="newTitle"
-          label={<Text strong>Tiêu đề công việc mới</Text>}
-          rules={[{ required: true, message: 'Vui lòng nhập tiêu đề mới' }]}
+          label={<Text strong>{translate('tasks.newTaskTitle2')}</Text>}
+          rules={[{ required: true, message: translate('tasks.enterANewTitle') }]}
         >
-          <Input placeholder="Nhập tiêu đề công việc mới..." />
+          <Input placeholder={translate('tasks.newTaskTitle')} />
         </Form.Item>
 
         <Row gutter={12}>
           <Col span={12}>
             <Form.Item
               name="targetProjectId"
-              label={<Text strong>Dự án / Phòng ban đích</Text>}
-              rules={[{ required: true, message: 'Vui lòng chọn dự án' }]}
+              label={<Text strong>{translate('tasks.destinationProjectOrDepartment')}</Text>}
+              rules={[{ required: true, message: translate('tasks.form.projectRequired') }]}
             >
               <Select
-                placeholder="Chọn dự án"
+                placeholder={translate('tasks.form.projectPlaceholder')}
                 onChange={handleProjectChange}
                 options={(projectList || []).map((p) => ({
                   value: p._id || p.id,
@@ -144,10 +145,10 @@ export default function DuplicateTaskModal({ open, onClose, task, projects = [],
           <Col span={12}>
             <Form.Item
               name="targetTaskGroupId"
-              label={<Text strong>Nhóm công việc</Text>}
+              label={<Text strong>{translate('tasks.csv.group')}</Text>}
             >
               <Select
-                placeholder="Chọn nhóm công việc"
+                placeholder={translate('tasks.selectTaskGroup')}
                 allowClear
                 loading={loadingGroups}
                 options={(Array.isArray(groups) ? groups : []).map((g) => ({
@@ -163,44 +164,44 @@ export default function DuplicateTaskModal({ open, onClose, task, projects = [],
 
         <div style={{ marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
           <CheckSquareOutlined style={{ color: '#3b82f6' }} />
-          <Text strong>Tùy chọn thông tin giữ lại (Base Wework - Bài 52):</Text>
+          <Text strong>{translate('tasks.informationToKeep')}</Text>
         </div>
 
         <Card size="small" style={{ background: '#f8fafc', borderRadius: 8 }}>
           <Row gutter={[12, 8]}>
             <Col span={12}>
               <Form.Item name="keepAssignee" valuePropName="checked" noStyle>
-                <Checkbox>Người thực hiện</Checkbox>
+                <Checkbox>{translate('tasks.csv.assignee')}</Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item name="keepDates" valuePropName="checked" noStyle>
-                <Checkbox>Thời hạn (Start & Due Date)</Checkbox>
+                <Checkbox>{translate('tasks.startAndDueDates')}</Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item name="keepChecklist" valuePropName="checked" noStyle>
-                <Checkbox>Danh sách kiểm tra (Checklist)</Checkbox>
+                <Checkbox>{translate('tasks.checklist')}</Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item name="keepSubtasks" valuePropName="checked" noStyle>
-                <Checkbox>Công việc con (Subtasks)</Checkbox>
+                <Checkbox>{translate('tasks.subtasks')}</Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item name="keepFollowers" valuePropName="checked" noStyle>
-                <Checkbox>Thành viên theo dõi</Checkbox>
+                <Checkbox>{translate('tasks.followers')}</Checkbox>
               </Form.Item>
             </Col>
             <Col span={12}>
               <Form.Item name="keepAttachments" valuePropName="checked" noStyle>
-                <Checkbox>Tệp tài liệu đính kèm</Checkbox>
+                <Checkbox>{translate('tasks.attachments')}</Checkbox>
               </Form.Item>
             </Col>
             <Col span={24}>
               <Form.Item name="keepCustomValues" valuePropName="checked" noStyle>
-                <Checkbox>Giá trị trường tùy chỉnh (Custom fields)</Checkbox>
+                <Checkbox>{translate('tasks.customFields')}</Checkbox>
               </Form.Item>
             </Col>
           </Row>
@@ -213,17 +214,17 @@ export default function DuplicateTaskModal({ open, onClose, task, projects = [],
           icon={<InfoCircleOutlined />}
           message={
             <Text type="secondary" style={{ fontSize: 12 }}>
-              Lưu ý theo quy tắc Base Wework: Người tạo bản sao sẽ là bạn. Các bình luận trao đổi và kết quả nghiệm thu cũ sẽ không được sao chép sang công việc mới.
+              {translate('tasks.thePersonDuplicatingThisTaskBecomesThe')}
             </Text>
           }
         />
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 20 }}>
           <Button onClick={onClose} disabled={submitting}>
-            Hủy
+            {translate('optimizationReview.cancel')}
           </Button>
           <Button type="primary" htmlType="submit" loading={submitting} icon={<CopyOutlined />}>
-            Nhân bản ngay
+            {translate('tasks.duplicate')}
           </Button>
         </div>
       </Form>

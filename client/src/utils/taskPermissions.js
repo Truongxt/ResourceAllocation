@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * BASE WEWORK — Client Task Permissions Helper
@@ -13,7 +14,7 @@ export function getTaskPermissions(task, project, user) {
       isCreator: false,
       isAssignee: false,
       isFollower: false,
-      roleLabel: 'Khách',
+      roleLabel: translate('taskPermissions.guest'),
       canEditDetails: false,
       canEditDeadline: false,
       canChangeAssignee: false,
@@ -58,13 +59,13 @@ export function getTaskPermissions(task, project, user) {
   const perms = proj?.permissions || {};
 
   // Nhãn vai trò hiển thị
-  let roleLabel = 'Thành viên';
-  if (isOwner) roleLabel = 'Chủ sở hữu (Owner)';
-  else if (isPM) roleLabel = 'Quản lý dự án (PM)';
-  else if (isCreator && isAssignee) roleLabel = 'Người giao & Thực hiện';
-  else if (isCreator) roleLabel = 'Người giao việc';
-  else if (isAssignee) roleLabel = 'Người thực hiện';
-  else if (isFollower) roleLabel = 'Người theo dõi';
+  let roleLabel = translate('enums.role.member');
+  if (isOwner) roleLabel = translate('taskPermissions.owner');
+  else if (isPM) roleLabel = translate('projects.projectManager');
+  else if (isCreator && isAssignee) roleLabel = translate('taskPermissions.assignerAndAssignee');
+  else if (isCreator) roleLabel = translate('taskPermissions.assigner');
+  else if (isAssignee) roleLabel = translate('tasks.csv.assignee');
+  else if (isFollower) roleLabel = translate('taskPermissions.follower');
 
   // 1. Chỉnh sửa tiêu đề & mô tả
   const canEditDetails = isOwner || isPM || isCreator || (isAssignee && !!perms.allowAssigneeEditTitleDesc);

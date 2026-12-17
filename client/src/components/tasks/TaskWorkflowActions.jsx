@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useState } from 'react';
 import { Button, Input, Modal, Popconfirm, Space, Tooltip, message } from 'antd';
 import {
@@ -43,7 +44,7 @@ export default function TaskWorkflowActions({ task, perms = {}, onChanged }) {
       if (onChanged) onChanged();
       return true;
     } catch (err) {
-      message.error(err.response?.data?.message || 'Thao tác không thành công');
+      message.error(err.response?.data?.message || translate('resources.actionFailed'));
       return false;
     } finally {
       setBusy(false);
@@ -53,20 +54,20 @@ export default function TaskWorkflowActions({ task, perms = {}, onChanged }) {
   const handleComplete = () =>
     run(
       () => taskService.complete(task._id),
-      reviewEnabled ? 'Đã gửi công việc sang bước đánh giá' : 'Đã hoàn thành công việc'
+      reviewEnabled ? translate('tasks.review.sentForReview') : translate('tasks.taskCompleted')
     );
 
   const handleApprove = () =>
-    run(() => taskService.review(task._id, 'approve'), 'Đã duyệt công việc');
+    run(() => taskService.review(task._id, 'approve'), translate('tasks.taskApproved'));
 
   const handleReject = async () => {
     if (!rejectComment.trim()) {
-      message.warning('Cần nhập lý do khi trả lại công việc');
+      message.warning(translate('tasks.review.commentRequired'));
       return;
     }
     const done = await run(
       () => taskService.review(task._id, 'reject', rejectComment.trim()),
-      'Đã trả lại công việc cho người thực hiện'
+      translate('tasks.taskReturnedToAssignee')
     );
     if (done) {
       setRejectOpen(false);
@@ -76,12 +77,12 @@ export default function TaskWorkflowActions({ task, perms = {}, onChanged }) {
 
   const handleFail = async () => {
     if (!failReason.trim()) {
-      message.warning('Cần nhập lý do thất bại');
+      message.warning(translate('tasks.failure.reasonRequired'));
       return;
     }
     const done = await run(
       () => taskService.updateStatus(task._id, 'failed', { failureReason: failReason.trim() }),
-      'Đã đánh dấu công việc Thất bại'
+      translate('tasks.taskMarkedAsFailed')
     );
     if (done) {
       setFailOpen(false);
@@ -93,7 +94,7 @@ export default function TaskWorkflowActions({ task, perms = {}, onChanged }) {
     <>
       <Space size={8}>
         {perms.canReportResult && !isClosed && !isPendingReview && (
-          <Tooltip title={reviewEnabled ? 'Gửi công việc sang bước đánh giá' : 'Đánh dấu hoàn thành'}>
+          <Tooltip title={reviewEnabled ? translate('tasks.submitForReview') : translate('tasks.markComplete')}>
             <Button
               type="primary"
               size="small"
@@ -102,7 +103,7 @@ export default function TaskWorkflowActions({ task, perms = {}, onChanged }) {
               onClick={handleComplete}
               style={{ borderRadius: 8, fontSize: 12 }}
             >
-              Báo hoàn thành
+              {translate('tasks.review.complete')}
             </Button>
           </Tooltip>
         )}
@@ -110,11 +111,11 @@ export default function TaskWorkflowActions({ task, perms = {}, onChanged }) {
         {isPendingReview && perms.canReview && (
           <>
             <Popconfirm
-              title="Duyệt công việc này?"
-              description="Công việc sẽ chuyển sang Hoàn thành."
+              title={translate('tasks.approveThisTask')}
+              description={translate('tasks.theTaskWillMoveToDone')}
               onConfirm={handleApprove}
-              okText="Duyệt"
-              cancelText="Hủy"
+              okText={translate('tasks.review.approve')}
+              cancelText={translate('optimizationReview.cancel')}
             >
               <Button
                 type="primary"
@@ -123,7 +124,7 @@ export default function TaskWorkflowActions({ task, perms = {}, onChanged }) {
                 loading={busy}
                 style={{ borderRadius: 8, fontSize: 12, background: '#10b981', borderColor: '#10b981' }}
               >
-                Duyệt
+                {translate('tasks.review.approve')}
               </Button>
             </Popconfirm>
             <Button
@@ -133,13 +134,13 @@ export default function TaskWorkflowActions({ task, perms = {}, onChanged }) {
               onClick={() => setRejectOpen(true)}
               style={{ borderRadius: 8, fontSize: 12 }}
             >
-              Trả lại
+              {translate('tasks.review.reject')}
             </Button>
           </>
         )}
 
         {failureEnabled && !isClosed && !isPendingReview && perms.canMarkFailed && (
-          <Tooltip title="Đóng công việc vì không hoàn thành được">
+          <Tooltip title={translate('tasks.closeAsFailed')}>
             <Button
               size="small"
               danger
@@ -147,53 +148,51 @@ export default function TaskWorkflowActions({ task, perms = {}, onChanged }) {
               onClick={() => setFailOpen(true)}
               style={{ borderRadius: 8, fontSize: 12 }}
             >
-              Thất bại
+              {translate('enums.taskStatus.failed')}
             </Button>
           </Tooltip>
         )}
       </Space>
 
       <Modal
-        title="Đánh dấu công việc Thất bại"
+        title={translate('tasks.markTaskAsFailed')}
         open={failOpen}
         onCancel={() => setFailOpen(false)}
         onOk={handleFail}
-        okText="Đánh dấu thất bại"
-        cancelText="Hủy"
+        okText={translate('tasks.failure.mark')}
+        cancelText={translate('optimizationReview.cancel')}
         okButtonProps={{ danger: true, loading: busy }}
       >
         <p style={{ color: 'var(--text-secondary, #64748b)', marginTop: 0 }}>
-          Công việc sẽ đóng lại và được đếm riêng trong báo cáo. Lý do là bắt buộc — một
-          công việc đóng mà không ai biết vì sao thì báo cáo cuối kỳ không trả lời được gì.
+          {translate('tasks.theTaskWillCloseAndBeCounted')}
         </p>
         <Input.TextArea
           rows={4}
           value={failReason}
           onChange={(e) => setFailReason(e.target.value)}
-          placeholder="Vì sao công việc này không hoàn thành được?"
+          placeholder={translate('tasks.failure.reasonPlaceholder')}
           maxLength={1000}
           showCount
         />
       </Modal>
 
       <Modal
-        title="Trả lại công việc"
+        title={translate('tasks.returnTask')}
         open={rejectOpen}
         onCancel={() => setRejectOpen(false)}
         onOk={handleReject}
-        okText="Trả lại"
-        cancelText="Hủy"
+        okText={translate('tasks.review.reject')}
+        cancelText={translate('optimizationReview.cancel')}
         okButtonProps={{ danger: true, loading: busy }}
       >
         <p style={{ color: 'var(--text-secondary, #64748b)', marginTop: 0 }}>
-          Công việc quay về Đang làm. Nói rõ cần sửa gì, nếu không vòng sau rất dễ hỏng
-          lại đúng chỗ cũ.
+          {translate('tasks.theTaskWillReturnToInProgress')}
         </p>
         <Input.TextArea
           rows={4}
           value={rejectComment}
           onChange={(e) => setRejectComment(e.target.value)}
-          placeholder="Cần sửa gì trước khi nộp lại?"
+          placeholder={translate('tasks.review.commentPlaceholder')}
           maxLength={2000}
           showCount
         />

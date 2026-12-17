@@ -16,7 +16,13 @@ describe('LandingHero public introduction view', () => {
     );
 
     expect(screen.getByText(/Điều phối nguồn lực\./)).toBeTruthy();
-    expect(screen.getByText('Tổng quan cơ chế vận hành')).toBeTruthy();
+    expect(screen.getByText('48/40 h')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Đề xuất' }));
+    expect(screen.queryByText('48/40 h')).toBeNull();
+    expect(screen.getByText('40/40 h')).toBeTruthy();
+    expect(screen.getAllByText('32/40 h')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Hiện tại' }));
+    expect(screen.getByText('24/40 h')).toBeTruthy();
     expect(screen.getByText(/Dữ liệu nhân sự và dự án chỉ hiển thị sau khi đăng nhập tài khoản nội bộ/i)).toBeTruthy();
 
     // Không hiển thị tên nhân viên hay cảnh báo quá tải cá nhân ngoài trang chủ công khai

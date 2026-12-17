@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Empty } from 'antd';
@@ -23,36 +24,38 @@ import {
 } from 'recharts';
 
 const STATUS_COLOR_MAP = {
-  todo: { color: '#64748b', label: 'Cần làm' },
-  in_progress: { color: '#2563eb', label: 'Đang làm' },
-  review: { color: '#d97706', label: 'Chờ duyệt' },
-  done: { color: '#059669', label: 'Hoàn thành' },
-  blocked: { color: '#dc2626', label: 'Bị chặn' },
+  todo: { color: '#64748b' },
+  in_progress: { color: '#2563eb' },
+  review: { color: '#d97706' },
+  done: { color: '#059669' },
+  blocked: { color: '#dc2626' },
 };
 
 function DistributionTooltip({ active, payload }) {
+  const { t } = useTranslation();
   if (!active || !payload || !payload.length) return null;
   const item = payload[0].payload;
   return (
     <div className="dashboard-chart-tooltip">
       <div className="chart-tooltip-title">{item.label}</div>
       <div className="chart-tooltip-row">
-        <span>Số lượng:</span>
-        <strong>{item.value} việc ({Math.round(item.percent)}%)</strong>
+        <span>{t('dashboard.count')}</span>
+        <strong>{t('dashboard.tasks', { count: item.value })} ({Math.round(item.percent)}%)</strong>
       </div>
     </div>
   );
 }
 
 function HoursTooltip({ active, payload }) {
+  const { t } = useTranslation();
   if (!active || !payload || !payload.length) return null;
   const item = payload[0].payload;
   return (
     <div className="dashboard-chart-tooltip">
       <div className="chart-tooltip-title">{item.name}</div>
       <div className="chart-tooltip-row">
-        <span>Khối lượng:</span>
-        <strong>{item.hours} giờ</strong>
+        <span>{t('dashboard.workload')}</span>
+        <strong>{t('dashboard.hours', { count: item.hours })}</strong>
       </div>
     </div>
   );
@@ -77,7 +80,7 @@ export default function DashboardTaskAndHours({
     const cfg = STATUS_COLOR_MAP[item.key] || { color: '#94a3b8', label: item.label };
     return {
       key: item.key,
-      label: item.label || cfg.label,
+      label: item.label,
       value: item.value,
       percent,
       color: cfg.color,
@@ -86,10 +89,10 @@ export default function DashboardTaskAndHours({
 
   const nonZeroSegments = segments.filter((s) => s.value > 0);
   const hoursChartData = [
-    { name: 'Ước tính', hours: estimatedHours, fill: '#64748b' },
-    { name: 'Thực tế', hours: actualHours, fill: '#059669' },
-    { name: 'Đang giao', hours: totalWorkload, fill: avgUtilization > 100 ? '#dc2626' : '#1d4ed8' },
-    { name: 'Công suất', hours: totalCapacity, fill: '#cbd5e1' },
+    { name: t('dashboard.estimated'), hours: estimatedHours, fill: '#64748b' },
+    { name: t('dashboard.actual'), hours: actualHours, fill: '#059669' },
+    { name: t('dashboard.assignedHours'), hours: totalWorkload, fill: avgUtilization > 100 ? '#dc2626' : '#1d4ed8' },
+    { name: t('dashboard.capacity'), hours: totalCapacity, fill: '#cbd5e1' },
   ];
 
   const latestOpt = recentOptimizations && recentOptimizations.length > 0 ? recentOptimizations[0] : null;
@@ -105,10 +108,10 @@ export default function DashboardTaskAndHours({
             </div>
             <div>
               <h2 className="dashboard-card-title">{t('dashboard.taskDistribution')}</h2>
-              <p className="dashboard-card-subtitle">Tỷ trọng công việc theo giai đoạn</p>
+              <p className="dashboard-card-subtitle">{t('dashboard.shareOfTasksByStage')}</p>
             </div>
           </div>
-          <span className="distribution-total-badge">{totalTasks} việc</span>
+          <span className="distribution-total-badge">{t('dashboard.tasks', { count: totalTasks })}</span>
         </div>
 
         {totalTasks > 0 ? (
@@ -136,7 +139,7 @@ export default function DashboardTaskAndHours({
               </ResponsiveContainer>
               <div className="donut-center-label" aria-hidden="true">
                 <strong>{totalTasks}</strong>
-                <span>Công việc</span>
+                <span>{t('optimizationReview.task')}</span>
               </div>
             </div>
 
@@ -184,7 +187,7 @@ export default function DashboardTaskAndHours({
             </div>
             <div>
               <h2 className="dashboard-card-title">{t('dashboard.workHours')}</h2>
-              <p className="dashboard-card-subtitle">So sánh giờ công việc với công suất đội ngũ</p>
+              <p className="dashboard-card-subtitle">{t('dashboard.compareWorkHoursWithTeamCapacity')}</p>
             </div>
           </div>
           <span
@@ -196,7 +199,7 @@ export default function DashboardTaskAndHours({
                 : 'normal'
             }`}
           >
-            {avgUtilization}% tải
+            {t('dashboard.assignedLoad', { value: avgUtilization })}
           </span>
         </div>
 
@@ -254,17 +257,17 @@ export default function DashboardTaskAndHours({
             {avgUtilization > 100 ? (
               <>
                 <AlertCircle size={14} className="health-icon" />
-                <span>Vượt công suất tuần ({avgUtilization}%) — nên phân bổ lại bớt.</span>
+                <span>{t('dashboard.overCapacity', { value: avgUtilization })}</span>
               </>
             ) : avgUtilization < 50 ? (
               <>
                 <CheckCircle2 size={14} className="health-icon" />
-                <span>Còn dư {100 - avgUtilization}% công suất sẵn sàng nhận thêm việc.</span>
+                <span>{t('dashboard.spareCapacity', { value: 100 - avgUtilization })}</span>
               </>
             ) : (
               <>
                 <CheckCircle2 size={14} className="health-icon" />
-                <span>Mức tải hợp lý ({avgUtilization}%) — cân bằng tốt, ít rủi ro kiệt sức.</span>
+                <span>{t('dashboard.balancedLoad', { value: avgUtilization })}</span>
               </>
             )}
           </div>
@@ -274,12 +277,12 @@ export default function DashboardTaskAndHours({
               <div className="recent-opt-left">
                 <Zap size={14} style={{ color: 'var(--brand-primary)' }} />
                 <span className="recent-opt-text">
-                  Phương án gần nhất: <strong>{latestOpt.algorithm || 'GA'}</strong>
+                  {t('dashboard.latestPlan')} <strong>{latestOpt.algorithm || 'GA'}</strong>
                   {latestOpt.fitness != null && ` · Fitness ${Math.round(latestOpt.fitness * 100)}%`}
                 </span>
               </div>
               <Link to="/optimization" className="recent-opt-link">
-                Xem kế hoạch <ArrowRight size={13} />
+                {t('dashboard.viewPlan')} <ArrowRight size={13} />
               </Link>
             </div>
           )}

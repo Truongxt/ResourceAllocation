@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useEffect, useState } from 'react';
 import { Modal, Button, Space, Tag, Spin } from 'antd';
 import {
@@ -76,7 +77,7 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
         <Space>
           <FilePdfOutlined style={{ color: '#0284c7', fontSize: 18 }} />
           <span style={{ fontWeight: 700, fontSize: 15 }}>
-            Báo Cáo Tổng Hợp Dự Án & Phân Bổ Nguồn Lực
+            {translate('reports.projectAndResourceAllocationReport2')}
           </span>
         </Space>
         <Space>
@@ -89,10 +90,10 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
               fontWeight: 600,
             }}
           >
-            In / Lưu file PDF (A4)
+            {translate('reports.printSaveAsPdfA4')}
           </Button>
           <Button icon={<CloseOutlined />} onClick={onClose}>
-            Đóng
+            {translate('common.close')}
           </Button>
         </Space>
       </div>
@@ -109,40 +110,40 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
                   <div className="rep-subbrand">Resource Allocation & Optimization System</div>
                 </div>
                 <div className="rep-meta-right">
-                  <div><strong>Mã báo cáo:</strong> {reportCode}</div>
-                  <div><strong>Thời gian lập:</strong> {reportDate}</div>
-                  <div><strong>Người lập:</strong> {user?.name || 'Administrator'} ({user?.role || 'User'})</div>
+                  <div><strong>{translate('reports.reportId')}</strong> {reportCode}</div>
+                  <div><strong>{translate('reports.created')}</strong> {reportDate}</div>
+                  <div><strong>{translate('reports.preparedBy2')}</strong> {user?.name || 'Administrator'} ({user?.role || 'User'})</div>
                 </div>
               </div>
 
-              <h1 className="rep-title">BÁO CÁO TỔNG HỢP DỰ ÁN & PHÂN BỔ NGUỒN LỰC</h1>
+              <h1 className="rep-title">{translate('reports.projectAndResourceAllocationReport')}</h1>
               <div className="rep-subtitle">
-                Đề tài: Ứng dụng Giải thuật Di truyền (GA) và Thỏa mãn Ràng buộc (CSP) trong Tối ưu hóa Phân bổ Nhân sự
+                {translate('reports.researchOnResourceAllocationUsingGeneticAlgorithms')}
               </div>
             </div>
 
             {/* Section 1: KPIs */}
             <div className="rep-section">
-              <div className="rep-section-title">1. Tổng Quan Chỉ Số Hoạt Động (Executive KPIs)</div>
+              <div className="rep-section-title">{translate('reports.1ExecutiveSummary')}</div>
               <div className="rep-kpi-grid">
                 <div className="rep-kpi-card">
-                  <div className="rep-kpi-label">Tổng nhân sự</div>
+                  <div className="rep-kpi-label">{translate('reports.stats.totalResources')}</div>
                   <div className="rep-kpi-val">{summary.totalResources}</div>
                 </div>
                 <div className="rep-kpi-card">
-                  <div className="rep-kpi-label">Tỷ lệ sử dụng trung bình</div>
+                  <div className="rep-kpi-label">{translate('reports.averageUtilization')}</div>
                   <div className="rep-kpi-val" style={{ color: summary.avgUtilization > 90 ? '#ef4444' : '#10b981' }}>
                     {summary.avgUtilization}%
                   </div>
                 </div>
                 <div className="rep-kpi-card">
-                  <div className="rep-kpi-label">Tiến độ công việc</div>
+                  <div className="rep-kpi-label">{translate('reports.taskProgress')}</div>
                   <div className="rep-kpi-val">
                     {doneTasks}/{totalTasks} ({completionRate}%)
                   </div>
                 </div>
                 <div className="rep-kpi-card">
-                  <div className="rep-kpi-label">Tổng giờ ước tính</div>
+                  <div className="rep-kpi-label">{translate('reports.totalEstimatedHours')}</div>
                   <div className="rep-kpi-val">{hours.estimated}h</div>
                 </div>
               </div>
@@ -150,17 +151,17 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
 
             {/* Section 2: Resource Allocation Matrix */}
             <div className="rep-section">
-              <div className="rep-section-title">2. Ma Trận Phân Bổ Tải & Năng Suất Nhân Sự</div>
+              <div className="rep-section-title">{translate('reports.2WorkloadAndProductivity')}</div>
               <table className="rep-table">
                 <thead>
                   <tr>
-                    <th>Nhân sự</th>
-                    <th>Vị trí</th>
-                    <th>Phòng ban</th>
-                    <th>Định mức (Capacity)</th>
-                    <th>Tải thực tế (Workload)</th>
-                    <th>Tỷ lệ tải (%)</th>
-                    <th>Đánh giá rủi ro</th>
+                    <th>{translate('optimizationReview.person')}</th>
+                    <th>{translate('reports.position')}</th>
+                    <th>{translate('resources.dept.tab')}</th>
+                    <th>{translate('reports.capacity')}</th>
+                    <th>{translate('reports.workload')}</th>
+                    <th>{translate('reports.utilization')}</th>
+                    <th>{translate('reports.riskAssessment')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -169,18 +170,18 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
                       <td><strong>{r.name}</strong></td>
                       <td>{r.position || '—'}</td>
                       <td>{r.department || '—'}</td>
-                      <td>{r.capacity}h/tuần</td>
+                      <td>{r.capacity}{translate('reports.hWeek')}</td>
                       <td>{r.workload}h</td>
                       <td>
                         <strong>{r.utilization}%</strong>
                       </td>
                       <td>
                         {r.burnoutRisk === 'high' ? (
-                          <Tag color="error">Quá tải (Cao)</Tag>
+                          <Tag color="error">{translate('reports.overloadedHigh')}</Tag>
                         ) : r.burnoutRisk === 'medium' ? (
-                          <Tag color="warning">Cảnh báo (Vừa)</Tag>
+                          <Tag color="warning">{translate('reports.warningMedium')}</Tag>
                         ) : (
-                          <Tag color="success">An toàn</Tag>
+                          <Tag color="success">{translate('reports.lowRisk')}</Tag>
                         )}
                       </td>
                     </tr>
@@ -188,7 +189,7 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
                   {resources.length === 0 && (
                     <tr>
                       <td colSpan={7} style={{ textAlign: 'center', color: '#94a3b8' }}>
-                        Chưa có dữ liệu nhân sự
+                        {translate('reports.noStaffData')}
                       </td>
                     </tr>
                   )}
@@ -198,16 +199,16 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
 
             {/* Section 3: Project Progress */}
             <div className="rep-section">
-              <div className="rep-section-title">3. Tiến Độ & Tình Trạng Các Dự Án</div>
+              <div className="rep-section-title">{translate('reports.3ProjectProgressAndStatus')}</div>
               <table className="rep-table">
                 <thead>
                   <tr>
-                    <th>Tên dự án</th>
-                    <th>Mã</th>
-                    <th>Tổng công việc</th>
-                    <th>Đã xong</th>
-                    <th>Tổng giờ</th>
-                    <th>Tiến độ hoàn thành</th>
+                    <th>{translate('projects.form.name')}</th>
+                    <th>{translate('reports.code')}</th>
+                    <th>{translate('tasks.stats.total')}</th>
+                    <th>{translate('reports.completed')}</th>
+                    <th>{translate('reports.totalHours')}</th>
+                    <th>{translate('reports.columns.completion')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -226,7 +227,7 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
                   {projects.length === 0 && (
                     <tr>
                       <td colSpan={6} style={{ textAlign: 'center', color: '#94a3b8' }}>
-                        Chưa có dự án nào
+                        {translate('projects.noProjects')}
                       </td>
                     </tr>
                   )}
@@ -236,16 +237,16 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
 
             {/* Section 4: Optimization Evaluation */}
             <div className="rep-section">
-              <div className="rep-section-title">4. Đánh Giá Thuật Toán Tối Ưu Hóa Phân Bổ (AI Optimization)</div>
+              <div className="rep-section-title">{translate('reports.4AllocationAlgorithmPerformance')}</div>
               <table className="rep-table">
                 <thead>
                   <tr>
-                    <th>Thời gian</th>
-                    <th>Thuật toán</th>
-                    <th>Điểm thích nghi (Fitness)</th>
-                    <th>Thời gian giải</th>
-                    <th>Số công việc</th>
-                    <th>Trạng thái áp dụng</th>
+                    <th>{translate('gantt.period')}</th>
+                    <th>{translate('optimization.algorithm')}</th>
+                    <th>{translate('reports.fitness')}</th>
+                    <th>{translate('reports.runtime')}</th>
+                    <th>{translate('reports.columns.taskTotal')}</th>
+                    <th>{translate('reports.applicationStatus')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -262,9 +263,9 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
                       <td>{opt.taskCount} tasks</td>
                       <td>
                         {opt.isApplied ? (
-                          <Tag color="cyan">Đã áp dụng</Tag>
+                          <Tag color="cyan">{translate('optimization.applied')}</Tag>
                         ) : (
-                          <Tag color="default">Chưa áp dụng</Tag>
+                          <Tag color="default">{translate('optimizationReview.notApplied')}</Tag>
                         )}
                       </td>
                     </tr>
@@ -272,7 +273,7 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
                   {optimizations.length === 0 && (
                     <tr>
                       <td colSpan={6} style={{ textAlign: 'center', color: '#94a3b8' }}>
-                        Chưa có lịch sử chạy tối ưu hóa
+                        {translate('reports.noOptimizationRunsYet')}
                       </td>
                     </tr>
                   )}
@@ -282,33 +283,28 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
 
             {/* Section 5: AI System Assessment */}
             <div className="rep-section">
-              <div className="rep-section-title">5. Nhận Xét & Khuyến Nghị Từ Hệ Thống (AI Assessment)</div>
+              <div className="rep-section-title">{translate('reports.5FindingsAndRecommendations')}</div>
               <div className="rep-assessment-box">
                 {summary.overloaded > 0 ? (
                   <p style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginBottom: 8 }}>
                     <WarningOutlined style={{ color: '#f59e0b', fontSize: 16, marginTop: 2, flexShrink: 0 }} />
                     <span>
-                      <strong>Cảnh báo tải trọng:</strong> Phát hiện{' '}
-                      <strong>{summary.overloaded} nhân sự</strong> đang trong tình trạng vượt quá định mức
-                      cho phép. Khuyến nghị chạy phương án phân bổ cân bằng tải (GA / Hybrid) để dàn đều
-                      khối lượng công việc, phòng tránh rủi ro kiệt sức.
+                      <strong>{translate('reports.workloadWarning')}</strong> {translate('reports.detected')}{' '}
+                      <strong>{summary.overloaded} {translate('overview.peopleUnit')}</strong> {translate('reports.overCapacityConsiderReassigningWork')}
                     </span>
                   </p>
                 ) : (
                   <p style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginBottom: 8 }}>
                     <CheckCircleOutlined style={{ color: '#10b981', fontSize: 16, marginTop: 2, flexShrink: 0 }} />
                     <span>
-                      <strong>Đánh giá tải trọng tốt:</strong> Không có nhân sự nào bị quá tải nghiêm trọng.
-                      Mức độ sử dụng nguồn lực trung bình đạt <strong>{summary.avgUtilization}%</strong>, nằm trong
-                      khoảng tối ưu (70% - 85%).
+                      <strong>{translate('reports.workloadAssessment')}</strong> {translate('reports.noSevereOverloadDetectedAverageUtilizationIs')} <strong>{summary.avgUtilization}%</strong>{translate('reports.withinTheTargetRange7085')}
                     </span>
                   </p>
                 )}
                 <p style={{ display: 'flex', alignItems: 'flex-start', gap: 6, marginTop: 8, marginBottom: 0 }}>
                   <InfoCircleOutlined style={{ color: '#06b6d4', fontSize: 16, marginTop: 2, flexShrink: 0 }} />
                   <span>
-                    <strong>Khuyến nghị kế hoạch:</strong> Đối với các công việc thuộc đường găng dự án (CPM Critical Path),
-                    cần ưu tiên nhân sự có Level kỹ năng từ Advanced trở lên để đảm bảo tiến độ không bị trì hoãn.
+                    <strong>{translate('reports.planningRecommendation')}</strong> {translate('reports.prioritizeTasksOnTheCriticalPathTo')}
                   </span>
                 </p>
               </div>
@@ -317,15 +313,15 @@ export default function ExecutiveReportModal({ open, onClose, utilData, taskData
             {/* Signatures */}
             <div className="rep-signatures">
               <div className="rep-sign-box">
-                <div className="rep-sign-title">Người Lập Báo Cáo</div>
-                <div className="rep-sign-subtitle">(Ký và ghi rõ họ tên)</div>
+                <div className="rep-sign-title">{translate('reports.preparedBy')}</div>
+                <div className="rep-sign-subtitle">{translate('reports.signatureAndFullName')}</div>
                 <div className="rep-sign-name">{user?.name || 'Trần Xuân Trường'}</div>
               </div>
 
               <div className="rep-sign-box">
-                <div className="rep-sign-title">Quản Lý Dự Án / GV Hướng Dẫn</div>
-                <div className="rep-sign-subtitle">(Ký và xác nhận duyệt)</div>
-                <div className="rep-sign-name">Xác nhận duyệt đề tài</div>
+                <div className="rep-sign-title">{translate('reports.projectManagerSupervisor')}</div>
+                <div className="rep-sign-subtitle">{translate('reports.approvalSignature')}</div>
+                <div className="rep-sign-name">{translate('reports.researchApproval')}</div>
               </div>
             </div>
           </div>

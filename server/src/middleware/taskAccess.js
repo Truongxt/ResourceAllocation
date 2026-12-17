@@ -435,9 +435,13 @@ const canUpdateDeadline = () => async (req, res, next) => {
       return next();
     }
 
+    const allowedText = permissions.allowAssigneeEditDeadline
+      ? 'Quản lý dự án, người giao việc hoặc người thực hiện'
+      : 'Quản lý dự án hoặc người giao việc';
+
     return res.status(403).json({
       success: false,
-      message: 'Chỉ Quản lý dự án hoặc người giao việc mới có quyền điều chỉnh thời hạn (deadline).',
+      message: `Chỉ ${allowedText} mới có quyền điều chỉnh thời hạn (deadline).`,
     });
   } catch (error) {
     next(error);

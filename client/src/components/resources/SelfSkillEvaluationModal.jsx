@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useEffect, useState } from 'react';
 import {
   Modal,
@@ -54,7 +55,7 @@ export default function SelfSkillEvaluationModal({
       title={
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <StarOutlined style={{ color: '#f59e0b' }} />
-          <span>Tự Đánh Giá Năng Lực & Kỹ Năng Bản Thân (Self-Assessment)</span>
+          <span>{translate('resources.skillSelfAssessment')}</span>
         </div>
       }
       open={open}
@@ -66,8 +67,8 @@ export default function SelfSkillEvaluationModal({
       <Alert
         type="info"
         showIcon
-        message="Cơ chế đánh giá 2 chiều"
-        description="Bạn tự đánh giá mức độ thành thạo và kinh nghiệm thực tế của bản thân. Sau khi bạn gửi, Người quản lý sẽ xem xét, đối chiếu với kết quả công việc thực tế và phê duyệt cấp độ chính thức dùng cho việc phân bổ dự án."
+        message={translate('resources.twoStepAssessment')}
+        description={translate('resources.rateYourProficiencyAndExperienceForYour')}
         style={{ marginBottom: 16 }}
       />
 
@@ -92,15 +93,15 @@ export default function SelfSkillEvaluationModal({
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                       <Text strong style={{ fontSize: 13 }}>
-                        Kỹ năng #{name + 1}
+                        {translate('resources.skill')}{name + 1}
                       </Text>
                       <Space>
                         {isApproved ? (
-                          <Tag color="success">Quản lý đã duyệt: Lv.{currentItem?.managerLevel}</Tag>
+                          <Tag color="success">{translate('resources.approvedLevel')}{currentItem?.managerLevel}</Tag>
                         ) : (
-                          <Tag color="warning">{currentItem?.evaluationStatus === 'returned' ? 'Cần bổ sung minh chứng' : currentItem?.evaluationStatus === 'self_assessed' ? 'Chờ quản lý duyệt' : 'Chưa gửi đánh giá'}</Tag>
+                          <Tag color="warning">{currentItem?.evaluationStatus === 'returned' ? translate('resources.moreEvidenceRequired') : currentItem?.evaluationStatus === 'self_assessed' ? translate('overview.pending') : translate('resources.notSubmitted')}</Tag>
                         )}
-                        {!currentItem?.originalId && <Button type="text" danger size="small" icon={<MinusCircleOutlined />} onClick={() => remove(name)} aria-label="Bỏ kỹ năng mới" />}
+                        {!currentItem?.originalId && <Button type="text" danger size="small" icon={<MinusCircleOutlined />} onClick={() => remove(name)} aria-label={translate('resources.removeNewSkill')} />}
                       </Space>
                     </div>
 
@@ -108,39 +109,39 @@ export default function SelfSkillEvaluationModal({
                       <Form.Item
                         {...restField}
                         name={[name, 'name']}
-                        label="Tên kỹ năng"
-                        rules={[{ required: true, message: 'Nhập tên kỹ năng' }]}
+                        label={translate('resources.skillName')}
+                        rules={[{ required: true, message: translate('tasks.form.skillNameRequired') }]}
                         style={{ flex: 2, minWidth: 160, marginBottom: 0 }}
                       >
-                        <Input disabled={Boolean(currentItem?.originalId)} placeholder="Tên kỹ năng (VD: React, Node, AI...)" />
+                        <Input disabled={Boolean(currentItem?.originalId)} placeholder={translate('resources.skillNameEGReactNodeAi')} />
                       </Form.Item>
 
                       <Form.Item
                         {...restField}
                         name={[name, 'selfLevel']}
-                        label="Tự đánh giá"
-                        rules={[{ required: true, message: 'Chọn cấp độ' }]}
+                        label={translate('resources.selfAssessment')}
+                        rules={[{ required: true, message: translate('resources.chooseALevel') }]}
                         style={{ flex: 2, minWidth: 170, marginBottom: 0 }}
                       >
-                        <Select options={skillLevelOptions} placeholder="Chọn level của bạn" />
+                        <Select options={skillLevelOptions} placeholder={translate('resources.chooseYourLevel')} />
                       </Form.Item>
 
                       <Form.Item
                         {...restField}
                         name={[name, 'yearsOfExperience']}
-                        label="Kinh nghiệm"
+                        label={translate('resources.experience')}
                         style={{ flex: 1, minWidth: 110, marginBottom: 0 }}
                       >
-                        <InputNumber min={0} addonAfter="năm" style={{ width: '100%' }} />
+                        <InputNumber min={0} addonAfter={translate('resources.yearsUnit')} style={{ width: '100%' }} />
                       </Form.Item>
                     </div>
 
-                    <Form.Item name={[name, 'evidence']} label="Minh chứng / kết quả công việc" style={{ marginTop: 12 }}>
-                      <Input.TextArea maxLength={2000} showCount rows={3} placeholder="Mô tả công việc đã hoàn thành, kết quả và đường dẫn tài liệu để quản lý đối chiếu..." />
+                    <Form.Item name={[name, 'evidence']} label={translate('resources.evidenceOrResults')} style={{ marginTop: 12 }}>
+                      <Input.TextArea maxLength={2000} showCount rows={3} placeholder={translate('resources.describeTheWorkResultsAndSupportingEvidence')} />
                     </Form.Item>
                     {currentItem?.managerFeedback && (
                       <div style={{ marginTop: 8, fontSize: 12, color: '#475569', background: '#eff6ff', padding: '6px 10px', borderRadius: 6 }}>
-                        <strong>Nhận xét từ Quản lý:</strong> {currentItem.managerFeedback}
+                        <strong>{translate('resources.managerFeedback')}</strong> {currentItem.managerFeedback}
                       </div>
                     )}
                   </div>
@@ -155,7 +156,7 @@ export default function SelfSkillEvaluationModal({
                   icon={<PlusOutlined />}
                   style={{ borderRadius: 8 }}
                 >
-                  Thêm kỹ năng tự đánh giá
+                  {translate('resources.addSkill2')}
                 </Button>
               </Form.Item>
             </>
@@ -163,20 +164,20 @@ export default function SelfSkillEvaluationModal({
         </Form.List>
 
         <Form.Item noStyle shouldUpdate>
-          {() => (form.getFieldValue('skills') || []).length === 0 ? <Alert type="warning" message="Hãy thêm ít nhất một kỹ năng trước khi gửi." style={{ marginBottom: 12 }} /> : null}
+          {() => (form.getFieldValue('skills') || []).length === 0 ? <Alert type="warning" message={translate('resources.addAtLeastOneSkillBeforeSubmitting')} style={{ marginBottom: 12 }} /> : null}
         </Form.Item>
 
         <Divider style={{ margin: '14px 0' }} />
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10 }}>
-          <Button onClick={onClose}>Hủy</Button>
+          <Button onClick={onClose}>{translate('optimizationReview.cancel')}</Button>
           <Button
             type="primary"
             htmlType="submit"
             loading={submitting}
             style={{ background: 'var(--brand-primary)', borderRadius: 6, fontWeight: 600 }}
           >
-            Gửi bản tự đánh giá cho Quản lý
+            {translate('resources.submitToManager')}
           </Button>
         </div>
       </Form>

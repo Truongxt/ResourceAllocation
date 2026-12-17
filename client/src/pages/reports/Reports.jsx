@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import MetricStrip from '../../components/common/MetricStrip';
 import PageGuideButton from '../../components/common/PageGuideButton';
 import { Users, Gauge, Flame, AlertTriangle } from 'lucide-react';
@@ -238,7 +239,7 @@ export default function Reports() {
       title: t('reports.columns.taskCount'),
       dataIndex: 'taskCount',
       key: 'taskCount',
-      render: (count) => <span className="tabular-nums" style={{ fontWeight: 600 }}>{count || 0} việc</span>,
+      render: (count) => <span className="tabular-nums" style={{ fontWeight: 600 }}>{count || 0} {translate('resources.tasks2')}</span>,
     },
   ];
 
@@ -278,21 +279,21 @@ export default function Reports() {
   ];
 
   return (
-    <div style={{ maxWidth: 1400 }}>
+    <div className="workspace-page">
       {/* Header */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 24 }}>
+      <div className="page-heading">
         <div>
           <Title level={3} style={{ marginBottom: 4 }}>{t('reports.title')}</Title>
           <Text type="secondary">{t('reports.subtitle')}</Text>
         </div>
         <Space wrap>
           <PageGuideButton
-            title="Hướng dẫn phân tích báo cáo"
-            lead="Đọc báo cáo công suất, xu hướng tải theo thời gian và xuất hồ sơ điều hành:"
+            title={translate('reports.reportsGuide')}
+            lead={translate('reports.reviewCapacityWorkloadTrendsAndReportExports')}
             steps={[
-              { title: 'Đánh giá rủi ro quá tải', desc: 'Tab hiệu suất phân loại mức nguy cơ quá tải (Thấp / Trung bình / Cao) dựa trên giờ việc đang mở.' },
-              { title: 'Xu hướng & Dải nhiệt', desc: 'Chuyển sang tab Xu hướng để đối chiếu biểu đồ theo từng tuần/ngày và phát hiện giao việc trùng ngày nghỉ.' },
-              { title: 'Xuất báo cáo', desc: 'Bấm Xuất CSV lấy dữ liệu thô hoặc Báo Cáo Tổng Hợp để in biểu mẫu chuẩn A4.' },
+              { title: translate('reports.assessOverloadRisk'), desc: translate('reports.thePerformanceTabClassifiesRiskByOpen') },
+              { title: translate('reports.trendsAndHeatmap'), desc: translate('reports.useTrendsToCompareWeeklyOrDaily') },
+              { title: translate('reports.exportReports'), desc: translate('reports.selectExportCsvForRawDataOr') },
             ]}
           />
           <Button icon={<DownloadOutlined />} onClick={() => exportCSV(activeTab)}>
@@ -307,7 +308,7 @@ export default function Reports() {
               fontWeight: 600,
             }}
           >
-            Báo Cáo Tổng Hợp (In/PDF)
+            {translate('reports.summaryReportPrintPdf')}
           </Button>
           <Button icon={<ReloadOutlined />} onClick={load} title={t('common.reload')} />
         </Space>
@@ -339,6 +340,7 @@ export default function Reports() {
               children: (
                 <div className="saas-card" style={{ overflow: 'hidden' }}>
                   <Table
+                    scroll={{ x: 800 }}
                     columns={resourceColumns}
                     dataSource={utilData?.resources || []}
                     rowKey="id"
@@ -392,6 +394,7 @@ export default function Reports() {
               children: (
                 <Card styles={{ body: { padding: 0 } }}>
                   <Table
+                    scroll={{ x: 740 }}
                     columns={projectColumns}
                     dataSource={taskData?.byProject || []}
                     rowKey="projectId"

@@ -182,6 +182,20 @@ S('Email chào mừng và mật khẩu khởi tạo cho người dùng mới');
   ok(welcomeMail.text.includes('https://app.nasani.vn/login'), 'Bản text chứa link đăng nhập');
   ok(welcomeMail.html.includes('https://app.nasani.vn/login'), 'Bản HTML chứa link đăng nhập');
   ok(welcomeMail.html.includes('Kỹ sư phần mềm'), 'Bản HTML chứa chức danh của nhân sự');
+
+  const magicUrl = 'https://app.nasani.vn/auth/magic-login?token=' + 'a'.repeat(64);
+  const welcomeWithMagic = buildUserWelcomeEmail({
+    user: newUser,
+    plainPassword: 'SecretPassword123!',
+    companyName: 'Công ty Phần Mềm Nasani',
+    clientUrl: 'https://app.nasani.vn',
+    magicLoginUrl: magicUrl,
+    magicLoginExpiresDays: 7,
+  });
+  ok(welcomeWithMagic.html.includes(magicUrl), 'Bản HTML chứa nút đăng nhập nhanh vào trang chủ');
+  ok(welcomeWithMagic.text.includes(magicUrl), 'Bản text chứa đường link đăng nhập nhanh');
+  ok(welcomeWithMagic.html.includes('Đăng Nhập Nhanh Vào Trang Chủ'), 'Nhãn nút CTA thể hiện rõ đăng nhập nhanh vào trang chủ');
+  ok(welcomeWithMagic.html.includes('https://app.nasani.vn/login'), 'Vẫn giữ link đăng nhập thủ công dự phòng');
 }
 
 // ══════════════════════════════════════════════

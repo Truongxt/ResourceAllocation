@@ -17,7 +17,6 @@ import {
   PanelLeftOpen,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import AppLogo from '../common/AppLogo';
 
@@ -28,21 +27,13 @@ const { Text } = Typography;
 export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigate }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { isDark } = useTheme();
   const { user, hasAppAccess } = useAuth();
   const { t } = useTranslation();
 
   const canAccessOptimize = Boolean(hasAppAccess ? hasAppAccess('optimize') : (user?.isOwner || user?.role === 'admin' || user?.appAdmins?.includes('optimize')));
   const canAccessResource = Boolean(user?.role !== 'member' || user?.isOwner || (hasAppAccess && hasAppAccess('resource')));
 
-  const groupLabelStyle = {
-    fontSize: 12,
-    fontWeight: 500,
-    letterSpacing: '-0.01em',
-    color: isDark ? '#71717a' : '#818ba0',
-    textTransform: 'none',
-    paddingLeft: 4,
-  };
+  const groupLabelStyle = { fontSize: 12, fontWeight: 500 };
 
   const navigateTo = (path) => {
     navigate(path);
@@ -111,8 +102,8 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
         </span>
       ) : null,
       children: [
-        { key: '/account?tab=skills', icon: <Star size={16} strokeWidth={1.85} />, label: 'Tự đánh giá năng lực' },
-        { key: '/account', icon: <ShieldCheck size={16} strokeWidth={1.85} />, label: 'Tài khoản & Phân quyền' },
+        { key: '/account?tab=skills', icon: <Star size={16} strokeWidth={1.85} />, label: t('nav.skillSelfAssessment') },
+        { key: '/account', icon: <ShieldCheck size={16} strokeWidth={1.85} />, label: t('nav.accountAndPermissions') },
         { key: '/activity-logs', icon: <History size={16} strokeWidth={1.85} />, label: t('nav.activityLogs') },
       ],
     },
@@ -133,21 +124,19 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
         top: 0,
         bottom: 0,
         zIndex: 200,
-        background: isDark ? '#090d16' : '#ffffff',
-        borderRight: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #e2e8f0',
         boxShadow: 'none',
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         transition: 'background-color 160ms var(--ease-out), color 160ms var(--ease-out)',
       }}
-      theme={isDark ? 'dark' : 'light'}
+      theme="dark"
     >
       {/* Brand Header */}
       <div>
         <button
           type="button"
-          aria-label="Về trang tổng quan"
+          aria-label={t('nav.backToDashboard')}
           onClick={() => navigateTo('/')}
           style={{
             display: 'flex',
@@ -162,23 +151,22 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
             padding: collapsed ? '16px 0' : '16px 20px',
             height: 64,
             cursor: 'pointer',
-            borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid #f1f5f9',
-            background: isDark ? 'rgba(255, 255, 255, 0.01)' : '#ffffff',
+            borderBottom: '1px solid #ffffff1c',
+            background: 'transparent',
           }}
         >
           <AppLogo
             size={collapsed ? 34 : 36}
             showText={!collapsed}
-            isDark={isDark}
-            subtitle="Smart Work Platform"
           />
         </button>
 
         {/* Menu Navigation */}
-        <nav aria-label="Điều hướng chính" style={{ maxHeight: mobile ? undefined : 'calc(100vh - 128px)', overflowY: 'auto', padding: '8px 0' }}>
+        <nav aria-label={t('nav.mainNavigation')} style={{ maxHeight: mobile ? undefined : 'calc(100vh - 128px)', overflowY: 'auto', padding: '8px 0' }}>
           <Menu
-            theme={isDark ? 'dark' : 'light'}
+            theme="dark"
             mode="inline"
+            inlineIndent={16}
             selectedKeys={[selectedKey]}
             items={menuItems}
             onClick={({ key }) => navigateTo(key)}
@@ -194,7 +182,7 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
       {/* Footer Collapse Toggle */}
       {!mobile && <button
         type="button"
-        aria-label={collapsed ? 'Mở rộng menu' : 'Thu gọn menu'}
+        aria-label={collapsed ? t('nav.expand') : t('nav.collapse')}
         aria-expanded={!collapsed}
         style={{
           position: 'absolute',
@@ -209,18 +197,18 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
           alignItems: 'center',
           justifyContent: collapsed ? 'center' : 'space-between',
           padding: '0 16px',
-          borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid #f1f5f9',
-          background: isDark ? 'rgba(255, 255, 255, 0.02)' : '#f8fafc',
+          borderTop: '1px solid #ffffff1c',
+          background: 'transparent',
           cursor: 'pointer',
         }}
         onClick={onToggle}
       >
         {!collapsed && (
-          <Text type="secondary" style={{ fontSize: 12, fontWeight: 500 }}>
+          <Text style={{ fontSize: 13, fontWeight: 500, color: "#c7d1eb" }}>
             {t('common.collapseSidebar') || 'Thu gọn menu'}
           </Text>
         )}
-        <Tooltip title={collapsed ? 'Mở rộng' : 'Thu gọn'} placement="right">
+        <Tooltip title={collapsed ? t('nav.expand2') : t('overview.collapse')} placement="right">
           <div
             style={{
               width: 32,
@@ -229,9 +217,8 @@ export default function Sidebar({ collapsed, onToggle, mobile = false, onNavigat
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: isDark ? '#94a3b8' : '#64748b',
-              background: isDark ? 'rgba(255, 255, 255, 0.04)' : '#ffffff',
-              border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #e2e8f0',
+              color: '#c7d1eb',
+              border: '1px solid #ffffff1c',
             }}
           >
             {collapsed ? <PanelLeftOpen size={16} strokeWidth={1.85} /> : <PanelLeftClose size={16} strokeWidth={1.85} />}

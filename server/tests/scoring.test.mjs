@@ -11,10 +11,15 @@ import { ok, section as S, summary } from './helpers.mjs';
 
 const require = createRequire(import.meta.url);
 const {
+  DEFAULT_WEIGHTS,
   computeSkillMatch,
+  buildSkillMatrix,
+  computeMaxCost,
   capacityOf,
   effortOf,
   computePeakLoads,
+  prepareFitnessContext,
+  computeFitness,
   computeMetrics,
 } = require('../src/algorithms/scoring');
 
@@ -179,6 +184,71 @@ S('Chuyển ngữ cảnh (S3) — contextSwitches');
 
   const noProject = computeMetrics([0, 1], [ptask('x'), ptask('y')], people, [[1, 1, 1], [1, 1, 1]]);
   ok(noProject.contextSwitches === 0, 'Việc không gắn dự án thì không tính', `=${noProject.contextSwitches}`);
+}
+
+// ══════════════════════════════════════════════
+S('prepareFitnessContext — tương đương tuyệt đối với computeFitness chuẩn');
+{
+  const dated = (id, from, to, hours, skills = []) => ({
+    _id: id,
+    title: id,
+    requiredSkills: skills,
+    estimatedHours: hours,
+    startDate: from ? new Date(from) : null,
+    endDate: to ? new Date(to) : null,
+  });
+
+  const tasks = [
+    dated('t1', '2026-03-02T00:00:00.000Z', '2026-03-06T00:00:00.000Z', 24, [{ name: 'React', level: 3 }]),
+    dated('t2', '2026-03-04T00:00:00.000Z', '2026-03-13T00:00:00.000Z', 32, [{ name: 'Node', level: 4 }]),
+    dated('t3', null, null, 12, [{ name: 'React', level: 2 }]),
+    dated('t4', '2026-03-09T00:00:00.000Z', '2026-03-13T00:00:00.000Z', 0, []),
+  ];
+  const resources = [
+    {
+      _id: 'r0',
+      skills: [{ name: 'React', level: 4 }],
+      maxCapacity: 40,
+      fte: 1,
+      hourlyRate: 25,
+      availability: 'available',
+      unavailablePeriods: [],
+      committedTasks: [
+        { startDate: new Date('2026-03-02T00:00:00.000Z'), endDate: new Date('2026-03-06T00:00:00.000Z'), estimatedHours: 10 },
+      ],
+    },
+    {
+      _id: 'r1',
+      skills: [{ name: 'Node', level: 4 }, { name: 'React', level: 2 }],
+      maxCapacity: 40,
+      fte: 0.75,
+      hourlyRate: 40,
+      availability: 'available',
+      unavailablePeriods: [
+        { startDate: new Date('2026-03-09T00:00:00.000Z'), endDate: new Date('2026-03-11T00:00:00.000Z') },
+      ],
+      committedTasks: [{ estimatedHours: 6 }],
+    },
+  ];
+
+  const skillMatrix = buildSkillMatrix(tasks, resources);
+  const maxCost = computeMaxCost(tasks, resources);
+  const ctx = prepareFitnessContext(tasks, resources);
+
+  const candidates = [
+    [0, 1, 0, 0],
+    [0, 1, 1, 1], // r1 vi phạm nghỉ phép ở t4
+    [0, 0, 0, 0], // r0 quá tải tuần đầu
+    [1, 1, 1, 0],
+  ];
+
+  let maxDiff = 0;
+  for (const sol of candidates) {
+    const slow = computeFitness(sol, tasks, resources, skillMatrix, maxCost, DEFAULT_WEIGHTS);
+    const fast = computeFitness(sol, tasks, resources, skillMatrix, maxCost, DEFAULT_WEIGHTS, ctx);
+    maxDiff = Math.max(maxDiff, Math.abs(slow - fast));
+  }
+  ok(maxDiff < 1e-12, 'Nhánh precompute khớp tuyệt đối với computeFitness chuẩn (sai số < 1e-12)', `maxDiff=${maxDiff}`);
 }
 
 process.exit(summary() === 0 ? 0 : 1);

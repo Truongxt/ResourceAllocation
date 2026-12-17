@@ -15,9 +15,10 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import Card from '../../components/common/Card';
 import Button from '../../components/common/Button';
+import EmailOtpCard from '../../components/auth/EmailOtpCard';
 
 export default function RegisterScreen({ navigation }) {
-  const { register } = useAuth();
+  const { register, verifyEmailOTP, resendEmailOTP } = useAuth();
   const { theme } = useTheme();
 
   const [name, setName] = useState('');
@@ -26,6 +27,7 @@ export default function RegisterScreen({ navigation }) {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [otpStep, setOtpStep] = useState(null);
 
   const handleRegister = async () => {
     if (!name.trim() || !email.trim() || !password.trim()) {
@@ -50,12 +52,45 @@ export default function RegisterScreen({ navigation }) {
       });
       if (!res.success) {
         Alert.alert('Đăng ký thất bại', res.message);
+      } else if (res.requiresEmailOTP) {
+        setOtpStep({
+          tempToken: res.tempToken,
+          email: res.email || email.trim(),
+          expiresInSeconds: res.expiresInSeconds || 300,
+          resendCooldownSeconds: res.resendCooldownSeconds || 60,
+        });
       }
     } catch (err) {
       Alert.alert('Lỗi', err.response?.data?.message || 'Không thể kết nối tới server. Vui lòng kiểm tra địa chỉ máy chủ và kết nối mạng.');
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleVerifyOtp = async (code) => {
+    if (!otpStep?.tempToken) return;
+    setLoading(true);
+    try {
+      const res = await verifyEmailOTP(otpStep.tempToken, code);
+      if (!res.success) {
+        Alert.alert('Xác thực thất bại', res.message);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResendOtp = async () => {
+    if (!otpStep?.tempToken) return { success: false, message: 'Phiên OTP không hợp lệ' };
+    const res = await resendEmailOTP(otpStep.tempToken);
+    if (res.success && res.tempToken) {
+      setOtpStep((prev) => ({
+        ...prev,
+        tempToken: res.tempToken,
+        resendCooldownSeconds: res.resendCooldownSeconds || 60,
+      }));
+    }
+    return res;
   };
 
   return (
@@ -67,6 +102,18 @@ export default function RegisterScreen({ navigation }) {
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
       >
+        {otpStep ? (
+          <EmailOtpCard
+            purpose="register"
+            email={otpStep.email}
+            initialCooldown={otpStep.resendCooldownSeconds}
+            expiresInSeconds={otpStep.expiresInSeconds}
+            loading={loading}
+            onVerify={handleVerifyOtp}
+            onResend={handleResendOtp}
+            onBack={() => setOtpStep(null)}
+          />
+        ) : (
         <Card style={styles.card}>
           <Text style={[styles.formTitle, { color: theme.colors.text }]}>
             Tạo tài khoản mới
@@ -238,6 +285,7 @@ export default function RegisterScreen({ navigation }) {
             style={styles.btn}
           />
         </Card>
+        )}
 
         {/* Back to login */}
         <View style={styles.footer}>

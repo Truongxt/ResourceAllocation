@@ -1,3 +1,6 @@
+import { shortWeekday } from '../../../i18n/format';
+import { startOfCalendarWeek } from '../calendarDates';
+import { t as translate } from 'i18next';
 import React, { useMemo } from 'react';
 import dayjs from 'dayjs';
 import { Typography, Tag, Tooltip } from 'antd';
@@ -6,7 +9,7 @@ import { useTheme } from '../../../context/ThemeContext';
 
 const { Text } = Typography;
 
-const WEEKDAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ Nhật'];
+const weekdays = () => [translate('tasks.monday'), translate('tasks.tuesday'), translate('tasks.wednesday'), translate('tasks.thursday'), translate('tasks.friday'), translate('tasks.saturday'), translate('calendar.sunday')];
 
 // Bảng màu & icon ngữ nghĩa chuẩn UI/UX Pro Max cho từng trạng thái Task
 const STATUS_CONFIG = {
@@ -24,8 +27,8 @@ const STATUS_CONFIG = {
     },
     review: {
         bg: 'rgba(139, 92, 246, 0.12)',
-        border: '#0284c7',
-        text: '#0284c7',
+        border: 'var(--brand-primary)',
+        text: 'var(--brand-primary)',
         icon: <ClockCircleOutlined style={{ fontSize: 11 }} />,
     },
     blocked: {
@@ -47,11 +50,7 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
 
     // 1. Sinh danh sách 42 ngày cho lưới lịch tháng
     const calendarGrid = useMemo(() => {
-        const startOfMonth = currentDate.startOf('month');
-        // offset để lùi về Thứ Hai đầu tiên
-        const dayOfWeek = startOfMonth.day(); // 0 (CN) -> 6 (T7)
-        const offset = (dayOfWeek + 6) % 7;
-        const startDate = startOfMonth.subtract(offset, 'day');
+        const startDate = startOfCalendarWeek(currentDate.startOf('month'));
 
         const days = [];
         for (let i = 0; i < 42; i++) {
@@ -91,16 +90,16 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
             <div
                 style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(7, 1fr)',
+                    gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
                     background: isDark ? 'rgba(255, 255, 255, 0.02)' : '#f8fafc',
                     borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid #e2e8f0',
                 }}
             >
-                {WEEKDAYS.map((name, idx) => (
+                {weekdays().map((name, idx) => (
                     <div
                         key={name}
                         style={{
-                            padding: '12px 8px',
+                            padding: '12px 4px',
                             textAlign: 'center',
                             fontWeight: 700,
                             fontSize: 12,
@@ -109,7 +108,8 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
                             letterSpacing: '0.04em',
                         }}
                     >
-                        {name}
+                        <span className="weekday-full">{name}</span>
+                        <span className="weekday-short">{shortWeekday((idx + 1) % 7)}</span>
                     </div>
                 ))}
             </div>
@@ -118,8 +118,8 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
             <div
                 style={{
                     display: 'grid',
-                    gridTemplateColumns: 'repeat(7, 1fr)',
-                    gridAutoRows: 'minmax(115px, auto)',
+                    gridTemplateColumns: 'repeat(7, minmax(0, 1fr))',
+                    gridAutoRows: 'minmax(clamp(76px, 10vw, 115px), auto)',
                     background: isDark ? 'rgba(255, 255, 255, 0.04)' : '#e2e8f0',
                     gap: '1px', // Tạo đường viền giữa các ô bằng CSS Grid gap
                 }}
@@ -157,16 +157,15 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
                                         borderRadius: '50%',
                                         fontSize: 12,
                                         fontWeight: isToday ? 800 : 600,
-                                        background: isToday ? '#0284c7' : 'transparent',
+                                        background: isToday ? 'var(--brand-primary)' : 'transparent',
                                         color: isToday ? '#ffffff' : (isDark ? '#f1f5f9' : '#1e293b'),
-                                        boxShadow: isToday ? '0 0 10px rgba(99, 102, 241, 0.5)' : 'none',
                                     }}
                                 >
                                     {day.date()}
                                 </span>
                                 {dayTasks.length > 0 && (
                                     <Text type="secondary" style={{ fontSize: 10, fontWeight: 600 }}>
-                                        {dayTasks.length} việc
+                                        {dayTasks.length} {translate('resources.tasks2')}
                                     </Text>
                                 )}
                             </div>
@@ -178,7 +177,7 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
                                     return (
                                         <Tooltip
                                             key={t._id}
-                                            title={`${t.title} (${t.project?.name || 'Dự án'}) • Gán cho: ${t.assignee?.name || 'Chưa gán'}`}
+                                            title={translate('calendar.assignedTo', { value1: t.title, value2: t.project?.name || translate('common.project'), value3: t.assignee?.name || translate('tasks.unassigned2') })}
                                         >
                                             <div
                                                 onClick={() => onTaskClick && onTaskClick(t)}
@@ -225,12 +224,12 @@ export default function MonthView({ currentDate, tasks = [], onTaskClick }) {
                                         style={{
                                             fontSize: 10,
                                             fontWeight: 700,
-                                            color: '#0284c7',
+                                            color: 'var(--brand-primary)',
                                             padding: '1px 6px',
                                             cursor: 'pointer',
                                         }}
                                     >
-                                        + {hiddenCount} công việc khác...
+                                        + {hiddenCount} {translate('calendar.moreTasks')}
                                     </div>
                                 )}
                             </div>

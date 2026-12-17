@@ -35,6 +35,14 @@ beforeEach(async () => {
 });
 
 describe('Cảnh báo job định kỳ', () => {
+  it('localizes the compact alert and its action', async () => {
+    await i18n.changeLanguage('en');
+    respond([job({ stale: true })]);
+    renderWithProviders(<JobStaleAlert compact />);
+    expect(await screen.findByRole('status')).toHaveTextContent('Check the schedule of 1 background job');
+    expect(screen.getByRole('button', { name: 'View details' })).toBeVisible();
+  });
+
   it('job chưa từng chạy: nêu tên job và gợi ý cấu hình cron', async () => {
     respond([job({ stale: true }), job({ name: 'workload-snapshot', stale: false })]);
     renderWithProviders(<JobStaleAlert />);

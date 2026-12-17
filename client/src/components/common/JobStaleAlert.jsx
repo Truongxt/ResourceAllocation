@@ -69,7 +69,7 @@ export default function JobStaleAlert({ compact = false }) {
           <span className="dashboard-job-strip-text">
             <strong>{t('workspace.jobs.staleTitle')}</strong>
             {' — '}
-            {staleJobs.length} tác vụ nền cần kiểm tra lịch chạy
+            {t('workspace.jobs.check', { count: staleJobs.length })}
           </span>
         </div>
         <Popover
@@ -79,7 +79,7 @@ export default function JobStaleAlert({ compact = false }) {
           content={detailContent}
         >
           <Button size="small" type="text" className="dashboard-job-strip-btn">
-            Xem chi tiết
+            {t('common.viewDetails2')}
           </Button>
         </Popover>
       </div>

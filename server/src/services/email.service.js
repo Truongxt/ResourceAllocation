@@ -12,6 +12,7 @@
 const User = require('../models/User');
 const Task = require('../models/Task');
 const { readMailConfig, getTransporter } = require('../config/mail');
+const { isRelaxedEnv } = require('../config/env');
 
 /**
  * Ánh xạ loại thông báo sang khóa tùy chọn trong `user.emailPreferences`.
@@ -361,8 +362,16 @@ async function sendRawEmail({ from, to, subject, text, html }, env = process.env
 
 /**
  * Dựng nội dung email gửi thông tin tài khoản và mật khẩu cho người dùng mới.
+ * Nếu truyền `magicLoginUrl`, email sẽ kèm nút và đường dẫn đăng nhập nhanh một chạm vào thẳng trang chủ.
  */
-function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) {
+function buildUserWelcomeEmail({
+  user,
+  plainPassword,
+  companyName,
+  clientUrl,
+  magicLoginUrl = null,
+  magicLoginExpiresDays = 7,
+}) {
   const company = companyName || 'Hệ thống Quản lý Tài nguyên';
   const roleNames = {
     admin: 'Quản trị hệ thống (Admin)',
@@ -372,6 +381,10 @@ function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) 
   };
   const roleText = roleNames[user.role] || user.role || 'Thành viên';
   const loginUrl = joinUrl(clientUrl || 'http://localhost:5173', '/login');
+  const primaryActionUrl = magicLoginUrl || loginUrl;
+  const primaryActionLabel = magicLoginUrl
+    ? 'Đăng Nhập Nhanh Vào Trang Chủ'
+    : 'Đăng Nhập Ngay Vào Hệ Thống';
 
   const subject = `[${company}] Thông tin tài khoản và mật khẩu đăng nhập hệ thống`;
 
@@ -389,7 +402,14 @@ function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) 
     `• Vai trò: ${roleText}`,
     `• Đơn vị: ${company}`,
     '',
-    `Đăng nhập ngay tại: ${loginUrl}`,
+    ...(magicLoginUrl
+      ? [
+          `Đăng nhập nhanh vào thẳng trang chủ (sử dụng 1 lần, hiệu lực ${magicLoginExpiresDays} ngày):`,
+          magicLoginUrl,
+          '',
+          `Hoặc đăng nhập thủ công tại: ${loginUrl}`,
+        ]
+      : [`Đăng nhập ngay tại: ${loginUrl}`]),
     '',
     'LƯU Ý BẢO MẬT: Mật khẩu này được cấp mặc định lúc khởi tạo. Để đảm bảo an toàn, vui lòng đăng nhập và đổi lại mật khẩu của bạn tại mục Cài đặt tài khoản.',
     '',
@@ -470,8 +490,14 @@ function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) 
       </div>
 
       <div class="btn-container">
-        <a href="${escapeHtml(loginUrl)}" target="_blank" class="btn">Đăng Nhập Ngay Vào Hệ Thống</a>
+        <a href="${escapeHtml(primaryActionUrl)}" target="_blank" class="btn">${escapeHtml(primaryActionLabel)}</a>
       </div>
+      ${magicLoginUrl ? `
+      <p style="font-size: 12.5px; color: #64748b; text-align: center; margin: 0 0 12px 0; line-height: 1.5;">
+        Đường dẫn đăng nhập nhanh chỉ dùng <strong>1 lần</strong> và có hiệu lực trong <strong>${escapeHtml(String(magicLoginExpiresDays))} ngày</strong>.
+        <br />
+        Hoặc đăng nhập bằng email &amp; mật khẩu tại: <a href="${escapeHtml(loginUrl)}" target="_blank" style="color: #2563eb;">${escapeHtml(loginUrl)}</a>
+      </p>` : ''}
     </div>
     <div class="footer">
       <p>Email này được gửi tự động từ hệ thống quản trị ${escapeHtml(company)}.</p>
@@ -490,7 +516,7 @@ function buildUserWelcomeEmail({ user, plainPassword, companyName, clientUrl }) 
  */
 async function sendUserWelcomeEmail(params, env = process.env) {
   try {
-    const { user, plainPassword, companyName, clientUrl } = params;
+    const { user, plainPassword, companyName, clientUrl, magicLoginUrl, magicLoginExpiresDays } = params;
     if (!user || !user.email) {
       return { sent: false, reason: 'Người dùng không có email' };
     }
@@ -502,6 +528,8 @@ async function sendUserWelcomeEmail(params, env = process.env) {
       plainPassword,
       companyName: companyName || user.companyName,
       clientUrl: effectiveClientUrl,
+      magicLoginUrl,
+      magicLoginExpiresDays,
     });
 
     if (!config.enabled) {
@@ -511,6 +539,9 @@ async function sendUserWelcomeEmail(params, env = process.env) {
       console.log(`• Tiêu đề: ${mailMessage.subject}`);
       console.log(`• Mật khẩu khởi tạo: ${plainPassword}`);
       console.log(`• Đơn vị: ${companyName || user.companyName}`);
+      if (magicLoginUrl) {
+        console.log(`• Link đăng nhập nhanh: ${magicLoginUrl}`);
+      }
       console.log(`• Link đăng nhập: ${joinUrl(effectiveClientUrl, '/login')}`);
       console.log(`• Trạng thái SMTP: Chưa kích hoạt trong .env (${config.reason})`);
       console.log('================================================================================\n');
@@ -783,6 +814,110 @@ async function sendAllDailyDigests(now = new Date(), env = process.env) {
   return { processed: users.length, sent: sentCount };
 }
 
+/**
+ * Dựng nội dung email mã OTP 6 chữ số cho đăng ký hoặc đăng nhập.
+ */
+function buildAuthOtpEmail({ user, code, purpose = 'login', expiresMinutes = 5 }) {
+  const isRegister = purpose === 'register';
+  const greeting = user?.name ? `Chào ${user.name},` : 'Chào bạn,';
+  const company = user?.companyName || 'OptiWork';
+  const subject = isRegister
+    ? `[OptiWork] Mã OTP xác thực đăng ký tài khoản: ${code}`
+    : `[OptiWork] Mã OTP xác thực đăng nhập: ${code}`;
+  const headline = isRegister
+    ? 'Xác thực đăng ký tài khoản'
+    : 'Xác thực đăng nhập hệ thống';
+  const intro = isRegister
+    ? 'Cảm ơn bạn đã đăng ký tài khoản trên hệ thống OptiWork. Vui lòng nhập mã OTP bên dưới để hoàn tất kích hoạt và truy cập hệ thống:'
+    : 'Chúng tôi nhận được yêu cầu đăng nhập vào tài khoản OptiWork của bạn. Vui lòng nhập mã OTP bên dưới để tiếp tục:';
+
+  const text = [
+    greeting,
+    '',
+    intro,
+    '',
+    `Mã OTP của bạn: ${code}`,
+    `Hiệu lực trong vòng ${expiresMinutes} phút. Không chia sẻ mã này với bất kỳ ai.`,
+    '',
+    'Nếu không phải bạn thực hiện yêu cầu này, vui lòng bỏ qua email này hoặc đổi mật khẩu ngay.',
+    '',
+    `— ${company} · OptiWork`,
+  ].join('\n');
+
+  const html = `
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; background-color: #f8fafc; color: #1e293b; }
+    .container { max-width: 560px; margin: 24px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; }
+    .header { background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%); padding: 26px 24px; color: #ffffff; }
+    .badge { display: inline-block; background: rgba(255, 255, 255, 0.22); color: #ffffff; padding: 4px 12px; border-radius: 20px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .header h1 { margin: 0; font-size: 20px; font-weight: 700; color: #ffffff; }
+    .content { padding: 28px 24px; }
+    .greeting { font-size: 15px; font-weight: 600; color: #334155; margin: 0 0 12px 0; }
+    .intro { font-size: 14.5px; line-height: 1.6; color: #475569; margin: 0 0 22px 0; }
+    .otp-box { background: #eff6ff; border: 1.5px dashed #2563eb; border-radius: 10px; padding: 18px 20px; text-align: center; margin: 0 0 20px 0; }
+    .otp-code { font-size: 34px; font-weight: 800; letter-spacing: 10px; color: #1d4ed8; font-family: 'Courier New', Courier, monospace; padding-left: 10px; }
+    .otp-note { font-size: 12.5px; color: #64748b; margin-top: 8px; }
+    .warn { font-size: 13px; color: #64748b; line-height: 1.55; margin: 0; }
+    .footer { text-align: center; padding: 16px 20px; font-size: 11.5px; color: #94a3b8; border-top: 1px solid #f1f5f9; background: #fafafa; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">🔐 Xác Thực Bảo Mật OTP</div>
+      <h1>${escapeHtml(headline)}</h1>
+    </div>
+    <div class="content">
+      <p class="greeting">${escapeHtml(greeting)}</p>
+      <p class="intro">${escapeHtml(intro)}</p>
+      <div class="otp-box">
+        <div class="otp-code">${escapeHtml(code)}</div>
+        <div class="otp-note">Mã có hiệu lực trong <strong>${expiresMinutes} phút</strong> · Không chia sẻ với bất kỳ ai</div>
+      </div>
+      <p class="warn">Nếu không phải bạn thực hiện yêu cầu này, vui lòng bỏ qua email hoặc đổi mật khẩu tài khoản để đảm bảo an toàn.</p>
+    </div>
+    <div class="footer">
+      <p><strong>${escapeHtml(company)}</strong> · Hệ Thống Quản Lý Tài Nguyên & Phân Bổ Công Việc OptiWork</p>
+    </div>
+  </div>
+</body>
+</html>
+  `;
+
+  return { to: user.email, subject, text, html };
+}
+
+/**
+ * Gửi email chứa mã OTP xác thực đăng ký / đăng nhập.
+ */
+async function sendAuthOtpEmail({ user, code, purpose = 'login', expiresMinutes = 5 }, env = process.env) {
+  if (!user?.email) {
+    return { sent: false, reason: 'Tài khoản không có địa chỉ email' };
+  }
+
+  const config = readMailConfig(env);
+  if (!config.enabled) {
+    if (isRelaxedEnv(env) && env.NODE_ENV !== 'test') {
+      console.log(`\n[DEV EMAIL OTP] purpose=${purpose} | email=${user.email} | code=${code}\n`);
+      return { sent: false, devFallback: true, reason: config.reason };
+    }
+    return { sent: false, reason: config.reason || 'Chưa cấu hình dịch vụ gửi email' };
+  }
+
+  const mail = buildAuthOtpEmail({ user, code, purpose, expiresMinutes });
+  try {
+    return await sendRawEmail({ from: config.from, ...mail }, env);
+  } catch (error) {
+    console.error(`Gửi email OTP (${purpose}) tới ${user.email} thất bại:`, error.message);
+    return { sent: false, reason: error.message };
+  }
+}
+
 module.exports = {
   TYPE_TO_PREFERENCE_KEY,
   EMAILED_TYPES,
@@ -790,9 +925,11 @@ module.exports = {
   buildNotificationEmail,
   buildUserWelcomeEmail,
   buildDailyDigestEmail,
+  buildAuthOtpEmail,
   shouldEmail,
   sendNotificationEmail,
   sendUserWelcomeEmail,
+  sendAuthOtpEmail,
   sendTestNotificationEmail,
   sendAllDailyDigests,
   logMailStatus,

@@ -1,16 +1,17 @@
+import { t as translate } from 'i18next';
 import dayjs from 'dayjs';
 
 const DATE_TIME_FORMAT = 'DD/MM/YYYY HH:mm';
 
 export function formatTaskDateTime(value) {
-  if (!value) return 'Không giới hạn';
+  if (!value) return translate('taskDates.unlimited');
   const d = dayjs(value);
-  return d.isValid() ? d.format(DATE_TIME_FORMAT) : 'Không giới hạn';
+  return d.isValid() ? d.format(DATE_TIME_FORMAT) : translate('taskDates.unlimited');
 }
 
 export function parentDateBoundsHint(parentTask) {
   if (!parentTask || (!parentTask.startDate && !parentTask.endDate)) return null;
-  return `Khung thời gian công việc cha: ${formatTaskDateTime(parentTask.startDate)} → ${formatTaskDateTime(parentTask.endDate)}`;
+  return translate('taskDates.parentTaskDates', { value1: formatTaskDateTime(parentTask.startDate), value2: formatTaskDateTime(parentTask.endDate) });
 }
 
 export function isDateOutsideParent(current, parentTask) {
@@ -34,19 +35,19 @@ export function validateSubtaskDateRange(parentTask, rangeOrDates) {
 
   if (pStart && pStart.isValid()) {
     if (cStart && cStart.isValid() && cStart.isBefore(pStart)) {
-      return `Ngày bắt đầu công việc con (${cStart.format(DATE_TIME_FORMAT)}) không được sớm hơn ngày bắt đầu công việc cha (${pStart.format(DATE_TIME_FORMAT)})`;
+      return translate('taskDates.subtaskStartCannotPrecedeParentStart', { value1: cStart.format(DATE_TIME_FORMAT), value2: pStart.format(DATE_TIME_FORMAT) });
     }
     if (cEnd && cEnd.isValid() && cEnd.isBefore(pStart)) {
-      return `Hạn chót công việc con (${cEnd.format(DATE_TIME_FORMAT)}) không được sớm hơn ngày bắt đầu công việc cha (${pStart.format(DATE_TIME_FORMAT)})`;
+      return translate('taskDates.subtaskDeadlineCannotPrecedeParentStart', { value1: cEnd.format(DATE_TIME_FORMAT), value2: pStart.format(DATE_TIME_FORMAT) });
     }
   }
 
   if (pEnd && pEnd.isValid()) {
     if (cEnd && cEnd.isValid() && cEnd.isAfter(pEnd)) {
-      return `Hạn chót công việc con (${cEnd.format(DATE_TIME_FORMAT)}) không được vượt quá hạn chót công việc cha (${pEnd.format(DATE_TIME_FORMAT)})`;
+      return translate('taskDates.subtaskDeadlineCannotExceedParentDeadline', { value1: cEnd.format(DATE_TIME_FORMAT), value2: pEnd.format(DATE_TIME_FORMAT) });
     }
     if (cStart && cStart.isValid() && cStart.isAfter(pEnd)) {
-      return `Ngày bắt đầu công việc con (${cStart.format(DATE_TIME_FORMAT)}) không được vượt quá hạn chót công việc cha (${pEnd.format(DATE_TIME_FORMAT)})`;
+      return translate('taskDates.subtaskStartCannotExceedParentDeadline', { value1: cStart.format(DATE_TIME_FORMAT), value2: pEnd.format(DATE_TIME_FORMAT) });
     }
   }
 

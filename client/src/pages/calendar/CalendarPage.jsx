@@ -1,9 +1,11 @@
+import { t as translate } from 'i18next';
 import React, { useState, useEffect, useCallback } from 'react';
 import dayjs from 'dayjs';
 import { useAuth } from '../../context/AuthContext';
 import taskService, { SCREEN_MAX_PAGES } from '../../services/taskService';
 import resourceService from '../../services/resourceService';
 import CalendarHeader from './CalendarHeader';
+import { startOfCalendarWeek } from './calendarDates';
 import MonthView from './views/MonthView';
 import WeekView from './views/WeekView';
 import DayView from './views/DayView';
@@ -23,16 +25,12 @@ export default function CalendarPage() {
     const [modalOpen, setModalOpen] = useState(false);
     // Hàm tính dải ngày [from, to] dựa vào viewMode và currentDate:
     const getDateRange = useCallback(() => {
-        if (viewMode === 'month') {
+        if (viewMode === 'month' || viewMode === 'week') {
+            const month = viewMode === 'month';
+            const start = startOfCalendarWeek(month ? currentDate.startOf('month') : currentDate);
             return {
-                from: currentDate.startOf('month').startOf('week').format('YYYY-MM-DD'),
-                to: currentDate.endOf('month').endOf('week').format('YYYY-MM-DD'),
-            };
-        }
-        if (viewMode === 'week') {
-            return {
-                from: currentDate.startOf('week').format('YYYY-MM-DD'),
-                to: currentDate.endOf('week').format('YYYY-MM-DD'),
+                from: start.format('YYYY-MM-DD'),
+                to: start.add(month ? 41 : 6, 'day').format('YYYY-MM-DD'),
             };
         }
         // viewMode === 'day'
@@ -53,7 +51,7 @@ export default function CalendarPage() {
             const { tasks: loaded } = await taskService.getAllPages(params, SCREEN_MAX_PAGES);
             setTasks(loaded);
         } catch {
-            message.error('Không thể tải công việc trên lịch');
+            message.error(translate('calendar.unableToLoadCalendarTasks'));
         } finally {
             setLoading(false);
         }
@@ -79,7 +77,7 @@ export default function CalendarPage() {
         setModalOpen(true);
     };
     return (
-        <div style={{ padding: '0 4px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="workspace-page calendar-page">
             <CalendarHeader
                 currentDate={currentDate}
                 viewMode={viewMode}
@@ -95,7 +93,11 @@ export default function CalendarPage() {
 
             <Spin spinning={loading}>
                 {viewMode === 'month' && <MonthView currentDate={currentDate} tasks={tasks} onTaskClick={handleTaskClick} />}
-                {viewMode === 'week' && <WeekView currentDate={currentDate} tasks={tasks} onTaskClick={handleTaskClick} />}
+                {viewMode === 'week' && (
+                    <div className="calendar-week" tabIndex={0} role="region" aria-label={translate('calendar.weeklyCalendar')}>
+                        <WeekView currentDate={currentDate} tasks={tasks} onTaskClick={handleTaskClick} />
+                    </div>
+                )}
                 {viewMode === 'day' && <DayView currentDate={currentDate} tasks={tasks} onTaskClick={handleTaskClick} />}
             </Spin>
 

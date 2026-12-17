@@ -54,6 +54,10 @@ function AntdConfigured({ children }) {
  */
 function LocalizedApp() {
   const { i18n } = useTranslation();
+  React.useEffect(() => {
+    document.documentElement.lang = i18n.language;
+    document.title = i18n.t('common.appTitle');
+  }, [i18n, i18n.language]);
   return <App key={i18n.language} />;
 }
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Form, Input, Button, Typography, Alert, Select, Checkbox, Row, Col, Space, Tag } from 'antd';
+import { Form, Input, Button, Typography, Alert, Select, Checkbox, Row, Col, Space, Tag, message } from 'antd';
 import {
   LockOutlined,
   MailOutlined,
@@ -20,16 +20,26 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../context/AuthContext';
 import AppLogo from '../../components/common/AppLogo';
+import EmailOtpStep from '../../components/auth/EmailOtpStep';
 import './Auth.css';
 
 const { Title, Text, Paragraph } = Typography;
 
 export default function Register() {
   const navigate = useNavigate();
-  const { register, error, clearError } = useAuth();
+  const { register, verifyEmailOTP, resendEmailOTP, error, clearError } = useAuth();
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [form] = Form.useForm();
+
+  // Email OTP state
+  const [isEmailOtpStep, setIsEmailOtpStep] = useState(false);
+  const [tempToken, setTempToken] = useState('');
+  const [registeredEmail, setRegisteredEmail] = useState('');
+  const [otpMeta, setOtpMeta] = useState({
+    expiresInSeconds: 300,
+    resendCooldownSeconds: 60,
+  });
 
   /**
    * Nhãn của một mục trong các Select của form này.
@@ -58,7 +68,52 @@ export default function Register() {
     };
     const result = await register(payload);
     setLoading(false);
-    if (result.success) navigate('/');
+    if (result.success) {
+      if (result.requiresEmailOTP) {
+        setIsEmailOtpStep(true);
+        setTempToken(result.tempToken);
+        setRegisteredEmail(result.email || values.email);
+        setOtpMeta({
+          expiresInSeconds: result.expiresInSeconds ?? 300,
+          resendCooldownSeconds: result.resendCooldownSeconds ?? 60,
+        });
+        if (result.message) {
+          message.info(result.message);
+        }
+      } else {
+        navigate('/');
+      }
+    }
+  };
+
+  const handleVerifyEmailOtp = async (code) => {
+    setLoading(true);
+    clearError();
+    const result = await verifyEmailOTP(tempToken, code);
+    setLoading(false);
+
+    if (result.success) {
+      message.success(t('auth.emailVerified'));
+      navigate('/');
+    }
+  };
+
+  const handleResendEmailOtp = async () => {
+    clearError();
+    const result = await resendEmailOTP(tempToken);
+    if (result.success) {
+      if (result.tempToken) {
+        setTempToken(result.tempToken);
+      }
+      message.success(t('auth.aNewCodeWasSentToYour'));
+    }
+    return result;
+  };
+
+  const handleBackToRegister = () => {
+    setIsEmailOtpStep(false);
+    setTempToken('');
+    clearError();
   };
 
   return (
@@ -70,10 +125,25 @@ export default function Register() {
         <span className="auth-context-footer">OptiWork Platform</span>
       </aside>
       <section className="auth-form-area">
-        <div className="base-auth-card">
-          <Link to="/home" className="auth-back">← {t('workspace.backHome')}</Link>
-          <Title level={2}>{t('auth.registerTitle')}</Title>
-          <p className="auth-form-hint">{t('workspace.registerHint')}</p>
+        <div className="base-auth-card auth-register">
+          {isEmailOtpStep ? (
+            <EmailOtpStep
+              purpose="register"
+              email={registeredEmail}
+              error={error}
+              onClearError={clearError}
+              onBack={handleBackToRegister}
+              onVerify={handleVerifyEmailOtp}
+              onResend={handleResendEmailOtp}
+              loading={loading}
+              initialCooldown={otpMeta.resendCooldownSeconds}
+              expiresInSeconds={otpMeta.expiresInSeconds}
+            />
+          ) : (
+            <>
+              <Link to="/home" className="auth-back">← {t('workspace.backHome')}</Link>
+              <Title level={2}>{t('auth.registerTitle')}</Title>
+              <p className="auth-form-hint">{t('workspace.registerHint')}</p>
 
           {error && <Alert title={error} type="error" showIcon closable onClose={clearError} className="auth-error" />}
           <Form
@@ -121,7 +191,7 @@ export default function Register() {
 
             {/* Email & Số điện thoại */}
             <Row gutter={12}>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="email"
                   label={t('auth.register.email')}
@@ -136,7 +206,7 @@ export default function Register() {
                   />
                 </Form.Item>
               </Col>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="phone"
                   label={t('auth.register.phone')}
@@ -152,7 +222,7 @@ export default function Register() {
 
             {/* Vị trí công việc & Tên công ty (Đúng chuẩn Base.vn) */}
             <Row gutter={12}>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="jobTitle"
                   label={t('auth.register.jobTitle')}
@@ -171,7 +241,7 @@ export default function Register() {
                   />
                 </Form.Item>
               </Col>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="companyName"
                   label={t('auth.register.companyName')}
@@ -187,7 +257,7 @@ export default function Register() {
 
             {/* Khu vực & Quy mô nhân sự */}
             <Row gutter={12}>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="location"
                   label={t('auth.register.location')}
@@ -205,7 +275,7 @@ export default function Register() {
                   />
                 </Form.Item>
               </Col>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="companySize"
                   label={t('auth.register.companySize')}
@@ -230,7 +300,7 @@ export default function Register() {
 
             {/* Khởi tạo mật khẩu đăng nhập */}
             <Row gutter={12}>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="password"
                   label={t('auth.register.password')}
@@ -245,7 +315,7 @@ export default function Register() {
                   />
                 </Form.Item>
               </Col>
-              <Col span={12}>
+              <Col xs={24} sm={12}>
                 <Form.Item
                   name="confirmPassword"
                   label={t('auth.register.confirmPassword')}
@@ -280,7 +350,7 @@ export default function Register() {
               ]}
               style={{ marginBottom: 20 }}
             >
-              <Checkbox style={{ color: '#94a3b8', fontSize: 12.5, lineHeight: 1.4 }}>
+              <Checkbox style={{ color: 'var(--text-secondary)', fontSize: 14, lineHeight: 1.4 }}>
                 {t('auth.register.terms')}
               </Checkbox>
             </Form.Item>
@@ -299,6 +369,8 @@ export default function Register() {
             </Form.Item>
           </Form>
           <div className="auth-switch"><Text type="secondary">{t('workspace.haveAccount')} </Text><Link to="/login">{t('auth.login')}</Link></div>
+            </>
+          )}
         </div>
       </section>
     </main>

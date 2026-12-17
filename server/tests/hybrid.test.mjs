@@ -217,4 +217,79 @@ S('GA: số thế hệ và tốc độ hội tụ');
   ok(!improved || cg >= 1, 'Có cải thiện thì tốc độ hội tụ ≥ 1', `đầu=${h[0].fitness} cuối=${h[h.length - 1].fitness} cg=${cg}`);
 }
 
+// ══════════════════════════════════════════════
+S('Công việc lặp lại (Phương án C) — khóa mặc định, mở khi nghỉ phép hoặc tắt tùy chọn');
+{
+  const GreedyAllocator = require('../src/algorithms/greedy/GreedyAllocator');
+  const { lockedAssigneeIndex } = require('../src/algorithms/scoring');
+  const { buildOptimizationPreview } = require('../src/services/optimizationPreview.service');
+
+  const people = [
+    resource('R0', [{ name: 'Ops', level: 2 }], { userId: 'U0', hourlyRate: 50 }),
+    resource('R1', [{ name: 'Ops', level: 4 }], { userId: 'U1', hourlyRate: 10 }), // giỏi hơn & rẻ hơn nhiều
+  ];
+
+  // 1. Việc lặp đã giao cho U0 (đang rảnh) → dù R1 giỏi & rẻ hơn, cả 4 thuật toán đều phải giữ nguyên R0.
+  const recurringLocked = {
+    _id: 'rec1',
+    title: 'Báo cáo hằng ngày',
+    estimatedHours: 4,
+    status: 'todo',
+    assignee: 'U0',
+    recurringTaskId: 'rule-1',
+    startDate: new Date('2026-12-14T00:00:00.000Z'),
+    endDate: new Date('2026-12-18T00:00:00.000Z'),
+    requiredSkills: [{ name: 'Ops', level: 4 }],
+  };
+
+  ok(lockedAssigneeIndex(recurringLocked, people) === 0, 'lockedAssigneeIndex khóa việc lặp về đúng người phụ trách (R0)');
+  const cspDoms = new CSPSolver().buildFeasibleDomains([recurringLocked], people);
+  ok(JSON.stringify(cspDoms[0]) === '[0]', 'CSP giữ miền chỉ còn đúng R0 cho việc lặp cố định', JSON.stringify(cspDoms[0]));
+
+  const greedyRes = new GreedyAllocator().optimize([recurringLocked], people);
+  const gaRes = await ga().optimize([recurringLocked], people);
+  const hybridRes = await ga().optimize([recurringLocked], people, { domains: cspDoms });
+  ok(greedyRes.assignments[0].resourceId === 'R0', 'Greedy giữ nguyên R0 cho việc lặp');
+  ok(gaRes.assignments[0].resource === 'R0', 'GA giữ nguyên R0 cho việc lặp');
+  ok(hybridRes.assignments[0].resource === 'R0', 'Hybrid giữ nguyên R0 cho việc lặp');
+
+  // 2. Người phụ trách U0 đang nghỉ phép trùng khoảng ngày → tự mở khóa để tìm người trực thay (R1).
+  const peopleWithLeave = [
+    resource('R0', [{ name: 'Ops', level: 2 }], {
+      userId: 'U0',
+      hourlyRate: 50,
+      unavailablePeriods: [{ startDate: new Date('2026-12-15T00:00:00.000Z'), endDate: new Date('2026-12-16T00:00:00.000Z') }],
+    }),
+    resource('R1', [{ name: 'Ops', level: 4 }], { userId: 'U1', hourlyRate: 10 }),
+  ];
+  ok(lockedAssigneeIndex(recurringLocked, peopleWithLeave) === -1, 'Tự động mở khóa việc lặp khi người phụ trách đang nghỉ phép');
+  const coverDoms = new CSPSolver().buildFeasibleDomains([recurringLocked], peopleWithLeave);
+  const coverHybrid = await ga().optimize([recurringLocked], peopleWithLeave, { domains: coverDoms });
+  ok(coverHybrid.assignments[0].resource === 'R1', 'Hybrid tự chọn người trực thay R1 khi R0 nghỉ phép');
+
+  // Preview gắn nhãn thay ca (nghỉ phép) chính xác
+  const previewCover = buildOptimizationPreview(
+    { _id: 'opt1', status: 'completed', isApplied: false, assignments: coverHybrid.assignments },
+    [recurringLocked],
+    [
+      { _id: 'R0', user: { _id: 'U0', name: 'A', isActive: true }, isActive: true, maxCapacity: 40, fte: 1, availability: 'available', unavailablePeriods: peopleWithLeave[0].unavailablePeriods },
+      { _id: 'R1', user: { _id: 'U1', name: 'B', isActive: true }, isActive: true, maxCapacity: 40, fte: 1, availability: 'available', unavailablePeriods: [] },
+    ]
+  );
+  ok(previewCover.assignments[0].isRecurring === true && previewCover.assignments[0].recurringCover === true,
+    'Preview đánh dấu đúng isRecurring & recurringCover khi người làm đang nghỉ phép');
+  ok(previewCover.recurringCoverCount === 1, 'Đếm đúng recurringCoverCount = 1');
+
+  // 3. Việc lặp chưa gán ai → không khóa
+  const recurringUnassigned = { ...recurringLocked, assignee: null };
+  ok(lockedAssigneeIndex(recurringUnassigned, people) === -1, 'Việc lặp chưa có người phụ trách không bị khóa');
+
+  // 4. Khi PM tắt tùy chọn giữ nguyên (_unlockRecurring = true) → mở khóa cho phép gán sang R1 tối ưu hơn
+  const recurringUnlocked = { ...recurringLocked, _unlockRecurring: true };
+  ok(lockedAssigneeIndex(recurringUnlocked, people) === -1, 'Tắt tùy chọn keepRecurringAssignees mở khóa việc lặp');
+  const unlockedDoms = new CSPSolver().buildFeasibleDomains([recurringUnlocked], people);
+  const unlockedHybrid = await ga().optimize([recurringUnlocked], people, { domains: unlockedDoms });
+  ok(unlockedHybrid.assignments[0].resource === 'R1', 'Khi tắt tùy chọn khóa, Hybrid chọn R1 tối ưu hơn');
+}
+
 process.exit(summary() === 0 ? 0 : 1);

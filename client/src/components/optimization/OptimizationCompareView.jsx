@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * VIEW SO SÁNH ĐỐI SÁNH CÁC PHƯƠNG ÁN (Optimization Compare View Component)
@@ -92,7 +93,7 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
             style={{ fontSize: 13, color: isBest ? '#10b981' : undefined }}
           >
             {formatMetric((row.values || [])[index], row, t)}
-            {isBest && ' (Tốt nhất)'}
+            {isBest && <> {translate('optimization.best')}</>}
           </Text>
         );
       },
@@ -180,7 +181,7 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
               t(`optimization.warning.${warning.code}`, {
                 count: warning.count,
                 counts: (warning.counts || []).join(' / '),
-              }) || 'Lưu ý: Các phương án có thể có phạm vi số lượng công việc khác nhau'
+              }) || translate('optimization.plansMayCoverDifferentSetsOfTasks')
             }
           />
         ))}
@@ -227,7 +228,7 @@ export default function OptimizationCompareView({ benchmark, loading = false, t 
                 {assignments.total > assignments.comparable && (
                   <Text type="secondary">
                     {' '}
-                    (Đã loại trừ {assignments.total - assignments.comparable} công việc không đồng nhất phạm vi)
+                    {translate('optimization.excluded')} {assignments.total - assignments.comparable} {translate('optimization.tasksOutsideTheCommonScope')}
                   </Text>
                 )}
               </Text>

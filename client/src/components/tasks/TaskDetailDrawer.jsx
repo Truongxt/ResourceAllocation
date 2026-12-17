@@ -1,3 +1,4 @@
+import i18n, { t as translate } from 'i18next';
 /**
  * ============================================================================
  * BASE WEWORK — Task Detail Drawer
@@ -32,6 +33,7 @@ import TaskWorkflowActions from './TaskWorkflowActions';
 import TaskAttachments from './TaskAttachments';
 import { sortedFields, formatCustomValue } from '../../utils/customFields';
 import { getTaskPermissions } from '../../utils/taskPermissions';
+import { canCreateTaskIn } from '../../utils/projectAccess';
 import {
   isDateOutsideParent,
   parentDateBoundsHint,
@@ -42,25 +44,23 @@ import relativeTime from 'dayjs/plugin/relativeTime';
 import 'dayjs/locale/vi';
 
 dayjs.extend(relativeTime);
-dayjs.locale('vi');
-
 const { Text, Paragraph } = Typography;
 const { TextArea } = Input;
 
 const STATUS_MAP = {
-  todo: { label: 'Cần làm', color: '#64748b', bg: '#f1f5f9' },
-  in_progress: { label: 'Đang làm', color: '#3b82f6', bg: '#eff6ff' },
-  review: { label: 'Đánh giá', color: '#f59e0b', bg: '#fffbeb' },
-  done: { label: 'Hoàn thành', color: '#10b981', bg: '#ecfdf5' },
-  blocked: { label: 'Bị chặn', color: '#ef4444', bg: '#fef2f2' },
-  failed: { label: 'Thất bại', color: '#e11d48', bg: '#fff1f2' },
+  todo: { get label() { return translate('enums.taskStatus.todo'); }, color: '#64748b', bg: '#f1f5f9' },
+  in_progress: { get label() { return translate('enums.taskStatus.in_progress'); }, color: '#3b82f6', bg: '#eff6ff' },
+  review: { get label() { return translate('enums.taskStatus.review'); }, color: '#f59e0b', bg: '#fffbeb' },
+  done: { get label() { return translate('enums.projectStatus.completed'); }, color: '#10b981', bg: '#ecfdf5' },
+  blocked: { get label() { return translate('enums.taskStatus.blocked'); }, color: '#ef4444', bg: '#fef2f2' },
+  failed: { get label() { return translate('enums.taskStatus.failed'); }, color: '#e11d48', bg: '#fff1f2' },
 };
 
 const PRIORITY_MAP = {
-  low: { label: 'Thấp', color: '#64748b', icon: '○' },
-  medium: { label: 'Trung bình', color: '#3b82f6', icon: '◐' },
-  high: { label: 'Cao', color: '#f59e0b', icon: '●' },
-  critical: { label: 'Khẩn cấp', color: '#ef4444', icon: '▲' },
+  low: { get label() { return translate('enums.priority.low'); }, color: '#64748b', icon: '○' },
+  medium: { get label() { return translate('enums.priority.medium'); }, color: '#3b82f6', icon: '◐' },
+  high: { get label() { return translate('enums.priority.high'); }, color: '#f59e0b', icon: '●' },
+  critical: { get label() { return translate('enums.priority.critical'); }, color: '#ef4444', icon: '▲' },
 };
 
 /**
@@ -144,7 +144,7 @@ function TaskDetailTabBar({ activeKey, onChange, items }) {
         icon={<LeftOutlined />}
         disabled={!canScrollLeft}
         onClick={() => handleScroll('left')}
-        title="Xem các mục phía trước"
+        title={translate('tasks.previousSections')}
         style={{
           width: 28,
           height: 28,
@@ -165,7 +165,7 @@ function TaskDetailTabBar({ activeKey, onChange, items }) {
         onScroll={checkScroll}
         className="no-scrollbar"
         role="tablist"
-        aria-label="Các mục của công việc"
+        aria-label={translate('tasks.taskSections')}
         aria-orientation="horizontal"
         style={{
           display: 'flex',
@@ -228,7 +228,7 @@ function TaskDetailTabBar({ activeKey, onChange, items }) {
         icon={<RightOutlined />}
         disabled={!canScrollRight}
         onClick={() => handleScroll('right')}
-        title="Xem các mục tiếp theo"
+        title={translate('tasks.nextSections')}
         style={{
           width: 28,
           height: 28,
@@ -294,19 +294,19 @@ export default function TaskDetailDrawer({
   const handlePromoteSubtask = async (subtaskId) => {
     try {
       await taskService.promoteSubtask(subtaskId);
-      message.success('Đã chuyển thành công việc cha độc lập thành công!');
+      message.success(translate('tasks.convertedToAStandaloneTask'));
       await loadTask();
       await loadSubtasks();
       if (onTaskUpdated) onTaskUpdated();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi chuyển thành công việc cha');
+      message.error(err.response?.data?.message || translate('tasks.unableToConvertToAStandaloneTask'));
     }
   };
 
   // Cập nhật gia hạn deadline
   const handleUpdateDeadline = async () => {
     if (!task || !newDeadlineDate) {
-      message.warning('Vui lòng chọn thời hạn mới');
+      message.warning(translate('tasks.selectANewDeadline'));
       return;
     }
     const parentBoundsError = validateSubtaskDeadline(task.parentTask, newDeadlineDate, task.startDate);
@@ -318,16 +318,16 @@ export default function TaskDetailDrawer({
     try {
       await taskService.updateDeadline(task._id, {
         newEndDate: newDeadlineDate.toISOString(),
-        reason: deadlineReason || 'Gia hạn theo yêu cầu tiến độ',
+        reason: deadlineReason || translate('tasks.extensionRequestedToMeetTheSchedule'),
       });
-      message.success('Đã gia hạn thời hạn thành công!');
+      message.success(translate('tasks.deadlineExtended'));
       setDeadlineModalOpen(false);
       setNewDeadlineDate(null);
       setDeadlineReason('');
       loadTask();
       if (onTaskUpdated) onTaskUpdated();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi gia hạn thời hạn');
+      message.error(err.response?.data?.message || translate('tasks.unableToExtendDeadline'));
     } finally {
       setUpdatingDeadline(false);
     }
@@ -348,7 +348,7 @@ export default function TaskDetailDrawer({
       setTask(res.data?.data?.task || res.data?.task || res.data?.data || null);
     } catch (err) {
       console.error(err);
-      message.error('Lỗi khi tải chi tiết công việc');
+      message.error(translate('tasks.unableToLoadTaskDetails'));
     } finally {
       setLoading(false);
     }
@@ -372,7 +372,7 @@ export default function TaskDetailDrawer({
       await loadTask();
       if (onTaskUpdated) onTaskUpdated();
     } catch {
-      message.error('Lỗi khi thêm mục checklist');
+      message.error(translate('tasks.unableToAddChecklistItem'));
     }
   };
 
@@ -382,7 +382,7 @@ export default function TaskDetailDrawer({
       await loadTask();
       if (onTaskUpdated) onTaskUpdated();
     } catch {
-      message.error('Lỗi khi cập nhật checklist');
+      message.error(translate('tasks.unableToUpdateChecklist'));
     }
   };
 
@@ -392,7 +392,7 @@ export default function TaskDetailDrawer({
       await loadTask();
       if (onTaskUpdated) onTaskUpdated();
     } catch {
-      message.error('Lỗi khi xóa mục checklist');
+      message.error(translate('tasks.unableToDeleteChecklistItem'));
     }
   };
 
@@ -406,7 +406,7 @@ export default function TaskDetailDrawer({
       await loadTask();
       if (onTaskUpdated) onTaskUpdated();
     } catch {
-      message.error('Lỗi khi thêm bình luận');
+      message.error(translate('tasks.unableToAddComment'));
     } finally {
       setCommentLoading(false);
     }
@@ -418,7 +418,7 @@ export default function TaskDetailDrawer({
       await loadTask();
       if (onTaskUpdated) onTaskUpdated();
     } catch {
-      message.error('Lỗi khi xóa bình luận');
+      message.error(translate('tasks.unableToDeleteComment'));
     }
   };
 
@@ -438,17 +438,17 @@ export default function TaskDetailDrawer({
     try {
       if (editing) {
         await taskService.update(editing._id, payload);
-        message.success('Đã cập nhật công việc con');
+        message.success(translate('tasks.subtaskUpdated'));
       } else {
         await taskService.createSubtask(taskId, payload);
-        message.success('Đã tạo công việc con thành công');
+        message.success(translate('tasks.subtaskCreated'));
       }
       setSubtaskModalOpen(false);
       await Promise.all([loadSubtasks(), loadTask()]);
       if (onTaskUpdated) onTaskUpdated();
     } catch (err) {
       console.error(err);
-      message.error(err.response?.data?.message || 'Lỗi khi lưu công việc con');
+      message.error(err.response?.data?.message || translate('tasks.unableToSaveSubtask'));
     } finally {
       setSubtaskSubmitting(false);
     }
@@ -461,7 +461,7 @@ export default function TaskDetailDrawer({
       await loadSubtasks();
       if (onTaskUpdated) onTaskUpdated();
     } catch {
-      message.error('Lỗi khi cập nhật trạng thái việc con');
+      message.error(translate('tasks.unableToUpdateSubtaskStatus'));
     }
   };
 
@@ -469,10 +469,10 @@ export default function TaskDetailDrawer({
     try {
       await taskService.remove(subId);
       await loadSubtasks();
-      message.success('Đã xóa công việc con');
+      message.success(translate('tasks.subtaskDeleted'));
       if (onTaskUpdated) onTaskUpdated();
     } catch {
-      message.error('Lỗi khi xóa công việc con');
+      message.error(translate('tasks.unableToDeleteSubtask'));
     }
   };
 
@@ -482,10 +482,10 @@ export default function TaskDetailDrawer({
       await taskService.addFollower(taskId, userId);
       setFollowerSelectVisible(false);
       await loadTask();
-      message.success('Đã thêm người theo dõi');
+      message.success(translate('tasks.followerAdded'));
       if (onTaskUpdated) onTaskUpdated();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi thêm người theo dõi');
+      message.error(err.response?.data?.message || translate('tasks.unableToAddFollower'));
     }
   };
 
@@ -493,12 +493,12 @@ export default function TaskDetailDrawer({
     try {
       await taskService.removeFollower(taskId, userId);
       await loadTask();
-      message.success('Đã xóa người theo dõi');
+      message.success(translate('tasks.followerRemoved'));
       if (onTaskUpdated) onTaskUpdated();
     } catch (err) {
       // Server phân biệt được "gỡ xong" với "người này vốn không theo dõi" (404);
       // nuốt câu của server thì người dùng không biết mình vừa gỡ nhầm ai.
-      message.error(err.response?.data?.message || 'Lỗi khi xóa người theo dõi');
+      message.error(err.response?.data?.message || translate('tasks.unableToRemoveFollower'));
     }
   };
 
@@ -543,7 +543,7 @@ export default function TaskDetailDrawer({
         </Tag>
         {(task.progress || 0) > 0 && (
           <Tag color="processing" style={{ borderRadius: 8, fontWeight: 600 }}>
-            {task.progress}% hoàn thành
+            {task.progress}{translate('tasks.complete')}
           </Tag>
         )}
       </div>
@@ -554,10 +554,10 @@ export default function TaskDetailDrawer({
         border: `1px solid ${borderColor}`, marginBottom: 16,
       }}>
         <Text type="secondary" style={{ fontSize: 11, textTransform: 'uppercase', fontWeight: 700, letterSpacing: 0.5 }}>
-          Mô tả
+          {translate('common.description')}
         </Text>
         <Paragraph style={{ marginTop: 6, marginBottom: 0, fontSize: 13.5, lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>
-          {task.description || 'Chưa có mô tả'}
+          {task.description || translate('tasks.noDescription')}
         </Paragraph>
       </div>
 
@@ -584,17 +584,17 @@ export default function TaskDetailDrawer({
 
       {/* Grid thông tin */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
-        <InfoCard icon={<UserOutlined />} label="Người thực hiện" isDark={isDark}>
+        <InfoCard icon={<UserOutlined />} label={translate('tasks.csv.assignee')} isDark={isDark}>
           {task.assignee ? (
             <Space size={6}>
               <Avatar size={22} src={task.assignee.avatar} icon={<UserOutlined />}
                 style={{ backgroundColor: '#3b82f6' }}>{task.assignee.name?.[0]}</Avatar>
               <Text style={{ fontSize: 13 }}>{task.assignee.name}</Text>
             </Space>
-          ) : <Text type="secondary" style={{ fontSize: 13 }}>Chưa gán</Text>}
+          ) : <Text type="secondary" style={{ fontSize: 13 }}>{translate('tasks.unassigned2')}</Text>}
         </InfoCard>
 
-        <InfoCard icon={<CalendarOutlined />} label="Thời hạn" isDark={isDark}>
+        <InfoCard icon={<CalendarOutlined />} label={translate('tasks.deadline')} isDark={isDark}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
             <Text style={{ fontSize: 13 }}>
               {task.startDate ? dayjs(task.startDate).format('DD/MM/YYYY HH:mm') : '—'}
@@ -612,22 +612,22 @@ export default function TaskDetailDrawer({
                   setDeadlineModalOpen(true);
                 }}
               >
-                Gia hạn
+                {translate('tasks.extend')}
               </Button>
             )}
           </div>
         </InfoCard>
 
-        <InfoCard icon={<ClockCircleOutlined />} label="Tổng giờ của công việc" isDark={isDark}>
-          <div><Text style={{ fontSize: 13 }}>Ước tính: <strong>{task.estimatedHours || 0}h</strong> cho toàn bộ công việc</Text></div>
-          <div><Text style={{ fontSize: 13 }}>Thực tế đã ghi nhận: <strong>{task.actualHours || 0}h</strong></Text></div>
-          <Text type="secondary" style={{ fontSize: 12 }}>Giờ ước tính được chia theo lịch công việc để tính tải từng tuần.</Text>
+        <InfoCard icon={<ClockCircleOutlined />} label={translate('tasks.totalTaskHours')} isDark={isDark}>
+          <div><Text style={{ fontSize: 13 }}>{translate('tasks.estimated')} <strong>{task.estimatedHours || 0}h</strong> {translate('tasks.forTheWholeTask')}</Text></div>
+          <div><Text style={{ fontSize: 13 }}>{translate('tasks.actualHoursLogged')} <strong>{task.actualHours || 0}h</strong></Text></div>
+          <Text type="secondary" style={{ fontSize: 12 }}>{translate('tasks.estimatedHoursAreSpreadAcrossTheTask')}</Text>
         </InfoCard>
 
-        <InfoCard icon={<ApartmentOutlined />} label="Nhóm công việc" isDark={isDark}>
+        <InfoCard icon={<ApartmentOutlined />} label={translate('tasks.csv.group')} isDark={isDark}>
           {task.taskGroup ? (
             <Tag color={task.taskGroup.color} style={{ borderRadius: 6 }}>{task.taskGroup.name}</Tag>
-          ) : <Text type="secondary" style={{ fontSize: 13 }}>Chưa phân nhóm</Text>}
+          ) : <Text type="secondary" style={{ fontSize: 13 }}>{translate('tasks.ungrouped')}</Text>}
         </InfoCard>
       </div>
 
@@ -637,7 +637,7 @@ export default function TaskDetailDrawer({
         border: `1px solid ${borderColor}`,
       }}>
         <Text type="secondary" style={{ fontSize: 11, textTransform: 'uppercase', fontWeight: 700, letterSpacing: 0.5 }}>
-          Tiến độ công việc
+          {translate('reports.taskProgress')}
         </Text>
         <Progress
           percent={task.progress || 0}
@@ -662,7 +662,7 @@ export default function TaskDetailDrawer({
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
             <Text style={{ fontSize: 13, fontWeight: 600 }}>
               <CheckSquareOutlined style={{ marginRight: 6 }} />
-              Tiến độ: {checklistProgress.completed}/{checklistProgress.total}
+              {translate('tasks.progress2')} {checklistProgress.completed}/{checklistProgress.total}
             </Text>
             <Text type="secondary" style={{ fontSize: 12 }}>{checklistProgress.percent}%</Text>
           </div>
@@ -690,6 +690,7 @@ export default function TaskDetailDrawer({
         >
           <Checkbox
             checked={item.isCompleted}
+            disabled={!perms.canManageChecklist}
             onChange={() => handleToggleChecklist(item._id)}
             style={{ transform: 'scale(1.1)' }}
           />
@@ -702,42 +703,46 @@ export default function TaskDetailDrawer({
           >
             {item.title}
           </Text>
-          <Tooltip title="Xóa">
-            <Button
-              type="text" size="small" danger
-              icon={<DeleteOutlined style={{ fontSize: 12 }} />}
-              onClick={() => handleRemoveChecklist(item._id)}
-            />
-          </Tooltip>
+          {perms.canManageChecklist && (
+            <Tooltip title={translate('common.delete')}>
+              <Button
+                type="text" size="small" danger
+                icon={<DeleteOutlined style={{ fontSize: 12 }} />}
+                onClick={() => handleRemoveChecklist(item._id)}
+              />
+            </Tooltip>
+          )}
         </div>
       ))}
 
       {/* Add new */}
-      <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-        <Input
-          placeholder="Thêm mục checklist mới (Enter để thêm)..."
-          value={newChecklistTitle}
-          onChange={e => setNewChecklistTitle(e.target.value)}
-          onPressEnter={handleAddChecklist}
-          style={{
-            borderRadius: 8, flex: 1,
-            background: isDark ? 'rgba(15, 23, 42, 0.4)' : '#fff',
-          }}
-        />
-        <Button
-          type="primary" icon={<PlusOutlined />}
-          onClick={handleAddChecklist}
-          disabled={!newChecklistTitle.trim()}
-          style={{ borderRadius: 8 }}
-        >
-          Thêm
-        </Button>
-      </div>
+      {perms.canManageChecklist && (
+        <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
+          <Input
+            placeholder={translate('tasks.addChecklistItemPressEnter')}
+            value={newChecklistTitle}
+            onChange={e => setNewChecklistTitle(e.target.value)}
+            onPressEnter={handleAddChecklist}
+            style={{
+              borderRadius: 8, flex: 1,
+              background: isDark ? 'rgba(15, 23, 42, 0.4)' : '#fff',
+            }}
+          />
+          <Button
+            type="primary" icon={<PlusOutlined />}
+            onClick={handleAddChecklist}
+            disabled={!newChecklistTitle.trim()}
+            style={{ borderRadius: 8 }}
+          >
+            {translate('common.add')}
+          </Button>
+        </div>
+      )}
 
       {!(task.checklist || []).length && !newChecklistTitle && (
         <Empty
           image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description="Chưa có mục checklist nào"
+          description={translate('tasks.noChecklistItems')}
           style={{ margin: '24px 0' }}
         />
       )}
@@ -775,10 +780,10 @@ export default function TaskDetailDrawer({
                     <Text strong style={{ fontSize: 13 }}>{comment.user?.name || 'User'}</Text>
                     <Space size={4}>
                       <Text type="secondary" style={{ fontSize: 11 }}>
-                        {dayjs(comment.createdAt).fromNow()}
+                        {dayjs(comment.createdAt).locale(i18n.language).fromNow()}
                       </Text>
                       {isOwn && (
-                        <Popconfirm title="Xóa bình luận này?" onConfirm={() => handleDeleteComment(comment._id)}>
+                        <Popconfirm title={translate('tasks.deleteThisComment')} onConfirm={() => handleDeleteComment(comment._id)}>
                           <Button type="text" size="small" danger icon={<DeleteOutlined style={{ fontSize: 11 }} />} />
                         </Popconfirm>
                       )}
@@ -792,7 +797,7 @@ export default function TaskDetailDrawer({
             );
           })
         ) : (
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa có bình luận" style={{ margin: '24px 0' }} />
+          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={translate('tasks.noComments')} style={{ margin: '24px 0' }} />
         )}
       </div>
 
@@ -806,7 +811,7 @@ export default function TaskDetailDrawer({
           {currentUser?.name?.[0]?.toUpperCase()}
         </Avatar>
         <TextArea
-          placeholder="Viết bình luận (Enter để gửi, Shift + Enter để xuống dòng)..."
+          placeholder={translate('tasks.writeACommentEnterToSendShift')}
           value={commentText}
           onChange={e => setCommentText(e.target.value)}
           autoSize={{ minRows: 1, maxRows: 4 }}
@@ -835,6 +840,11 @@ export default function TaskDetailDrawer({
   // === TAB 4: CÔNG VIỆC CON (JSX Element) ===
   const subtasksCompletedCount = subtasks.filter(s => s.status === 'done').length;
   const subtasksProgressPercent = subtasks.length > 0 ? Math.round((subtasksCompletedCount / subtasks.length) * 100) : 0;
+  const canCreateSubtaskHere = Boolean(
+    task &&
+    !task.parentTask &&
+    (perms.isOwner || perms.isPM || perms.isCreator || perms.isAssignee || canCreateTaskIn(currentUser, task.project))
+  );
 
   const subtasksTabContent = !task ? null : (
     <div style={{ padding: '4px 0' }}>
@@ -850,34 +860,36 @@ export default function TaskDetailDrawer({
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <ApartmentOutlined style={{ color: '#0284c7', fontSize: 18 }} />
               <Text strong style={{ fontSize: 14 }}>
-                Công việc con ({subtasks.length})
+                {translate('tasks.subtasks3')}{subtasks.length})
               </Text>
             </div>
             <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 2 }}>
-              Tạo và quản lý các công việc con với đầy đủ thông số như công việc chính
+              {translate('tasks.createAndManageSubtasksWithTheirOwn')}
             </Text>
           </div>
 
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={handleOpenCreateSubtask}
-            style={{
-              borderRadius: 8,
-              background: 'var(--brand-primary, #0284c7)',
-              fontWeight: 600,
-              boxShadow: '0 2px 8px rgba(99, 102, 241, 0.35)',
-            }}
-          >
-            Tạo công việc con mới
-          </Button>
+          {canCreateSubtaskHere && (
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              onClick={handleOpenCreateSubtask}
+              style={{
+                borderRadius: 8,
+                background: 'var(--brand-primary, #0284c7)',
+                fontWeight: 600,
+                boxShadow: '0 2px 8px rgba(99, 102, 241, 0.35)',
+              }}
+            >
+              {translate('tasks.createSubtask2')}
+            </Button>
+          )}
         </div>
 
         {subtasks.length > 0 && (
           <div style={{ marginTop: 14, paddingTop: 12, borderTop: `1px dashed ${borderColor}` }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                Tiến độ hoàn thành: <strong style={{ color: subtasksProgressPercent === 100 ? '#10b981' : '#0284c7' }}>{subtasksCompletedCount}/{subtasks.length}</strong> ({subtasksProgressPercent}%)
+                {translate('tasks.progress')} <strong style={{ color: subtasksProgressPercent === 100 ? '#10b981' : '#0284c7' }}>{subtasksCompletedCount}/{subtasks.length}</strong> ({subtasksProgressPercent}%)
               </Text>
             </div>
             <Progress
@@ -899,6 +911,8 @@ export default function TaskDetailDrawer({
           const subStatus = STATUS_MAP[sub.status] || STATUS_MAP.todo;
           const subPriority = PRIORITY_MAP[sub.priority] || PRIORITY_MAP.medium;
           const hasDates = sub.startDate && sub.endDate;
+          const subPerms = getTaskPermissions(sub, task.project, currentUser);
+          const canModifySubtask = subPerms.isOwner || subPerms.isPM || subPerms.isCreator || subPerms.isAssignee;
 
           return (
             <div
@@ -914,6 +928,7 @@ export default function TaskDetailDrawer({
             >
               <Checkbox
                 checked={isDone}
+                disabled={!subPerms.canUpdateStatus}
                 onChange={() => handleToggleSubtask(sub._id, sub.status)}
                 style={{ marginTop: 2, transform: 'scale(1.1)' }}
               />
@@ -922,10 +937,10 @@ export default function TaskDetailDrawer({
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                   <Text
                     strong
-                    onClick={() => handleOpenEditSubtask(sub)}
+                    onClick={() => canModifySubtask && handleOpenEditSubtask(sub)}
                     style={{
                       fontSize: 14,
-                      cursor: 'pointer',
+                      cursor: canModifySubtask ? 'pointer' : 'default',
                       color: isDone ? '#94a3b8' : (isDark ? '#f8fafc' : '#1e293b'),
                       textDecoration: isDone ? 'line-through' : 'none',
                     }}
@@ -933,40 +948,46 @@ export default function TaskDetailDrawer({
                     {sub.title}
                   </Text>
                   <Space size={4}>
-                    <Tooltip title="Chuyển thành công việc cha độc lập (Base Wework Bài 85)">
-                      <Popconfirm
-                        title="Chuyển thành công việc cha độc lập?"
-                        description="Công việc con này sẽ được tách thành một đầu việc độc lập ngang hàng trong dự án, giữ nguyên toàn bộ dữ liệu."
-                        okText="Chuyển đổi"
-                        cancelText="Hủy"
-                        onConfirm={() => handlePromoteSubtask(sub._id)}
-                      >
+                    {canModifySubtask && (
+                      <Tooltip title={translate('tasks.convertToStandaloneTask2')}>
+                        <Popconfirm
+                          title={translate('tasks.convertToStandaloneTask')}
+                          description={translate('tasks.thisSubtaskWillBeDetachedFromIts')}
+                          okText={translate('tasks.convert')}
+                          cancelText={translate('optimizationReview.cancel')}
+                          onConfirm={() => handlePromoteSubtask(sub._id)}
+                        >
+                          <Button
+                            type="text"
+                            size="small"
+                            icon={<ArrowUpOutlined style={{ fontSize: 13, color: '#10b981' }} />}
+                          />
+                        </Popconfirm>
+                      </Tooltip>
+                    )}
+                    {canModifySubtask && (
+                      <Tooltip title={translate('tasks.editDetails')}>
                         <Button
                           type="text"
                           size="small"
-                          icon={<ArrowUpOutlined style={{ fontSize: 13, color: '#10b981' }} />}
+                          icon={<EditOutlined style={{ fontSize: 13, color: '#0284c7' }} />}
+                          onClick={() => handleOpenEditSubtask(sub)}
                         />
-                      </Popconfirm>
-                    </Tooltip>
-                    <Tooltip title="Chỉnh sửa chi tiết">
-                      <Button
-                        type="text"
-                        size="small"
-                        icon={<EditOutlined style={{ fontSize: 13, color: '#0284c7' }} />}
-                        onClick={() => handleOpenEditSubtask(sub)}
-                      />
-                    </Tooltip>
-                    <Tooltip title="Xóa công việc con">
-                      <Popconfirm
-                        title="Xóa công việc con này?"
-                        okText="Xóa"
-                        cancelText="Hủy"
-                        okButtonProps={{ danger: true }}
-                        onConfirm={() => handleDeleteSubtask(sub._id)}
-                      >
-                        <Button type="text" size="small" danger icon={<DeleteOutlined style={{ fontSize: 13 }} />} />
-                      </Popconfirm>
-                    </Tooltip>
+                      </Tooltip>
+                    )}
+                    {subPerms.canDelete && (
+                      <Tooltip title={translate('tasks.deleteSubtask')}>
+                        <Popconfirm
+                          title={translate('tasks.deleteThisSubtask')}
+                          okText={translate('common.delete')}
+                          cancelText={translate('optimizationReview.cancel')}
+                          okButtonProps={{ danger: true }}
+                          onConfirm={() => handleDeleteSubtask(sub._id)}
+                        >
+                          <Button type="text" size="small" danger icon={<DeleteOutlined style={{ fontSize: 13 }} />} />
+                        </Popconfirm>
+                      </Tooltip>
+                    )}
                   </Space>
                 </div>
 
@@ -997,7 +1018,7 @@ export default function TaskDetailDrawer({
                       <Text style={{ fontSize: 11 }}>{sub.assignee.name || sub.assignee.email}</Text>
                     </Space>
                   ) : (
-                    <Tag style={{ borderRadius: 6, fontSize: 10, margin: 0 }}>Chưa gán</Tag>
+                    <Tag style={{ borderRadius: 6, fontSize: 10, margin: 0 }}>{translate('tasks.unassigned2')}</Tag>
                   )}
 
                   <span style={{ fontSize: 11, color: '#94a3b8', display: 'inline-flex', alignItems: 'center', gap: 3 }}>
@@ -1023,7 +1044,7 @@ export default function TaskDetailDrawer({
                   )}
 
                   {sub.followers && sub.followers.length > 0 && (
-                    <Tooltip title={`${sub.followers.length} người theo dõi`}>
+                    <Tooltip title={translate('tasks.followers5', { value1: sub.followers.length })}>
                       <span style={{ fontSize: 11, color: '#64748b', display: 'inline-flex', alignItems: 'center', gap: 2 }}>
                         <EyeOutlined style={{ fontSize: 11 }} />
                         {sub.followers.length}
@@ -1042,23 +1063,25 @@ export default function TaskDetailDrawer({
         }}>
           <ApartmentOutlined style={{ fontSize: 36, color: '#cbd5e1', marginBottom: 12 }} />
           <Text style={{ display: 'block', fontWeight: 600, fontSize: 14, color: isDark ? '#94a3b8' : '#64748b' }}>
-            Chưa có công việc con nào
+            {translate('tasks.noSubtasksYet')}
           </Text>
           <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 4, marginBottom: 16 }}>
-            Chia nhỏ công việc cha thành các nhiệm vụ con cụ thể để phân công và theo dõi tiến độ tốt hơn
+            {translate('tasks.breakThisTaskIntoSmallerSteps')}
           </Text>
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={handleOpenCreateSubtask}
-            style={{
-              borderRadius: 8,
-              background: 'var(--brand-primary, #0284c7)',
-              fontWeight: 600,
-            }}
-          >
-            Tạo công việc con đầu tiên
-          </Button>
+          {canCreateSubtaskHere && (
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              onClick={handleOpenCreateSubtask}
+              style={{
+                borderRadius: 8,
+                background: 'var(--brand-primary, #0284c7)',
+                fontWeight: 600,
+              }}
+            >
+              {translate('tasks.createFirstSubtask')}
+            </Button>
+          )}
         </div>
       )}
     </div>
@@ -1080,15 +1103,17 @@ export default function TaskDetailDrawer({
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 10 }}>
             <Space>
               <CheckCircleOutlined style={{ color: '#10b981', fontSize: 18 }} />
-              <strong style={{ fontSize: 14 }}>Báo cáo kết quả hoàn thành</strong>
+              <strong style={{ fontSize: 14 }}>{translate('tasks.completionReport')}</strong>
             </Space>
-            <Button
-              size="small"
-              icon={<EditOutlined />}
-              onClick={() => setResultModalOpen(true)}
-            >
-              Chỉnh sửa
-            </Button>
+            {perms.canReportResult && (
+              <Button
+                size="small"
+                icon={<EditOutlined />}
+                onClick={() => setResultModalOpen(true)}
+              >
+                {translate('tasks.edit')}
+              </Button>
+            )}
           </div>
 
           <Paragraph style={{ whiteSpace: 'pre-line', fontSize: 13, color: isDark ? '#e2e8f0' : '#1e293b' }}>
@@ -1100,16 +1125,16 @@ export default function TaskDetailDrawer({
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', fontSize: 12 }}>
             <Tag color="blue">
               <ClockCircleOutlined style={{ marginRight: 4 }} />
-              {task.resultReport.actualHours || task.actualHours || 0}h thực tế
+              {task.resultReport.actualHours || task.actualHours || 0}{translate('tasks.hLogged')}
             </Tag>
             {task.resultReport.submittedBy && (
               <Text type="secondary">
-                Nộp bởi: <strong>{task.resultReport.submittedBy.name}</strong>
+                {translate('tasks.submittedBy')} <strong>{task.resultReport.submittedBy.name}</strong>
               </Text>
             )}
             {task.resultReport.submittedAt && (
               <Text type="secondary">
-                Thời gian: {dayjs(task.resultReport.submittedAt).format('DD/MM/YYYY HH:mm')}
+                {translate('tasks.time')} {dayjs(task.resultReport.submittedAt).format('DD/MM/YYYY HH:mm')}
               </Text>
             )}
           </div>
@@ -1117,7 +1142,7 @@ export default function TaskDetailDrawer({
           {task.resultReport.deliverableLinks && task.resultReport.deliverableLinks.length > 0 && (
             <div style={{ marginTop: 12 }}>
               <Text strong style={{ fontSize: 12, display: 'block', marginBottom: 6 }}>
-                Liên kết minh chứng đầu ra:
+                {translate('tasks.supportingLinks')}
               </Text>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {task.resultReport.deliverableLinks.map((link, idx) => (
@@ -1147,7 +1172,7 @@ export default function TaskDetailDrawer({
           {task.resultReport.customValues && Object.keys(task.resultReport.customValues).length > 0 && (
             <div style={{ marginTop: 12 }}>
               <Text strong style={{ fontSize: 12, display: 'block', marginBottom: 6, color: '#0284c7' }}>
-                Tiêu chí kết quả nghiệm thu (Base Wework - Bài 77):
+                {translate('tasks.acceptanceCriteria')}
               </Text>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 8 }}>
                 {(task.project?.customFields || [])
@@ -1184,23 +1209,25 @@ export default function TaskDetailDrawer({
         >
           <FileDoneOutlined style={{ fontSize: 40, color: '#94a3b8', marginBottom: 12 }} />
           <Text style={{ display: 'block', fontWeight: 600, fontSize: 14 }}>
-            Chưa có báo cáo kết quả công việc
+            {translate('tasks.noResultsSubmitted')}
           </Text>
           <Text type="secondary" style={{ fontSize: 12, display: 'block', marginTop: 4, marginBottom: 16 }}>
-            Khi hoàn thành, hãy cập nhật tóm tắt sản phẩm đầu ra và đính kèm link minh chứng.
+            {translate('tasks.addASummaryOfDeliverablesAndSupporting')}
           </Text>
-          <Button
-            type="primary"
-            icon={<CheckCircleOutlined />}
-            onClick={() => setResultModalOpen(true)}
-            style={{
-              background: '#10b981',
-              borderColor: '#10b981',
-              fontWeight: 600,
-            }}
-          >
-            Báo cáo kết quả & Hoàn thành
-          </Button>
+          {perms.canReportResult && (
+            <Button
+              type="primary"
+              icon={<CheckCircleOutlined />}
+              onClick={() => setResultModalOpen(true)}
+              style={{
+                background: '#10b981',
+                borderColor: '#10b981',
+                fontWeight: 600,
+              }}
+            >
+              {translate('tasks.reportResultsAndComplete')}
+            </Button>
+          )}
         </div>
       )}
     </div>
@@ -1211,20 +1238,22 @@ export default function TaskDetailDrawer({
     <div style={{ padding: '8px 0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
         <Text strong style={{ fontSize: 13 }}>
-          Thời hạn hiện tại: {task?.endDate ? dayjs(task.endDate).format('DD/MM/YYYY HH:mm') : 'Chưa có'}
+          {translate('tasks.currentDeadline2')} {task?.endDate ? dayjs(task.endDate).format('DD/MM/YYYY HH:mm') : translate('common.none')}
         </Text>
-        <Button
-          size="small"
-          type="primary"
-          icon={<ClockCircleOutlined />}
-          onClick={() => {
-            setNewDeadlineDate(task?.endDate ? dayjs(task.endDate).add(3, 'day') : dayjs().add(3, 'day'));
-            setDeadlineReason('');
-            setDeadlineModalOpen(true);
-          }}
-        >
-          Gia hạn thời hạn
-        </Button>
+        {perms.canEditDeadline && (
+          <Button
+            size="small"
+            type="primary"
+            icon={<ClockCircleOutlined />}
+            onClick={() => {
+              setNewDeadlineDate(task?.endDate ? dayjs(task.endDate).add(3, 'day') : dayjs().add(3, 'day'));
+              setDeadlineReason('');
+              setDeadlineModalOpen(true);
+            }}
+          >
+            {translate('tasks.extendDeadline2')}
+          </Button>
+        )}
       </div>
 
       {(task?.deadlineHistory && task.deadlineHistory.length > 0) ? (
@@ -1257,12 +1286,12 @@ export default function TaskDetailDrawer({
                 </Text>
               </div>
               <div style={{ fontSize: 12 }}>
-                <Text type="secondary">Lý do: </Text>
-                <span>{item.reason || 'Gia hạn theo yêu cầu'}</span>
+                <Text type="secondary">{translate('tasks.reason')} </Text>
+                <span>{item.reason || translate('tasks.requestedExtension')}</span>
               </div>
               {item.changedBy && (
                 <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>
-                  Người duyệt/sửa: {item.changedBy.name || item.changedBy.email}
+                  {translate('tasks.reviewedOrEditedBy')} {item.changedBy.name || item.changedBy.email}
                 </div>
               )}
             </List.Item>
@@ -1270,7 +1299,7 @@ export default function TaskDetailDrawer({
         />
       ) : (
         <div style={{ textAlign: 'center', padding: '24px 0', color: '#94a3b8', fontSize: 13 }}>
-          Chưa có lịch sử điều chỉnh hạn chót
+          {translate('tasks.noDeadlineChanges')}
         </div>
       )}
     </div>
@@ -1279,7 +1308,7 @@ export default function TaskDetailDrawer({
   const tabItems = [
     {
       key: 'info',
-      label: <span><UnorderedListOutlined style={{ marginRight: 4 }} /> Thông tin</span>,
+      label: <span><UnorderedListOutlined style={{ marginRight: 4 }} /> {translate('tasks.details')}</span>,
       children: infoTabContent,
     },
     {
@@ -1303,7 +1332,7 @@ export default function TaskDetailDrawer({
       label: (
         <span>
           <MessageOutlined style={{ marginRight: 4 }} />
-          Bình luận
+          {translate('tasks.comments')}
           {(task?.comments || []).length > 0 && (
             <Badge count={(task?.comments || []).length} style={{ backgroundColor: '#64748b', marginLeft: 6, fontSize: 10 }} />
           )}
@@ -1316,7 +1345,7 @@ export default function TaskDetailDrawer({
       label: (
         <span>
           <PaperClipOutlined style={{ marginRight: 4 }} />
-          Tệp
+          {translate('tasks.files')}
         </span>
       ),
       // Chỉ tab đang mở được dựng (xem tabpanel bên dưới), nên danh sách tệp chỉ được tải
@@ -1328,7 +1357,7 @@ export default function TaskDetailDrawer({
       label: (
         <span>
           <ApartmentOutlined style={{ marginRight: 4 }} />
-          Công việc con
+          {translate('tasks.subtasks2')}
           {subtasks.length > 0 && (
             <Badge count={subtasks.length} style={{ backgroundColor: '#0284c7', marginLeft: 6, fontSize: 10 }} />
           )}
@@ -1341,7 +1370,7 @@ export default function TaskDetailDrawer({
       label: (
         <span>
           <FileDoneOutlined style={{ marginRight: 4 }} />
-          Kết quả
+          {translate('tasks.result')}
           {task?.resultReport?.summary && (
             <Badge dot style={{ backgroundColor: '#10b981', marginLeft: 6 }} />
           )}
@@ -1354,7 +1383,7 @@ export default function TaskDetailDrawer({
       label: (
         <span>
           <HistoryOutlined style={{ marginRight: 4 }} />
-          Lịch sử hạn
+          {translate('tasks.deadlineHistory')}
           {(task?.deadlineHistory || []).length > 0 && (
             <Badge count={(task?.deadlineHistory || []).length} style={{ backgroundColor: '#f59e0b', marginLeft: 6, fontSize: 10 }} />
           )}
@@ -1404,7 +1433,7 @@ export default function TaskDetailDrawer({
                 </Tag>
               </div>
             </div>
-          ) : (loading ? 'Đang tải thông tin...' : 'Chi tiết công việc')
+          ) : (loading ? translate('tasks.loadingDetails') : translate('tasks.taskDetails'))
         }
         extra={
           task ? (
@@ -1417,7 +1446,7 @@ export default function TaskDetailDrawer({
 
               {/* Báo cáo kết quả */}
               {perms.canReportResult && (
-                <Tooltip title="Báo cáo kết quả / Hoàn thành">
+                <Tooltip title={translate('tasks.reportResultsComplete')}>
                   <Button
                     type={task.status === 'done' ? 'default' : 'primary'}
                     size="small"
@@ -1430,14 +1459,14 @@ export default function TaskDetailDrawer({
                       borderColor: '#10b981',
                     }}
                   >
-                    {task.status === 'done' ? 'Kết quả' : 'Nộp kết quả'}
+                    {task.status === 'done' ? translate('tasks.result') : translate('tasks.submitResults')}
                   </Button>
                 </Tooltip>
               )}
 
               {/* Nhân bản công việc (Chỉ Người giao, QLDA, Owner) */}
               {perms.canDuplicate && (
-                <Tooltip title="Nhân bản công việc (Base Wework Bài 52 & 53)">
+                <Tooltip title={translate('tasks.duplicateTask2')}>
                   <Button
                     type="text"
                     size="small"
@@ -1450,7 +1479,7 @@ export default function TaskDetailDrawer({
 
               {/* Edit button */}
               {onOpenEdit && (perms.canEditDetails || perms.canEditDeadline) && (
-                <Tooltip title="Chỉnh sửa công việc">
+                <Tooltip title={translate('tasks.editTask')}>
                   <Button
                     type="text"
                     size="small"
@@ -1465,7 +1494,7 @@ export default function TaskDetailDrawer({
               )}
 
               {/* Followers section */}
-              <Tooltip title="Người theo dõi">
+              <Tooltip title={translate('tasks.followers4')}>
                 <Button
                   type={(task.followers || []).length > 0 ? 'default' : 'text'}
                   size="small"
@@ -1504,32 +1533,34 @@ export default function TaskDetailDrawer({
                 <Space size={8}>
                   <ApartmentOutlined style={{ color: '#2563eb', fontSize: 16 }} />
                   <div>
-                    <Text style={{ fontSize: 12, color: '#64748b', display: 'block' }}>Công việc con thuộc:</Text>
+                    <Text style={{ fontSize: 12, color: '#64748b', display: 'block' }}>{translate('tasks.subtaskOf')}</Text>
                     <Text strong style={{ fontSize: 13, color: isDark ? '#93c5fd' : '#1d4ed8' }}>
-                      {task.parentTask.title || 'Công việc cha'}
+                      {task.parentTask.title || translate('tasks.parentTask')}
                     </Text>
                   </div>
                 </Space>
-                <Popconfirm
-                  title="Chuyển thành công việc cha độc lập?"
-                  description="Công việc con này sẽ được tách thành một đầu việc độc lập ngang hàng trong dự án (Base Wework Bài 85)."
-                  okText="Tách việc cha"
-                  cancelText="Hủy"
-                  onConfirm={async () => {
-                    try {
-                      await taskService.promoteSubtask(task._id);
-                      message.success('Đã chuyển thành công việc cha độc lập!');
-                      await loadTask();
-                      if (onTaskUpdated) onTaskUpdated();
-                    } catch (err) {
-                      message.error(err.response?.data?.message || 'Lỗi khi chuyển thành công việc cha');
-                    }
-                  }}
-                >
-                  <Button size="small" type="primary" ghost icon={<ArrowUpOutlined />} style={{ borderRadius: 6 }}>
-                    Chuyển thành việc cha
-                  </Button>
-                </Popconfirm>
+                {(perms.isOwner || perms.isPM || perms.isCreator || perms.isAssignee) && (
+                  <Popconfirm
+                    title={translate('tasks.convertToStandaloneTask')}
+                    description={translate('tasks.thisSubtaskWillBecomeASeparateTask')}
+                    okText={translate('tasks.detachFromParent')}
+                    cancelText={translate('optimizationReview.cancel')}
+                    onConfirm={async () => {
+                      try {
+                        await taskService.promoteSubtask(task._id);
+                        message.success(translate('tasks.convertedToStandaloneTask'));
+                        await loadTask();
+                        if (onTaskUpdated) onTaskUpdated();
+                      } catch (err) {
+                        message.error(err.response?.data?.message || translate('tasks.unableToConvertToAStandaloneTask'));
+                      }
+                    }}
+                  >
+                    <Button size="small" type="primary" ghost icon={<ArrowUpOutlined />} style={{ borderRadius: 6 }}>
+                      {translate('tasks.makeStandalone')}
+                    </Button>
+                  </Popconfirm>
+                )}
               </div>
             )}
 
@@ -1539,14 +1570,14 @@ export default function TaskDetailDrawer({
                 type="warning"
                 showIcon
                 style={{ marginTop: 8, marginBottom: 12, borderRadius: 10 }}
-                message="Đang chờ đánh giá"
+                message={translate('tasks.awaitingReview')}
                 description={(
                   <span style={{ fontSize: 13 }}>
                     {task.reviewRequestedAt
-                      ? `Đã gửi ${dayjs(task.reviewRequestedAt).fromNow()}`
-                      : 'Đã gửi đi chờ duyệt'}
+                      ? translate('tasks.submitted', { value1: dayjs(task.reviewRequestedAt).locale(i18n.language).fromNow() })
+                      : translate('tasks.submittedForReview')}
                     {(task.reviewers || task.project?.reviewConfig?.reviewers || []).length > 0 && (
-                      <> · Người đánh giá: {(task.reviewers?.length ? task.reviewers : task.project?.reviewConfig?.reviewers || []).map((r) => r?.name || r?.email || r).join(', ')}</>
+                      <> {translate('tasks.reviewer')} {(task.reviewers?.length ? task.reviewers : task.project?.reviewConfig?.reviewers || []).map((r) => r?.name || r?.email || r).join(', ')}</>
                     )}
                   </span>
                 )}
@@ -1558,7 +1589,7 @@ export default function TaskDetailDrawer({
                 type="error"
                 showIcon
                 style={{ marginTop: 8, marginBottom: 12, borderRadius: 10 }}
-                message={`Bị trả lại${task.reviewedBy?.name ? ` bởi ${task.reviewedBy.name}` : ''}`}
+                message={translate('tasks.returned2', { value1: task.reviewedBy?.name ? translate('tasks.by', { value1: task.reviewedBy.name }) : '' })}
                 description={<span style={{ fontSize: 13 }}>{task.reviewComment}</span>}
               />
             )}
@@ -1568,10 +1599,10 @@ export default function TaskDetailDrawer({
                 type="error"
                 showIcon
                 style={{ marginTop: 8, marginBottom: 12, borderRadius: 10, borderColor: '#0284c7' }}
-                message={`Công việc thất bại${task.failedBy?.name ? ` — đánh dấu bởi ${task.failedBy.name}` : ''}`}
+                message={translate('tasks.taskFailed', { value1: task.failedBy?.name ? translate('tasks.markedBy', { value1: task.failedBy.name }) : '' })}
                 description={(
                   <span style={{ fontSize: 13 }}>
-                    {task.failureReason || 'Không ghi lý do'}
+                    {task.failureReason || translate('resources.noReason')}
                     {task.failedAt && <> · {dayjs(task.failedAt).format('DD/MM/YYYY HH:mm')}</>}
                   </span>
                 )}
@@ -1587,35 +1618,42 @@ export default function TaskDetailDrawer({
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                   <Text strong style={{ fontSize: 13 }}>
-                  <TeamOutlined style={{ marginRight: 6 }} /> Người theo dõi ({(task.followers || []).length})
+                  <TeamOutlined style={{ marginRight: 6 }} /> {translate('tasks.followers3')}{(task.followers || []).length})
                 </Text>
                 <Button type="text" size="small" icon={<CloseOutlined />} onClick={() => setFollowerSelectVisible(false)} />
               </div>
 
               {/* Current followers */}
-              {(task.followers || []).map(f => (
-                <div key={f._id || f} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-                  <Avatar size={24} src={f.avatar} icon={<UserOutlined />} style={{ backgroundColor: '#3b82f6' }}>
-                    {f.name?.[0]}
-                  </Avatar>
-                  <Text style={{ flex: 1, fontSize: 13 }}>{f.name || f.email || f}</Text>
-                  <Button type="text" size="small" danger icon={<DeleteOutlined style={{ fontSize: 11 }} />}
-                    onClick={() => handleRemoveFollower(f._id || f)} />
-                </div>
-              ))}
+              {(task.followers || []).map(f => {
+                const fid = f._id || f;
+                return (
+                  <div key={fid} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                    <Avatar size={24} src={f.avatar} icon={<UserOutlined />} style={{ backgroundColor: '#3b82f6' }}>
+                      {f.name?.[0]}
+                    </Avatar>
+                    <Text style={{ flex: 1, fontSize: 13 }}>{f.name || f.email || f}</Text>
+                    {perms.canRemoveFollower(fid) && (
+                      <Button type="text" size="small" danger icon={<DeleteOutlined style={{ fontSize: 11 }} />}
+                        onClick={() => handleRemoveFollower(fid)} />
+                    )}
+                  </div>
+                );
+              })}
 
               {/* Add follower */}
-              <Select
-                placeholder="Thêm người theo dõi..."
-                showSearch
-                optionFilterProp="label"
-                style={{ width: '100%', marginTop: 8 }}
-                onChange={handleAddFollower}
-                value={null}
-                options={companyUsers
-                  .filter(u => !(task.followers || []).some(f => (f._id || f) === u._id))
-                  .map(u => ({ value: u._id, label: u.name || u.email }))}
-              />
+              {perms.canAddFollower && (
+                <Select
+                  placeholder={translate('tasks.addFollower')}
+                  showSearch
+                  optionFilterProp="label"
+                  style={{ width: '100%', marginTop: 8 }}
+                  onChange={handleAddFollower}
+                  value={null}
+                  options={companyUsers
+                    .filter(u => !(task.followers || []).some(f => (f._id || f) === u._id))
+                    .map(u => ({ value: u._id, label: u.name || u.email }))}
+                />
+              )}
             </div>
           )}
 
@@ -1667,18 +1705,18 @@ export default function TaskDetailDrawer({
       title={
         <Space>
           <ClockCircleOutlined style={{ color: '#f59e0b' }} />
-          <span>Gia hạn thời hạn hoàn thành (Deadline)</span>
+          <span>{translate('tasks.extendDeadline')}</span>
         </Space>
       }
       onOk={handleUpdateDeadline}
       confirmLoading={updatingDeadline}
-      okText="Lưu gia hạn"
-      cancelText="Hủy"
+      okText={translate('tasks.saveExtension')}
+      cancelText={translate('optimizationReview.cancel')}
     >
       <div style={{ padding: '12px 0' }}>
         <div style={{ marginBottom: 12 }}>
           <Text type="secondary" style={{ display: 'block', marginBottom: 4 }}>
-            Thời hạn hiện tại: {task?.endDate ? dayjs(task.endDate).format('DD/MM/YYYY HH:mm') : 'Chưa có'}
+            {translate('tasks.currentDeadline2')} {task?.endDate ? dayjs(task.endDate).format('DD/MM/YYYY HH:mm') : translate('common.none')}
           </Text>
           {parentDateBoundsHint(task?.parentTask) && (
             <Text type="secondary" style={{ display: 'block', fontSize: 12 }}>
@@ -1688,7 +1726,7 @@ export default function TaskDetailDrawer({
         </div>
         <div style={{ marginBottom: 12 }}>
           <Text strong style={{ display: 'block', marginBottom: 6 }}>
-            Thời hạn mới (*):
+            {translate('tasks.newDeadlineRequired')}
           </Text>
           <DatePicker
             showTime={{ format: 'HH:mm' }}
@@ -1697,16 +1735,16 @@ export default function TaskDetailDrawer({
             value={newDeadlineDate}
             onChange={setNewDeadlineDate}
             disabledDate={(current) => isDateOutsideParent(current, task?.parentTask)}
-            placeholder="Chọn thời hạn & giờ mới"
+            placeholder={translate('tasks.chooseNewDeadlineAndTime')}
           />
         </div>
         <div>
           <Text strong style={{ display: 'block', marginBottom: 6 }}>
-            Lý do điều chỉnh thời hạn:
+            {translate('tasks.reasonForChange')}
           </Text>
           <TextArea
             rows={3}
-            placeholder="Nhập lý do thay đổi hoặc ghi chú phê duyệt gia hạn..."
+            placeholder={translate('tasks.enterAReasonOrApprovalNote')}
             value={deadlineReason}
             onChange={(e) => setDeadlineReason(e.target.value)}
           />

@@ -6,6 +6,9 @@ const { authLimiter } = require('../middleware/rateLimit');
 const {
   register,
   login,
+  verifyEmailOTP,
+  resendEmailOTP,
+  magicLogin,
   verify2FALogin,
   get2FAStatus,
   setup2FA,
@@ -122,6 +125,9 @@ const changePasswordValidation = [
 // Public routes — siết tần suất vì đây là chỗ duy nhất thử sai hàng loạt có giá trị
 router.post('/register', authLimiter, registerValidation, validate, register);
 router.post('/login', authLimiter, loginValidation, validate, login);
+router.post('/email-otp/verify', authLimiter, verifyEmailOTP);
+router.post('/email-otp/resend', authLimiter, resendEmailOTP);
+router.post('/magic-login', authLimiter, magicLogin);
 router.post('/2fa/verify', authLimiter, verify2FALogin);
 
 // Làm mới và đăng xuất chỉ cần cookie, không cần access token

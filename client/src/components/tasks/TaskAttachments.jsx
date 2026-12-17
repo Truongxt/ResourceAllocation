@@ -1,3 +1,4 @@
+import i18n, { t as translate } from 'i18next';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Button, Empty, Popconfirm, Spin, Typography } from 'antd';
 import { DeleteOutlined, PaperClipOutlined, UploadOutlined } from '@ant-design/icons';
@@ -45,7 +46,7 @@ export default function TaskAttachments({ task }) {
     try {
       setItems(await attachmentService.list(taskId));
     } catch (err) {
-      setError(err.response?.data?.message || 'Không tải được danh sách tệp');
+      setError(err.response?.data?.message || translate('tasks.unableToLoadFiles'));
     } finally {
       setLoading(false);
     }
@@ -61,7 +62,7 @@ export default function TaskAttachments({ task }) {
     if (!file) return;
     setError('');
     if (file.size > MAX_ATTACHMENT_SIZE) {
-      setError('Tệp vượt quá 10 MB');
+      setError(translate('tasks.fileExceeds10Mb'));
       return;
     }
     setUploading(true);
@@ -69,7 +70,7 @@ export default function TaskAttachments({ task }) {
       const created = await attachmentService.upload(taskId, file);
       setItems((prev) => [created, ...prev]);
     } catch (err) {
-      setError(err.response?.data?.message || 'Không tải tệp lên được');
+      setError(err.response?.data?.message || translate('tasks.uploadFailed'));
     } finally {
       setUploading(false);
     }
@@ -80,7 +81,7 @@ export default function TaskAttachments({ task }) {
     try {
       await attachmentService.download(taskId, att);
     } catch (err) {
-      setError(err.response?.data?.message || 'Không tải tệp về được');
+      setError(err.response?.data?.message || translate('tasks.downloadFailed'));
     }
   };
 
@@ -90,7 +91,7 @@ export default function TaskAttachments({ task }) {
       await attachmentService.remove(taskId, att._id);
       setItems((prev) => prev.filter((a) => a._id !== att._id));
     } catch (err) {
-      setError(err.response?.data?.message || 'Không xóa được tệp');
+      setError(err.response?.data?.message || translate('tasks.unableToDeleteFile'));
     }
   };
 
@@ -98,7 +99,7 @@ export default function TaskAttachments({ task }) {
     <div style={{ padding: '8px 0' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, gap: 8 }}>
         <Text type="secondary" style={{ fontSize: 12 }}>
-          Tài liệu, ảnh, tệp nén — tối đa 10 MB mỗi tệp, 20 tệp mỗi công việc.
+          {translate('tasks.documentsImagesAndArchivesUpTo10')}
         </Text>
         {canWrite && (
           <>
@@ -111,14 +112,14 @@ export default function TaskAttachments({ task }) {
               onChange={handlePick}
             />
             <Button size="small" type="primary" icon={<UploadOutlined />} loading={uploading} onClick={() => inputRef.current?.click()}>
-              Tải tệp lên
+              {translate('tasks.uploadFile')}
             </Button>
           </>
         )}
       </div>
 
       {archived && (
-        <Alert type="info" showIcon style={{ marginBottom: 12 }} title="Dự án đã lưu trữ — chỉ xem và tải tệp về." />
+        <Alert type="info" showIcon style={{ marginBottom: 12 }} title={translate('tasks.archivedProjectFilesAreReadOnlyAnd')} />
       )}
       {error && (
         <Alert type="error" showIcon closable style={{ marginBottom: 12 }} title={error} onClose={() => setError('')} />
@@ -127,7 +128,7 @@ export default function TaskAttachments({ task }) {
       {loading ? (
         <div style={{ textAlign: 'center', padding: 24 }}><Spin /></div>
       ) : items.length === 0 ? (
-        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Chưa có tệp đính kèm" />
+        <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description={translate('tasks.noAttachments')} />
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           {items.map((att) => (
@@ -148,19 +149,19 @@ export default function TaskAttachments({ task }) {
                 </Button>
                 <div>
                   <Text type="secondary" style={{ fontSize: 11 }}>
-                    {formatFileSize(att.size)} · {att.uploadedBy?.name || 'Không rõ'} · {dayjs(att.createdAt).locale('vi').fromNow()}
+                    {formatFileSize(att.size)} · {att.uploadedBy?.name || translate('projectDetail.unknownUser')} · {dayjs(att.createdAt).locale(i18n.language).fromNow()}
                   </Text>
                 </div>
               </div>
               {canDelete(att) && (
                 <Popconfirm
-                  title={`Xóa "${att.originalName}"?`}
-                  okText="Xóa tệp"
-                  cancelText="Hủy"
+                  title={translate('tasks.delete2', { value1: att.originalName })}
+                  okText={translate('tasks.deleteFile')}
+                  cancelText={translate('optimizationReview.cancel')}
                   okButtonProps={{ danger: true }}
                   onConfirm={() => handleDelete(att)}
                 >
-                  <Button type="text" size="small" danger icon={<DeleteOutlined />} aria-label={`Xóa ${att.originalName}`} />
+                  <Button type="text" size="small" danger icon={<DeleteOutlined />} aria-label={translate('tasks.delete', { value1: att.originalName })} />
                 </Popconfirm>
               )}
             </div>

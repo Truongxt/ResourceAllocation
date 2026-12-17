@@ -23,7 +23,7 @@ test.describe('Tối ưu hóa phân bổ', () => {
   });
 
   test('bảng tổng quan dữ liệu đầu vào khớp với dữ liệu mẫu', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Tổng quan Dữ liệu & Mức độ Sẵn sàng' }))
+    await expect(page.getByRole('heading', { name: 'Dữ liệu đầu vào' }))
       .toBeVisible();
 
     const content = page.locator('.ant-layout-content');
@@ -155,7 +155,7 @@ test.describe('Tối ưu hóa cho PM', () => {
   test('Benchmark Studio của PM không có lựa chọn dữ liệu thật của cả công ty', async ({ page }) => {
     await login(page, 'pm');
     await page.goto('/benchmark');
-    await expect(page.getByText('Tập Nhỏ (Small)')).toBeVisible();
+    await expect(page.getByRole('radio', { name: /Tập nhỏ/ })).toBeVisible();
     await expect(page.getByText(/Dữ liệu Thực tế/i)).toHaveCount(0);
   });
 });
@@ -165,7 +165,7 @@ test.describe('Benchmark Studio', () => {
     const problems = watchForProblems(page);
     await login(page, 'admin');
     await page.goto('/benchmark');
-    await page.getByText('Tập Nhỏ (Small)').click();
+    await page.getByRole('radio', { name: /Tập nhỏ/ }).click();
     await page.getByRole('button', { name: 'Chạy Thực Nghiệm' }).click();
 
     const contextRow = page.locator('.ant-table-row').filter({ hasText: 'Chuyển ngữ cảnh (S3)' });

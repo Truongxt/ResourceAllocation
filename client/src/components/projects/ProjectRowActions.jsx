@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Button, Popconfirm, Space, Tooltip } from 'antd';
 import { AppstoreOutlined, DeleteOutlined, EditOutlined, SettingOutlined } from '@ant-design/icons';
@@ -44,20 +45,20 @@ export default function ProjectRowActions({
   const deleteLabel = t('common.delete') || 'Xóa';
   return (
     <Space size="small">
-      <Tooltip title="Quản lý nhóm công việc">
+      <Tooltip title={translate('projects.manageTaskGroups')}>
         <Button
           type="text"
           size="small"
-          aria-label="Quản lý nhóm công việc"
+          aria-label={translate('projects.manageTaskGroups')}
           icon={<AppstoreOutlined style={{ color: '#3b82f6' }} />}
           onClick={() => onTaskGroups?.(project)}
         />
       </Tooltip>
-      <Tooltip title="Chỉnh sửa nhanh (Base Wework)">
+      <Tooltip title={translate('projects.quickEdit2')}>
         <Button
           type="text"
           size="small"
-          aria-label="Chỉnh sửa nhanh"
+          aria-label={translate('projects.quickEdit')}
           icon={<EditOutlined style={{ color: 'var(--brand-primary, #0284c7)' }} />}
           onClick={() => onQuickEdit?.(project)}
         />

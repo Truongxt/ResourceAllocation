@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -520,7 +521,7 @@ export default function GanttChart() {
   const taskCount = rows.filter((r) => r.type === 'task').length;
 
   return (
-    <div className="gantt-page" style={{ maxWidth: 1400 }}>
+    <div className="gantt-page workspace-page">
       {/* Header */}
       <div className="page-heading">
         <div>
@@ -529,12 +530,12 @@ export default function GanttChart() {
         </div>
         <Space wrap>
           <PageGuideButton
-            title="Hướng dẫn biểu đồ Gantt"
-            lead="Đọc đường găng (CPM), quan hệ phụ thuộc và kéo thả lịch trình:"
+            title={translate('gantt.ganttChartGuide')}
+            lead={translate('gantt.exploreTheCriticalPathDependenciesAndScheduling')}
             steps={[
-              { title: 'Điều chỉnh lịch trực tiếp', desc: 'Kéo thân thanh để dời ngày hoặc kéo 2 mép đầu/cuối của thanh công việc để đổi thời lượng.' },
-              { title: 'Phân tích Đường găng', desc: 'Tích chọn Đường găng (CPM) để làm nổi bật chuỗi công việc dài nhất quyết định ngày kết thúc dự án.' },
-              { title: 'Phát hiện xung đột', desc: 'Mũi tên phụ thuộc chuyển đỏ đứt nét khi công việc sau xếp bắt đầu trước khi việc trước kết thúc.' },
+              { title: translate('gantt.adjustTheSchedule'), desc: translate('gantt.dragABarToMoveATask') },
+              { title: translate('gantt.criticalPathAnalysis'), desc: translate('gantt.selectCriticalPathCpmToHighlightThe') },
+              { title: translate('gantt.identifyConflicts'), desc: translate('gantt.aDashedRedArrowIndicatesATask') },
             ]}
           />
           <Segmented
@@ -551,7 +552,7 @@ export default function GanttChart() {
       {/* Toolbar */}
       <div className="saas-card" style={{ padding: '14px 18px', marginBottom: 20 }}>
         <Row gutter={[12, 12]} align="middle">
-          <Col xs={24} md={8}>
+          <Col xs={24} sm={12} xl={8}>
             <Input
               prefix={<SearchOutlined style={{ color: '#64748b' }} />}
               placeholder={t('gantt.searchPlaceholder') || 'Tìm kiếm công việc...'}
@@ -560,7 +561,7 @@ export default function GanttChart() {
               allowClear
             />
           </Col>
-          <Col xs={12} md={7}>
+          <Col xs={24} sm={12} xl={7}>
             <Select
               style={{ width: '100%' }}
               placeholder={t('gantt.allProjects') || 'Tất cả dự án'}
@@ -570,8 +571,8 @@ export default function GanttChart() {
               options={projects.map((p) => ({ value: p._id, label: `${p.code ? p.code + ' - ' : ''}${p.name}` }))}
             />
           </Col>
-          <Col xs={12} md={9} style={{ textAlign: 'right' }}>
-            <Space>
+          <Col xs={24} xl={9}>
+            <Space wrap className="gantt-group-controls">
               <Segmented
                 value={groupBy}
                 onChange={setGroupBy}

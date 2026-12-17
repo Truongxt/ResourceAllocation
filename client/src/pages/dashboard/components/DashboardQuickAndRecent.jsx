@@ -110,12 +110,12 @@ export default function DashboardQuickAndRecent({
           <div className="dashboard-card-header-right">
             {totalUrgent > 0 ? (
               <span className="attention-summary-badge danger">
-                {totalUrgent} cần xử lý
+                {t('dashboard.urgent', { count: totalUrgent })}
               </span>
             ) : (
               <span className="attention-summary-badge clean">
                 <CheckCircle2 size={13} style={{ marginRight: 4 }} />
-                Tất cả ổn định
+                {t('dashboard.allClear')}
               </span>
             )}
           </div>
@@ -163,7 +163,7 @@ export default function DashboardQuickAndRecent({
             </div>
             <div>
               <h2 className="dashboard-card-title">{t('workspace.recentTasks')}</h2>
-              <p className="dashboard-card-subtitle">Cập nhật trạng thái gần nhất</p>
+              <p className="dashboard-card-subtitle">{t('dashboard.latestStatusUpdates')}</p>
             </div>
           </div>
           <Link to="/tasks" className="dashboard-view-all-link">

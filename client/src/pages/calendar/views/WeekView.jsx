@@ -1,5 +1,7 @@
+import { t as translate } from 'i18next';
 import React, { useMemo } from 'react';
 import dayjs from 'dayjs';
+import { startOfCalendarWeek } from '../calendarDates';
 import { Typography, Tag, Progress, Avatar, Tooltip, Empty } from 'antd';
 import {
   CheckCircleOutlined,
@@ -13,42 +15,42 @@ import { useTheme } from '../../../context/ThemeContext';
 
 const { Text } = Typography;
 
-const WEEKDAYS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ Nhật'];
+const weekdays = () => [translate('tasks.monday'), translate('tasks.tuesday'), translate('tasks.wednesday'), translate('tasks.thursday'), translate('tasks.friday'), translate('tasks.saturday'), translate('calendar.sunday')];
 
 const STATUS_CONFIG = {
   done: {
     bg: 'rgba(16, 185, 129, 0.12)',
     border: '#10b981',
     text: '#10b981',
-    label: 'Hoàn thành',
+    get label() { return translate('enums.projectStatus.completed'); },
     icon: <CheckCircleOutlined style={{ fontSize: 11 }} />,
   },
   in_progress: {
     bg: 'rgba(6, 182, 212, 0.12)',
     border: '#06b6d4',
     text: '#06b6d4',
-    label: 'Đang làm',
+    get label() { return translate('enums.taskStatus.in_progress'); },
     icon: <SyncOutlined spin style={{ fontSize: 11 }} />,
   },
   review: {
     bg: 'rgba(139, 92, 246, 0.12)',
     border: '#0284c7',
     text: '#0284c7',
-    label: 'Chờ duyệt',
+    get label() { return translate('reports.performance.columns.pendingReview'); },
     icon: <ClockCircleOutlined style={{ fontSize: 11 }} />,
   },
   blocked: {
     bg: 'rgba(239, 68, 68, 0.12)',
     border: '#ef4444',
     text: '#ef4444',
-    label: 'Bị nghẽn',
+    get label() { return translate('calendar.blocked2'); },
     icon: <StopOutlined style={{ fontSize: 11 }} />,
   },
   todo: {
     bg: 'rgba(100, 116, 139, 0.12)',
     border: '#64748b',
     text: '#94a3b8',
-    label: 'Cần làm',
+    get label() { return translate('enums.taskStatus.todo'); },
     icon: <ClockCircleOutlined style={{ fontSize: 11 }} />,
   },
 };
@@ -66,9 +68,7 @@ export default function WeekView({ currentDate, tasks = [], onTaskClick }) {
 
   // 1. Tính toán 7 ngày trong tuần của currentDate (bắt đầu từ Thứ Hai)
   const weekDays = useMemo(() => {
-    const dayOfWeek = currentDate.day(); // 0 (CN) -> 6 (T7)
-    const offset = (dayOfWeek + 6) % 7;
-    const weekStart = currentDate.startOf('day').subtract(offset, 'day');
+    const weekStart = startOfCalendarWeek(currentDate);
 
     const days = [];
     for (let i = 0; i < 7; i++) {
@@ -135,7 +135,7 @@ export default function WeekView({ currentDate, tasks = [], onTaskClick }) {
                   color: idx >= 5 ? '#f59e0b' : (isDark ? '#94a3b8' : '#64748b'),
                 }}
               >
-                {WEEKDAYS[idx]}
+                {weekdays()[idx]}
               </div>
               <div style={{ marginTop: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
                 <span
@@ -215,7 +215,7 @@ export default function WeekView({ currentDate, tasks = [], onTaskClick }) {
                   }}
                 >
                   <ClockCircleOutlined style={{ fontSize: 18, marginBottom: 6, opacity: 0.4 }} />
-                  <span>Trống lịch</span>
+                  <span>{translate('calendar.noTasks')}</span>
                 </div>
               ) : (
                 dayTasks.map((t) => {
@@ -316,7 +316,7 @@ export default function WeekView({ currentDate, tasks = [], onTaskClick }) {
                               {t.estimatedHours}h
                             </span>
                           )}
-                          <Tooltip title={t.assignee?.name || 'Chưa gán'}>
+                          <Tooltip title={t.assignee?.name || translate('tasks.unassigned2')}>
                             <Avatar
                               size={18}
                               icon={<UserOutlined />}

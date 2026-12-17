@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * MODAL TẠO MỚI / CHỈNH SỬA CÔNG VIỆC CON (Subtask Form Modal Component)
@@ -120,11 +121,11 @@ export default function SubtaskFormModal({
             <ApartmentOutlined style={{ color: '#0284c7', fontSize: 18 }} />
           )}
           <span style={{ fontWeight: 700, fontSize: 16 }}>
-            {editingSubtask ? 'Chỉnh sửa công việc con' : 'Tạo công việc con mới'}
+            {editingSubtask ? translate('tasks.editSubtask') : translate('tasks.createSubtask2')}
           </span>
           {parentTask && (
             <Tag color="purple" style={{ borderRadius: 6, fontSize: 11, marginLeft: 8 }}>
-              Thuộc: {parentTask.title}
+              {translate('tasks.parent')} {parentTask.title}
             </Tag>
           )}
         </Space>
@@ -139,21 +140,21 @@ export default function SubtaskFormModal({
         {/* Tiêu đề công việc con */}
         <Form.Item
           name="title"
-          label="Tiêu đề công việc con"
-          rules={[{ required: true, message: 'Vui lòng nhập tiêu đề công việc con' }]}
+          label={translate('tasks.subtaskTitle')}
+          rules={[{ required: true, message: translate('tasks.enterASubtaskTitle') }]}
         >
-          <Input placeholder="Ví dụ: Thiết kế màn hình đăng nhập, Viết API xác thực..." autoFocus />
+          <Input placeholder={translate('tasks.exampleDesignTheLoginScreen')} autoFocus />
         </Form.Item>
 
         {/* Trạng thái & Độ ưu tiên */}
         <Row gutter={16}>
           <Col span={12}>
-            <Form.Item name="status" label="Trạng thái" rules={[{ required: true }]}>
+            <Form.Item name="status" label={translate('common.status')} rules={[{ required: true }]}>
               <Select options={taskStatusOptions().map((s) => ({ value: s.key, label: s.label }))} />
             </Form.Item>
           </Col>
           <Col span={12}>
-            <Form.Item name="priority" label="Độ ưu tiên" rules={[{ required: true }]}>
+            <Form.Item name="priority" label={translate('tasks.filterPriority')} rules={[{ required: true }]}>
               <Select options={priorityOptions()} />
             </Form.Item>
           </Col>
@@ -162,9 +163,9 @@ export default function SubtaskFormModal({
         {/* Người phụ trách & Người theo dõi */}
         <Row gutter={16}>
           <Col span={12}>
-            <Form.Item name="assignee" label="Phân công người phụ trách">
+            <Form.Item name="assignee" label={translate('tasks.assignTo')}>
               <Select
-                placeholder="Chọn nhân sự thực hiện việc con..."
+                placeholder={translate('tasks.chooseAssignee2')}
                 allowClear
                 showSearch
                 optionFilterProp="label"
@@ -186,10 +187,10 @@ export default function SubtaskFormModal({
             </Form.Item>
           </Col>
           <Col span={12}>
-            <Form.Item name="followers" label="Người theo dõi (Followers)">
+            <Form.Item name="followers" label={translate('tasks.followers2')}>
               <Select
                 mode="multiple"
-                placeholder="Chọn người theo dõi..."
+                placeholder={translate('tasks.selectFollowers')}
                 allowClear
                 maxTagCount="responsive"
                 options={companyUsers.map((u) => ({
@@ -204,18 +205,18 @@ export default function SubtaskFormModal({
         {/* Tiến độ, Giờ ước tính & Giờ thực tế */}
         <Row gutter={16}>
           <Col span={8}>
-            <Form.Item name="progress" label="Tiến độ (%)">
+            <Form.Item name="progress" label={translate('tasks.csv.progress')}>
               <InputNumber min={0} max={100} addonAfter="%" style={{ width: '100%' }} />
             </Form.Item>
           </Col>
           <Col span={8}>
-            <Form.Item name="estimatedHours" label="Giờ ước tính">
-              <InputNumber min={0.5} step={0.5} addonAfter="giờ" style={{ width: '100%' }} />
+            <Form.Item name="estimatedHours" label={translate('tasks.csv.estimatedHours')}>
+              <InputNumber min={0.5} step={0.5} addonAfter={translate('common.hours')} style={{ width: '100%' }} />
             </Form.Item>
           </Col>
           <Col span={8}>
-            <Form.Item name="actualHours" label="Giờ thực tế">
-              <InputNumber min={0} step={0.5} addonAfter="giờ" style={{ width: '100%' }} />
+            <Form.Item name="actualHours" label={translate('projectDetail.actualHours')}>
+              <InputNumber min={0} step={0.5} addonAfter={translate('common.hours')} style={{ width: '100%' }} />
             </Form.Item>
           </Col>
         </Row>
@@ -223,7 +224,7 @@ export default function SubtaskFormModal({
         {/* Khoảng ngày thực hiện kèm giờ */}
         <Form.Item
           name="dateRange"
-          label="Thời gian thực hiện"
+          label={translate('projects.form.dateRange')}
           extra={parentDateBoundsHint(parentTask)}
           rules={[
             {
@@ -239,19 +240,19 @@ export default function SubtaskFormModal({
             format="DD/MM/YYYY HH:mm"
             style={{ width: '100%' }}
             disabledDate={(current) => isDateOutsideParent(current, parentTask)}
-            placeholder={['Bắt đầu (ngày & giờ)', 'Hạn chót (ngày & giờ)']}
+            placeholder={[translate('tasks.startDateAndTime'), translate('tasks.dueDateAndTime')]}
           />
         </Form.Item>
 
         {/* Mô tả chi tiết */}
-        <Form.Item name="description" label="Mô tả chi tiết">
-          <TextArea rows={3} placeholder="Mô tả cụ thể các yêu cầu, kết quả cần đạt của công việc con..." />
+        <Form.Item name="description" label={translate('tasks.form.description')}>
+          <TextArea rows={3} placeholder={translate('tasks.describeRequirementsAndExpectedResults')} />
         </Form.Item>
 
         {/* Kỹ năng yêu cầu cho thuật toán tối ưu AI */}
         <Form.Item
-          label="Kỹ năng yêu cầu cho thuật toán phân bổ AI"
-          extra="Hệ thống AI sẽ gợi ý hoặc phân bổ nhân sự phù hợp dựa trên các kỹ năng này"
+          label={translate('tasks.skillsForAllocation')}
+          extra={translate('tasks.allocationSuggestionsUseTheRequiredSkills')}
           style={{ marginBottom: 12 }}
         >
           <Form.List name="requiredSkills">
@@ -262,7 +263,7 @@ export default function SubtaskFormModal({
                     <Form.Item
                       {...restField}
                       name={[name, 'name']}
-                      rules={[{ required: true, message: 'Nhập tên kỹ năng' }]}
+                      rules={[{ required: true, message: translate('tasks.form.skillNameRequired') }]}
                       style={{ width: 200, marginBottom: 0 }}
                     >
                       <AutoComplete
@@ -279,7 +280,7 @@ export default function SubtaskFormModal({
                       name={[name, 'level']}
                       style={{ width: 190, marginBottom: 0 }}
                     >
-                      <Select options={requiredSkillLevelOptions()} placeholder="Cấp độ yêu cầu" />
+                      <Select options={requiredSkillLevelOptions()} placeholder={translate('tasks.requiredLevel')} />
                     </Form.Item>
 
                     <Form.Item
@@ -291,7 +292,7 @@ export default function SubtaskFormModal({
                         min={0}
                         max={1}
                         step={0.1}
-                        addonBefore="Trọng số"
+                        addonBefore={translate('tasks.weight')}
                         style={{ width: '100%' }}
                       />
                     </Form.Item>
@@ -305,7 +306,7 @@ export default function SubtaskFormModal({
                   block
                   icon={<PlusOutlined />}
                 >
-                  Thêm kỹ năng yêu cầu
+                  {translate('tasks.form.addSkill')}
                 </Button>
               </>
             )}
@@ -315,7 +316,7 @@ export default function SubtaskFormModal({
         {/* Nút hành động */}
         <div style={{ textAlign: 'right', marginTop: 24 }}>
           <Space>
-            <Button onClick={onClose}>Hủy</Button>
+            <Button onClick={onClose}>{translate('optimizationReview.cancel')}</Button>
             <Button
               type="primary"
               htmlType="submit"
@@ -326,7 +327,7 @@ export default function SubtaskFormModal({
                 fontWeight: 600,
               }}
             >
-              {editingSubtask ? 'Lưu thay đổi' : 'Tạo công việc con'}
+              {editingSubtask ? translate('common.saveChanges') : translate('tasks.createSubtask')}
             </Button>
           </Space>
         </div>

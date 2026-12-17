@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { Suspense, lazy, useState, useEffect } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import './styles/workspace.css';
@@ -13,6 +14,7 @@ import RouteErrorBoundary from './components/common/RouteErrorBoundary';
 // khung layout hiện ngay từ khung hình đầu tiên.
 const Login = lazy(() => import('./pages/auth/Login'));
 const Register = lazy(() => import('./pages/auth/Register'));
+const MagicLogin = lazy(() => import('./pages/auth/MagicLogin'));
 const LandingPage = lazy(() => import('./pages/landing/LandingPage'));
 const Dashboard = lazy(() => import('./pages/dashboard/Dashboard'));
 const Projects = lazy(() => import('./pages/projects/Projects'));
@@ -63,10 +65,10 @@ function AppLayout({ children }) {
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
-      <a className="skip-link" href="#main-content">Đến nội dung chính</a>
+      <a className="skip-link" href="#main-content">{translate('common.skipToMainContent')}</a>
       {isMobile ? (
         <Drawer
-          title="Điều hướng"
+          title={translate('common.navigation')}
           placement="left"
           width={280}
           open={menuOpen}
@@ -89,7 +91,7 @@ function AppLayout({ children }) {
       >
         <Header collapsed={collapsed} isMobile={isMobile} menuOpen={menuOpen} onOpenMenu={() => setMenuOpen(true)} />
         <Content
-          className="app-content"
+          className="app-content workspace-content"
           id="main-content"
           role="main"
           tabIndex={-1}
@@ -133,6 +135,7 @@ export default function App() {
         <Route path="/login" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Login />} />
         <Route path="/register" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />} />
         <Route path="/dang-ky-demo" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Register />} />
+        <Route path="/auth/magic-login" element={<MagicLogin />} />
 
         {/* Root Route: Landing page for guests, Dashboard for logged-in users */}
         <Route

@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import { useSearchParams } from 'react-router-dom';
 /**
  * ============================================================================
@@ -384,7 +385,7 @@ export default function Tasks() {
       // Hiện nguyên câu của server. Các lệnh chuyển trạng thái nay có thể bị từ chối
       // vì lý do cụ thể (chưa bật tính năng, thiếu lý do, phải qua bước đánh giá) —
       // nuốt hết thành "Lỗi cập nhật trạng thái" thì người dùng không biết làm gì tiếp.
-      message.error(err.response?.data?.message || t('tasks.statusUpdateFailed') || 'Lỗi cập nhật trạng thái');
+      message.error(err.response?.data?.message || t('tasks.statusUpdateFailed') || translate('tasks.unableToUpdateStatus2'));
       loadTasks();
     } finally {
       setDraggedTaskId(null);
@@ -408,18 +409,18 @@ export default function Tasks() {
 
   const handleConfirmFail = async () => {
     if (!failPrompt?.reason.trim()) {
-      message.warning('Cần nhập lý do thất bại');
+      message.warning(translate('tasks.failure.reasonRequired'));
       return;
     }
     try {
       await taskService.updateStatus(failPrompt.taskId, 'failed', {
         failureReason: failPrompt.reason.trim(),
       });
-      message.success('Đã đánh dấu công việc Thất bại');
+      message.success(translate('tasks.taskMarkedAsFailed'));
       setFailPrompt(null);
       loadTasks();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể đánh dấu thất bại');
+      message.error(err.response?.data?.message || translate('tasks.unableToMarkTaskAsFailed'));
     }
   };
 
@@ -578,7 +579,7 @@ export default function Tasks() {
       setModalOpen(false);
       loadTasks();
     } catch (err) {
-      message.error(err.response?.data?.message || t('tasks.saveFailed') || 'Lỗi lưu công việc');
+      message.error(err.response?.data?.message || t('tasks.saveFailed') || translate('projects.unableToSaveTask'));
     } finally {
       setSubmitting(false);
     }
@@ -603,22 +604,22 @@ export default function Tasks() {
 
         <Space className="task-page-actions" size="small" wrap>
           <PageGuideButton
-            title="Hướng dẫn thao tác công việc"
-            lead="Điều phối, cập nhật tiến độ và nghiệm thu kết quả công việc:"
+            title={translate('tasks.taskManagementGuide')}
+            lead={translate('tasks.assignWorkUpdateProgressAndReviewResults')}
             steps={[
-              { title: 'Kéo thả Kanban', desc: 'Kéo thẻ giữa các cột để chuyển trạng thái tức thời; hệ thống tự đồng bộ lại giờ tải nhân sự.' },
-              { title: 'Chi tiết & Nghiệm thu', desc: 'Bấm vào Tiêu đề công việc để mở ngăn chi tiết (Checklist, Subtasks, Bình luận, Đính kèm và Báo cáo).' },
-              { title: 'Kỹ năng cho tối ưu hóa', desc: 'Khai báo Kỹ năng yêu cầu trong biểu mẫu công việc để giải thuật CSP/GA tự gợi ý đúng người.' },
+              { title: translate('tasks.kanbanDragAndDrop'), desc: translate('tasks.moveCardsBetweenColumnsToUpdateStatus') },
+              { title: translate('tasks.detailsAndReview'), desc: translate('tasks.selectATaskTitleToSeeChecklists') },
+              { title: translate('tasks.skillsForAllocation2'), desc: translate('tasks.specifyRequiredSkillsSoCspOrGa') },
             ]}
           />
           <Button icon={<DownloadOutlined />} loading={exporting} onClick={exportTasks}>
             {t('tasks.exportCsv')}
           </Button>
           <Dropdown trigger={['click']} menu={{ items: [
-            { key: 'import', label: 'Nhập Excel', icon: <FileExcelOutlined />, onClick: () => setExcelModalOpen(true) },
-            { key: 'recurring', label: 'Việc lặp lại', icon: <SyncOutlined />, onClick: () => setRecurringModalOpen(true) },
+            { key: 'import', label: translate('tasks.importExcel'), icon: <FileExcelOutlined />, onClick: () => setExcelModalOpen(true) },
+            { key: 'recurring', label: translate('tasks.recurringTasks'), icon: <SyncOutlined />, onClick: () => setRecurringModalOpen(true) },
           ] }}>
-            <Button icon={<MoreOutlined />}>Công cụ</Button>
+            <Button icon={<MoreOutlined />}>{translate('tasks.tools')}</Button>
           </Dropdown>
 
           {/* Base Wework: Hàng đợi đánh giá kết quả */}
@@ -627,7 +628,7 @@ export default function Tasks() {
               icon={<CheckCircleOutlined />}
               onClick={() => setReviewQueueOpen(true)}
             >
-              Chờ tôi duyệt
+              {translate('tasks.awaitingMyReview')}
               <Tag color="warning" style={{ marginLeft: 6 }}>{pendingReviewCount}</Tag>
             </Button>
           )}
@@ -637,7 +638,7 @@ export default function Tasks() {
             icon={<ClockCircleOutlined />}
             onClick={() => setRemindersOpen(true)}
           >
-            Nhắc việc
+            {translate('tasks.reminders2')}
           </Button>
 
           {canCreateAnyTask && (
@@ -664,7 +665,7 @@ export default function Tasks() {
               label: (
                 <span style={{ fontWeight: 600 }}>
                   <AppstoreOutlined style={{ marginRight: 6 }} />
-                  Tất cả công việc
+                  {translate('tasks.allTasks')}
                 </span>
               ),
             },
@@ -673,7 +674,7 @@ export default function Tasks() {
               label: (
                 <span style={{ fontWeight: 600 }}>
                   <UserOutlined style={{ marginRight: 6 }} />
-                  Việc tôi làm
+                  {translate('tasks.assignedToMe')}
                 </span>
               ),
             },
@@ -682,7 +683,7 @@ export default function Tasks() {
               label: (
                 <span style={{ fontWeight: 600 }}>
                   <SendOutlined style={{ marginRight: 6 }} />
-                  Việc tôi giao
+                  {translate('tasks.assignedByMe')}
                 </span>
               ),
             },
@@ -691,7 +692,7 @@ export default function Tasks() {
               label: (
                 <span style={{ fontWeight: 600 }}>
                   <EyeOutlined style={{ marginRight: 6 }} />
-                  Việc tôi theo dõi
+                  {translate('tasks.following')}
                 </span>
               ),
             },
@@ -702,7 +703,7 @@ export default function Tasks() {
                   label: (
                     <span style={{ fontWeight: 600 }}>
                       <TeamOutlined style={{ marginRight: 6 }} />
-                      Nhân viên trực tiếp
+                      {translate('tasks.directReports')}
                     </span>
                   ),
                 },
@@ -715,14 +716,14 @@ export default function Tasks() {
       {/* Base Wework: Thanh lọc thời gian nhanh (Time filter tags) */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16, flexWrap: 'wrap' }}>
         <Text type="secondary" style={{ fontSize: 13, fontWeight: 600 }}>
-          Thời hạn:
+          {translate('tasks.dueDate')}
         </Text>
         {[
-          { key: 'all', label: 'Tất cả' },
-          { key: 'today', label: 'Hôm nay' },
-          { key: 'this_week', label: 'Tuần này' },
-          { key: 'overdue', label: 'Quá hạn' },
-          { key: 'done', label: 'Đã hoàn thành' },
+          { key: 'all', label: translate('common.all') },
+          { key: 'today', label: translate('tasks.today') },
+          { key: 'this_week', label: translate('optimizationReview.thisWeek') },
+          { key: 'overdue', label: translate('reports.performance.columns.overdue') },
+          { key: 'done', label: translate('reports.columns.completed') },
         ].map((item) => (
           <Tag.CheckableTag
             key={item.key}
@@ -775,24 +776,24 @@ export default function Tasks() {
           type="error"
           showIcon
           className="task-load-error"
-          title="Không thể tải danh sách công việc"
-          description={tasks.length ? 'Dữ liệu đang hiển thị có thể chưa được cập nhật. Hãy thử tải lại.' : 'Kiểm tra kết nối và thử tải lại để xem công việc.'}
-          action={<Button onClick={loadTasks} loading={loading}>Thử lại</Button>}
+          title={translate('tasks.loadFailed')}
+          description={tasks.length ? translate('tasks.displayedDataMayBeOutOfDate') : translate('tasks.checkYourConnectionAndReloadTasks')}
+          action={<Button onClick={loadTasks} loading={loading}>{translate('optimizationReview.retry')}</Button>}
         />
       )}
       {!loading && !overviewError && tasks.length === 0 ? (
         <div className="task-empty-state saas-card">
           <Empty description={hasActiveFilters
-            ? 'Không có công việc khớp với bộ lọc'
-            : 'Chưa có công việc nào'} />
+            ? translate('tasks.noTasksMatchTheseFilters')
+            : translate('tasks.noTasksYet')} />
           {hasActiveFilters ? (
             <Button onClick={() => {
               setFilters({ search: '', project: '', priority: '' });
               setScope('all');
               setTimeFilter('all');
               setSearchParams({});
-            }}>Xóa tất cả bộ lọc</Button>
-          ) : canCreateAnyTask && <p className="task-empty-hint">Chọn “{t('tasks.create')}” ở đầu trang để bắt đầu.</p>}
+            }}>{translate('tasks.clearAllFilters')}</Button>
+          ) : canCreateAnyTask && <p className="task-empty-hint">{translate('tasks.select')}{t('tasks.create')}{translate('tasks.atTheTopToGetStarted')}</p>}
         </div>
       ) : (tasks.length > 0 || !overviewError) && (view === 'list' ? (
         <TaskTableView
@@ -907,22 +908,22 @@ export default function Tasks() {
 
       {/* 10. Hỏi lý do khi kéo công việc sang cột Thất bại */}
       <Modal
-        title="Đánh dấu công việc Thất bại"
+        title={translate('tasks.markTaskAsFailed')}
         open={Boolean(failPrompt)}
         onCancel={() => setFailPrompt(null)}
         onOk={handleConfirmFail}
-        okText="Đánh dấu thất bại"
-        cancelText="Hủy"
+        okText={translate('tasks.failure.mark')}
+        cancelText={translate('optimizationReview.cancel')}
         okButtonProps={{ danger: true }}
       >
         <p style={{ color: 'var(--text-secondary, #64748b)', marginTop: 0 }}>
-          Công việc sẽ đóng lại và được đếm riêng trong báo cáo, không còn bị tính là quá hạn.
+          {translate('tasks.theTaskWillCloseAndBeCounted2')}
         </p>
         <Input.TextArea
           rows={4}
           value={failPrompt?.reason || ''}
           onChange={(e) => setFailPrompt((prev) => ({ ...prev, reason: e.target.value }))}
-          placeholder="Vì sao công việc này không hoàn thành được?"
+          placeholder={translate('tasks.failure.reasonPlaceholder')}
           maxLength={1000}
           showCount
         />

@@ -78,14 +78,20 @@ class GreedyAllocator {
 
     const solution = new Array(numTasks).fill(0);
 
-    // Index tasks and sort by estimated hours descending (hardest tasks first)
-    const sortedTaskIndices = Array.from({ length: numTasks }, (_, i) => i)
-      .sort((a, b) => (tasks[b].estimatedHours || 1) - (tasks[a].estimatedHours || 1));
+    // Xếp các công việc bị khóa (review / lặp cố định) trước để trừ tải tuần chính xác,
+    // sau đó mới xếp các công việc tự do theo số giờ ước tính giảm dần.
+    const lockedByTask = tasks.map((task) => lockedAssigneeIndex(task, resources));
+    const sortedTaskIndices = Array.from({ length: numTasks }, (_, i) => i).sort((a, b) => {
+      const lockA = lockedByTask[a] >= 0 ? 1 : 0;
+      const lockB = lockedByTask[b] >= 0 ? 1 : 0;
+      if (lockB !== lockA) return lockB - lockA;
+      return (tasks[b].estimatedHours || 1) - (tasks[a].estimatedHours || 1);
+    });
 
     for (const tIndex of sortedTaskIndices) {
       const task = tasks[tIndex];
       const demand = weeklyDemandOf(task);
-      const lockedIdx = lockedAssigneeIndex(task, resources);
+      const lockedIdx = lockedByTask[tIndex];
 
       if (lockedIdx >= 0) {
         solution[tIndex] = lockedIdx;

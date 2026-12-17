@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * PHÂN HỆ QUẢN LÝ THÀNH VIÊN & PHÂN QUYỀN OWNER / ADMIN (Base Account)
@@ -120,7 +121,7 @@ export default function UserDirectoryTab({ currentUser }) {
       setUsers(res.data?.users || []);
     } catch (err) {
       console.error('Lỗi khi tải danh sách người dùng:', err);
-      message.error(err.response?.data?.message || 'Không thể tải danh sách tài khoản');
+      message.error(err.response?.data?.message || translate('settings.unableToLoadAccounts'));
     } finally {
       setLoading(false);
     }
@@ -174,12 +175,12 @@ export default function UserDirectoryTab({ currentUser }) {
       await authService.updateUserOwnerStatus(record._id, isOwner);
       message.success(
         isOwner
-          ? `Đã phân quyền Quản trị cấp cao (Owner) cho ${record.name}`
-          : `Đã hủy quyền Quản trị cấp cao của ${record.name}`
+          ? translate('settings.grantedOwnerAccessTo', { value1: record.name })
+          : translate('settings.revokedOwnerAccessFor', { value1: record.name })
       );
       loadUsers();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi cập nhật quyền Owner');
+      message.error(err.response?.data?.message || translate('settings.unableToUpdateOwnerPermissions'));
     }
   };
 
@@ -191,10 +192,10 @@ export default function UserDirectoryTab({ currentUser }) {
         await authService.updateUserOwnerStatus(record._id, false);
       }
       await authService.updateUserRole(record._id, newRole);
-      message.success(`Đã cập nhật vai trò của ${record.name} thành ${roleLabel(newRole)}`);
+      message.success(translate('settings.changedSRoleTo', { value1: record.name, value2: roleLabel(newRole) }));
       loadUsers();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi cập nhật vai trò');
+      message.error(err.response?.data?.message || translate('settings.unableToChangeRole'));
     }
   };
 
@@ -203,10 +204,10 @@ export default function UserDirectoryTab({ currentUser }) {
     try {
       const newStatus = !record.isActive;
       await authService.updateUserStatus(record._id, newStatus);
-      message.success(newStatus ? 'Đã kích hoạt lại tài khoản' : 'Đã vô hiệu hóa tài khoản');
+      message.success(newStatus ? translate('settings.accountReactivated') : translate('settings.accountDisabled'));
       loadUsers();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi cập nhật trạng thái');
+      message.error(err.response?.data?.message || translate('settings.unableToUpdateStatus'));
     }
   };
 
@@ -215,30 +216,30 @@ export default function UserDirectoryTab({ currentUser }) {
     if (!emailModalUser) return;
     try {
       await authService.updateUserEmail(emailModalUser._id, values.email);
-      message.success(`Đã cập nhật email cho ${emailModalUser.name} thành công!`);
+      message.success(translate('settings.emailUpdatedFor', { value1: emailModalUser.name }));
       setEmailModalUser(null);
       emailForm.resetFields();
       loadUsers();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi cập nhật email');
+      message.error(err.response?.data?.message || translate('settings.unableToUpdateEmail'));
     }
   };
 
   // 5. Vô hiệu hóa 2FA
   const handleDisable2FA = (record) => {
     Modal.confirm({
-      title: 'Vô hiệu hóa 2FA cho tài khoản này?',
-      content: `Bạn có chắc muốn tắt bảo mật 2 lớp cho ${record.name}? Người này sẽ chỉ cần mật khẩu để đăng nhập.`,
-      okText: 'Tắt 2FA',
+      title: translate('settings.disable2faForThisAccount'),
+      content: translate('settings.disableTwoFactorAuthenticationFor', { value1: record.name }),
+      okText: translate('settings.disable2fa2'),
       okType: 'danger',
-      cancelText: 'Hủy',
+      cancelText: translate('optimizationReview.cancel'),
       onOk: async () => {
         try {
           await authService.disableUser2FA(record._id);
-          message.success(`Đã vô hiệu hóa bảo mật 2 lớp cho ${record.name}`);
+          message.success(translate('settings.disabled2faFor', { value1: record.name }));
           loadUsers();
         } catch (err) {
-          message.error(err.response?.data?.message || 'Lỗi khi vô hiệu hóa 2FA');
+          message.error(err.response?.data?.message || translate('settings.unableToDisable2fa'));
         }
       },
     });
@@ -249,11 +250,11 @@ export default function UserDirectoryTab({ currentUser }) {
     if (!resetPasswordUser) return;
     try {
       await authService.adminResetPassword(resetPasswordUser._id, values.newPassword);
-      message.success(`Đã đổi mật khẩu cho ${resetPasswordUser.name} thành công!`);
+      message.success(translate('settings.passwordChangedFor', { value1: resetPasswordUser.name }));
       setResetPasswordUser(null);
       resetPasswordForm.resetFields();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi đổi mật khẩu');
+      message.error(err.response?.data?.message || translate('settings.unableToChangePassword'));
     }
   };
 
@@ -308,12 +309,12 @@ export default function UserDirectoryTab({ currentUser }) {
     if (!editManagerUser) return;
     try {
       await authService.updateUserManager(editManagerUser._id, values.managerId);
-      message.success('Đã cập nhật quản lý trực tiếp thành công!');
+      message.success(translate('settings.directManagerUpdated'));
       setEditManagerUser(null);
       managerForm.resetFields();
       loadUsers();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi cập nhật quản lý');
+      message.error(err.response?.data?.message || translate('settings.unableToUpdateManager'));
     }
   };
 
@@ -333,12 +334,12 @@ export default function UserDirectoryTab({ currentUser }) {
     if (!editProfileUser) return;
     try {
       await authService.adminUpdateUserProfile(editProfileUser._id, values);
-      message.success(`Đã cập nhật thông tin thành viên ${editProfileUser.name} thành công!`);
+      message.success(translate('settings.updatedProfileFor', { value1: editProfileUser.name }));
       setEditProfileUser(null);
       editProfileForm.resetFields();
       loadUsers();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi cập nhật thông tin thành viên');
+      message.error(err.response?.data?.message || translate('settings.unableToUpdateMember'));
     }
   };
 
@@ -349,16 +350,16 @@ export default function UserDirectoryTab({ currentUser }) {
       const res = await authService.createUser(values);
       const emailStatus = res.data?.emailStatus;
       if (emailStatus?.sent) {
-        message.success(`Đã tạo tài khoản cho ${values.name} và gửi thông tin đăng nhập đến ${values.email}!`, 6);
+        message.success(translate('settings.createdAnAccountForAndSentSign', { value1: values.name, value2: values.email }), 6);
       } else {
-        const reason = emailStatus?.reason ? ` (Chưa gửi được email: ${emailStatus.reason})` : '';
-        message.warning(`Đã tạo tài khoản cho ${values.name}.${reason} Mật khẩu tạm: ${values.password || '123456'}`, 8);
+        const reason = emailStatus?.reason ? translate('settings.emailDeliveryFailed', { value1: emailStatus.reason }) : '';
+        message.warning(translate('settings.accountCreatedForTemporaryPassword', { value1: values.name, value2: reason, value3: values.password || '123456' }), 8);
       }
       setCreateModalOpen(false);
       createForm.resetFields();
       loadUsers();
     } catch (err) {
-      message.error(err.response?.data?.message || 'Lỗi khi tạo tài khoản');
+      message.error(err.response?.data?.message || translate('settings.unableToCreateAccount'));
     } finally {
       setCreatingUser(false);
     }
@@ -369,24 +370,24 @@ export default function UserDirectoryTab({ currentUser }) {
     if (!appAdminModalUser) return;
     try {
       await authService.updateUserAppAdmin(appAdminModalUser._id, selectedApps);
-      message.success(`Đã cập nhật quyền App Admin cho ${appAdminModalUser.name}`);
+      message.success(translate('settings.appAdministratorPermissionsUpdatedFor', { value1: appAdminModalUser.name }));
       if (appAdminModalUser._id === currentUser?._id && refreshUser) {
         refreshUser();
       }
       setAppAdminModalUser(null);
       loadUsers();
     } catch (err) {
-      message.error('Lỗi khi phân quyền App Admin');
+      message.error(translate('settings.unableToAssignAppAdministrator'));
     }
   };
 
   // Xuất CSV
   const handleExportCSV = () => {
     if (filteredUsers.length === 0) {
-      message.warning('Không có dữ liệu tài khoản để xuất');
+      message.warning(translate('settings.noAccountsToExport'));
       return;
     }
-    const headers = ['Mã định danh', 'Họ tên', 'Email', 'Số điện thoại', 'Vị trí', 'Phòng ban', 'Vai trò', 'Owner', 'Trạng thái'];
+    const headers = [translate('settings.id'), translate('settings.fullName2'), 'Email', translate('auth.register.phone'), translate('reports.position'), translate('resources.dept.tab'), translate('projectDetail.role'), 'Owner', translate('common.status')];
     const rows = filteredUsers.map((u) => [
       u._id,
       `"${u.name || ''}"`,
@@ -396,7 +397,7 @@ export default function UserDirectoryTab({ currentUser }) {
       `"${u.department || ''}"`,
       u.role,
       u.isOwner ? 'Owner' : 'No',
-      u.isActive !== false ? 'Hoạt động' : 'Vô hiệu hóa',
+      u.isActive !== false ? translate('resources.dept.active') : translate('settings.disable'),
     ]);
     const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
     const encodedUri = encodeURI(csvContent);
@@ -427,19 +428,19 @@ export default function UserDirectoryTab({ currentUser }) {
       {
         key: 'contact',
         icon: <MailOutlined />,
-        label: 'Gửi email / liên hệ',
+        label: translate('settings.emailOrContact'),
         onClick: () => window.open(`mailto:${record.email}`),
       },
       {
         key: 'edit_profile',
         icon: <EditOutlined style={{ color: '#2563eb' }} />,
-        label: 'Sửa thông tin tài khoản',
+        label: translate('settings.editAccount'),
         onClick: () => handleEditProfile(record),
       },
       {
         key: 'manager',
         icon: <UserOutlined />,
-        label: 'Chỉnh sửa quản lý trực tiếp',
+        label: translate('settings.editDirectManager'),
         onClick: () => {
           setEditManagerUser(record);
           managerForm.setFieldsValue({ managerId: record.manager?._id });
@@ -453,28 +454,28 @@ export default function UserDirectoryTab({ currentUser }) {
             {
               key: 'promote_admin',
               icon: <StarOutlined style={{ color: '#0284c7' }} />,
-              label: record.role === 'admin' && !record.isOwner ? 'Hủy quyền Quản trị hệ thống' : 'Chọn làm Quản trị hệ thống (Admin)',
+              label: record.role === 'admin' && !record.isOwner ? translate('settings.removeAdministratorAccess') : translate('settings.makeAdministrator'),
               disabled: isSelf,
               onClick: () => handleChangeRole(record, record.role === 'admin' && !record.isOwner ? 'member' : 'admin'),
             },
             {
               key: 'promote_owner',
               icon: <StarFilled style={{ color: '#dc2626' }} />,
-              label: record.isOwner ? 'Hủy quyền Quản trị cấp cao' : 'Chọn làm Quản trị cấp cao (Owner)',
+              label: record.isOwner ? translate('settings.removeOwnerAccess') : translate('settings.makeOwner'),
               disabled: isSelf,
               onClick: () => handlePromoteOwner(record, !record.isOwner),
             },
             {
               key: 'promote_pm',
               icon: <StarOutlined style={{ color: '#2563eb' }} />,
-              label: 'Chọn làm Quản lý (PM)',
+              label: translate('settings.makeProjectManager'),
               disabled: isSelf || (record.role === 'project_manager' && !record.isOwner),
               onClick: () => handleChangeRole(record, 'project_manager'),
             },
             {
               key: 'promote_member',
               icon: <StarOutlined />,
-              label: 'Chọn làm Thành viên thông thường',
+              label: translate('settings.makeMember'),
               disabled: isSelf || (record.role === 'member' && !record.isOwner),
               onClick: () => handleChangeRole(record, 'member'),
             },
@@ -482,7 +483,7 @@ export default function UserDirectoryTab({ currentUser }) {
             {
               key: 'app_admin',
               icon: <AppstoreOutlined style={{ color: '#0891b2' }} />,
-              label: 'Cấp quyền quản trị ứng dụng (App Admin)',
+              label: translate('settings.assignAppAdministrator'),
               onClick: () => {
                 setAppAdminModalUser(record);
                 setSelectedApps(record.appAdmins || []);
@@ -491,7 +492,7 @@ export default function UserDirectoryTab({ currentUser }) {
             {
               key: 'change_email',
               icon: <MailOutlined style={{ color: '#f59e0b' }} />,
-              label: 'Thay đổi email tài khoản',
+              label: translate('settings.changeEmail'),
               onClick: () => {
                 setEmailModalUser(record);
                 emailForm.setFieldsValue({ email: record.email });
@@ -500,7 +501,7 @@ export default function UserDirectoryTab({ currentUser }) {
             {
               key: 'reset_2fa',
               icon: <LockOutlined style={{ color: '#64748b' }} />,
-              label: 'Vô hiệu bảo mật 02 lớp (2FA)',
+              label: translate('settings.disableTwoFactorAuthentication2'),
               disabled: !record.twoFactorEnabled,
               onClick: () => handleDisable2FA(record),
             },
@@ -511,7 +512,7 @@ export default function UserDirectoryTab({ currentUser }) {
       {
         key: 'reset_pw',
         icon: <KeyOutlined />,
-        label: 'Đặt lại mật khẩu',
+        label: translate('settings.resetPassword'),
         onClick: () => {
           setResetPasswordUser(record);
           resetPasswordForm.resetFields();
@@ -522,7 +523,7 @@ export default function UserDirectoryTab({ currentUser }) {
         icon: record.isActive !== false ? <StopOutlined /> : <CheckCircleOutlined />,
         danger: record.isActive !== false,
         disabled: isSelf,
-        label: record.isActive !== false ? 'Vô hiệu hóa tài khoản' : 'Kích hoạt lại tài khoản',
+        label: record.isActive !== false ? translate('settings.disableAccount') : translate('settings.reactivateAccount'),
         onClick: () => handleToggleStatus(record),
       },
     ];
@@ -530,7 +531,7 @@ export default function UserDirectoryTab({ currentUser }) {
 
   const columns = [
     {
-      title: 'HỌ & TÊN',
+      title: translate('settings.fullName'),
       key: 'name',
       width: 280,
       render: (_, record) => {
@@ -563,22 +564,22 @@ export default function UserDirectoryTab({ currentUser }) {
                 {/* Badge chuẩn Base: Owner có badge đỏ đậm, Admin tím, PM xanh */}
                 {record.isOwner && (
                   <Tag color="#dc2626" style={{ fontWeight: 700, borderRadius: 10, fontSize: 10.5, margin: 0 }}>
-                    Quản trị cấp cao
+                    {translate('settings.owner')}
                   </Tag>
                 )}
                 {!record.isOwner && record.role === 'admin' && (
                   <Tag color="purple" style={{ fontWeight: 600, borderRadius: 10, fontSize: 10.5, margin: 0 }}>
-                    Quản trị hệ thống
+                    {translate('settings.administrator3')}
                   </Tag>
                 )}
                 {record.role === 'project_manager' && (
                   <Tag color="blue" style={{ fontWeight: 600, borderRadius: 10, fontSize: 10.5, margin: 0 }}>
-                    Quản lý (PM)
+                    {translate('settings.projectManager')}
                   </Tag>
                 )}
                 {record.role === 'member' && !record.isOwner && (
                   <Tag style={{ borderRadius: 10, fontSize: 10.5, margin: 0 }}>
-                    Thành viên
+                    {translate('enums.role.member')}
                   </Tag>
                 )}
               </div>
@@ -593,7 +594,7 @@ export default function UserDirectoryTab({ currentUser }) {
       },
     },
     {
-      title: 'THÔNG TIN LIÊN LẠC',
+      title: translate('settings.contactDetails'),
       key: 'contact',
       width: 260,
       render: (_, record) => (
@@ -602,23 +603,23 @@ export default function UserDirectoryTab({ currentUser }) {
             {record.email}
           </div>
           <div style={{ fontSize: 12, color: record.phone ? '#64748b' : '#94a3b8', marginTop: 2 }}>
-            {record.phone ? record.phone : 'Chưa nhập số điện thoại'}
+            {record.phone ? record.phone : translate('settings.noPhoneNumber')}
           </div>
           <Tag color="cyan" style={{ fontSize: 11, marginTop: 4, borderRadius: 4 }}>
-            {record.department || 'Chưa gán phòng ban'}
+            {record.department || translate('settings.noDepartmentAssigned')}
           </Tag>
         </div>
       ),
     },
     {
-      title: 'QUẢN LÝ TRỰC TIẾP',
+      title: translate('settings.directManager3'),
       key: 'manager',
       width: 210,
       render: (_, record) => {
         if (!record.manager) {
           return (
             <Space>
-              <Text type="secondary" style={{ fontSize: 12 }}>Chưa thiết lập</Text>
+              <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.notSet')}</Text>
               <Button
                 type="link"
                 size="small"
@@ -627,7 +628,7 @@ export default function UserDirectoryTab({ currentUser }) {
                   managerForm.setFieldsValue({ managerId: undefined });
                 }}
               >
-                Gán
+                {translate('settings.assign')}
               </Button>
             </Space>
           );
@@ -642,10 +643,10 @@ export default function UserDirectoryTab({ currentUser }) {
                 {record.manager.name}
               </Text>
               <Text type="secondary" style={{ fontSize: 11 }}>
-                {record.manager.jobTitle || 'Quản lý'}
+                {record.manager.jobTitle || translate('projectDetail.manager')}
               </Text>
             </div>
-            <Tooltip title="Chỉnh sửa quản lý trực tiếp">
+            <Tooltip title={translate('settings.editDirectManager')}>
               <Button
                 type="text"
                 size="small"
@@ -661,7 +662,7 @@ export default function UserDirectoryTab({ currentUser }) {
       },
     },
     {
-      title: 'TRẠNG THÁI',
+      title: translate('settings.status'),
       dataIndex: 'isActive',
       key: 'isActive',
       width: 130,
@@ -671,12 +672,12 @@ export default function UserDirectoryTab({ currentUser }) {
           color={isActive !== false ? 'success' : 'error'}
           style={{ borderRadius: 10, fontSize: 11.5, fontWeight: 600 }}
         >
-          {isActive !== false ? '● Đang hoạt động' : 'Đã vô hiệu hóa'}
+          {isActive !== false ? translate('settings.active3') : translate('settings.disabled')}
         </Tag>
       ),
     },
     {
-      title: 'HÀNH ĐỘNG',
+      title: translate('settings.actions2'),
       key: 'action',
       width: 100,
       align: 'center',
@@ -720,14 +721,14 @@ export default function UserDirectoryTab({ currentUser }) {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <Text strong style={{ fontSize: 15, color: isDark ? '#f8fafc' : '#0f172a' }}>
-                Danh bạ tài khoản: <span style={{ color: '#2563eb' }}>{currentUser?.companyName || 'Công ty Công nghệ RAO'}</span>
+                {translate('settings.accountDirectory')} <span style={{ color: '#2563eb' }}>{currentUser?.companyName || 'Công ty Công nghệ RAO'}</span>
               </Text>
               <Tag color="cyan" style={{ borderRadius: 6, fontSize: 11, margin: 0 }}>
-                Độc lập theo công ty
+                {translate('settings.separateCompanyDirectories')}
               </Tag>
             </div>
             <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>
-              Mỗi doanh nghiệp sở hữu quản trị viên hệ thống & danh bạ nhân sự riêng biệt.
+              {translate('settings.eachCompanyManagesItsOwnAdministratorsAnd')}
             </div>
           </div>
         </Space>
@@ -735,7 +736,7 @@ export default function UserDirectoryTab({ currentUser }) {
           color={isCurrentOwner ? 'gold' : 'blue'}
           style={{ borderRadius: 12, padding: '4px 12px', fontSize: 12, fontWeight: 600 }}
         >
-          {isCurrentOwner ? 'Quản trị cấp cao (Owner)' : (currentUser?.role === 'admin' ? 'Admin hệ thống' : 'Thành viên')}
+          {isCurrentOwner ? translate('settings.owner2') : (currentUser?.role === 'admin' ? translate('settings.administrator2') : translate('enums.role.member'))}
         </Tag>
       </div>
 
@@ -751,7 +752,7 @@ export default function UserDirectoryTab({ currentUser }) {
               borderRadius: 12,
             }}
           >
-            <Text type="secondary" style={{ fontSize: 12 }}>Tổng tài khoản</Text>
+            <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.totalAccounts')}</Text>
             <div style={{ fontSize: 24, fontWeight: 800, color: '#3b82f6', marginTop: 4 }}>{stats.total}</div>
           </div>
         </Col>
@@ -765,7 +766,7 @@ export default function UserDirectoryTab({ currentUser }) {
               borderRadius: 12,
             }}
           >
-            <Text type="secondary" style={{ fontSize: 12 }}>Đang hoạt động</Text>
+            <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.active')}</Text>
             <div style={{ fontSize: 24, fontWeight: 800, color: '#10b981', marginTop: 4 }}>{stats.active}</div>
           </div>
         </Col>
@@ -779,7 +780,7 @@ export default function UserDirectoryTab({ currentUser }) {
               borderRadius: 12,
             }}
           >
-            <Text type="secondary" style={{ fontSize: 12 }}>Đã vô hiệu hóa</Text>
+            <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.disabled')}</Text>
             <div style={{ fontSize: 24, fontWeight: 800, color: '#ef4444', marginTop: 4 }}>{stats.deactivated}</div>
           </div>
         </Col>
@@ -793,7 +794,7 @@ export default function UserDirectoryTab({ currentUser }) {
               borderRadius: 12,
             }}
           >
-            <Text type="secondary" style={{ fontSize: 12 }}>Quản trị viên (Owner/Admin)</Text>
+            <Text type="secondary" style={{ fontSize: 12 }}>{translate('settings.ownersAndAdministrators')}</Text>
             <div style={{ fontSize: 24, fontWeight: 800, color: '#0284c7', marginTop: 4 }}>{stats.admins}</div>
           </div>
         </Col>
@@ -817,15 +818,15 @@ export default function UserDirectoryTab({ currentUser }) {
             onChange={(e) => setQuickFilter(e.target.value)}
             buttonStyle="solid"
           >
-            <Radio.Button value="all">TẤT CẢ ({stats.total})</Radio.Button>
-            <Radio.Button value="admin">QUẢN TRỊ ({stats.admins})</Radio.Button>
-            <Radio.Button value="active">ĐANG HOẠT ĐỘNG ({stats.active})</Radio.Button>
-            <Radio.Button value="inactive">VÔ HIỆU HOÁ ({stats.deactivated})</Radio.Button>
+            <Radio.Button value="all">{translate('settings.all')}{stats.total})</Radio.Button>
+            <Radio.Button value="admin">{translate('settings.administrators')}{stats.admins})</Radio.Button>
+            <Radio.Button value="active">{translate('settings.active2')}{stats.active})</Radio.Button>
+            <Radio.Button value="inactive">{translate('settings.disabled2')}{stats.deactivated})</Radio.Button>
           </Radio.Group>
 
           {/* Ô tìm kiếm */}
           <Input
-            placeholder="Nhấn enter để tìm kiếm..."
+            placeholder={translate('settings.pressEnterToSearch')}
             prefix={<SearchOutlined style={{ color: '#94a3b8' }} />}
             value={searchText}
             onChange={(e) => setSearchText(e.target.value)}
@@ -835,7 +836,7 @@ export default function UserDirectoryTab({ currentUser }) {
 
           {/* Lọc phòng ban */}
           <Select
-            placeholder="Phòng ban"
+            placeholder={translate('resources.dept.tab')}
             allowClear
             value={filterDept}
             onChange={setFilterDept}
@@ -852,10 +853,10 @@ export default function UserDirectoryTab({ currentUser }) {
         {/* Nút hành động */}
         <Space size={10}>
           <Button icon={<ReloadOutlined />} onClick={loadUsers} loading={loading}>
-            Làm mới
+            {translate('optimizationReview.refresh')}
           </Button>
           <Button icon={<DownloadOutlined />} onClick={handleExportCSV}>
-            Xuất CSV
+            {translate('tasks.exportCsv')}
           </Button>
           <Button
             type="primary"
@@ -863,7 +864,7 @@ export default function UserDirectoryTab({ currentUser }) {
             style={{ background: '#10b981', borderColor: '#10b981', fontWeight: 600 }}
             onClick={() => setCreateModalOpen(true)}
           >
-            + Thêm tài khoản
+            {translate('settings.addAccount')}
           </Button>
         </Space>
       </div>
@@ -880,30 +881,30 @@ export default function UserDirectoryTab({ currentUser }) {
 
       {/* Modal 1: Thay Đổi Email (Dành riêng cho Owner) */}
       <Modal
-        title={`Thay Đổi Email Đăng Nhập: ${emailModalUser?.name || ''}`}
+        title={translate('settings.changeSignInEmailFor', { value1: emailModalUser?.name || '' })}
         open={Boolean(emailModalUser)}
         onCancel={() => setEmailModalUser(null)}
         footer={null}
         width={480}
       >
         <Paragraph type="secondary" style={{ fontSize: 13 }}>
-          Theo quy chuẩn Base Account, chỉ <strong>Quản trị cấp cao (Owner)</strong> hoặc App Admin được phân quyền quản trị mới có thể thay đổi email đăng nhập của nhân sự.
+          {translate('settings.onlyThe')} <strong>{translate('settings.owner2')}</strong> {translate('settings.orAnAuthorizedAppAdministratorCanChange')}
         </Paragraph>
         <Form form={emailForm} layout="vertical" onFinish={handleSaveEmail} style={{ marginTop: 16 }}>
           <Form.Item
             name="email"
-            label="Địa chỉ Email mới"
+            label={translate('settings.newEmailAddress')}
             rules={[
-              { required: true, message: 'Vui lòng nhập email mới' },
-              { type: 'email', message: 'Email không đúng định dạng' },
+              { required: true, message: translate('settings.enterTheNewEmail') },
+              { type: 'email', message: translate('settings.invalidEmailAddress') },
             ]}
           >
             <Input prefix={<MailOutlined style={{ color: '#94a3b8' }} />} placeholder="email.moi@doanhnghiep.com" />
           </Form.Item>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 20 }}>
-            <Button onClick={() => setEmailModalUser(null)}>Hủy</Button>
+            <Button onClick={() => setEmailModalUser(null)}>{translate('optimizationReview.cancel')}</Button>
             <Button type="primary" htmlType="submit" style={{ background: '#2563eb' }}>
-              Lưu thay đổi email
+              {translate('settings.saveEmail')}
             </Button>
           </div>
         </Form>
@@ -911,16 +912,16 @@ export default function UserDirectoryTab({ currentUser }) {
 
       {/* Modal 2: Cấp Quyền App Admin */}
       <Modal
-        title={`Cấp Quyền Quản Trị Ứng Dụng (App Admin): ${appAdminModalUser?.name || ''}`}
+        title={translate('settings.assignAppAdministratorAccessTo', { value1: appAdminModalUser?.name || '' })}
         open={Boolean(appAdminModalUser)}
         onCancel={() => setAppAdminModalUser(null)}
         onOk={handleSaveAppAdmin}
-        okText="Lưu quyền App Admin"
-        cancelText="Hủy"
+        okText={translate('settings.savePermissions')}
+        cancelText={translate('optimizationReview.cancel')}
         width={520}
       >
         <Paragraph type="secondary" style={{ fontSize: 13 }}>
-          Chọn các ứng dụng mà nhân sự này sẽ giữ vai trò <strong>Quản trị ứng dụng (App Admin)</strong>:
+          {translate('settings.selectTheAppsThisPersonWillAdminister')} <strong>{translate('settings.appAdministrator')}</strong>:
         </Paragraph>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 14 }}>
           {appsCatalog.map((app) => {
@@ -950,7 +951,7 @@ export default function UserDirectoryTab({ currentUser }) {
                   <div style={{ fontWeight: 600, fontSize: 13 }}>{app.name}</div>
                   <Text type="secondary" style={{ fontSize: 11.5 }}>{app.tagline}</Text>
                 </div>
-                {isChecked ? <Tag color="success">Đã chọn</Tag> : <Tag>Chưa cấp</Tag>}
+                {isChecked ? <Tag color="success">{translate('settings.selected')}</Tag> : <Tag>{translate('settings.notAssigned')}</Tag>}
               </div>
             );
           })}
@@ -959,7 +960,7 @@ export default function UserDirectoryTab({ currentUser }) {
 
       {/* Modal 3: Đặt Lại Mật Khẩu */}
       <Modal
-        title={`Đặt lại mật khẩu cho: ${resetPasswordUser?.name || ''}`}
+        title={translate('settings.resetPasswordFor', { value1: resetPasswordUser?.name || '' })}
         open={Boolean(resetPasswordUser)}
         onCancel={() => setResetPasswordUser(null)}
         footer={null}
@@ -968,18 +969,18 @@ export default function UserDirectoryTab({ currentUser }) {
         <Form form={resetPasswordForm} layout="vertical" onFinish={handleResetPassword} style={{ marginTop: 16 }}>
           <Form.Item
             name="newPassword"
-            label="Mật khẩu mới"
+            label={translate('settings.newPassword')}
             rules={[
-              { required: true, message: 'Vui lòng nhập mật khẩu mới' },
-              { min: 6, message: 'Tối thiểu 6 ký tự' },
+              { required: true, message: translate('settings.newPasswordRequired') },
+              { min: 6, message: translate('auth.register.passwordMin') },
             ]}
           >
-            <Input.Password placeholder="Nhập mật khẩu mới..." />
+            <Input.Password placeholder={translate('settings.newPassword2')} />
           </Form.Item>
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 20 }}>
-            <Button onClick={() => setResetPasswordUser(null)}>Hủy</Button>
+            <Button onClick={() => setResetPasswordUser(null)}>{translate('optimizationReview.cancel')}</Button>
             <Button type="primary" htmlType="submit" style={{ background: '#2563eb' }}>
-              Xác nhận đổi
+              {translate('settings.confirmChange')}
             </Button>
           </div>
         </Form>
@@ -987,7 +988,7 @@ export default function UserDirectoryTab({ currentUser }) {
 
       {/* Modal 4: Chỉnh Sửa Quản Lý Trực Tiếp */}
       <Modal
-        title={`Chỉ định Quản lý trực tiếp cho: ${editManagerUser?.name || ''}`}
+        title={translate('settings.assignADirectManagerTo', { value1: editManagerUser?.name || '' })}
         open={Boolean(editManagerUser)}
         onCancel={() => setEditManagerUser(null)}
         footer={null}
@@ -997,8 +998,8 @@ export default function UserDirectoryTab({ currentUser }) {
           <Alert
             type="warning"
             showIcon
-            message="Tài khoản Quản trị cấp cao (CEO / Founder / Chủ tịch)"
-            description="Đây là cấp quản trị cao nhất trong sơ đồ tổ chức công ty. Nhân viên hoặc thành viên cấp dưới không thể làm người quản lý trực tiếp của Quản trị cấp cao."
+            message={translate('settings.ownerAccountCeoFounder')}
+            description={translate('settings.thisIsTheHighestLevelInThe')}
             style={{ marginTop: 12, marginBottom: 16, borderRadius: 8 }}
           />
         )}
@@ -1008,26 +1009,26 @@ export default function UserDirectoryTab({ currentUser }) {
             name="managerId"
             label={
               <Space>
-                <Text strong>Người quản lý trực tiếp (Direct Manager)</Text>
-                <Tooltip title="Chỉ những nhân sự có cấp bậc phù hợp và không thuộc chuỗi báo cáo cấp dưới mới có thể làm quản lý trực tiếp.">
+                <Text strong>{translate('settings.directManager')}</Text>
+                <Tooltip title={translate('settings.onlyEligibleManagersAreListed')}>
                   <InfoCircleOutlined style={{ color: '#64748b' }} />
                 </Tooltip>
               </Space>
             }
           >
             <Select
-              placeholder="Chọn người quản lý hoặc để trống..."
+              placeholder={translate('settings.chooseAManagerOrLeaveBlank')}
               allowClear
               showSearch
               optionFilterProp="label"
               options={[
                 {
                   value: null,
-                  label: '— Chưa thiết lập (Không có quản lý trực tiếp) —',
+                  label: translate('settings.noDirectManager'),
                 },
                 ...managerCandidates.map((u) => ({
                   value: u._id,
-                  label: `${u.name} (${u.isOwner ? 'Quản trị cấp cao' : u.role === 'admin' ? 'Admin' : u.role === 'project_manager' ? 'PM' : 'Thành viên'}${u.jobTitle ? ` • ${u.jobTitle}` : ''})`,
+                  label: `${u.name} (${u.isOwner ? translate('settings.owner') : u.role === 'admin' ? 'Admin' : u.role === 'project_manager' ? 'PM' : translate('enums.role.member')}${u.jobTitle ? ` • ${u.jobTitle}` : ''})`,
                 })),
               ]}
             />
@@ -1045,14 +1046,14 @@ export default function UserDirectoryTab({ currentUser }) {
                 marginBottom: 14,
               }}
             >
-              ℹ️ Hiện không có nhân sự phù hợp cao hơn trong danh bạ để gán quản lý trực tiếp. Bạn có thể để trống mục này.
+              {translate('settings.noEligibleManagersAreAvailable')}
             </div>
           )}
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 20 }}>
-            <Button onClick={() => setEditManagerUser(null)}>Hủy</Button>
+            <Button onClick={() => setEditManagerUser(null)}>{translate('optimizationReview.cancel')}</Button>
             <Button type="primary" htmlType="submit" style={{ background: '#2563eb' }}>
-              Lưu thay đổi
+              {translate('common.saveChanges')}
             </Button>
           </div>
         </Form>
@@ -1060,7 +1061,7 @@ export default function UserDirectoryTab({ currentUser }) {
 
       {/* Modal 5: Tạo Tài Khoản Mới */}
       <Modal
-        title="Thêm Tài Khoản Nhân Sự Mới"
+        title={translate('settings.newStaffAccount')}
         open={createModalOpen}
         onCancel={() => !creatingUser && setCreateModalOpen(false)}
         closable={!creatingUser}
@@ -1082,27 +1083,27 @@ export default function UserDirectoryTab({ currentUser }) {
             <MailOutlined style={{ color: '#0284c7', fontSize: 20 }} />
             <div>
               <Text strong style={{ fontSize: 13, color: '#312e81', display: 'block' }}>
-                Tự động gửi thông tin tài khoản và mật khẩu qua email
+                {translate('settings.automaticallyEmailAccountDetailsAndSignIn')}
               </Text>
               <Text type="secondary" style={{ fontSize: 11.5 }}>
-                Ngay khi bấm "Tạo tài khoản", email chứa tên đăng nhập, mật khẩu và link truy cập sẽ được gửi đến hòm thư của nhân sự.
+                {translate('settings.selectingCreateAccountSendsAWelcomeEmail')}
               </Text>
             </div>
           </div>
 
           <Row gutter={16}>
             <Col xs={24} sm={12}>
-              <Form.Item name="name" label="Họ và tên" rules={[{ required: true, message: 'Vui lòng nhập họ tên' }]}>
-                <Input prefix={<UserOutlined style={{ color: '#94a3b8' }} />} placeholder="Nguyễn Văn A" />
+              <Form.Item name="name" label={translate('auth.register.title')} rules={[{ required: true, message: translate('auth.required.name') }]}>
+                <Input prefix={<UserOutlined style={{ color: '#94a3b8' }} />} placeholder={translate('auth.namePlaceholder')} />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>
               <Form.Item
                 name="email"
-                label="Email đăng nhập"
+                label={translate('settings.loginEmail')}
                 rules={[
-                  { required: true, message: 'Vui lòng nhập email' },
-                  { type: 'email', message: 'Email không hợp lệ' },
+                  { required: true, message: translate('auth.required.email') },
+                  { type: 'email', message: translate('auth.required.emailInvalid') },
                 ]}
               >
                 <Input prefix={<MailOutlined style={{ color: '#94a3b8' }} />} placeholder="a.nguyen@company.com" />
@@ -1112,21 +1113,21 @@ export default function UserDirectoryTab({ currentUser }) {
 
           <Row gutter={16}>
             <Col xs={24} sm={12}>
-              <Form.Item name="phone" label="Số điện thoại">
+              <Form.Item name="phone" label={translate('auth.register.phone')}>
                 <Input prefix={<PhoneOutlined style={{ color: '#94a3b8' }} />} placeholder="0912 345 678" />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>
-              <Form.Item name="jobTitle" label="Vị trí / Chức danh">
-                <Input placeholder="Kỹ sư phần mềm, Designer..." />
+              <Form.Item name="jobTitle" label={translate('settings.positionOrTitle')}>
+                <Input placeholder={translate('settings.softwareEngineerDesigner')} />
               </Form.Item>
             </Col>
           </Row>
 
           <Row gutter={16}>
             <Col xs={24} sm={12}>
-              <Form.Item name="department" label="Phòng ban trực thuộc">
-                <Select placeholder="Chọn phòng ban...">
+              <Form.Item name="department" label={translate('settings.department3')}>
+                <Select placeholder={translate('settings.chooseDepartment')}>
                   {departments.map((d) => (
                     <Option key={d._id} value={d.name}>
                       {d.name}
@@ -1136,11 +1137,11 @@ export default function UserDirectoryTab({ currentUser }) {
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>
-              <Form.Item name="role" label="Vai trò ban đầu" initialValue="member">
+              <Form.Item name="role" label={translate('settings.initialRole')} initialValue="member">
                 <Select>
-                  <Option value="member">Thành viên (Member)</Option>
-                  <Option value="project_manager">Quản lý (PM)</Option>
-                  {isCurrentOwner && <Option value="admin">Quản trị hệ thống (Admin)</Option>}
+                  <Option value="member">{translate('settings.member')}</Option>
+                  <Option value="project_manager">{translate('settings.projectManager')}</Option>
+                  {isCurrentOwner && <Option value="admin">{translate('settings.administrator')}</Option>}
                 </Select>
               </Form.Item>
             </Col>
@@ -1150,18 +1151,18 @@ export default function UserDirectoryTab({ currentUser }) {
             <Col xs={24} sm={12}>
               <Form.Item
                 name="password"
-                label="Mật khẩu khởi tạo"
+                label={translate('auth.register.password')}
                 rules={[
-                  { required: true, message: 'Vui lòng nhập mật khẩu' },
-                  { min: 6, message: 'Tối thiểu 6 ký tự' },
+                  { required: true, message: translate('auth.required.password') },
+                  { min: 6, message: translate('auth.register.passwordMin') },
                 ]}
                 initialValue="123123"
               >
-                <Input.Password placeholder="Mật khẩu ban đầu" />
+                <Input.Password placeholder={translate('settings.initialPassword')} />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>
-              <Form.Item label="Thuộc công ty / tổ chức">
+              <Form.Item label={translate('settings.companyOrOrganization2')}>
                 <Input
                   disabled
                   value={currentUser?.companyName || 'Công ty Công nghệ RAO'}
@@ -1172,7 +1173,7 @@ export default function UserDirectoryTab({ currentUser }) {
           </Row>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 24 }}>
-            <Button onClick={() => setCreateModalOpen(false)} disabled={creatingUser}>Hủy</Button>
+            <Button onClick={() => setCreateModalOpen(false)} disabled={creatingUser}>{translate('optimizationReview.cancel')}</Button>
             <Button
               type="primary"
               htmlType="submit"
@@ -1180,7 +1181,7 @@ export default function UserDirectoryTab({ currentUser }) {
               disabled={creatingUser}
               style={{ background: '#10b981', borderColor: '#10b981' }}
             >
-              {creatingUser ? 'Đang tạo & gửi email...' : 'Tạo tài khoản'}
+              {creatingUser ? translate('settings.creatingAccountAndSendingEmail') : translate('auth.createAccount')}
             </Button>
           </div>
         </Form>
@@ -1188,7 +1189,7 @@ export default function UserDirectoryTab({ currentUser }) {
 
       {/* Modal 6: Sửa Thông Tin Tài Khoản (Admin / Owner - help.base.vn) */}
       <Modal
-        title={`Chỉnh sửa thông tin tài khoản: ${editProfileUser?.name || ''}`}
+        title={translate('settings.editAccountFor', { value1: editProfileUser?.name || '' })}
         open={Boolean(editProfileUser)}
         onCancel={() => setEditProfileUser(null)}
         footer={null}
@@ -1197,12 +1198,12 @@ export default function UserDirectoryTab({ currentUser }) {
         <Form form={editProfileForm} layout="vertical" onFinish={handleSaveProfile} style={{ marginTop: 16 }}>
           <Row gutter={16}>
             <Col xs={24} sm={12}>
-              <Form.Item name="name" label="Họ và tên" rules={[{ required: true, message: 'Vui lòng nhập họ tên' }]}>
+              <Form.Item name="name" label={translate('auth.register.title')} rules={[{ required: true, message: translate('auth.required.name') }]}>
                 <Input prefix={<UserOutlined style={{ color: '#94a3b8' }} />} />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>
-              <Form.Item name="phone" label="Số điện thoại">
+              <Form.Item name="phone" label={translate('auth.register.phone')}>
                 <Input prefix={<PhoneOutlined style={{ color: '#94a3b8' }} />} />
               </Form.Item>
             </Col>
@@ -1210,13 +1211,13 @@ export default function UserDirectoryTab({ currentUser }) {
 
           <Row gutter={16}>
             <Col xs={24} sm={12}>
-              <Form.Item name="jobTitle" label="Vị trí / Chức danh">
-                <Input placeholder="Kỹ sư phần mềm, Designer..." />
+              <Form.Item name="jobTitle" label={translate('settings.positionOrTitle')}>
+                <Input placeholder={translate('settings.softwareEngineerDesigner')} />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>
-              <Form.Item name="department" label="Phòng ban trực thuộc">
-                <Select placeholder="Chọn phòng ban..." allowClear>
+              <Form.Item name="department" label={translate('settings.department3')}>
+                <Select placeholder={translate('settings.chooseDepartment')} allowClear>
                   {departments.map((d) => (
                     <Option key={d._id} value={d.name}>
                       {d.name}
@@ -1228,14 +1229,14 @@ export default function UserDirectoryTab({ currentUser }) {
           </Row>
 
           {/* Chỉ đọc: đổi `companyName` là chuyển nhân viên sang công ty khác — server từ chối. */}
-          <Form.Item name="companyName" label="Tên công ty / Chi nhánh">
+          <Form.Item name="companyName" label={translate('settings.companyOrBranchName')}>
             <Input disabled />
           </Form.Item>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 24 }}>
-            <Button onClick={() => setEditProfileUser(null)}>Hủy</Button>
+            <Button onClick={() => setEditProfileUser(null)}>{translate('optimizationReview.cancel')}</Button>
             <Button type="primary" htmlType="submit" style={{ background: '#2563eb' }}>
-              Lưu thông tin
+              {translate('settings.saveDetails')}
             </Button>
           </div>
         </Form>

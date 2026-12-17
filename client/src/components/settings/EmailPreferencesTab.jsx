@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 import React, { useState, useEffect } from 'react';
 import {
   Typography,
@@ -79,10 +80,10 @@ export default function EmailPreferencesTab({ user }) {
     try {
       const res = await authService.updateEmailPreferences(prefs);
       if (res.success) {
-        message.success(res.message || 'Đã lưu tùy chọn nhận email thành công!');
+        message.success(res.message || translate('settings.emailPreferencesSaved'));
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể lưu tùy chọn email');
+      message.error(err.response?.data?.message || translate('settings.unableToSaveEmailPreferences'));
     } finally {
       setSaving(false);
     }
@@ -100,7 +101,7 @@ export default function EmailPreferencesTab({ user }) {
         }
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Không thể gửi email thử nghiệm');
+      message.error(err.response?.data?.message || translate('settings.unableToSendTestEmail'));
     } finally {
       setSendingTest(false);
     }
@@ -109,49 +110,49 @@ export default function EmailPreferencesTab({ user }) {
   const items = [
     {
       key: 'task_assigned',
-      title: 'Phân công công việc mới',
-      desc: 'Nhận thông báo khi bạn được giao một công việc hoặc nhiệm vụ mới trong dự án.',
+      title: translate('settings.newTaskAssignments'),
+      desc: translate('settings.notifyMeWhenIAmAssignedA'),
       icon: <NotificationOutlined style={{ color: '#2563eb', fontSize: 18 }} />,
-      badge: 'Khuyên dùng',
+      badge: translate('settings.recommended'),
     },
     {
       key: 'task_review',
-      title: 'Yêu cầu & Kết quả phê duyệt nghiệm thu',
-      desc: 'Nhận thông báo khi có việc chờ bạn đánh giá, hoặc khi kết quả công việc của bạn được duyệt / bị từ chối.',
+      title: translate('settings.reviewRequestsAndDecisions'),
+      desc: translate('settings.notifyMeWhenATaskNeedsMy'),
       icon: <CheckCircleFilled style={{ color: '#10b981', fontSize: 18 }} />,
-      badge: 'Khuyên dùng',
+      badge: translate('settings.recommended'),
     },
     {
       key: 'task_failed',
-      title: 'Cảnh báo công việc thất bại',
-      desc: 'Nhận email cảnh báo khẩn khi công việc trong dự án của bạn bị đánh dấu thất bại.',
+      title: translate('settings.failedTasks'),
+      desc: translate('settings.sendAnUrgentAlertWhenAProject'),
       icon: <WarningOutlined style={{ color: '#ef4444', fontSize: 18 }} />,
-      badge: 'Quan trọng',
+      badge: translate('settings.important'),
     },
     {
       key: 'task_deadline',
-      title: 'Thay đổi hạn chót (Deadline)',
-      desc: 'Nhận thông báo khi ngày đến hạn của công việc bạn tham gia bị dời hoặc đẩy sớm.',
+      title: translate('settings.deadlineChanges'),
+      desc: translate('settings.notifyMeWhenATaskDeadlineChanges'),
       icon: <ClockCircleOutlined style={{ color: '#8b5cf6', fontSize: 18 }} />,
     },
     {
       key: 'optimization_applied',
-      title: 'Áp dụng phân bổ tối ưu hóa',
-      desc: 'Nhận email khi kết quả thuật toán tối ưu (GA/CSP) được áp dụng làm thay đổi phân công.',
+      title: translate('settings.allocationApplied'),
+      desc: translate('settings.notifyMeWhenAGaOrCsp'),
       icon: <ThunderboltOutlined style={{ color: '#0284c7', fontSize: 18 }} />,
     },
     {
       key: 'project_member_added',
-      title: 'Gia nhập dự án mới',
-      desc: 'Nhận email thông báo khi bạn được ban quản lý thêm vào danh sách thành viên một dự án.',
+      title: translate('settings.newProjectMembership'),
+      desc: translate('settings.notifyMeWhenIJoinAProject'),
       icon: <FolderOpenOutlined style={{ color: '#059669', fontSize: 18 }} />,
     },
     {
       key: 'daily_digest',
-      title: 'Bản tin công việc đầu ngày (Daily Digest)',
-      desc: 'Gửi 1 email tóm tắt vào mỗi buổi sáng gồm các công việc cần hoàn thành hôm nay, công việc quá hạn và việc chờ duyệt.',
+      title: translate('settings.dailyDigest'),
+      desc: translate('settings.receiveAMorningSummaryOfTasksDue'),
       icon: <ScheduleOutlined style={{ color: '#d97706', fontSize: 18 }} />,
-      badge: 'Mới',
+      badge: translate('settings.new'),
     },
   ];
 
@@ -172,10 +173,10 @@ export default function EmailPreferencesTab({ user }) {
           <div>
             <Title level={5} style={{ margin: '0 0 6px 0', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 8 }}>
               <MailOutlined style={{ color: '#2563eb' }} />
-              <span>Hộp Thư Thông Báo Cá Nhân</span>
+              <span>{translate('settings.personalNotifications')}</span>
             </Title>
             <Text type="secondary" style={{ fontSize: 13 }}>
-              Tất cả email sẽ được gửi tự động tới địa chỉ: <strong style={{ color: isDark ? '#93c5fd' : '#1d4ed8' }}>{user?.email}</strong>
+              {translate('settings.emailNotificationsAreSentTo')} <strong style={{ color: isDark ? '#93c5fd' : '#1d4ed8' }}>{user?.email}</strong>
             </Text>
           </div>
 
@@ -185,7 +186,7 @@ export default function EmailPreferencesTab({ user }) {
             loading={sendingTest}
             style={{ borderRadius: 8 }}
           >
-            Gửi email thử nghiệm
+            {translate('settings.sendTestEmail')}
           </Button>
         </div>
 
@@ -194,8 +195,8 @@ export default function EmailPreferencesTab({ user }) {
             type="info"
             showIcon
             icon={<InfoCircleOutlined />}
-            message="Chính sách chống ngập hòm thư"
-            description="Các thao tác thảo luận nhỏ (bình luận, tạo subtask, đổi trạng thái phụ) chỉ hiển thị trong thông báo ứng dụng để giữ hộp thư của bạn luôn gọn gàng và chỉ chứa các sự kiện thực sự cần hành động."
+            message={translate('settings.emailVolumeLimits')}
+            description={translate('settings.minorDiscussionUpdatesAreGroupedToReduce')}
             style={{ borderRadius: 8, fontSize: 12.5 }}
           />
         </div>
@@ -213,10 +214,10 @@ export default function EmailPreferencesTab({ user }) {
       >
         <div style={{ marginBottom: 20 }}>
           <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700 }}>
-            Tùy Chọn Sự Kiện Gửi Email
+            {translate('settings.emailEvents')}
           </Title>
           <Text type="secondary" style={{ fontSize: 13 }}>
-            Bật hoặc tắt từng loại email thông báo theo nhu cầu công việc của bạn
+            {translate('settings.chooseTheEventsYouWantToHear')}
           </Text>
         </div>
 
@@ -243,7 +244,7 @@ export default function EmailPreferencesTab({ user }) {
                       {item.title}
                     </Text>
                     {item.badge && (
-                      <Tag color={item.badge === 'Quan trọng' ? 'error' : item.badge === 'Mới' ? 'gold' : 'blue'} style={{ fontSize: 11 }}>
+                      <Tag color={item.badge === translate('settings.important') ? 'error' : item.badge === translate('settings.new') ? 'gold' : 'blue'} style={{ fontSize: 11 }}>
                         {item.badge}
                       </Tag>
                     )}
@@ -267,7 +268,7 @@ export default function EmailPreferencesTab({ user }) {
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
           <Button onClick={loadPreferences} disabled={saving || loading}>
-            Khôi phục mặc định
+            {translate('settings.restoreDefaults')}
           </Button>
           <Button
             type="primary"
@@ -281,7 +282,7 @@ export default function EmailPreferencesTab({ user }) {
               fontWeight: 600,
             }}
           >
-            Lưu tùy chọn
+            {translate('settings.savePreferences')}
           </Button>
         </div>
       </div>

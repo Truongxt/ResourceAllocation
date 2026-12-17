@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * PANEL CẤU HÌNH THAM SỐ TỐI ƯU HÓA (Optimization Config Card Component)
@@ -21,7 +22,7 @@
  *   - @param {Function} t - Hàm dịch ngôn ngữ i18n
  */
 
-import { Typography, Select, Button, Space, Divider, Row, Col, InputNumber, Slider, Tooltip, Tag } from 'antd';
+import { Typography, Select, Button, Space, Divider, Row, Col, InputNumber, Slider, Tooltip, Tag, Switch } from 'antd';
 import {
   PlayCircleOutlined,
   SettingOutlined,
@@ -42,6 +43,7 @@ export default function OptimizationConfigCard({
   params,
   setParams,
   projects = [],
+  readiness = null,
   allowAllProjects = true,
   running = false,
   onRun,
@@ -68,9 +70,9 @@ export default function OptimizationConfigCard({
         <Text
           type="secondary"
           style={{
-            fontSize: 11,
+            fontSize: 12,
             fontWeight: 700,
-            textTransform: 'uppercase',
+
             display: 'flex',
             alignItems: 'center',
             gap: 6,
@@ -78,7 +80,7 @@ export default function OptimizationConfigCard({
           }}
         >
           <ControlOutlined style={{ color: '#0284c7' }} />
-          <span>{t('optimization.presetTitle') || 'Cấu hình mẫu (Presets)'}</span>
+          <span>{t('optimization.presetTitle') || 'Cấu hình mẫu'}</span>
         </Text>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
           <Button
@@ -93,9 +95,9 @@ export default function OptimizationConfigCard({
                 overallocationWeight: 0.2,
               }))
             }
-            style={{ fontSize: 11, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ fontSize: 12, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
-            Cân bằng tải
+            {translate('optimization.balanceWorkload')}
           </Button>
           <Button
             size="small"
@@ -109,9 +111,9 @@ export default function OptimizationConfigCard({
                 overallocationWeight: 0.1,
               }))
             }
-            style={{ fontSize: 11, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ fontSize: 12, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
-            Khớp kỹ năng
+            {translate('optimization.matchSkills')}
           </Button>
           <Button
             size="small"
@@ -125,9 +127,9 @@ export default function OptimizationConfigCard({
                 overallocationWeight: 0.1,
               }))
             }
-            style={{ fontSize: 11, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ fontSize: 12, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
-            Tiết kiệm chi phí
+            {translate('optimization.reduceCosts')}
           </Button>
           <Button
             size="small"
@@ -141,9 +143,9 @@ export default function OptimizationConfigCard({
                 overallocationWeight: 0.2,
               }))
             }
-            style={{ fontSize: 11, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ fontSize: 12, fontWeight: 600, borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >
-            Toàn diện
+            {translate('optimization.allObjectives')}
           </Button>
         </div>
       </div>
@@ -188,6 +190,50 @@ export default function OptimizationConfigCard({
         />
       </div>
 
+      {/* Bảo vệ người phụ trách cố định của công việc lặp lại */}
+      <div
+        style={{
+          marginBottom: 16,
+          padding: '10px 12px',
+          borderRadius: 8,
+          background: 'var(--bg-subtle, #f8fafc)',
+          border: '1px solid var(--border-color, #e2e8f0)',
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+            <Text strong style={{ fontSize: 12.5 }}>
+              {t('optimization.keepRecurringAssignees')}
+            </Text>
+            <Tooltip title={t('optimization.keepRecurringAssigneesHint')}>
+              <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12 }} />
+            </Tooltip>
+          </div>
+          <Switch
+            size="small"
+            checked={params.keepRecurringAssignees !== false}
+            onChange={(checked) => setParams((p) => ({ ...p, keepRecurringAssignees: checked }))}
+          />
+        </div>
+        <Text type="secondary" style={{ display: 'block', fontSize: 11.5, marginTop: 4, lineHeight: 1.45 }}>
+          {t('optimization.keepRecurringAssigneesDesc')}
+        </Text>
+        {(readiness?.recurringLockedTasks > 0 || readiness?.recurringCoverTasks > 0) && (
+          <Space size={6} wrap style={{ marginTop: 8 }}>
+            {readiness.recurringLockedTasks > 0 && (
+              <Tag color={params.keepRecurringAssignees !== false ? 'purple' : 'default'} style={{ margin: 0, fontSize: 11 }}>
+                {t('optimization.recurringLockedBadge', { count: readiness.recurringLockedTasks })}
+              </Tag>
+            )}
+            {readiness.recurringCoverTasks > 0 && (
+              <Tag color="gold" style={{ margin: 0, fontSize: 11 }}>
+                {t('optimization.recurringCoverBadge', { count: readiness.recurringCoverTasks })}
+              </Tag>
+            )}
+          </Space>
+        )}
+      </div>
+
       {/* Các tham số tiến hóa GA (Chỉ hiển thị khi dùng GA hoặc Hybrid) */}
       {algorithm !== 'csp' && (
         <>
@@ -196,8 +242,8 @@ export default function OptimizationConfigCard({
             <Col span={12}>
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 2 }}>
                 <Text style={{ fontSize: 12 }}>Population Size</Text>
-                <Tooltip title="Quy mô quần thể: số lượng phương án phân công trong mỗi thế hệ (khuyên dùng: 50 - 200).">
-                  <InfoCircleOutlined style={{ color: '#94a3b8', fontSize: 11, marginLeft: 4 }} />
+                <Tooltip title={translate('optimization.populationSizeIsTheNumberOfPlans')}>
+                  <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12, marginLeft: 4 }} />
                 </Tooltip>
               </div>
               <InputNumber
@@ -211,8 +257,8 @@ export default function OptimizationConfigCard({
             <Col span={12}>
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 2 }}>
                 <Text style={{ fontSize: 12 }}>Max Generations</Text>
-                <Tooltip title="Số thế hệ tối đa: số vòng lặp lai ghép và đột biến để tìm lời giải hội tụ (50 - 2000).">
-                  <InfoCircleOutlined style={{ color: '#94a3b8', fontSize: 11, marginLeft: 4 }} />
+                <Tooltip title={translate('optimization.maximumGenerationsSetsTheLimitOnBreeding')}>
+                  <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12, marginLeft: 4 }} />
                 </Tooltip>
               </div>
               <InputNumber
@@ -229,8 +275,8 @@ export default function OptimizationConfigCard({
             <Col span={12}>
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 2 }}>
                 <Text style={{ fontSize: 12 }}>Crossover Rate</Text>
-                <Tooltip title="Xác suất lai ghép: trao đổi phân công giữa 2 phương án cha mẹ (0.7 - 0.9).">
-                  <InfoCircleOutlined style={{ color: '#94a3b8', fontSize: 11, marginLeft: 4 }} />
+                <Tooltip title={translate('optimization.crossoverProbabilityControlsHowOftenTwoParent')}>
+                  <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12, marginLeft: 4 }} />
                 </Tooltip>
               </div>
               <InputNumber
@@ -245,8 +291,8 @@ export default function OptimizationConfigCard({
             <Col span={12}>
               <div style={{ display: 'flex', alignItems: 'center', marginBottom: 2 }}>
                 <Text style={{ fontSize: 12 }}>Mutation Rate</Text>
-                <Tooltip title="Xác suất đột biến: thay đổi phân công ngẫu nhiên để tránh bế tắc cực trị cục bộ (0.05 - 0.15).">
-                  <InfoCircleOutlined style={{ color: '#94a3b8', fontSize: 11, marginLeft: 4 }} />
+                <Tooltip title={translate('optimization.mutationProbabilityControlsRandomReassignmentToExplore')}>
+                  <InfoCircleOutlined style={{ color: 'var(--text-tertiary)', fontSize: 12, marginLeft: 4 }} />
                 </Tooltip>
               </div>
               <InputNumber
@@ -264,7 +310,7 @@ export default function OptimizationConfigCard({
             <Space size={6}>
               <span>{t('optimization.fitnessWeights') || 'Trọng số mục tiêu (Fitness)'}</span>
               <Tag color={totalWeight > 1 ? 'warning' : 'blue'} style={{ borderRadius: 8, fontSize: 10, margin: 0 }}>
-                Tổng: {totalWeight}
+                {translate('optimization.total')} {totalWeight}
               </Tag>
             </Space>
           </Divider>
@@ -273,16 +319,16 @@ export default function OptimizationConfigCard({
           {totalWeight > 0 && (
             <div style={{ marginBottom: 14 }}>
               <div style={{ display: 'flex', height: 6, borderRadius: 3, overflow: 'hidden', background: '#e2e8f0' }}>
-                <div style={{ width: `${(wWorkload / totalWeight) * 100}%`, background: '#3b82f6' }} title="Tải" />
-                <div style={{ width: `${(wSkill / totalWeight) * 100}%`, background: '#10b981' }} title="Kỹ năng" />
-                <div style={{ width: `${(wCost / totalWeight) * 100}%`, background: '#f59e0b' }} title="Chi phí" />
-                <div style={{ width: `${(wOverload / totalWeight) * 100}%`, background: '#ef4444' }} title="Chống quá tải" />
+                <div style={{ width: `${(wWorkload / totalWeight) * 100}%`, background: '#3b82f6' }} title={translate('optimization.workload')} />
+                <div style={{ width: `${(wSkill / totalWeight) * 100}%`, background: '#10b981' }} title={translate('workspace.skills')} />
+                <div style={{ width: `${(wCost / totalWeight) * 100}%`, background: '#f59e0b' }} title={translate('optimization.cost2')} />
+                <div style={{ width: `${(wOverload / totalWeight) * 100}%`, background: '#ef4444' }} title={translate('optimization.preventOverload')} />
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: '#94a3b8', marginTop: 4 }}>
-                <span style={{ color: '#3b82f6' }}>● Tải {Math.round((wWorkload / totalWeight) * 100)}%</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'var(--text-tertiary)', marginTop: 4 }}>
+                <span style={{ color: '#3b82f6' }}>{translate('optimization.load')} {Math.round((wWorkload / totalWeight) * 100)}%</span>
                 <span style={{ color: '#10b981' }}>● Skill {Math.round((wSkill / totalWeight) * 100)}%</span>
-                <span style={{ color: '#f59e0b' }}>● Phí {Math.round((wCost / totalWeight) * 100)}%</span>
-                <span style={{ color: '#ef4444' }}>● Quá tải {Math.round((wOverload / totalWeight) * 100)}%</span>
+                <span style={{ color: '#f59e0b' }}>{translate('optimization.cost')} {Math.round((wCost / totalWeight) * 100)}%</span>
+                <span style={{ color: '#ef4444' }}>{translate('optimization.overload')} {Math.round((wOverload / totalWeight) * 100)}%</span>
               </div>
             </div>
           )}

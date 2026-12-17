@@ -1,3 +1,4 @@
+import { t as translate } from 'i18next';
 /**
  * ============================================================================
  * THẺ QUẢN LÝ LỊCH NGHỈ PHÉP CÁ NHÂN (My Leaves Card Component)
@@ -74,7 +75,7 @@ export default function MyLeavesCard() {
    */
   const handleAddLeave = async (values) => {
     if (!values.dateRange || values.dateRange.length < 2) {
-      message.error('Vui lòng chọn khoảng thời gian nghỉ phép');
+      message.error(translate('settings.selectTheLeavePeriod'));
       return;
     }
     setSubmitting(true);
@@ -82,17 +83,17 @@ export default function MyLeavesCard() {
       const payload = {
         startDate: values.dateRange[0].startOf('day').toISOString(),
         endDate: values.dateRange[1].endOf('day').toISOString(),
-        reason: values.reason?.trim() || 'Nghỉ phép',
+        reason: values.reason?.trim() || translate('resources.onLeave'),
       };
       const res = await resourceService.addMyLeave(payload);
       if (res.data?.success) {
-        message.success('Đăng ký lịch nghỉ phép thành công');
+        message.success(translate('settings.leaveRegistered'));
         setModalOpen(false);
         form.resetFields();
         setLeaves(res.data.data?.leaves || []);
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Đăng ký nghỉ phép thất bại');
+      message.error(err.response?.data?.message || translate('settings.unableToRegisterLeave'));
     } finally {
       setSubmitting(false);
     }
@@ -106,11 +107,11 @@ export default function MyLeavesCard() {
     try {
       const res = await resourceService.deleteMyLeave(leaveId);
       if (res.data?.success) {
-        message.success('Đã hủy lịch nghỉ phép');
+        message.success(translate('settings.leaveCanceled'));
         setLeaves(res.data.data?.leaves || []);
       }
     } catch (err) {
-      message.error(err.response?.data?.message || 'Hủy lịch nghỉ phép thất bại');
+      message.error(err.response?.data?.message || translate('settings.unableToCancelLeave'));
     }
   };
 
@@ -121,10 +122,10 @@ export default function MyLeavesCard() {
         <div>
           <Title level={5} style={{ margin: '0 0 4px 0', fontWeight: 700, display: 'flex', alignItems: 'center' }}>
             <CalendarOutlined style={{ marginRight: 8, color: '#06b6d4' }} />
-            <span>Lịch Nghỉ Phép & Đăng Ký Vắng Mặt</span>
+            <span>{translate('settings.timeOffAndAbsenceRequests')}</span>
           </Title>
           <Text type="secondary" style={{ fontSize: 13 }}>
-            Khai báo ngày nghỉ phép hoặc công tác để hệ thống tự động loại trừ khi phân công công việc
+            {translate('settings.recordLeaveOrBusinessTravelToReflect')}
           </Text>
         </div>
         <Button
@@ -137,7 +138,7 @@ export default function MyLeavesCard() {
             fontWeight: 600,
           }}
         >
-          Đăng ký nghỉ phép
+          {translate('settings.registerLeave')}
         </Button>
       </div>
 
@@ -146,8 +147,8 @@ export default function MyLeavesCard() {
         type="info"
         showIcon
         style={{ marginBottom: 16, borderRadius: 8 }}
-        message="Tích hợp Ràng buộc Cứng H3 (CSP Solver)"
-        description="Khi bạn đăng ký lịch nghỉ phép, thuật toán phân bổ nguồn lực (CSP / Hybrid) sẽ đảm bảo 100% không giao bất kỳ công việc nào có thời gian trùng với khoảng thời gian bạn nghỉ."
+        message={translate('settings.hardConstraintH3CspSolver')}
+        description={translate('settings.theSolverConsidersRegisteredAbsencesWhenAssigning')}
       />
 
       {/* Bảng danh sách các kỳ nghỉ */}
@@ -159,7 +160,7 @@ export default function MyLeavesCard() {
         size="middle"
         columns={[
           {
-            title: 'Khoảng thời gian nghỉ',
+            title: translate('settings.leavePeriod'),
             key: 'range',
             render: (_, r) => (
               <Space>
@@ -171,49 +172,49 @@ export default function MyLeavesCard() {
             ),
           },
           {
-            title: 'Thời lượng',
+            title: translate('settings.duration'),
             key: 'days',
             render: (_, r) => {
               const days = Math.max(1, dayjs(r.endDate).diff(dayjs(r.startDate), 'day') + 1);
-              return <Tag color="blue">{days} ngày</Tag>;
+              return <Tag color="blue">{days} {translate('common.days')}</Tag>;
             },
           },
           {
-            title: 'Lý do / Ghi chú',
+            title: translate('settings.reasonOrNotes'),
             dataIndex: 'reason',
             key: 'reason',
-            render: (reason) => reason || 'Nghỉ phép',
+            render: (reason) => reason || translate('resources.onLeave'),
           },
           {
-            title: 'Trạng thái',
+            title: translate('common.status'),
             key: 'status',
             render: (_, r) => {
               const now = dayjs();
               const start = dayjs(r.startDate).startOf('day');
               const end = dayjs(r.endDate).endOf('day');
               if (now.isAfter(start) && now.isBefore(end)) {
-                return <Tag color="error">Đang trong kỳ nghỉ</Tag>;
+                return <Tag color="error">{translate('settings.onLeave')}</Tag>;
               }
               if (now.isBefore(start)) {
-                return <Tag color="warning">Sắp diễn ra</Tag>;
+                return <Tag color="warning">{translate('settings.upcoming')}</Tag>;
               }
-              return <Tag color="default">Đã kết thúc</Tag>;
+              return <Tag color="default">{translate('settings.ended')}</Tag>;
             },
           },
           {
-            title: 'Thao tác',
+            title: translate('settings.actions'),
             key: 'actions',
             align: 'center',
             render: (_, r) => (
               <Popconfirm
-                title="Hủy lịch nghỉ phép này?"
-                description="Bạn có chắc chắn muốn hủy đăng ký kỳ nghỉ này?"
+                title={translate('settings.cancelThisLeave')}
+                description={translate('settings.areYouSureYouWantToCancel')}
                 onConfirm={() => handleDeleteLeave(r._id)}
-                okText="Hủy lịch"
-                cancelText="Giữ lại"
+                okText={translate('settings.cancelLeave')}
+                cancelText={translate('settings.keepLeave')}
               >
                 <Button type="text" danger icon={<DeleteOutlined />}>
-                  Hủy
+                  {translate('optimizationReview.cancel')}
                 </Button>
               </Popconfirm>
             ),
@@ -226,7 +227,7 @@ export default function MyLeavesCard() {
         title={
           <Space size={8}>
             <CalendarOutlined style={{ color: '#06b6d4' }} />
-            <span>Đăng ký Lịch Nghỉ Phép / Vắng Mặt</span>
+            <span>{translate('settings.registerLeaveOrAbsence')}</span>
           </Space>
         }
         open={modalOpen}
@@ -237,29 +238,29 @@ export default function MyLeavesCard() {
         <Form form={form} layout="vertical" onFinish={handleAddLeave} style={{ marginTop: 16 }}>
           <Form.Item
             name="dateRange"
-            label="Khoảng thời gian nghỉ"
-            rules={[{ required: true, message: 'Vui lòng chọn ngày bắt đầu và ngày kết thúc' }]}
+            label={translate('settings.leavePeriod')}
+            rules={[{ required: true, message: translate('settings.selectStartAndEndDates') }]}
           >
             <DatePicker.RangePicker
               style={{ width: '100%', borderRadius: 8 }}
               format="DD/MM/YYYY"
-              placeholder={['Từ ngày', 'Đến ngày']}
+              placeholder={[translate('activityLogs.startDate'), translate('activityLogs.endDate')]}
             />
           </Form.Item>
 
           <Form.Item
             name="reason"
-            label="Lý do nghỉ phép / vắng mặt"
-            rules={[{ required: true, message: 'Vui lòng nhập lý do' }]}
+            label={translate('settings.reasonForAbsence')}
+            rules={[{ required: true, message: translate('settings.enterAReason') }]}
           >
             <Input
-              placeholder="VD: Nghỉ phép năm, việc gia đình, công tác..."
+              placeholder={translate('settings.exampleAnnualLeaveFamilyCommitmentsOrBusiness')}
               style={{ borderRadius: 8 }}
             />
           </Form.Item>
 
           <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 24 }}>
-            <Button onClick={() => setModalOpen(false)}>Hủy</Button>
+            <Button onClick={() => setModalOpen(false)}>{translate('optimizationReview.cancel')}</Button>
             <Button
               type="primary"
               htmlType="submit"
@@ -269,7 +270,7 @@ export default function MyLeavesCard() {
                 borderRadius: 8,
               }}
             >
-              Xác nhận đăng ký
+              {translate('settings.confirm')}
             </Button>
           </div>
         </Form>
