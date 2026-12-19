@@ -2,7 +2,7 @@
 
 - **Đề tài:** *Multi-Project Workflow Management System with Resource Allocation Optimization* (Hệ thống Quản lý Quy trình Đa dự án tích hợp Tối ưu hóa Phân bổ Nguồn lực)
 - **Nhóm thực hiện:** Trần Xuân Trường & Lê Minh Tiến
-- **Giảng viên hướng dẫn:** ThS. Bùi Đình Tiến
+- **Giảng viên hướng dẫn:** ThS. Bùi Đình Tiền
 - **File slide tương ứng:** [RAO_KLTN_Presentation_Compact.pptx](file:///d:/ResourceAllocation/docs/RAO_KLTN_Presentation_Compact.pptx)
 - **Tổng thời lượng dự kiến:** **~12–13 phút thuyết trình slide + 2–3 phút Live Demo** *(Tổng 15 phút chuẩn hội đồng)*
 
@@ -19,9 +19,9 @@
 - **Hành động:** Đứng thẳng, nhìn giảng viên/hội đồng, mỉm cười tự tin.
 
 ### Lời thuyết trình
-> "Em xin kính chào thầy Bùi Đình Tiến cùng quý thầy cô trong hội đồng. Em là Trần Xuân Trường *(và bạn đồng hành Lê Minh Tiến)*, sinh viên chuyên ngành Kỹ thuật Phần mềm, Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp TP.HCM.
+> "Em xin kính chào thầy Bùi Đình Tiền cùng quý thầy cô trong hội đồng. Em là Trần Xuân Trường *(và bạn đồng hành Lê Minh Tiến)*, sinh viên chuyên ngành Kỹ thuật Phần mềm, Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp TP.HCM.
 >
-> Hôm nay, nhóm em xin phép trình bày báo cáo khóa luận tốt nghiệp với đề tài: **'Xây dựng Hệ thống Quản lý Quy trình Đa dự án tích hợp Tối ưu hóa Phân bổ Nguồn lực'** *(Multi-Project Workflow Management System with Resource Allocation Optimization)*, dưới sự hướng dẫn của thầy ThS. Bùi Đình Tiến."
+> Hôm nay, nhóm em xin phép trình bày báo cáo khóa luận tốt nghiệp với đề tài: **'Xây dựng Hệ thống Quản lý Quy trình Đa dự án tích hợp Tối ưu hóa Phân bổ Nguồn lực'** *(Multi-Project Workflow Management System with Resource Allocation Optimization)*, dưới sự hướng dẫn của thầy ThS. Bùi Đình Tiền."
 
 ---
 
@@ -281,7 +281,7 @@
 - **Hành động:** Cúi nhẹ chào giảng viên/hội đồng, giữ thái độ bình tĩnh sẵn sàng ghi chú câu hỏi.
 
 ### Lời thuyết trình
-> "Phần trình bày của nhóm em đến đây là kết thúc. Nhóm em xin chân thành cảm ơn thầy hướng dẫn ThS. Bùi Đình Tiến cùng quý thầy cô đã lắng nghe. Nhóm em rất mong nhận được những ý kiến đóng góp và câu hỏi phản biện từ quý thầy cô để hoàn thiện đề tài tốt hơn ạ. Em xin cảm ơn!"
+> "Phần trình bày của nhóm em đến đây là kết thúc. Nhóm em xin chân thành cảm ơn thầy hướng dẫn ThS. Bùi Đình Tiền cùng quý thầy cô đã lắng nghe. Nhóm em rất mong nhận được những ý kiến đóng góp và câu hỏi phản biện từ quý thầy cô để hoàn thiện đề tài tốt hơn ạ. Em xin cảm ơn!"
 
 ---
 
