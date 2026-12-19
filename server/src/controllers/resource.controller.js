@@ -819,7 +819,7 @@ const getProductivitySummary = async (req, res, next) => {
         statusCode = 'red';
         statusLabel = 'Quá tải (Cần san tải việc)';
         color = '#ef4444'; // Red
-      } else if (utilizationRate < 60) {
+      } else if (utilizationRate < 50) {
         statusCode = 'yellow';
         statusLabel = 'Còn công suất';
         color = '#f59e0b'; // Amber / Yellow
@@ -894,7 +894,7 @@ const getProductivitySummary = async (req, res, next) => {
       d.members.push(p);
 
       if (p.statusCode === 'red') d.overloadedCount += 1;
-      else if (p.statusCode === 'yellow' && p.utilizationRate < 60) d.underloadedCount += 1;
+      else if (p.statusCode === 'yellow' && p.utilizationRate < 50) d.underloadedCount += 1;
       else if (p.statusCode === 'green') d.optimalCount += 1;
       else d.nearCapacityCount += 1;
     });
@@ -911,7 +911,7 @@ const getProductivitySummary = async (req, res, next) => {
         statusCode = 'red';
         statusLabel = utilizationRate > 100 ? 'Phòng ban quá tải' : 'Nhiều nhân sự quá tải';
         color = '#ef4444';
-      } else if (utilizationRate < 60) {
+      } else if (utilizationRate < 50) {
         statusCode = 'yellow';
         statusLabel = 'Dưới công suất (Có thể nhận thêm việc)';
         color = '#f59e0b';
