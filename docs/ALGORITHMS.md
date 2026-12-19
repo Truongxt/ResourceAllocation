@@ -318,9 +318,13 @@ ty, dựng đồ thị đúng như CSP dựng (`_buildDependencyConflicts`):
 
 | Database | Việc đang mở | Việc có phụ thuộc | Cạnh H4 | Clique lớn nhất |
 |---|---|---|---|---|
-| dev (công ty ABC) | 21 | 13 | 3 | **2** |
-| dev (công ty mặc định) | 2 | — | 1 | 2 |
-| e2e, test (dữ liệu mẫu) | 2–3 | 2 | 1 | 2 |
+| dev (công ty ABC) | 21 | 11 | 3 | **2** |
+| dev (công ty mặc định) | 2 | 2 | 1 | 2 |
+| demo | 13 | 2 | 1 | 2 |
+| e2e | 2 | 2 | 1 | 2 |
+| test | 4 | 2 | 1 | 2 |
+
+(Đo lại ngày 19/12/2026; "việc đang mở" là việc chưa `done` hoặc `failed`.)
 
 Bộ sinh dữ liệu benchmark không tạo phụ thuộc nào. Clique kích thước 2 chính là ràng buộc nhị phân `≠`, và
 AC-3 đã lọc nó trọn vẹn. Về cấu trúc, muốn có clique 3 thì phải có ba việc phụ thuộc đôi một **và** chồng
