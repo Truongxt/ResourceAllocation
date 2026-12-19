@@ -2459,7 +2459,7 @@ Về kỹ thuật phần mềm, project có cấu trúc client/server/mobile rõ
 
 - Trường tùy chỉnh mới có bốn kiểu (văn bản, số, ngày, chọn một), chưa có công thức và nhiều lựa chọn; việc con và việc lặp chưa kiểm trường bắt buộc.
 
-- Tệp đính kèm lưu trên đĩa máy chủ và ba job định kỳ phụ thuộc cron bên ngoài; triển khai thiếu UPLOAD_DIR, JOB_SECRET hoặc cron thì tính năng không báo lỗi ngay mà chỉ được cảnh báo trên Dashboard.
+- Tệp đính kèm lưu trên đĩa máy chủ (thư mục UPLOAD_DIR, mặc định server/uploads, cần đặt vào nơi được sao lưu) và ba job định kỳ phụ thuộc cron bên ngoài; thiếu JOB_SECRET hoặc cron thì job không chạy mà không báo lỗi ngay, chỉ hiện cảnh báo job quá hạn trên Dashboard cho Owner/Admin.
 
 - Server chỉ chạy đúng một instance: giới hạn tần suất và Socket.IO nằm trong bộ nhớ tiến trình, tệp đính kèm nằm trên đĩa của chính máy đó; muốn chạy nhiều instance cần kho dùng chung (ví dụ Redis cho rate limit và Socket.IO, S3 cho tệp).
 
