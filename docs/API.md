@@ -1710,19 +1710,26 @@ Server không tự hẹn giờ; cron bên ngoài gọi endpoint nội bộ. Cấ
 
 | Method | Endpoint | Mô tả | Auth |
 |--------|----------|-------|------|
-| POST | `/api/internal/jobs/:name` | Chạy một job: `recurring-tasks`, `workload-snapshot` | header `X-Job-Secret` |
+| POST | `/api/internal/jobs/:name` | Chạy một job: `recurring-tasks`, `workload-snapshot`, `daily-digest` | header `X-Job-Secret` |
 | GET | `/api/jobs/status` | Lần chạy gần nhất và cờ `stale` của từng job | Owner/Admin |
 
 - `/api/internal/jobs/:name`: thiếu hoặc sai `X-Job-Secret` → **401** (token đăng nhập, kể cả admin, không thay được);
   server không đặt `JOB_SECRET` → **503**; tên lạ → **404**. Response `{ data: { job, result } }`, ví dụ
-  `{ generated: 3 }` hay `{ date, snapshots: 12 }`.
-- Cả hai job chạy lại an toàn. `recurring-tasks`: mỗi cấu hình được nhận bằng `findOneAndUpdate` có điều kiện
+  `{ generated: 3 }`, `{ date, snapshots: 12 }` hay `{ processed: 5, sent: 3 }`.
+- `recurring-tasks` và `workload-snapshot` chạy lại an toàn. `recurring-tasks`: mỗi cấu hình được nhận bằng `findOneAndUpdate` có điều kiện
   trên `nextRunDate` cũ trước khi sinh việc, nên gọi trùng không sinh trùng. Lỡ nhiều lượt (cron ngừng) thì
   một lần gọi sinh bù **mọi** lượt đã đến hạn, mỗi việc mang đúng ngày của lượt đó, tối đa 31 lượt mỗi cấu
   hình; phần vượt trần được sinh nốt ở lần gọi sau. `workload-snapshot`: upsert theo `(resource, ngày)`.
+- `daily-digest` gửi email tổng hợp đầu ngày (việc đến hạn hôm nay, việc quá hạn, việc đang chờ duyệt mà người nhận
+  được quyền duyệt; mỗi nhóm tối đa 10 việc) cho người dùng đang hoạt động đã bật `emailPreferences.daily_digest`.
+  Người không có việc nào cần chú ý thì bị bỏ qua. Job này **không idempotent**: gọi trùng trong ngày sẽ gửi
+  email trùng, nên cron chỉ nên gọi một lần mỗi sáng và không tự gọi lại khi timeout. Khi chưa cấu hình gửi mail,
+  job trả `{ sent: 0, reason, skipped: true }` và vẫn được ghi là một lần chạy thành công. Có cấu hình thì trả
+  `{ processed, sent }`: số người dùng đã bật tùy chọn và số email gửi đi. Lỗi gửi cho một người chỉ được ghi log,
+  không làm job thất bại.
 - `/api/jobs/status` → `{ jobs: [{ name, schedule, staleAfterHours, lastRunAt, lastStatus, lastError, lastSuccessAt, stale }] }`.
   `stale` = chưa từng chạy thành công, hoặc lần thành công gần nhất cũ hơn `staleAfterHours` (3 giờ cho
-  `recurring-tasks`, 30 giờ cho `workload-snapshot`).
+  `recurring-tasks`, 30 giờ cho `workload-snapshot` và `daily-digest`).
 
 ### GET `/api/analytics/workload-history?from&to`
 

@@ -104,22 +104,25 @@ Yêu cầu: **Node.js ≥ 20** và **MongoDB** đang chạy ở `localhost:27017
 
 ## Job định kỳ
 
-Server **không tự hẹn giờ**. Hai job phải được một cron bên ngoài (cron của hệ điều hành, Cloud
+Server **không tự hẹn giờ**. Ba job phải được một cron bên ngoài (cron của hệ điều hành, Cloud
 Scheduler, GitHub Actions…) gọi vào endpoint nội bộ, khóa bằng `JOB_SECRET` trong `.env`:
 
 | Job | Gọi | Việc làm |
 |-----|-----|----------|
 | `recurring-tasks` | mỗi giờ | Sinh công việc từ các cấu hình "Việc lặp lại" đã đến hạn |
 | `workload-snapshot` | mỗi ngày | Chụp tải của mọi nhân sự, làm lịch sử cho báo cáo |
+| `daily-digest` | mỗi sáng, một lần | Gửi email tổng hợp đầu ngày cho người dùng đã bật tùy chọn |
 
 ```bash
 # crontab -e
 0 * * * *  curl -fsS -X POST -H "X-Job-Secret: $JOB_SECRET" https://<host>/api/internal/jobs/recurring-tasks
 5 0 * * *  curl -fsS -X POST -H "X-Job-Secret: $JOB_SECRET" https://<host>/api/internal/jobs/workload-snapshot
+0 8 * * *  curl -fsS -X POST -H "X-Job-Secret: $JOB_SECRET" https://<host>/api/internal/jobs/daily-digest
 ```
 
-Cả hai job **chạy lại an toàn**: gọi trùng hoặc gọi lại khi timeout không sinh việc trùng, chụp lại
-trong ngày thì ghi đè. Thiếu `JOB_SECRET` thì endpoint trả 503. Quên cấu hình cron thì không có lỗi
+Hai job `recurring-tasks` và `workload-snapshot` **chạy lại an toàn**: gọi trùng hoặc gọi lại khi timeout
+không sinh việc trùng, chụp lại trong ngày thì ghi đè. Riêng `daily-digest` **không** idempotent: gọi trùng
+sẽ gửi email trùng, nên chỉ gọi một lần mỗi sáng và đừng tự động gọi lại khi timeout. Thiếu `JOB_SECRET` thì endpoint trả 503. Quên cấu hình cron thì không có lỗi
 nào nổ ra, nên hãy kiểm `GET /api/jobs/status` (Owner/Admin): job chưa từng chạy, hoặc quá hạn, có
 `stale: true`.
 
