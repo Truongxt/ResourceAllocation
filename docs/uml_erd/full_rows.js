@@ -3,20 +3,20 @@ const fs = require('fs'); const path = require('path');
 const N = '\u00a0';
 const lines = fs.readFileSync(path.join(__dirname, 'schema_dump.txt'), 'utf8').split('\n');
 const models = {}; let cur = null; let stack = [];
-const newNode = (name, line) => ({ name, t: line ? line.t : 'Object', ref: line ? line.ref : false, en: line ? line.en : false, children: [], map: new Map(), container: !line });
+const newNode = (name, line) => ({ name, t: line ? line.t : 'Object', ref: line ? line.ref : false, refTo: line ? line.refTo : null, en: line ? line.en : false, children: [], map: new Map(), container: !line });
 for (const raw of lines) {
   let m = raw.match(/^=== (\w+)\.js collection=(\w+)/);
   if (m) { cur = { name: m[1], coll: m[2], root: newNode('', null), last: {} }; models[m[1]] = cur; continue; }
   if (!cur || raw.startsWith('indexes:') || !raw.trim()) continue;
   m = raw.match(/^((?:\s{3}\.)*)(\S+) : (\S+)(.*)$/); if (!m) continue;
-  const depth = m[1].length / 4, name = m[2], line = { t: m[3], ref: /ref:/.test(m[4]), en: /enum:/.test(m[4]) };
+  const depth = m[1].length / 4, name = m[2], line = { t: m[3], ref: /ref:/.test(m[4]), refTo: (m[4].match(/ref:(\w+)/) || [])[1] || null, en: /enum:/.test(m[4]) };
   if (name === '__v' || name.includes('$*')) continue;   // __v được thêm lại ở cuối mỗi collection
   if (depth === 0) {
     let node = cur.root; const segs = name.split('.');
     segs.forEach((s, i) => {
       let ch = node.map.get(s);
       if (!ch) { ch = newNode(s, i === segs.length - 1 ? line : null); node.map.set(s, ch); node.children.push(ch); }
-      else if (i === segs.length - 1) { Object.assign(ch, { t: line.t, ref: line.ref, en: line.en, container: false }); }
+      else if (i === segs.length - 1) { Object.assign(ch, { t: line.t, ref: line.ref, refTo: line.refTo, en: line.en, container: false }); }
       node = ch;
     });
     cur.last[0] = node;
@@ -31,7 +31,7 @@ const rowsOf = (model) => {
   const rows = []; const walk = (n, depth, p) => {
     const t = typeOf(n); const isEmb = n.container || (n.children.length > 0) || n.t === 'Map';
     const icon = n.name === '_id' && depth === 0 ? 'K' : n.ref ? 'L' : isEmb ? 'E' : ' ';
-    rows.push({ icon, name: n.name, type: t, depth, path: p, line: `${icon} ${N.repeat(3 * depth)}${n.name}\t${t}` });
+    rows.push({ icon, name: n.name, type: t, depth, path: p, refTo: n.ref ? n.refTo : null, line: `${icon} ${N.repeat(3 * depth)}${n.name}\t${t}` });
     n.children.forEach((c) => walk(c, depth + 1, p + '.' + c.name));
   };
   const top = model.root.children; const id = top.find((c) => c.name === '_id');
