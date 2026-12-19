@@ -1,6 +1,6 @@
 const fs = require('fs'); const path = require('path');
 const { sequence, activity, toSvg, toDrawio } = require('./lib');
-const D = require('./diagrams');
+const D = { ...require('./diagrams'), ...require('./diagrams2') };
 const only = process.argv.slice(2);
 for (const [name, spec] of Object.entries(D)) {
   if (only.length && !only.some((o) => name.startsWith(o))) continue;
