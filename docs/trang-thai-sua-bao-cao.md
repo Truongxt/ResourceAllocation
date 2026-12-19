@@ -2,6 +2,8 @@
 
 > **Ghi chú 19/12/2026:** các số liệu bên dưới là số lúc đối chiếu (08/12). Số hiện hành: file làm việc `docs/218_110_Truong_Tien_TaiLieu_CapNhat_19-12-2026.docx`; 154 endpoint trên 14 file route; seed xóa 15 collection (đã thêm `Attachment`); 51 bộ server (2.771 ca); web 8 bộ logic 152 ca + 33 file component 148 ca; mobile 4 bộ logic 70 ca + 11 file jest-expo 63 ca; e2e 95/95. Các đường dẫn `docs/media/`, `docs/UML_test_images/`, `docs/uml_class_v1_ky_thuat/`, `docs/uml_class_v2_3_hinh/` và hai bản docx 08-12, 15-12 nhắc bên dưới đã được dọn khỏi repo ngày 19/12/2026 (lấy lại từ lịch sử git nếu cần).
 
+> **Ghi chú 20/12/2026:** thêm mục 4.6.3 "Thực nghiệm ở quy mô lớn" (Bảng 4-14 đến 4-17; bảng Đánh giá hệ thống thành Bảng 4-18) theo yêu cầu thử với số việc và nhân sự lớn hơn; báo cáo thành 154 trang. Cập nhật kèm Bảng 4-18, mục 5.1, hai gạch đầu dòng mới ở 5.2 (server chạy thuật toán đồng bộ; dữ liệu quá tải) và gạch đầu dòng hàng đợi ở 5.3. Script: `docs/paper/run-scale-benchmark.js` (thuật toán, kết quả thô trong `docs/paper/scale-results/`) và `server/tests/load-scale.mjs` (API, cờ `--probe` đo độ trễ khi GA đang chạy); tổng hợp ở `docs/paper/ket-qua-quy-mo-lon.md`. `docs/BaoCao_RAO_DayDu.md` chưa có mục này.
+
 File làm việc hiện hành: `docs/218_110_Truong_Tien_TaiLieu_CapNhat_08-12-2026.docx` (bản 07-12 và bản gốc 21-11 giữ nguyên). File này là bản theo dõi chính; checklist gốc `muc-can-kiem-tra-bao-cao.md` (trong Project) là bản lập ban đầu, số mục theo checklist đó. Bản Markdown đầy đủ: `docs/BaoCao_RAO_DayDu.md` (ảnh trong `docs/media`).
 
 ## Định dạng (lần 8)
