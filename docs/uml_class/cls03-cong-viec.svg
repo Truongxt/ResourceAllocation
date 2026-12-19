@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 734" width="568" height="734" font-family="Arial, 'Segoe UI', sans-serif">
+<style>.t{font-size:12.5px;fill:#111}.ty{fill:#64748b}.tb{font-size:13.5px;font-weight:700;fill:#111}.ts{font-size:11px;font-style:italic;fill:#334155}.lab{font-size:11.5px;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.mu{font-size:11.5px;fill:#111;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.fr{font-size:13.5px;font-weight:700;fill:#334155}.ttl{font-size:17px;font-weight:700;fill:#111}</style>
+<rect width="568" height="734" fill="#fff"/>
+<polyline points="80,190 80,104" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="74.5,114 80,104 85.5,114" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="181.3,190 181.3,164 227.1,164 227.1,190" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="232.6,180 227.1,190 221.6,180" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="254,266 326,266" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="238,266 246,271 254,266 246,261" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="254,438 326,438" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="238,438 246,443 254,438 246,433" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="84,550 84,600" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="84,534 79,542 84,550 89,542" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="227.1,550 227.1,600" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="227.1,534 222.1,542 227.1,550 232.1,542" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<rect x="20" y="20" width="120" height="84" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="20" y="20" width="120" height="36" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="80" y="37" class="ts" text-anchor="middle">«xem CLS-01»</text>
+<text x="80" y="52" class="tb" text-anchor="middle">Member</text>
+<line x1="20" y1="80" x2="140" y2="80" stroke="#64748b" stroke-width="1.2"/>
+<line x1="20" y1="56" x2="140" y2="56" stroke="#64748b" stroke-width="1.2"/>
+<rect x="20" y="190" width="218" height="344" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="190" width="218" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="129" y="207" class="tb" text-anchor="middle">Task</text>
+<text x="28" y="230.5" class="t">- title: String</text>
+<text x="28" y="246.5" class="t">- description: String</text>
+<text x="28" y="262.5" class="t">- status: TaskStatus</text>
+<text x="28" y="278.5" class="t">- priority: Priority</text>
+<text x="28" y="294.5" class="t">- startDate: Date</text>
+<text x="28" y="310.5" class="t">- endDate: Date</text>
+<text x="28" y="326.5" class="t">- estimatedHours: Number</text>
+<text x="28" y="342.5" class="t">- actualHours: Number</text>
+<text x="28" y="358.5" class="t">- progress: Number</text>
+<line x1="20" y1="366" x2="238" y2="366" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="28" y="382.5" class="t">+ create(): Task</text>
+<text x="28" y="398.5" class="t">+ assign(user): void</text>
+<text x="28" y="414.5" class="t">+ updateProgress(percent): void</text>
+<text x="28" y="430.5" class="t">+ changeStatus(status): void</text>
+<text x="28" y="446.5" class="t">+ changeDeadline(date): void</text>
+<text x="28" y="462.5" class="t">+ addDependency(task): void</text>
+<text x="28" y="478.5" class="t">+ addSubtask(task): void</text>
+<text x="28" y="494.5" class="t">+ moveToGroup(group): void</text>
+<text x="28" y="510.5" class="t">+ reassign(user): void</text>
+<text x="28" y="526.5" class="t">+ addFollower(user): void</text>
+<line x1="20" y1="214" x2="238" y2="214" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="326" y="190" width="212" height="152" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="326" y="190" width="212" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="432" y="207" class="tb" text-anchor="middle">ResultReport</text>
+<text x="334" y="230.5" class="t">- summary: String</text>
+<text x="334" y="246.5" class="t">- actualHours: Number</text>
+<text x="334" y="262.5" class="t">- submittedAt: Date</text>
+<text x="334" y="278.5" class="t">- approvedAt: Date</text>
+<line x1="326" y1="286" x2="538" y2="286" stroke="#475569" stroke-width="1.2"/>
+<text x="334" y="302.5" class="t">+ submit(): void</text>
+<text x="334" y="318.5" class="t">+ approve(): void</text>
+<text x="334" y="334.5" class="t">+ reject(reason: String): void</text>
+<line x1="326" y1="214" x2="538" y2="214" stroke="#475569" stroke-width="1.2"/>
+<rect x="326" y="370" width="212" height="136" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="326" y="370" width="212" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="432" y="387" class="tb" text-anchor="middle">Attachment</text>
+<text x="334" y="410.5" class="t">- fileName: String</text>
+<text x="334" y="426.5" class="t">- mimeType: String</text>
+<text x="334" y="442.5" class="t">- size: Number</text>
+<line x1="326" y1="450" x2="538" y2="450" stroke="#475569" stroke-width="1.2"/>
+<text x="334" y="466.5" class="t">+ upload(file): void</text>
+<text x="334" y="482.5" class="t">+ download(): File</text>
+<text x="334" y="498.5" class="t">+ remove(): void</text>
+<line x1="326" y1="394" x2="538" y2="394" stroke="#475569" stroke-width="1.2"/>
+<rect x="20" y="600" width="128" height="104" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="20" y="600" width="128" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="84" y="617" class="tb" text-anchor="middle">Comment</text>
+<text x="28" y="640.5" class="t">- content: String</text>
+<text x="28" y="656.5" class="t">- createdAt: Date</text>
+<line x1="20" y1="664" x2="148" y2="664" stroke="#475569" stroke-width="1.2"/>
+<text x="28" y="680.5" class="t">+ post(): void</text>
+<text x="28" y="696.5" class="t">+ remove(): void</text>
+<line x1="20" y1="624" x2="148" y2="624" stroke="#475569" stroke-width="1.2"/>
+<rect x="200" y="600" width="159" height="88" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="200" y="600" width="159" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="279.5" y="617" class="tb" text-anchor="middle">ChecklistItem</text>
+<text x="208" y="640.5" class="t">- title: String</text>
+<text x="208" y="656.5" class="t">- isCompleted: Boolean</text>
+<line x1="200" y1="664" x2="359" y2="664" stroke="#475569" stroke-width="1.2"/>
+<text x="208" y="680.5" class="t">+ toggle(): void</text>
+<line x1="200" y1="624" x2="359" y2="624" stroke="#475569" stroke-width="1.2"/>
+<text x="86" y="151" class="lab" text-anchor="start">người thực hiện</text>
+<text x="69" y="179" class="mu" text-anchor="middle">*</text>
+<text x="69" y="123" class="mu" text-anchor="middle">0..1</text>
+<text x="204.2" y="159" class="lab" text-anchor="middle">công việc con</text>
+<text x="170.3" y="179" class="mu" text-anchor="middle">0..*</text>
+<text x="238.1" y="179" class="mu" text-anchor="middle">0..1</text>
+<text x="253" y="259" class="mu" text-anchor="middle">1</text>
+<text x="311" y="259" class="mu" text-anchor="middle">0..1</text>
+<text x="253" y="431" class="mu" text-anchor="middle">1</text>
+<text x="311" y="431" class="mu" text-anchor="middle">0..20</text>
+<text x="95" y="553" class="mu" text-anchor="middle">1</text>
+<text x="95" y="589" class="mu" text-anchor="middle">0..*</text>
+<text x="238.1" y="553" class="mu" text-anchor="middle">1</text>
+<text x="238.1" y="589" class="mu" text-anchor="middle">0..*</text>
+</svg>

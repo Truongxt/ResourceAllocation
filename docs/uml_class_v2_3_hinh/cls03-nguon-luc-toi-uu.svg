@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 988" width="1340" height="988" font-family="Arial, 'Segoe UI', sans-serif">
+<style>.t{font-size:12.5px;fill:#111}.tb{font-size:13.5px;font-weight:700;fill:#111}.ts{font-size:11px;font-style:italic;fill:#334155}.lab{font-size:11.5px;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.mu{font-size:11.5px;fill:#111;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.fr{font-size:13.5px;font-weight:700;fill:#334155}.ttl{font-size:17px;font-weight:700;fill:#111}</style>
+<rect width="1340" height="988" fill="#fff"/>
+<polyline points="134,160 134,250" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="147,530 147,640" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="147,514 142,522 147,530 152,522" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="202.4,530 202.4,577 380.2,577 380.2,640" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="202.4,514 197.4,522 202.4,530 207.4,522" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="330,364 248,364" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="258,369.5 248,364 258,358.5" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="766,250 766,160" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="760.5,170 766,160 771.5,170" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="706.6,482 706.6,475.2 502,475.2" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="706.6,466 701.6,474 706.6,482 711.6,474" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="800.5,466 800.5,560" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="806,550 800.5,560 795,550" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="330,474.4 248,474.4" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="258,479.9 248,474.4 258,468.9" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="902,293.2 951,293.2 951,96 1000,96" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="990,90.5 1000,96 990,101.5" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1123.5,270 1123.5,146" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="1123.5,132 1116.5,146 1130.5,146" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1247,531.2 1270,560 1270,110 1259,103.3" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="1247,96 1255.3,109.3 1262.6,97.3" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1247,726 1290,735 1290,125 1260.3,114.9" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="1247,110.4 1258,121.5 1262.5,108.3" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1123.5,422 1123.5,500" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="1129,490 1123.5,500 1118,490" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="877,825.2 960,825.2 960,726 1000,726" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="990,720.5 1000,726 990,731.5" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="533,310 606.5,310 606.5,282.4 680,282.4" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="670,276.9 680,282.4 670,287.9" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<rect x="20" y="60" width="228" height="100" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="20" y="60" width="228" height="36" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="134" y="77" class="ts" text-anchor="middle">«xem CLS-01»</text>
+<text x="134" y="92" class="tb" text-anchor="middle" font-style="italic">User</text>
+<text x="28" y="112.5" class="t">- name: String</text>
+<text x="28" y="128.5" class="t">- email: String</text>
+<line x1="20" y1="136" x2="248" y2="136" stroke="#64748b" stroke-width="1.2"/>
+<text x="28" y="152.5" class="t">+ login(email, password): Boolean</text>
+<line x1="20" y1="96" x2="248" y2="96" stroke="#64748b" stroke-width="1.2"/>
+<rect x="680" y="60" width="172" height="100" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="680" y="60" width="172" height="36" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="766" y="77" class="ts" text-anchor="middle">«xem CLS-02»</text>
+<text x="766" y="92" class="tb" text-anchor="middle">Task</text>
+<text x="688" y="112.5" class="t">- title: String</text>
+<text x="688" y="128.5" class="t">- estimatedHours: Number</text>
+<line x1="680" y1="136" x2="852" y2="136" stroke="#64748b" stroke-width="1.2"/>
+<text x="688" y="152.5" class="t">+ assign(user): void</text>
+<line x1="680" y1="96" x2="852" y2="96" stroke="#64748b" stroke-width="1.2"/>
+<rect x="20" y="250" width="228" height="264" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="250" width="228" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="134" y="267" class="tb" text-anchor="middle">Resource</text>
+<text x="28" y="290.5" class="t">- employeeId: String</text>
+<text x="28" y="306.5" class="t">- position: String</text>
+<text x="28" y="322.5" class="t">- maxCapacity: Number</text>
+<text x="28" y="338.5" class="t">- fte: Number</text>
+<text x="28" y="354.5" class="t">- currentWorkload: Number</text>
+<text x="28" y="370.5" class="t">- hourlyRate: Number</text>
+<text x="28" y="386.5" class="t">- availability: Availability</text>
+<line x1="20" y1="394" x2="248" y2="394" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="28" y="410.5" class="t">+ importFromCsv(file): Resource[]</text>
+<text x="28" y="426.5" class="t">+ updateSkills(skills): void</text>
+<text x="28" y="442.5" class="t">+ calculateWorkload(): Number</text>
+<text x="28" y="458.5" class="t">+ utilizationRate(): Number</text>
+<text x="28" y="474.5" class="t">+ isOverloaded(): Boolean</text>
+<text x="28" y="490.5" class="t">+ isAvailable(period): Boolean</text>
+<text x="28" y="506.5" class="t">+ remove(): void</text>
+<line x1="20" y1="274" x2="248" y2="274" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="20" y="640" width="254" height="168" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="20" y="640" width="254" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="147" y="657" class="tb" text-anchor="middle">Skill</text>
+<text x="28" y="680.5" class="t">- name: String</text>
+<text x="28" y="696.5" class="t">- level: Number</text>
+<text x="28" y="712.5" class="t">- selfLevel: Number</text>
+<text x="28" y="728.5" class="t">- managerLevel: Number</text>
+<text x="28" y="744.5" class="t">- evaluationStatus: String</text>
+<line x1="20" y1="752" x2="274" y2="752" stroke="#475569" stroke-width="1.2"/>
+<text x="28" y="768.5" class="t">+ selfEvaluate(level, evidence): void</text>
+<text x="28" y="784.5" class="t">+ managerApprove(level): void</text>
+<text x="28" y="800.5" class="t">+ returnForRevision(feedback): void</text>
+<line x1="20" y1="664" x2="274" y2="664" stroke="#475569" stroke-width="1.2"/>
+<rect x="340" y="640" width="134" height="120" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="340" y="640" width="134" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="407" y="657" class="tb" text-anchor="middle">LeavePeriod</text>
+<text x="348" y="680.5" class="t">- startDate: Date</text>
+<text x="348" y="696.5" class="t">- endDate: Date</text>
+<text x="348" y="712.5" class="t">- reason: String</text>
+<line x1="340" y1="720" x2="474" y2="720" stroke="#475569" stroke-width="1.2"/>
+<text x="348" y="736.5" class="t">+ register(): void</text>
+<text x="348" y="752.5" class="t">+ cancel(): void</text>
+<line x1="340" y1="664" x2="474" y2="664" stroke="#475569" stroke-width="1.2"/>
+<rect x="330" y="250" width="203" height="120" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="330" y="250" width="203" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="431.5" y="267" class="tb" text-anchor="middle">WorkloadSnapshot</text>
+<text x="338" y="290.5" class="t">- date: Date</text>
+<text x="338" y="306.5" class="t">- workload: Number</text>
+<text x="338" y="322.5" class="t">- capacity: Number</text>
+<text x="338" y="338.5" class="t">- utilization: Number</text>
+<line x1="330" y1="346" x2="533" y2="346" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="338" y="362.5" class="t">+ capture(): WorkloadSnapshot</text>
+<line x1="330" y1="274" x2="533" y2="274" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="680" y="560" width="241" height="136" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="680" y="560" width="241" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="800.5" y="577" class="tb" text-anchor="middle">Report</text>
+<text x="688" y="600.5" class="t">- reportType: String</text>
+<text x="688" y="616.5" class="t">- period: String</text>
+<text x="688" y="632.5" class="t">- generatedAt: Date</text>
+<line x1="680" y1="640" x2="921" y2="640" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="688" y="656.5" class="t">+ generateDashboard(): Report</text>
+<text x="688" y="672.5" class="t">+ viewResultsByPerson(user): Report</text>
+<text x="688" y="688.5" class="t">+ export(format: csv | pdf): File</text>
+<line x1="680" y1="584" x2="921" y2="584" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="680" y="250" width="222" height="216" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="680" y="250" width="222" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="791" y="267" class="tb" text-anchor="middle">OptimizationRun</text>
+<text x="688" y="290.5" class="t">- algorithm: String</text>
+<text x="688" y="306.5" class="t">- status: String</text>
+<text x="688" y="322.5" class="t">- fitness: Number</text>
+<text x="688" y="338.5" class="t">- executionTime: Number</text>
+<text x="688" y="354.5" class="t">- isApplied: Boolean</text>
+<text x="688" y="370.5" class="t">- isRolledBack: Boolean</text>
+<line x1="680" y1="378" x2="902" y2="378" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="688" y="394.5" class="t">+ start(algorithm, params): void</text>
+<text x="688" y="410.5" class="t">+ preview(): Assignment[]</text>
+<text x="688" y="426.5" class="t">+ compareWith(run): Report</text>
+<text x="688" y="442.5" class="t">+ apply(): void</text>
+<text x="688" y="458.5" class="t">+ rollback(): void</text>
+<line x1="680" y1="274" x2="902" y2="274" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="330" y="440" width="172" height="88" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="330" y="440" width="172" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="416" y="457" class="tb" text-anchor="middle">Assignment</text>
+<text x="338" y="480.5" class="t">- estimatedHours: Number</text>
+<text x="338" y="496.5" class="t">- skillMatch: Number</text>
+<line x1="330" y1="504" x2="502" y2="504" stroke="#475569" stroke-width="1.2"/>
+<line x1="330" y1="464" x2="502" y2="464" stroke="#475569" stroke-width="1.2"/>
+<rect x="1000" y="60" width="247" height="72" fill="#fff" stroke="#9d174d" stroke-width="1.5"/>
+<rect x="1000" y="60" width="247" height="24" fill="#fce7f3" stroke="#9d174d" stroke-width="1.5"/>
+<text x="1123.5" y="77" class="tb" text-anchor="middle" font-style="italic">OptimizationAlgorithm</text>
+<text x="1008" y="100.5" class="t">- weights: Object</text>
+<line x1="1000" y1="108" x2="1247" y2="108" stroke="#9d174d" stroke-width="1.2"/>
+<text x="1008" y="124.5" class="t">+ optimize(tasks, resources): Result</text>
+<line x1="1000" y1="84" x2="1247" y2="84" stroke="#9d174d" stroke-width="1.2"/>
+<rect x="1000" y="270" width="247" height="152" fill="#fff" stroke="#9d174d" stroke-width="1.5"/>
+<rect x="1000" y="270" width="247" height="24" fill="#fce7f3" stroke="#9d174d" stroke-width="1.5"/>
+<text x="1123.5" y="287" class="tb" text-anchor="middle">GeneticAlgorithm</text>
+<text x="1008" y="310.5" class="t">- populationSize: Number</text>
+<text x="1008" y="326.5" class="t">- maxGenerations: Number</text>
+<text x="1008" y="342.5" class="t">- crossoverRate: Number</text>
+<text x="1008" y="358.5" class="t">- mutationRate: Number</text>
+<line x1="1000" y1="366" x2="1247" y2="366" stroke="#9d174d" stroke-width="1.2"/>
+<text x="1008" y="382.5" class="t">+ optimize(tasks, resources): Result</text>
+<text x="1008" y="398.5" class="t">- crossover(): Number[]</text>
+<text x="1008" y="414.5" class="t">- mutate(): Number[]</text>
+<line x1="1000" y1="294" x2="1247" y2="294" stroke="#9d174d" stroke-width="1.2"/>
+<rect x="1000" y="500" width="247" height="104" fill="#fff" stroke="#9d174d" stroke-width="1.5"/>
+<rect x="1000" y="500" width="247" height="24" fill="#fce7f3" stroke="#9d174d" stroke-width="1.5"/>
+<text x="1123.5" y="517" class="tb" text-anchor="middle">CSPSolver</text>
+<text x="1008" y="540.5" class="t">- timeout: Number</text>
+<text x="1008" y="556.5" class="t">- minSkillMatchThreshold: Number</text>
+<line x1="1000" y1="564" x2="1247" y2="564" stroke="#9d174d" stroke-width="1.2"/>
+<text x="1008" y="580.5" class="t">+ optimize(tasks, resources): Result</text>
+<text x="1008" y="596.5" class="t">+ buildFeasibleDomains(): Number[][]</text>
+<line x1="1000" y1="524" x2="1247" y2="524" stroke="#9d174d" stroke-width="1.2"/>
+<rect x="1000" y="690" width="247" height="72" fill="#fff" stroke="#9d174d" stroke-width="1.5"/>
+<rect x="1000" y="690" width="247" height="24" fill="#fce7f3" stroke="#9d174d" stroke-width="1.5"/>
+<text x="1123.5" y="707" class="tb" text-anchor="middle">GreedyAllocator</text>
+<line x1="1000" y1="738" x2="1247" y2="738" stroke="#9d174d" stroke-width="1.2"/>
+<text x="1008" y="754.5" class="t">+ optimize(tasks, resources): Result</text>
+<line x1="1000" y1="714" x2="1247" y2="714" stroke="#9d174d" stroke-width="1.2"/>
+<rect x="680" y="790" width="197" height="88" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="680" y="790" width="197" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="778.5" y="807" class="tb" text-anchor="middle">BenchmarkRunner</text>
+<text x="688" y="830.5" class="t">- datasetSize: Number</text>
+<line x1="680" y1="838" x2="877" y2="838" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="688" y="854.5" class="t">+ generateDataset(): Dataset</text>
+<text x="688" y="870.5" class="t">+ runComparison(): Report</text>
+<line x1="680" y1="814" x2="877" y2="814" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="140" y="209" class="lab" text-anchor="start">là</text>
+<text x="145" y="179" class="mu" text-anchor="middle">1</text>
+<text x="145" y="239" class="mu" text-anchor="middle">0..1</text>
+<text x="153" y="581" class="lab" text-anchor="start">kỹ năng</text>
+<text x="158" y="533" class="mu" text-anchor="middle">1</text>
+<text x="158" y="629" class="mu" text-anchor="middle">0..*</text>
+<text x="291.3" y="572" class="lab" text-anchor="middle">lịch nghỉ</text>
+<text x="213.4" y="533" class="mu" text-anchor="middle">1</text>
+<text x="391.2" y="629" class="mu" text-anchor="middle">0..*</text>
+<text x="289" y="359" class="lab" text-anchor="middle">của</text>
+<text x="315" y="379" class="mu" text-anchor="middle">*</text>
+<text x="263" y="379" class="mu" text-anchor="middle">1</text>
+<text x="772" y="209" class="lab" text-anchor="start">phân bổ</text>
+<text x="604.3" y="470.2" class="lab" text-anchor="middle">kết quả</text>
+<text x="717.6" y="485" class="mu" text-anchor="middle">1</text>
+<text x="517" y="490.2" class="mu" text-anchor="middle">0..*</text>
+<text x="806.5" y="517" class="lab" text-anchor="start">«so sánh»</text>
+<text x="289" y="469.4" class="lab" text-anchor="middle">nhân sự</text>
+<text x="315" y="489.4" class="mu" text-anchor="middle">*</text>
+<text x="263" y="489.4" class="mu" text-anchor="middle">1</text>
+<text x="957" y="198.6" class="lab" text-anchor="start">dùng</text>
+<text x="917" y="286.2" class="mu" text-anchor="middle">*</text>
+<text x="985" y="89" class="mu" text-anchor="middle">1</text>
+<text x="1129.5" y="465" class="lab" text-anchor="start">miền khả thi (Hybrid)</text>
+<text x="966" y="779.6" class="lab" text-anchor="start">chạy</text>
+<text x="569.8" y="305" class="lab" text-anchor="middle">«đầu vào tải»</text>
+<text x="20" y="960" class="ts" text-anchor="start">OptimizationAlgorithm là lớp trừu tượng khái niệm gom giao diện chung của ba bộ giải (trong mã nguồn mỗi bộ giải là một lớp độc lập).</text>
+<text x="20" y="978" class="ts" text-anchor="start">Hybrid không phải lớp riêng: CSPSolver.buildFeasibleDomains() cấp miền khả thi cho GeneticAlgorithm. Hộp «xem CLS-…» chỉ nhắc lại lớp đã mô tả ở sơ đồ khác.</text>
+</svg>

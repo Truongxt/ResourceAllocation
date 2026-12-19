@@ -1,0 +1,248 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1449 1462" width="1449" height="1462" font-family="Arial, 'Segoe UI', sans-serif">
+<style>.t{font-size:12.5px;fill:#111}.tb{font-size:13.5px;font-weight:700;fill:#111}.ts{font-size:11px;font-style:italic;fill:#334155}.lab{font-size:11.5px;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.mu{font-size:11.5px;fill:#111;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.fr{font-size:13.5px;font-weight:700;fill:#334155}.ttl{font-size:17px;font-weight:700;fill:#111}</style>
+<rect width="1449" height="1462" fill="#fff"/>
+<rect x="2" y="26" width="1226" height="184" rx="6" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="7 4"/>
+<text x="14" y="47" class="fr">Khung ứng dụng và điều hướng</text>
+<rect x="2" y="296" width="809" height="264" rx="6" fill="#fffbeb" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="7 4"/>
+<text x="14" y="317" class="fr">Context toàn cục</text>
+<rect x="2" y="576" width="1404" height="200" rx="6" fill="#eff6ff" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="7 4"/>
+<text x="14" y="597" class="fr">Trang (page)</text>
+<rect x="2" y="856" width="1417" height="516" rx="6" fill="#f0fdf4" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="7 4"/>
+<text x="14" y="1362" class="fr">Dịch vụ phía client (gọi REST API)</text>
+<polyline points="204,93.6 247,93.6 247,112.8 290,112.8" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="280,107.3 290,112.8 280,118.3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="487,112.8 523.5,112.8 523.5,106.4 560,106.4" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="550,100.9 560,106.4 550,111.9" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1054,106.4 1062,106.4 1062,100 1056,100" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="1070,100 1056,93 1056,107" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="444,192 444,330" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="449.5,320 444,330 438.5,320" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="128,726 128,890" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="133.5,880 128,890 122.5,880" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="419,758 419,890" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="424.5,880 419,890 413.5,880" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="713.5,758 713.5,890" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="719,880 713.5,890 708,880" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="998.5,742 998.5,890" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="1004,880 998.5,890 993,880" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1280.5,758 1280.5,890" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="1286,880 1280.5,890 1275,880" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="128,1054 128,1150 614.7,1150 614.7,1210" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="620.2,1200 614.7,1210 609.2,1200" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="419,1054 419,1150 664.1,1150 664.1,1210" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="669.6,1200 664.1,1210 658.6,1200" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="713.5,1054 713.5,1210" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="719,1200 713.5,1210 708,1200" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="998.5,1038 998.5,1150 762.9,1150 762.9,1210" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="768.4,1200 762.9,1210 757.4,1200" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1280.5,1070 1280.5,1150 812.3,1150 812.3,1210" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="817.8,1200 812.3,1210 806.8,1200" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="837,1256.4 940,1256.4" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="930,1250.9 940,1256.4 930,1261.9" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<rect x="20" y="60" width="184" height="84" fill="#fff" stroke="#075985" stroke-width="1.5"/>
+<rect x="20" y="60" width="184" height="36" fill="#e0f2fe" stroke="#075985" stroke-width="1.5"/>
+<text x="112" y="77" class="ts" text-anchor="middle">«component»</text>
+<text x="112" y="92" class="tb" text-anchor="middle">App</text>
+<text x="28" y="112.5" class="t">+ isAuthenticated: Boolean</text>
+<line x1="20" y1="120" x2="204" y2="120" stroke="#075985" stroke-width="1.2"/>
+<text x="28" y="136.5" class="t">+ render(): Element</text>
+<line x1="20" y1="96" x2="204" y2="96" stroke="#075985" stroke-width="1.2"/>
+<rect x="290" y="60" width="197" height="132" fill="#fff" stroke="#075985" stroke-width="1.5"/>
+<rect x="290" y="60" width="197" height="36" fill="#e0f2fe" stroke="#075985" stroke-width="1.5"/>
+<text x="388.5" y="77" class="ts" text-anchor="middle">«component»</text>
+<text x="388.5" y="92" class="tb" text-anchor="middle">ProtectedRoute</text>
+<text x="298" y="112.5" class="t">+ roles: String[]</text>
+<text x="298" y="128.5" class="t">+ app: String</text>
+<text x="298" y="144.5" class="t">+ module: String</text>
+<line x1="290" y1="152" x2="487" y2="152" stroke="#075985" stroke-width="1.2"/>
+<text x="298" y="168.5" class="t">+ render(): Element</text>
+<text x="298" y="184.5" class="t">- forbiddenScreen(): Element</text>
+<line x1="290" y1="96" x2="487" y2="96" stroke="#075985" stroke-width="1.2"/>
+<rect x="560" y="60" width="146" height="116" fill="#fff" stroke="#075985" stroke-width="1.5"/>
+<rect x="560" y="60" width="146" height="36" fill="#e0f2fe" stroke="#075985" stroke-width="1.5"/>
+<text x="633" y="77" class="ts" text-anchor="middle">«component»</text>
+<text x="633" y="92" class="tb" text-anchor="middle">AppLayout</text>
+<text x="568" y="112.5" class="t">- collapsed: Boolean</text>
+<text x="568" y="128.5" class="t">- isMobile: Boolean</text>
+<text x="568" y="144.5" class="t">- menuOpen: Boolean</text>
+<line x1="560" y1="152" x2="706" y2="152" stroke="#075985" stroke-width="1.2"/>
+<text x="568" y="168.5" class="t">+ render(): Element</text>
+<line x1="560" y1="96" x2="706" y2="96" stroke="#075985" stroke-width="1.2"/>
+<rect x="800" y="60" width="254" height="116" fill="#fff" stroke="#075985" stroke-width="1.5"/>
+<rect x="800" y="60" width="254" height="36" fill="#e0f2fe" stroke="#075985" stroke-width="1.5"/>
+<text x="927" y="77" class="ts" text-anchor="middle">«component»</text>
+<text x="927" y="92" class="tb" text-anchor="middle">RouteErrorBoundary</text>
+<text x="808" y="112.5" class="t">- state: Object</text>
+<line x1="800" y1="120" x2="1054" y2="120" stroke="#075985" stroke-width="1.2"/>
+<text x="808" y="136.5" class="t">+ getDerivedStateFromError(e): Object</text>
+<text x="808" y="152.5" class="t">+ componentDidCatch(e): void</text>
+<text x="808" y="168.5" class="t">+ render(): Element</text>
+<line x1="800" y1="96" x2="1054" y2="96" stroke="#075985" stroke-width="1.2"/>
+<rect x="1070" y="60" width="140" height="100" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="1070" y="60" width="140" height="36" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="1140" y="77" class="ts" text-anchor="middle">«thư viện»</text>
+<text x="1140" y="92" class="tb" text-anchor="middle">React.Component</text>
+<text x="1078" y="112.5" class="t">+ props: Object</text>
+<text x="1078" y="128.5" class="t">+ state: Object</text>
+<line x1="1070" y1="136" x2="1210" y2="136" stroke="#64748b" stroke-width="1.2"/>
+<text x="1078" y="152.5" class="t">+ render(): Element</text>
+<line x1="1070" y1="96" x2="1210" y2="96" stroke="#64748b" stroke-width="1.2"/>
+<rect x="20" y="330" width="266" height="148" fill="#fff" stroke="#92400e" stroke-width="1.5"/>
+<rect x="20" y="330" width="266" height="36" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+<text x="153" y="347" class="ts" text-anchor="middle">«context»</text>
+<text x="153" y="362" class="tb" text-anchor="middle">SocketContext</text>
+<text x="28" y="382.5" class="t">+ socket: Socket</text>
+<text x="28" y="398.5" class="t">+ notifications: Notification[]</text>
+<text x="28" y="414.5" class="t">+ unreadCount: Number</text>
+<line x1="20" y1="422" x2="286" y2="422" stroke="#92400e" stroke-width="1.2"/>
+<text x="28" y="438.5" class="t">+ markAsRead(id): Promise&lt;void&gt;</text>
+<text x="28" y="454.5" class="t">+ markAllAsRead(): Promise&lt;void&gt;</text>
+<text x="28" y="470.5" class="t">+ refreshNotifications(): Promise&lt;void&gt;</text>
+<line x1="20" y1="366" x2="286" y2="366" stroke="#92400e" stroke-width="1.2"/>
+<rect x="330" y="330" width="228" height="212" fill="#fff" stroke="#92400e" stroke-width="1.5"/>
+<rect x="330" y="330" width="228" height="36" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+<text x="444" y="347" class="ts" text-anchor="middle">«context»</text>
+<text x="444" y="362" class="tb" text-anchor="middle">AuthContext</text>
+<text x="338" y="382.5" class="t">+ user: User</text>
+<text x="338" y="398.5" class="t">+ isAuthenticated: Boolean</text>
+<text x="338" y="414.5" class="t">+ loading: Boolean</text>
+<line x1="330" y1="422" x2="558" y2="422" stroke="#92400e" stroke-width="1.2"/>
+<text x="338" y="438.5" class="t">+ login(): Promise&lt;void&gt;</text>
+<text x="338" y="454.5" class="t">+ logout(): Promise&lt;void&gt;</text>
+<text x="338" y="470.5" class="t">+ register(): Promise&lt;void&gt;</text>
+<text x="338" y="486.5" class="t">+ verify2FALogin(): Promise&lt;void&gt;</text>
+<text x="338" y="502.5" class="t">+ hasAppAccess(app): Boolean</text>
+<text x="338" y="518.5" class="t">+ canViewModule(m): Boolean</text>
+<text x="338" y="534.5" class="t">+ canManageModule(m): Boolean</text>
+<line x1="330" y1="366" x2="558" y2="366" stroke="#92400e" stroke-width="1.2"/>
+<rect x="640" y="330" width="153" height="84" fill="#fff" stroke="#92400e" stroke-width="1.5"/>
+<rect x="640" y="330" width="153" height="36" fill="#fef3c7" stroke="#92400e" stroke-width="1.5"/>
+<text x="716.5" y="347" class="ts" text-anchor="middle">«context»</text>
+<text x="716.5" y="362" class="tb" text-anchor="middle">ThemeContext</text>
+<text x="648" y="382.5" class="t">+ isDark: Boolean</text>
+<line x1="640" y1="390" x2="793" y2="390" stroke="#92400e" stroke-width="1.2"/>
+<text x="648" y="406.5" class="t">+ toggleTheme(): void</text>
+<line x1="640" y1="366" x2="793" y2="366" stroke="#92400e" stroke-width="1.2"/>
+<rect x="20" y="610" width="266" height="116" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="610" width="266" height="36" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="153" y="627" class="ts" text-anchor="middle">«page»</text>
+<text x="153" y="642" class="tb" text-anchor="middle">Login</text>
+<line x1="20" y1="670" x2="286" y2="670" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="28" y="686.5" class="t">+ onFinish(values): Promise&lt;void&gt;</text>
+<text x="28" y="702.5" class="t">+ handleVerifyEmailOtp(): Promise&lt;void&gt;</text>
+<text x="28" y="718.5" class="t">+ handleResendEmailOtp(): Promise&lt;void&gt;</text>
+<line x1="20" y1="646" x2="286" y2="646" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="305" y="610" width="241" height="148" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="305" y="610" width="241" height="36" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="425.5" y="627" class="ts" text-anchor="middle">«page»</text>
+<text x="425.5" y="642" class="tb" text-anchor="middle">Projects</text>
+<line x1="305" y1="670" x2="546" y2="670" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="313" y="686.5" class="t">+ loadProjects(): Promise&lt;void&gt;</text>
+<text x="313" y="702.5" class="t">+ handleFormSubmit(): Promise&lt;void&gt;</text>
+<text x="313" y="718.5" class="t">+ openDuplicate(): void</text>
+<text x="313" y="734.5" class="t">+ handleDelete(): Promise&lt;void&gt;</text>
+<text x="313" y="750.5" class="t">+ handleImportCSV(): void</text>
+<line x1="305" y1="646" x2="546" y2="646" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="590" y="610" width="247" height="148" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="590" y="610" width="247" height="36" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="713.5" y="627" class="ts" text-anchor="middle">«page»</text>
+<text x="713.5" y="642" class="tb" text-anchor="middle">Tasks</text>
+<line x1="590" y1="670" x2="837" y2="670" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="598" y="686.5" class="t">+ handleOpenCreate(): void</text>
+<text x="598" y="702.5" class="t">+ handleOpenEdit(): void</text>
+<text x="598" y="718.5" class="t">+ handleDrop(): Promise&lt;void&gt;</text>
+<text x="598" y="734.5" class="t">+ handleConfirmFail(): Promise&lt;void&gt;</text>
+<text x="598" y="750.5" class="t">+ exportTasks(): void</text>
+<line x1="590" y1="646" x2="837" y2="646" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="875" y="610" width="266" height="132" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="875" y="610" width="266" height="36" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="1008" y="627" class="ts" text-anchor="middle">«page»</text>
+<text x="1008" y="642" class="tb" text-anchor="middle">Resources</text>
+<line x1="875" y1="670" x2="1141" y2="670" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="883" y="686.5" class="t">+ handleResourceSubmit(): Promise&lt;void&gt;</text>
+<text x="883" y="702.5" class="t">+ handleSkillsSubmit(): Promise&lt;void&gt;</text>
+<text x="883" y="718.5" class="t">+ handleLeaveSubmit(): Promise&lt;void&gt;</text>
+<text x="883" y="734.5" class="t">+ handleDeleteResource(): Promise&lt;void&gt;</text>
+<line x1="875" y1="646" x2="1141" y2="646" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="1160" y="610" width="228" height="148" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="1160" y="610" width="228" height="36" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="1274" y="627" class="ts" text-anchor="middle">«page»</text>
+<text x="1274" y="642" class="tb" text-anchor="middle">Optimization</text>
+<line x1="1160" y1="670" x2="1388" y2="670" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="1168" y="686.5" class="t">+ handleRun(): Promise&lt;void&gt;</text>
+<text x="1168" y="702.5" class="t">+ handleViewResult(): void</text>
+<text x="1168" y="718.5" class="t">+ handleCompare(): Promise&lt;void&gt;</text>
+<text x="1168" y="734.5" class="t">+ handleApply(): Promise&lt;void&gt;</text>
+<text x="1168" y="750.5" class="t">+ handleRollback(): Promise&lt;void&gt;</text>
+<line x1="1160" y1="646" x2="1388" y2="646" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="20" y="890" width="216" height="164" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="20" y="890" width="216" height="36" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="128" y="907" class="ts" text-anchor="middle">«client service»</text>
+<text x="128" y="922" class="tb" text-anchor="middle">authService</text>
+<line x1="20" y1="950" x2="236" y2="950" stroke="#166534" stroke-width="1.2"/>
+<text x="28" y="966.5" class="t">+ register(): Promise&lt;Object&gt;</text>
+<text x="28" y="982.5" class="t">+ login(): Promise&lt;Object&gt;</text>
+<text x="28" y="998.5" class="t">+ refresh(): Promise&lt;Object&gt;</text>
+<text x="28" y="1014.5" class="t">+ logout(): Promise&lt;void&gt;</text>
+<text x="28" y="1030.5" class="t">+ getUsers(): Promise&lt;Object[]&gt;</text>
+<text x="28" y="1046.5" class="t">+ createUser(): Promise&lt;Object&gt;</text>
+<line x1="20" y1="926" x2="236" y2="926" stroke="#166534" stroke-width="1.2"/>
+<rect x="305" y="890" width="228" height="164" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="305" y="890" width="228" height="36" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="419" y="907" class="ts" text-anchor="middle">«client service»</text>
+<text x="419" y="922" class="tb" text-anchor="middle">projectService</text>
+<line x1="305" y1="950" x2="533" y2="950" stroke="#166534" stroke-width="1.2"/>
+<text x="313" y="966.5" class="t">+ getAll(): Promise&lt;Object[]&gt;</text>
+<text x="313" y="982.5" class="t">+ create(): Promise&lt;Object&gt;</text>
+<text x="313" y="998.5" class="t">+ addMember(): Promise&lt;Object&gt;</text>
+<text x="313" y="1014.5" class="t">+ archive(): Promise&lt;Object&gt;</text>
+<text x="313" y="1030.5" class="t">+ duplicate(): Promise&lt;Object&gt;</text>
+<text x="313" y="1046.5" class="t">+ bulkReassign(): Promise&lt;Object&gt;</text>
+<line x1="305" y1="926" x2="533" y2="926" stroke="#166534" stroke-width="1.2"/>
+<rect x="590" y="890" width="247" height="164" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="590" y="890" width="247" height="36" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="713.5" y="907" class="ts" text-anchor="middle">«client service»</text>
+<text x="713.5" y="922" class="tb" text-anchor="middle">taskService</text>
+<line x1="590" y1="950" x2="837" y2="950" stroke="#166534" stroke-width="1.2"/>
+<text x="598" y="966.5" class="t">+ getAll(): Promise&lt;Object[]&gt;</text>
+<text x="598" y="982.5" class="t">+ create(): Promise&lt;Object&gt;</text>
+<text x="598" y="998.5" class="t">+ updateStatus(): Promise&lt;Object&gt;</text>
+<text x="598" y="1014.5" class="t">+ complete(): Promise&lt;Object&gt;</text>
+<text x="598" y="1030.5" class="t">+ review(): Promise&lt;Object&gt;</text>
+<text x="598" y="1046.5" class="t">+ reassignPreview(): Promise&lt;Object&gt;</text>
+<line x1="590" y1="926" x2="837" y2="926" stroke="#166534" stroke-width="1.2"/>
+<rect x="875" y="890" width="247" height="148" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="875" y="890" width="247" height="36" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="998.5" y="907" class="ts" text-anchor="middle">«client service»</text>
+<text x="998.5" y="922" class="tb" text-anchor="middle">resourceService</text>
+<line x1="875" y1="950" x2="1122" y2="950" stroke="#166534" stroke-width="1.2"/>
+<text x="883" y="966.5" class="t">+ getAll(): Promise&lt;Object[]&gt;</text>
+<text x="883" y="982.5" class="t">+ updateSkills(): Promise&lt;Object&gt;</text>
+<text x="883" y="998.5" class="t">+ selfEvaluate(): Promise&lt;Object&gt;</text>
+<text x="883" y="1014.5" class="t">+ managerEvaluate(): Promise&lt;Object&gt;</text>
+<text x="883" y="1030.5" class="t">+ addMyLeave(): Promise&lt;Object&gt;</text>
+<line x1="875" y1="926" x2="1122" y2="926" stroke="#166534" stroke-width="1.2"/>
+<rect x="1160" y="890" width="241" height="180" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="1160" y="890" width="241" height="36" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="1280.5" y="907" class="ts" text-anchor="middle">«client service»</text>
+<text x="1280.5" y="922" class="tb" text-anchor="middle">optimizationService</text>
+<line x1="1160" y1="950" x2="1401" y2="950" stroke="#166534" stroke-width="1.2"/>
+<text x="1168" y="966.5" class="t">+ runGenetic(): Promise&lt;Object&gt;</text>
+<text x="1168" y="982.5" class="t">+ runCSP(): Promise&lt;Object&gt;</text>
+<text x="1168" y="998.5" class="t">+ runHybrid(): Promise&lt;Object&gt;</text>
+<text x="1168" y="1014.5" class="t">+ getPreview(): Promise&lt;Object&gt;</text>
+<text x="1168" y="1030.5" class="t">+ applyResult(): Promise&lt;Object&gt;</text>
+<text x="1168" y="1046.5" class="t">+ rollbackResult(): Promise&lt;Object&gt;</text>
+<text x="1168" y="1062.5" class="t">+ runBenchmark(): Promise&lt;Object&gt;</text>
+<line x1="1160" y1="926" x2="1401" y2="926" stroke="#166534" stroke-width="1.2"/>
+<rect x="590" y="1210" width="247" height="116" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="590" y="1210" width="247" height="36" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="713.5" y="1227" class="ts" text-anchor="middle">«axios instance»</text>
+<text x="713.5" y="1242" class="tb" text-anchor="middle">ApiClient</text>
+<text x="598" y="1262.5" class="t">+ baseURL: String</text>
+<line x1="590" y1="1270" x2="837" y2="1270" stroke="#166534" stroke-width="1.2"/>
+<text x="598" y="1286.5" class="t">+ request(config): Promise&lt;Response&gt;</text>
+<text x="598" y="1302.5" class="t">- runRefresh(): Promise&lt;String&gt;</text>
+<text x="598" y="1318.5" class="t">- clearSessionAndRedirect(): void</text>
+<line x1="590" y1="1246" x2="837" y2="1246" stroke="#166534" stroke-width="1.2"/>
+<rect x="940" y="1210" width="165" height="116" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="940" y="1210" width="165" height="36" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="1022.5" y="1227" class="ts" text-anchor="middle">«module»</text>
+<text x="1022.5" y="1242" class="tb" text-anchor="middle">tokenStore</text>
+<line x1="940" y1="1270" x2="1105" y2="1270" stroke="#166534" stroke-width="1.2"/>
+<text x="948" y="1286.5" class="t">+ getToken(): String</text>
+<text x="948" y="1302.5" class="t">+ setToken(token): void</text>
+<text x="948" y="1318.5" class="t">+ clearToken(): void</text>
+<line x1="940" y1="1246" x2="1105" y2="1246" stroke="#166534" stroke-width="1.2"/>
+<text x="225.5" y="88.6" class="lab" text-anchor="middle">bọc</text>
+<text x="505.3" y="107.8" class="lab" text-anchor="middle">trong</text>
+<text x="450" y="265" class="lab" text-anchor="start">useAuth()</text>
+<text x="888.5" y="1251.4" class="lab" text-anchor="middle">đọc/ghi token</text>
+<text x="20" y="1410" class="ts" text-anchor="start">Các dịch vụ còn lại (analytics, department, taskGroup, recurringTask, attachment, notification, activityLog, companySetting, job) cùng khuôn với các dịch vụ trên và cũng đi qua ApiClient; các trang còn lại (Dashboard, Gantt, Calendar, Reports…) gọi chúng.</text>
+<text x="20" y="1428" class="ts" text-anchor="start">SocketContext nhận thông báo thời gian thực qua Socket.IO và gọi notificationService; mọi lớp page đọc quyền từ AuthContext qua useAuth(). Ký hiệu: + public · - private · ~ trong gói.</text>
+</svg>

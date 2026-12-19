@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 984" width="1344" height="984" font-family="Arial, 'Segoe UI', sans-serif">
+<style>.t{font-size:12.5px;fill:#111}.tb{font-size:13.5px;font-weight:700;fill:#111}.ts{font-size:11px;font-style:italic;fill:#334155}.lab{font-size:11.5px;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.mu{font-size:11.5px;fill:#111;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.fr{font-size:13.5px;font-weight:700;fill:#334155}.ttl{font-size:17px;font-weight:700;fill:#111}</style>
+<rect width="1344" height="984" fill="#fff"/>
+<polyline points="441,75.2 540,74.8" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="530,69.3 540,74.8 530,80.3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="368,244 368,174" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="368,260 373,252 368,244 363,252" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="492,326 600.8,326 600.8,298" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="595.3,308 600.8,298 606.3,308" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="365,540 365,590" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="365,524 360,532 365,540 370,532" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="295,388 223,388" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="233,393.5 223,388 233,382.5" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="492,510.8 585,510.8" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="492,396 880,396" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="782,541.2 880,541.2" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="1118,351.1 1136,351.1 1136,352 1155,352" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="1102,351.1 1110,356.1 1118,351.1 1110,346.1" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="1118,401.3 1126,401.3 1126,468 1155,468" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="1102,401.3 1110,406.3 1118,401.3 1110,396.3" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="1118,451.4 1116,451.4 1116,588 1155,588" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="1102,451.4 1110,456.4 1118,451.4 1110,446.4" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="1118,501.6 1106,501.6 1106,724 1155,724" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="1102,501.6 1110,506.6 1118,501.6 1110,496.6" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="1086,551.8 1096,551.8 1096,848 1155,848" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="1102,551.8 1094,546.8 1086,551.8 1094,556.8" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="1215,884 1220,900 1020,900 1013.2,594" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="1007.9,604.1 1013.2,594 1018.9,603.9" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1035.4,330 1035.4,296 1084.2,296 1084.2,330" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="1089.7,320 1084.2,330 1078.7,320" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1013.2,330 1013.2,136.8 844,136.8" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="854,142.3 844,136.8 854,131.3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="946.6,330 946.6,198.8 844,198.8" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="854,204.3 844,198.8 854,193.3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="844,243.4 880,243.4 880,283.1 844,283.1" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="854,288.6 844,283.1 854,277.6" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<rect x="540" y="50" width="304" height="248" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="540" y="50" width="304" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="692" y="67" class="tb" text-anchor="middle">User</text>
+<text x="548" y="90.5" class="t">+ name: String</text>
+<text x="548" y="106.5" class="t">+ email: String</text>
+<text x="548" y="122.5" class="t">+ role: Role</text>
+<text x="548" y="138.5" class="t">+ companyName: String</text>
+<text x="548" y="154.5" class="t">+ isOwner: Boolean</text>
+<text x="548" y="170.5" class="t">+ isGuest: Boolean</text>
+<text x="548" y="186.5" class="t">+ appAdmins: String[]</text>
+<text x="548" y="202.5" class="t">+ specialGrants: String[]</text>
+<text x="548" y="218.5" class="t">+ twoFactorEnabled: Boolean</text>
+<text x="548" y="234.5" class="t">+ isActive: Boolean</text>
+<line x1="540" y1="242" x2="844" y2="242" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="548" y="258.5" class="t">+ comparePassword(candidate: String): Boolean</text>
+<text x="548" y="274.5" class="t">+ toJSON(): Object</text>
+<text x="548" y="290.5" class="t">+ save(): Promise&lt;User&gt;</text>
+<line x1="540" y1="74" x2="844" y2="74" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="20" y="320" width="203" height="136" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="320" width="203" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="121.5" y="337" class="tb" text-anchor="middle">Department</text>
+<text x="28" y="360.5" class="t">+ name: String</text>
+<text x="28" y="376.5" class="t">+ code: String</text>
+<text x="28" y="392.5" class="t">+ companyName: String</text>
+<text x="28" y="408.5" class="t">+ color: String</text>
+<text x="28" y="424.5" class="t">+ isActive: Boolean</text>
+<line x1="20" y1="432" x2="223" y2="432" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="28" y="448.5" class="t">+ save(): Promise&lt;Department&gt;</text>
+<line x1="20" y1="344" x2="223" y2="344" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="295" y="260" width="197" height="264" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="295" y="260" width="197" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="393.5" y="277" class="tb" text-anchor="middle">Project</text>
+<text x="303" y="300.5" class="t">+ name: String</text>
+<text x="303" y="316.5" class="t">+ code: String</text>
+<text x="303" y="332.5" class="t">+ status: ProjectStatus</text>
+<text x="303" y="348.5" class="t">+ priority: Priority</text>
+<text x="303" y="364.5" class="t">+ kind: project | team</text>
+<text x="303" y="380.5" class="t">+ startDate: Date</text>
+<text x="303" y="396.5" class="t">+ endDate: Date</text>
+<text x="303" y="412.5" class="t">+ budget: Number</text>
+<text x="303" y="428.5" class="t">+ progress: Number</text>
+<text x="303" y="444.5" class="t">+ companyName: String</text>
+<text x="303" y="460.5" class="t">+ isArchived: Boolean</text>
+<text x="303" y="476.5" class="t">+ isTemplate: Boolean</text>
+<line x1="295" y1="484" x2="492" y2="484" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="303" y="500.5" class="t">+ tasks(): Task[]  «virtual»</text>
+<text x="303" y="516.5" class="t">+ save(): Promise&lt;Project&gt;</text>
+<line x1="295" y1="284" x2="492" y2="284" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="295" y="70" width="146" height="104" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="295" y="70" width="146" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="368" y="87" class="tb" text-anchor="middle">ProjectMember</text>
+<text x="303" y="110.5" class="t">+ role: String</text>
+<text x="303" y="126.5" class="t">+ allocation: Number</text>
+<text x="303" y="142.5" class="t">+ joinedAt: Date</text>
+<line x1="295" y1="150" x2="441" y2="150" stroke="#475569" stroke-width="1.2"/>
+<line x1="295" y1="94" x2="441" y2="94" stroke="#475569" stroke-width="1.2"/>
+<rect x="295" y="590" width="140" height="136" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="295" y="590" width="140" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="365" y="607" class="tb" text-anchor="middle">CustomField</text>
+<text x="303" y="630.5" class="t">+ key: String</text>
+<text x="303" y="646.5" class="t">+ name: String</text>
+<text x="303" y="662.5" class="t">+ type: String</text>
+<text x="303" y="678.5" class="t">+ options: String[]</text>
+<text x="303" y="694.5" class="t">+ required: Boolean</text>
+<line x1="295" y1="702" x2="435" y2="702" stroke="#475569" stroke-width="1.2"/>
+<line x1="295" y1="614" x2="435" y2="614" stroke="#475569" stroke-width="1.2"/>
+<rect x="585" y="470" width="197" height="136" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="585" y="470" width="197" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="683.5" y="487" class="tb" text-anchor="middle">TaskGroup</text>
+<text x="593" y="510.5" class="t">+ name: String</text>
+<text x="593" y="526.5" class="t">+ color: String</text>
+<text x="593" y="542.5" class="t">+ order: Number</text>
+<text x="593" y="558.5" class="t">+ isOpen: Boolean</text>
+<text x="593" y="574.5" class="t">+ companyName: String</text>
+<line x1="585" y1="582" x2="782" y2="582" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="593" y="598.5" class="t">+ save(): Promise&lt;TaskGroup&gt;</text>
+<line x1="585" y1="494" x2="782" y2="494" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="880" y="330" width="222" height="264" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="880" y="330" width="222" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="991" y="347" class="tb" text-anchor="middle">Task</text>
+<text x="888" y="370.5" class="t">+ title: String</text>
+<text x="888" y="386.5" class="t">+ description: String</text>
+<text x="888" y="402.5" class="t">+ status: TaskStatus</text>
+<text x="888" y="418.5" class="t">+ priority: Priority</text>
+<text x="888" y="434.5" class="t">+ difficulty: Difficulty</text>
+<text x="888" y="450.5" class="t">+ startDate: Date</text>
+<text x="888" y="466.5" class="t">+ endDate: Date</text>
+<text x="888" y="482.5" class="t">+ estimatedHours: Number</text>
+<text x="888" y="498.5" class="t">+ actualHours: Number</text>
+<text x="888" y="514.5" class="t">+ progress: Number</text>
+<text x="888" y="530.5" class="t">+ reviewDecision: ReviewDecision</text>
+<text x="888" y="546.5" class="t">+ companyName: String</text>
+<line x1="880" y1="554" x2="1102" y2="554" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="888" y="570.5" class="t">+ subtasks(): Task[]  «virtual»</text>
+<text x="888" y="586.5" class="t">+ save(): Promise&lt;Task&gt;</text>
+<line x1="880" y1="354" x2="1102" y2="354" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="1155" y="300" width="159" height="104" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="1155" y="300" width="159" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="1234.5" y="317" class="tb" text-anchor="middle">ChecklistItem</text>
+<text x="1163" y="340.5" class="t">+ title: String</text>
+<text x="1163" y="356.5" class="t">+ isCompleted: Boolean</text>
+<text x="1163" y="372.5" class="t">+ order: Number</text>
+<line x1="1155" y1="380" x2="1314" y2="380" stroke="#475569" stroke-width="1.2"/>
+<line x1="1155" y1="324" x2="1314" y2="324" stroke="#475569" stroke-width="1.2"/>
+<rect x="1155" y="424" width="128" height="88" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="1155" y="424" width="128" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="1219" y="441" class="tb" text-anchor="middle">Comment</text>
+<text x="1163" y="464.5" class="t">+ content: String</text>
+<text x="1163" y="480.5" class="t">+ createdAt: Date</text>
+<line x1="1155" y1="488" x2="1283" y2="488" stroke="#475569" stroke-width="1.2"/>
+<line x1="1155" y1="448" x2="1283" y2="448" stroke="#475569" stroke-width="1.2"/>
+<rect x="1155" y="536" width="121" height="104" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="1155" y="536" width="121" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="1215.5" y="553" class="tb" text-anchor="middle">RequiredSkill</text>
+<text x="1163" y="576.5" class="t">+ name: String</text>
+<text x="1163" y="592.5" class="t">+ level: Number</text>
+<text x="1163" y="608.5" class="t">+ weight: Number</text>
+<line x1="1155" y1="616" x2="1276" y2="616" stroke="#475569" stroke-width="1.2"/>
+<line x1="1155" y1="560" x2="1276" y2="560" stroke="#475569" stroke-width="1.2"/>
+<rect x="1155" y="664" width="153" height="120" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="1155" y="664" width="153" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="1231.5" y="681" class="tb" text-anchor="middle">ResultReport</text>
+<text x="1163" y="704.5" class="t">+ summary: String</text>
+<text x="1163" y="720.5" class="t">+ actualHours: Number</text>
+<text x="1163" y="736.5" class="t">+ submittedAt: Date</text>
+<text x="1163" y="752.5" class="t">+ approvedAt: Date</text>
+<line x1="1155" y1="760" x2="1308" y2="760" stroke="#475569" stroke-width="1.2"/>
+<line x1="1155" y1="688" x2="1308" y2="688" stroke="#475569" stroke-width="1.2"/>
+<rect x="1155" y="812" width="120" height="72" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="1155" y="812" width="120" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="1215" y="829" class="tb" text-anchor="middle">TaskDependency</text>
+<text x="1163" y="852.5" class="t">+ type: String</text>
+<line x1="1155" y1="860" x2="1275" y2="860" stroke="#475569" stroke-width="1.2"/>
+<line x1="1155" y1="836" x2="1275" y2="836" stroke="#475569" stroke-width="1.2"/>
+<text x="490.5" y="70" class="lab" text-anchor="middle">user</text>
+<text x="456" y="68.1" class="mu" text-anchor="middle">*</text>
+<text x="525" y="67.9" class="mu" text-anchor="middle">1</text>
+<text x="374" y="221" class="lab" text-anchor="start">members</text>
+<text x="379" y="249" class="mu" text-anchor="middle">1</text>
+<text x="357" y="193" class="mu" text-anchor="middle">0..*</text>
+<text x="546.4" y="321" class="lab" text-anchor="middle">manager</text>
+<text x="507" y="319" class="mu" text-anchor="middle">*</text>
+<text x="589.8" y="317" class="mu" text-anchor="middle">1</text>
+<text x="371" y="561" class="lab" text-anchor="start">customFields</text>
+<text x="354" y="543" class="mu" text-anchor="middle">1</text>
+<text x="376" y="579" class="mu" text-anchor="middle">0..*</text>
+<text x="259" y="383" class="lab" text-anchor="middle">department</text>
+<text x="280" y="403" class="mu" text-anchor="middle">*</text>
+<text x="238" y="403" class="mu" text-anchor="middle">0..1</text>
+<text x="538.5" y="505.8" class="lab" text-anchor="middle">taskGroups</text>
+<text x="507" y="503.8" class="mu" text-anchor="middle">1</text>
+<text x="570" y="503.8" class="mu" text-anchor="middle">0..*</text>
+<text x="686" y="391" class="lab" text-anchor="middle">tasks</text>
+<text x="507" y="389" class="mu" text-anchor="middle">1</text>
+<text x="865" y="389" class="mu" text-anchor="middle">0..*</text>
+<text x="797" y="534.2" class="mu" text-anchor="middle">0..1</text>
+<text x="865" y="534.2" class="mu" text-anchor="middle">0..*</text>
+<text x="1117" y="344.1" class="mu" text-anchor="middle">1</text>
+<text x="1140" y="345" class="mu" text-anchor="middle">0..*</text>
+<text x="1117" y="394.3" class="mu" text-anchor="middle">1</text>
+<text x="1140" y="461" class="mu" text-anchor="middle">0..*</text>
+<text x="1117" y="444.4" class="mu" text-anchor="middle">1</text>
+<text x="1140" y="581" class="mu" text-anchor="middle">0..*</text>
+<text x="1117" y="494.6" class="mu" text-anchor="middle">1</text>
+<text x="1140" y="717" class="mu" text-anchor="middle">0..1</text>
+<text x="1087" y="566.8" class="mu" text-anchor="middle">1</text>
+<text x="1140" y="841" class="mu" text-anchor="middle">0..*</text>
+<text x="1016.6" y="742" class="lab" text-anchor="middle">task</text>
+<text x="1209" y="905.6" class="mu" text-anchor="middle">*</text>
+<text x="1002.5" y="613.2" class="mu" text-anchor="middle">1</text>
+<text x="1059.8" y="285" class="lab" text-anchor="middle">parentTask</text>
+<text x="1024.4" y="319" class="mu" text-anchor="middle">0..*</text>
+<text x="1095.2" y="319" class="mu" text-anchor="middle">0..1</text>
+<text x="1019.2" y="237.4" class="lab" text-anchor="start">assignee</text>
+<text x="1002.2" y="319" class="mu" text-anchor="middle">*</text>
+<text x="859" y="151.8" class="mu" text-anchor="middle">0..1</text>
+<text x="952.6" y="193.4" class="lab" text-anchor="start">followers</text>
+<text x="935.6" y="319" class="mu" text-anchor="middle">*</text>
+<text x="859" y="213.8" class="mu" text-anchor="middle">*</text>
+<text x="908" y="267.3" class="lab" text-anchor="start">manager</text>
+<text x="859" y="236.4" class="mu" text-anchor="middle">*</text>
+<text x="859" y="298.1" class="mu" text-anchor="middle">0..1</text>
+<text x="20" y="960" class="ts" text-anchor="start">Role = admin | project_manager | member · ProjectStatus = planning | in_progress | on_hold | completed | cancelled · TaskStatus = todo | in_progress | review | done | blocked | failed</text>
+<text x="20" y="978" class="ts" text-anchor="start">Priority = low | medium | high | critical · Difficulty = easy | medium | hard | expert · ReviewDecision = pending | approved | rejected. Tham chiếu createdBy, reviewers, archivedBy tới User được lược bớt.</text>
+</svg>

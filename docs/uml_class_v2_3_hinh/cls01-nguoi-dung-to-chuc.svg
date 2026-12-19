@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1118 1310" width="1118" height="1310" font-family="Arial, 'Segoe UI', sans-serif">
+<style>.t{font-size:12.5px;fill:#111}.tb{font-size:13.5px;font-weight:700;fill:#111}.ts{font-size:11px;font-style:italic;fill:#334155}.lab{font-size:11.5px;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.mu{font-size:11.5px;fill:#111;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.fr{font-size:13.5px;font-weight:700;fill:#334155}.ttl{font-size:17px;font-weight:700;fill:#111}</style>
+<rect width="1118" height="1310" fill="#fff"/>
+<polyline points="523.5,420 523.5,338" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="523.5,324 516.5,338 530.5,338" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="523.5,620 523.5,586" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="523.5,572 516.5,586 530.5,586" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="552,860 552,818" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="552,804 545,818 559,818" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="511,1100 511,1058" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="511,1044 504,1058 518,1058" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="308,87.2 346,87.2 346,91.7 400,91.7" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="292,87.2 300,92.2 308,87.2 300,82.2" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="118.5,212 118.5,330" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="118.5,196 113.5,204 118.5,212 123.5,204" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="400,165.6 340,165.6 340,370.8 217,370.8" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="227,376.3 217,370.8 227,365.3" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="663,81.1 753.5,81.1 753.5,87.2 860,87.2" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="647,81.1 655,86.1 663,81.1 655,76.1" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="647,165.6 780,165.6 780,300.8 860,300.8" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="647,271.2 800,271.2 800,710.4 860,710.4" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="961.5,470 961.5,396" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="956,406 961.5,396 967,406" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="118.5,466 118.5,675.2 400,675.2" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<rect x="20" y="60" width="272" height="136" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="60" width="272" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="156" y="77" class="tb" text-anchor="middle">Company</text>
+<text x="28" y="100.5" class="t">- name: String</text>
+<text x="28" y="116.5" class="t">- size: String</text>
+<text x="28" y="132.5" class="t">- createProjectPermission: Permission</text>
+<text x="28" y="148.5" class="t">- createDepartmentPermission: Permission</text>
+<line x1="20" y1="156" x2="292" y2="156" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="28" y="172.5" class="t">+ register(owner: Owner): Company</text>
+<text x="28" y="188.5" class="t">+ updateSettings(): void</text>
+<line x1="20" y1="84" x2="292" y2="84" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="20" y="330" width="197" height="136" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="330" width="197" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="118.5" y="347" class="tb" text-anchor="middle">Department</text>
+<text x="28" y="370.5" class="t">- name: String</text>
+<text x="28" y="386.5" class="t">- code: String</text>
+<text x="28" y="402.5" class="t">- color: String</text>
+<line x1="20" y1="410" x2="217" y2="410" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="28" y="426.5" class="t">+ create(): Department</text>
+<text x="28" y="442.5" class="t">+ rename(name: String): void</text>
+<text x="28" y="458.5" class="t">+ delete(): void</text>
+<line x1="20" y1="354" x2="217" y2="354" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="400" y="60" width="247" height="264" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="400" y="60" width="247" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="523.5" y="77" class="tb" text-anchor="middle" font-style="italic">User</text>
+<text x="408" y="100.5" class="t">- name: String</text>
+<text x="408" y="116.5" class="t">- email: String</text>
+<text x="408" y="132.5" class="t">- password: String</text>
+<text x="408" y="148.5" class="t">- jobTitle: String</text>
+<text x="408" y="164.5" class="t">- twoFactorEnabled: Boolean</text>
+<text x="408" y="180.5" class="t">- isActive: Boolean</text>
+<line x1="400" y1="188" x2="647" y2="188" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="408" y="204.5" class="t">+ login(email, password): Boolean</text>
+<text x="408" y="220.5" class="t">+ verifyTwoFactor(code): Boolean</text>
+<text x="408" y="236.5" class="t">+ verifyEmailOtp(code): Boolean</text>
+<text x="408" y="252.5" class="t">+ loginWithMagicLink(token): Boolean</text>
+<text x="408" y="268.5" class="t">+ logout(): void</text>
+<text x="408" y="284.5" class="t">+ updateProfile(): void</text>
+<text x="408" y="300.5" class="t">+ changePassword(): void</text>
+<text x="408" y="316.5" class="t">+ enableTwoFactor(): void</text>
+<line x1="400" y1="84" x2="647" y2="84" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="400" y="420" width="247" height="152" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="400" y="420" width="247" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="523.5" y="437" class="tb" text-anchor="middle">Member</text>
+<line x1="400" y1="468" x2="647" y2="468" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="408" y="484.5" class="t">+ updateMyTask(task, progress): void</text>
+<text x="408" y="500.5" class="t">+ viewSchedule(): Calendar</text>
+<text x="408" y="516.5" class="t">+ requestLeave(period): LeavePeriod</text>
+<text x="408" y="532.5" class="t">+ selfEvaluate(skill, level): void</text>
+<text x="408" y="548.5" class="t">+ viewDashboard(): Report</text>
+<text x="408" y="564.5" class="t">+ exportReport(format): File</text>
+<line x1="400" y1="444" x2="647" y2="444" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="400" y="620" width="304" height="184" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="400" y="620" width="304" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="552" y="637" class="tb" text-anchor="middle">ProjectManager</text>
+<line x1="400" y1="668" x2="704" y2="668" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="408" y="684.5" class="t">+ createProject(): Project</text>
+<text x="408" y="700.5" class="t">+ importPeople(file): Resource[]</text>
+<text x="408" y="716.5" class="t">+ evaluateSkill(skill): void</text>
+<text x="408" y="732.5" class="t">+ createGuestAccount(): User</text>
+<text x="408" y="748.5" class="t">+ runOptimization(algorithm): OptimizationRun</text>
+<text x="408" y="764.5" class="t">+ compareResults(runs): Report</text>
+<text x="408" y="780.5" class="t">+ applyResult(run): void</text>
+<text x="408" y="796.5" class="t">+ rollbackResult(run): void</text>
+<line x1="400" y1="644" x2="704" y2="644" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="400" y="860" width="222" height="184" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="400" y="860" width="222" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="511" y="877" class="tb" text-anchor="middle">Admin</text>
+<line x1="400" y1="908" x2="622" y2="908" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="408" y="924.5" class="t">+ createUser(): User</text>
+<text x="408" y="940.5" class="t">+ assignRole(user, role): void</text>
+<text x="408" y="956.5" class="t">+ resetPassword(user): void</text>
+<text x="408" y="972.5" class="t">+ createDepartment(): Department</text>
+<text x="408" y="988.5" class="t">+ deleteDepartment(dep): void</text>
+<text x="408" y="1004.5" class="t">+ recalculateWorkload(): void</text>
+<text x="408" y="1020.5" class="t">+ clearActivityLogs(): void</text>
+<text x="408" y="1036.5" class="t">+ configureCompany(): void</text>
+<line x1="400" y1="884" x2="622" y2="884" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="400" y="1100" width="266" height="120" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="400" y="1100" width="266" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="533" y="1117" class="tb" text-anchor="middle">Owner</text>
+<line x1="400" y1="1148" x2="666" y2="1148" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="408" y="1164.5" class="t">+ appointAdmin(user): void</text>
+<text x="408" y="1180.5" class="t">+ grantSpecialPermission(user): void</text>
+<text x="408" y="1196.5" class="t">+ changeAccountEmail(user, email): void</text>
+<text x="408" y="1212.5" class="t">+ disableTwoFactor(user): void</text>
+<line x1="400" y1="1124" x2="666" y2="1124" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="860" y="60" width="146" height="136" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="860" y="60" width="146" height="24" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="933" y="77" class="tb" text-anchor="middle">Session</text>
+<text x="868" y="100.5" class="t">- device: String</text>
+<text x="868" y="116.5" class="t">- ipAddress: String</text>
+<text x="868" y="132.5" class="t">- expiresAt: Date</text>
+<text x="868" y="148.5" class="t">- isRevoked: Boolean</text>
+<line x1="860" y1="156" x2="1006" y2="156" stroke="#166534" stroke-width="1.2"/>
+<text x="868" y="172.5" class="t">+ rotate(): Session</text>
+<text x="868" y="188.5" class="t">+ revoke(): void</text>
+<line x1="860" y1="84" x2="1006" y2="84" stroke="#166534" stroke-width="1.2"/>
+<rect x="860" y="260" width="203" height="136" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="860" y="260" width="203" height="24" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="961.5" y="277" class="tb" text-anchor="middle">Notification</text>
+<text x="868" y="300.5" class="t">- type: String</text>
+<text x="868" y="316.5" class="t">- title: String</text>
+<text x="868" y="332.5" class="t">- message: String</text>
+<text x="868" y="348.5" class="t">- readAt: Date</text>
+<line x1="860" y1="356" x2="1063" y2="356" stroke="#166534" stroke-width="1.2"/>
+<text x="868" y="372.5" class="t">+ markAsRead(): void</text>
+<text x="868" y="388.5" class="t">+ sendDailyDigest(user): void</text>
+<line x1="860" y1="284" x2="1063" y2="284" stroke="#166534" stroke-width="1.2"/>
+<rect x="860" y="470" width="134" height="136" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="860" y="470" width="134" height="24" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="927" y="487" class="tb" text-anchor="middle">JobRun</text>
+<text x="868" y="510.5" class="t">- name: String</text>
+<text x="868" y="526.5" class="t">- status: String</text>
+<text x="868" y="542.5" class="t">- startedAt: Date</text>
+<text x="868" y="558.5" class="t">- finishedAt: Date</text>
+<line x1="860" y1="566" x2="994" y2="566" stroke="#166534" stroke-width="1.2"/>
+<text x="868" y="582.5" class="t">+ run(): void</text>
+<text x="868" y="598.5" class="t">+ status(): String</text>
+<line x1="860" y1="494" x2="994" y2="494" stroke="#166534" stroke-width="1.2"/>
+<rect x="860" y="660" width="228" height="168" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="860" y="660" width="228" height="24" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="974" y="677" class="tb" text-anchor="middle">ActivityLog</text>
+<text x="868" y="700.5" class="t">- action: String</text>
+<text x="868" y="716.5" class="t">- entityType: String</text>
+<text x="868" y="732.5" class="t">- description: String</text>
+<text x="868" y="748.5" class="t">- createdAt: Date</text>
+<line x1="860" y1="756" x2="1088" y2="756" stroke="#166534" stroke-width="1.2"/>
+<text x="868" y="772.5" class="t">+ record(action): void</text>
+<text x="868" y="788.5" class="t">+ viewByUser(user): ActivityLog[]</text>
+<text x="868" y="804.5" class="t">+ viewByCompany(): ActivityLog[]</text>
+<text x="868" y="820.5" class="t">+ clear(): void</text>
+<line x1="860" y1="684" x2="1088" y2="684" stroke="#166534" stroke-width="1.2"/>
+<text x="319" y="82.2" class="lab" text-anchor="middle">có</text>
+<text x="307" y="80.2" class="mu" text-anchor="middle">1</text>
+<text x="385" y="84.7" class="mu" text-anchor="middle">1..*</text>
+<text x="124.5" y="267" class="lab" text-anchor="start">gồm</text>
+<text x="129.5" y="215" class="mu" text-anchor="middle">1</text>
+<text x="129.5" y="319" class="mu" text-anchor="middle">0..*</text>
+<text x="346" y="272.2" class="lab" text-anchor="start">thuộc</text>
+<text x="385" y="180.6" class="mu" text-anchor="middle">*</text>
+<text x="232" y="385.8" class="mu" text-anchor="middle">0..1</text>
+<text x="700.3" y="76.1" class="lab" text-anchor="middle">phiên</text>
+<text x="662" y="74.1" class="mu" text-anchor="middle">1</text>
+<text x="845" y="80.2" class="mu" text-anchor="middle">0..*</text>
+<text x="786" y="237.2" class="lab" text-anchor="start">nhận</text>
+<text x="662" y="158.6" class="mu" text-anchor="middle">1</text>
+<text x="845" y="293.8" class="mu" text-anchor="middle">0..*</text>
+<text x="806" y="494.8" class="lab" text-anchor="start">thực hiện</text>
+<text x="662" y="264.2" class="mu" text-anchor="middle">0..1</text>
+<text x="845" y="703.4" class="mu" text-anchor="middle">0..*</text>
+<text x="967.5" y="437" class="lab" text-anchor="start">«tạo bản tin»</text>
+<text x="259.3" y="670.2" class="lab" text-anchor="middle">quản lý</text>
+<text x="129.5" y="485" class="mu" text-anchor="middle">0..*</text>
+<text x="385" y="668.2" class="mu" text-anchor="middle">0..*</text>
+<text x="20" y="1262" class="ts" text-anchor="start">User là lớp trừu tượng (chữ nghiêng). Chuỗi kế thừa Member → ProjectManager → Admin → Owner trùng với chuỗi kế thừa tác nhân của sơ đồ use case; trong mã nguồn đây là trường role (admin | project_manager | member) và cờ isOwner.</text>
+</svg>
