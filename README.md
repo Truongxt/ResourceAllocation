@@ -73,7 +73,7 @@ Yêu cầu: **Node.js ≥ 20** và **MongoDB** đang chạy ở `localhost:27017
 | `npm run dev:server` | gốc | Chỉ chạy server (port 5000) |
 | `npm run build` | gốc | Build client cho production |
 | `npm start` | `server/` | Chạy server không auto-reload |
-| `npm run seed` | `server/` | Tạo dữ liệu mẫu (xóa sạch cả 14 collection, rồi đồng bộ workload). Từ chối chạy khi `NODE_ENV=production` hoặc database không nằm trên máy này; thêm `-- --force` để ép |
+| `npm run seed` | `server/` | Tạo dữ liệu mẫu (xóa sạch cả 15 collection, rồi đồng bộ workload). Từ chối chạy khi `NODE_ENV=production` hoặc database không nằm trên máy này; thêm `-- --force` để ép |
 | `npm run cleanup` | `server/` | Liệt kê dữ liệu mồ côi trong DB đang chạy; thêm `-- --apply` để xóa thật |
 | `npm run migrate:skill-level` | `server/` | Hạ `requiredSkills.level` cũ từ 5 về 4; thêm `-- --apply` để sửa thật |
 | `npm run migrate:dependencies` | `server/` | Chuyển `dependencies` cũ sang dạng `{ task, type }`; thêm `-- --apply` để sửa thật |
@@ -157,7 +157,7 @@ Thiếu nó, mọi khách hàng chung một IP và chia nhau một hạn mức.
 - [Danh sách tính năng](./docs/FEATURES.md)
 - [So sánh với Jira](./docs/COMPARISON_JIRA.md) — RAO mạnh/yếu ở đâu so với Jira Software Cloud
 - [So sánh với Base Wework](./docs/COMPARISON_BASE_WEWORK.md) — còn học được gì từ Base Wework, và ba chỗ nên cải thiện trước
-- [API Documentation](./docs/API.md) — 14 file route, mô tả đủ 135 endpoint
+- [API Documentation](./docs/API.md) — 14 file route, mô tả đủ 154 endpoint
 - [Database Schema](./docs/DATABASE.md) — 15 collection
 - [Thuật toán](./docs/ALGORITHMS.md)
 - [Chiến lược kiểm thử](./docs/TESTING.md) — bốn lớp test và danh sách lỗi đang được test theo dõi

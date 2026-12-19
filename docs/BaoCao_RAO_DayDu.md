@@ -2527,7 +2527,7 @@ Yêu cầu Node.js từ phiên bản 20, MongoDB đang hoạt động và các b
 
 2.  Sao chép .env.example thành .env; thiết lập NODE_ENV (development trên máy phát triển), MONGODB_URI, JWT_SECRET, CLIENT_URL và các biến email nếu sử dụng.
 
-3.  Tạo dữ liệu mẫu bằng npm run seed --prefix server. Seed xóa sạch 14 collection của database mà MONGODB_URI trỏ tới, nên lệnh từ chối chạy khi NODE_ENV=production hoặc database không nằm trên máy này, trừ khi thêm -- --force; chỉ dùng trên cơ sở dữ liệu phát triển.
+3.  Tạo dữ liệu mẫu bằng npm run seed --prefix server. Seed xóa sạch 15 collection của database mà MONGODB_URI trỏ tới, nên lệnh từ chối chạy khi NODE_ENV=production hoặc database không nằm trên máy này, trừ khi thêm -- --force; chỉ dùng trên cơ sở dữ liệu phát triển.
 
 4.  Chạy đồng thời web và server bằng npm run dev; web mặc định ở cổng 5173, API ở cổng 5000.
 
