@@ -15,14 +15,24 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 const normalize = (s) => s.replace(/\r\n/g, '\n');
 const read = (...parts) => normalize(readFileSync(path.join(dir, ...parts), 'utf8'));
 
+// Web dịch nhãn vai trò qua i18next (`roleLabel`), còn mobile chưa có i18n và giữ nhãn tiếng Việt
+// (mobile không hiển thị `roleLabel`). Với taskPermissions.js chỉ bỏ qua đúng các dòng nhãn đó và dòng
+// import i18next; mọi dòng luật quyền vẫn phải giống hệt.
+const LABEL_ONLY = new Set(['taskPermissions.js']);
+const withoutLabels = (text) => text
+  .split('\n')
+  .filter((line) => !/roleLabel|from 'i18next'/.test(line))
+  .join('\n');
+
 const COPIES = ['optimizeScope.js', 'attachmentRules.js', 'customFields.js', 'projectAccess.js', 'taskPermissions.js'];
 
 let failed = 0;
 console.log('\nBản chép từ web giống hệt bản gốc');
 for (const name of COPIES) {
-  const same = read('..', 'src', 'utils', name) === read('..', '..', 'client', 'src', 'utils', name);
+  const pick = LABEL_ONLY.has(name) ? withoutLabels : (text) => text;
+  const same = pick(read('..', 'src', 'utils', name)) === pick(read('..', '..', 'client', 'src', 'utils', name));
   if (!same) failed += 1;
-  console.log(`  ${same ? '✓' : '✗'} mobile/src/utils/${name} = client/src/utils/${name}`);
+  console.log(`  ${same ? '✓' : '✗'} mobile/src/utils/${name} = client/src/utils/${name}${LABEL_ONLY.has(name) ? ' (trừ nhãn vai trò)' : ''}`);
 }
 console.log(`\n  ${COPIES.length - failed} đạt, ${failed} hỏng`);
 process.exit(failed ? 1 : 0);
