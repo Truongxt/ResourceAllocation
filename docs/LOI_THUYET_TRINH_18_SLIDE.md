@@ -254,7 +254,7 @@
 >   3. Chứng minh thực nghiệm thuyết phục: vượt trội Greedy trên mọi quy mô và thắng Pure GA trên **30/30 bộ dữ liệu Medium** (`+0.106` fitness, `+30%` skill match).
 > - **Về mặt kỹ thuật hệ thống, kiểm thử và nghiên cứu khoa học (cột bên phải):**
 >   1. Hoàn thiện nền tảng **Full-stack Multi-tenant** đầy đủ Web SPA + Mobile Expo, 154 REST endpoint, 15 MongoDB collection, Socket.IO thời gian thực và bảo mật chuẩn doanh nghiệp (in-memory JWT, rotating refresh token, RBAC, audit logs);
->   2. Kiểm chứng chất lượng nghiêm ngặt qua **4 lớp kiểm thử tự động**: 51 bộ test server (**2.771 ca kiểm thử**), Vitest web & jest-expo mobile, **95/95 kịch bản E2E chạy trình duyệt thật bằng Playwright Chromium** và **1.122 assertions** kiểm tra ranh giới bảo mật;
+>   2. Kiểm chứng chất lượng nghiêm ngặt qua **4 lớp kiểm thử tự động**: 53 bộ test server (**2.797 ca kiểm thử**), Vitest web & jest-expo mobile, **95/95 kịch bản E2E chạy trình duyệt thật bằng Playwright Chromium** và **1.122 assertions** kiểm tra ranh giới bảo mật;
 >   3. Đóng góp nghiên cứu của nhóm đã được viết thành bài báo khoa học tham dự hội nghị **SSRC-II'2026** (*Student Scientific Research Communication, Vol. II*, Khoa CNTT – IUH, tháng 11/2026) với tựa đề *'Combining Constraint Satisfaction and Genetic Algorithm for Multi-Project Resource Allocation'*."
 
 ---
