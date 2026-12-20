@@ -2,10 +2,10 @@
  * Hình 3-1 – Kiến trúc tổng thể hệ thống (ba tầng), vẽ theo mã nguồn hiện hành (20/12/2026):
  * 14 nhóm route / 154 endpoint, 15 collection, ba job do cron ngoài gọi, Nginx + PM2 khi triển khai.
  * Dùng chung bộ xuất SVG và draw.io với activity/sequence (lib.js): nét đen, nền trắng.
- *   node arch.js  ->  arch01-kien-truc.svg, arch01-kien-truc.drawio   (sh render.sh arch01-kien-truc 1 để ra PNG)
+ *   node arch.js  ->  arch01-kien-truc.svg, arch01-kien-truc.drawio   (sh ../engine/render.sh architecture arch01-kien-truc 2 để ra PNG)
  */
 const fs = require('fs'); const path = require('path');
-const { toSvg, toDrawio } = require('./lib');
+const { toSvg, toDrawio } = require('../engine/lib');
 
 const ir = [];
 const rect = (x, y, w, h, o = {}) => ir.push({ k: 'node', shape: o.round ? 'rrect' : 'rect', rx: 8, x, y, w, h, fill: o.fill || '#ffffff', stroke: '#000000', sw: o.sw || 1.2, dash: o.dash });

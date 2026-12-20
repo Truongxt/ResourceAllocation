@@ -1,5 +1,5 @@
 // ERD đầy đủ toàn bộ trường: sinh tự động từ schema Mongoose (server/src/models) qua full_rows.js
-const { build } = require('../uml_class/lib');
+const { build } = require('../class/lib');
 const { models, rowsOf } = require('./full_rows');
 const ID = { User: 'Users', RefreshToken: 'RefreshTokens', Notification: 'Notifications', ActivityLog: 'ActivityLogs', CompanySetting: 'CompanySettings', JobRun: 'JobRuns', Department: 'Departments', Resource: 'Resources', WorkloadSnapshot: 'WorkloadSnapshots', Project: 'Projects', TaskGroup: 'TaskGroups', RecurringTask: 'RecurringTasks', Task: 'Tasks', Attachment: 'Attachments', Opt: 'OptimizationResults' };
 const MODEL = { Opt: 'OptimizationResult' };

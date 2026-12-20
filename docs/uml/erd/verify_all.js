@@ -1,7 +1,7 @@
 // Kiểm tra độc lập: hình (mdb_full.js) so với model Mongoose thật. Chạy: NODE_PATH=<server/node_modules> node verify_all.js
 const path = require('path'), fs = require('fs');
 const MD = 'D:/ResourceAllocation/.claude/worktrees/pull-origin-main-39a4e5/server/src/models';
-const spec = require('./mdb_full'); const { build } = require('../uml_class/lib'); const C = build(spec).C;
+const spec = require('./mdb_full'); const { build } = require('../class/lib'); const C = build(spec).C;
 const BSON = { ObjectId: 'objectId', String: 'string', Number: 'number', Boolean: 'bool', Date: 'date', Map: 'object', Mixed: '(mixed)' };
 // 1) Đọc model trực tiếp từ Mongoose (không qua schema_dump)
 const M = {}; for (const f of fs.readdirSync(MD)) { const m = require(path.join(MD, f)); if (m.schema) M[m.collection.name] = m; }

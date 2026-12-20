@@ -1,7 +1,7 @@
 // Sơ đồ cơ sở dữ liệu mức collection (MongoDB/Mongoose), vẽ theo kiểu Entity-Relationship Diagram của MongoDB Compass:
 // mỗi collection là một thẻ (tên + trường kèm kiểu), quan hệ nối từ trường tham chiếu sang _id của collection đích.
 // Đối chiếu server/src/models/*.js
-const { build } = require('../uml_class/lib');
+const { build } = require('../class/lib');
 const N = '\u00a0';
 // [nhãn, tên trường, kiểu]  nhãn: PK (_id, không in nhãn) | FK (in 'ref': trường ObjectId tham chiếu collection khác, MongoDB không ép) | UK (in 'unique': chỉ mục duy nhất) | '' | '{}' (tài liệu/mảng nhúng)
 const F = (k, n, t) => ({ k, n, t });

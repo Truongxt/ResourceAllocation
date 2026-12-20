@@ -4,7 +4,7 @@
 //  - biểu tượng chìa khóa = _id, biểu tượng liên kết = trường tham chiếu collection khác;
 //  - đường nối = quan hệ tham chiếu; chân chim = phía "nhiều"; gạch ngang = quan hệ một-một; collection tô xanh lá.
 // Đối chiếu server/src/models/*.js
-const { build } = require('../uml_class/lib');
+const { build } = require('../class/lib');
 const N = '\u00a0';
 const K = (n, t = 'ObjectId') => `K ${n}\t${t}`;      // _id
 const L = (n, t = 'ObjectId') => `L ${n}\t${t}`;      // trường tham chiếu
