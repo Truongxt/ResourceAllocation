@@ -31,7 +31,7 @@ const UC = {
  29:['Theo dõi tải nhân sự',['Resource.calculateWorkload','Resource.isOverloaded']],
  30:['Tạo tài khoản khách mời',['ProjectManager.createGuestAccount']],
  31:['Sửa phòng ban',['Department.rename']],
- 32:['Chạy tối ưu hóa phân bổ',['ProjectManager.runOptimization','OptimizationRun.start','OptimizationAlgorithm.optimize','Resource.isAvailable','GeneticAlgorithm.optimize','GeneticAlgorithm.crossover','GeneticAlgorithm.mutate','CSPSolver.optimize','CSPSolver.buildFeasibleDomains','GreedyAllocator.optimize']],
+ 32:['Chạy tối ưu hóa phân bổ',['ProjectManager.runOptimization','OptimizationRun.start','OptimizationAlgorithm.optimize','Resource.isAvailableFor','GeneticAlgorithm.optimize','GeneticAlgorithm.crossover','GeneticAlgorithm.mutate','CSPSolver.solve','CSPSolver.buildFeasibleDomains','GreedyAllocator.optimize']],
  33:['So sánh các phương án',['ProjectManager.compareResults','OptimizationRun.compareWith']],
  34:['Chạy benchmark so sánh thuật toán',['BenchmarkRunner.generateDataset','BenchmarkRunner.runComparison']],
  35:['Áp dụng phương án (có xem trước)',['ProjectManager.applyResult','OptimizationRun.preview','OptimizationRun.apply']],

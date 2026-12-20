@@ -74,7 +74,6 @@ const edges = [
   { from: 'Task', fs: 'T', loopTop: { a: 0.74, b: 0.95, h: 22 }, to: 'Task', ts: 'T', kind: 'nav', sm: '0..*', tm: '0..1' },
   // tối ưu hóa
   { from: 'BenchmarkRunner', fs: 'L', fa: 0.25, to: 'OptimizationAlgorithm', ts: 'R', ta: 0.3, kind: 'dep' },
-  { from: 'CSPSolver', fs: 'T', to: 'OptimizationAlgorithm', ts: 'B', align: true, kind: 'gen' },
   { from: 'GreedyAllocator', fs: 'L', to: 'OptimizationAlgorithm', ts: 'L', ta: 0.5, pts: [[x4 - 20, CY('GreedyAllocator')], [x4 - 20, CY('OptimizationAlgorithm')]], kind: 'gen' },
   { from: 'GeneticAlgorithm', fs: 'L', fa: 0.15, to: 'OptimizationAlgorithm', ts: 'R', ta: 0.8, pts: [[x5 - 22, pos.GeneticAlgorithm.y + Hh('GeneticAlgorithm') * 0.15], [x5 - 22, CY('OptimizationAlgorithm', 0.8)]], kind: 'gen' },
   { from: 'OptimizationRun', fs: 'R', fa: 0.12, to: 'OptimizationAlgorithm', ts: 'T', ta: 0.5, pts: [[laneR - 8, pos.OptimizationRun.y + Hh('OptimizationRun') * 0.12], [laneR - 8, 6], [CX('OptimizationAlgorithm'), 6]], kind: 'nav', sm: '*', tm: '1' },

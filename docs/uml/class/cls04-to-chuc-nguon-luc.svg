@@ -51,7 +51,7 @@
 <text x="28" y="392.5" class="t">+ calculateWorkload(): Number</text>
 <text x="28" y="408.5" class="t">+ utilizationRate(): Number</text>
 <text x="28" y="424.5" class="t">+ isOverloaded(): Boolean</text>
-<text x="28" y="440.5" class="t">+ isAvailable(period): Boolean</text>
+<text x="28" y="440.5" class="t">+ isAvailableFor(task): Boolean</text>
 <text x="28" y="456.5" class="t">+ remove(): void</text>
 <line x1="20" y1="224" x2="250" y2="224" stroke="#1e3a8a" stroke-width="1.2"/>
 <rect x="350" y="374" width="240" height="120" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
