@@ -41,6 +41,14 @@ import './BenchmarkStudio.css';
 
 const { Title, Text, Paragraph } = Typography;
 
+function violationTag(result, isCsp = false) {
+  const count = result.constraintViolations;
+  if (result.error || !Number.isInteger(count) || count < 0) return '—';
+  if (count === 0) return <Tag color="success">{count}</Tag>;
+  const label = translate(isCsp ? 'benchmark.cspUnsolved' : 'benchmark.overCapacity');
+  return <Tag color={isCsp ? 'error' : 'warning'}>{count} ({label})</Tag>;
+}
+
 const DATASET_PRESETS = [
   {
     key: 'small',
@@ -245,10 +253,10 @@ export default function BenchmarkStudio() {
             </Space>
           ),
           hint: translate('benchmark.peopleWhoseAssignedHoursExceedCapacity'),
-          greedy: g.overallocationCount || 0,
-          csp: c.overallocationCount || 0,
-          genetic: ga.overallocationCount || 0,
-          hybrid: h.overallocationCount || 0,
+          greedy: g.overallocationCount ?? '—',
+          csp: c.overallocationCount ?? '—',
+          genetic: ga.overallocationCount ?? '—',
+          hybrid: h.overallocationCount ?? '—',
         },
         {
           key: 'contextSwitches',
@@ -300,11 +308,11 @@ export default function BenchmarkStudio() {
               <span>{translate('benchmark.constraintViolations')}</span>
             </Space>
           ),
-          hint: translate('benchmark.hardConstraintViolations'),
-          greedy: g.constraintViolations ? <Tag color="error">{translate('benchmark.violations')}</Tag> : <Tag color="success">0</Tag>,
-          csp: c.constraintViolations ? <Tag color="error">{translate('benchmark.violations')}</Tag> : <Tag color="success">0</Tag>,
-          genetic: ga.constraintViolations ? <Tag color="warning">{translate('benchmark.overCapacity')}</Tag> : <Tag color="success">0</Tag>,
-          hybrid: <Tag color="success">{translate('benchmark.0Satisfied')}</Tag>,
+          hint: translate('benchmark.violationHint'),
+          greedy: violationTag(g),
+          csp: violationTag(c, true),
+          genetic: violationTag(ga),
+          hybrid: violationTag(h),
         },
       ]
     : [];
