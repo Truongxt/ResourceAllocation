@@ -1,4 +1,4 @@
-// CLS-04 — Tổ chức và nguồn lực (UC-09, UC-10, UC-26…UC-29, UC-31, UC-39, UC-40, UC-42, UC-47)
+// CLS-04 — Tổ chức và nguồn lực (UC-09, UC-10, UC-26…UC-29, UC-31, UC-39, UC-40, UC-42, UC-48)
 module.exports = {
   name: 'cls04-to-chuc-nguon-luc', title: '', y0: 20,
   classes: [

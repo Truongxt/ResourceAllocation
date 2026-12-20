@@ -55,15 +55,16 @@
 <line x1="1234" y1="901.0" x2="1084.0" y2="1465.0" class="assoc"/>
 <line x1="1234" y1="901.0" x2="1084.0" y2="1523.0" class="assoc"/>
 <line x1="1234" y1="901.0" x2="1084.0" y2="1581.0" class="assoc"/>
-<line x1="110" y1="1116.0" x2="260.0" y2="977.0" class="assoc"/>
-<line x1="110" y1="1116.0" x2="260.0" y2="1035.0" class="assoc"/>
-<line x1="110" y1="1116.0" x2="260.0" y2="1093.0" class="assoc"/>
-<line x1="110" y1="1116.0" x2="260.0" y2="1151.0" class="assoc"/>
-<line x1="110" y1="1116.0" x2="260.0" y2="1209.0" class="assoc"/>
-<line x1="110" y1="1116.0" x2="260.0" y2="1267.0" class="assoc"/>
-<line x1="110" y1="1401.0" x2="260.0" y2="1349.0" class="assoc"/>
-<line x1="110" y1="1401.0" x2="260.0" y2="1407.0" class="assoc"/>
-<line x1="110" y1="1401.0" x2="260.0" y2="1465.0" class="assoc"/>
+<line x1="110" y1="1145.0" x2="260.0" y2="977.0" class="assoc"/>
+<line x1="110" y1="1145.0" x2="260.0" y2="1035.0" class="assoc"/>
+<line x1="110" y1="1145.0" x2="260.0" y2="1093.0" class="assoc"/>
+<line x1="110" y1="1145.0" x2="260.0" y2="1151.0" class="assoc"/>
+<line x1="110" y1="1145.0" x2="260.0" y2="1209.0" class="assoc"/>
+<line x1="110" y1="1145.0" x2="260.0" y2="1267.0" class="assoc"/>
+<line x1="110" y1="1145.0" x2="260.0" y2="1325.0" class="assoc"/>
+<line x1="110" y1="1459.0" x2="260.0" y2="1407.0" class="assoc"/>
+<line x1="110" y1="1459.0" x2="260.0" y2="1465.0" class="assoc"/>
+<line x1="110" y1="1459.0" x2="260.0" y2="1523.0" class="assoc"/>
 <line x1="110" y1="861.0" x2="260.0" y2="909.0" class="assoc"/>
 <line x1="110" y1="861.0" x2="542.0" y2="867.0" class="assoc"/>
 <line x1="1234" y1="152.0" x2="1084.0" y2="100.0" class="assoc"/>
@@ -96,22 +97,24 @@
 <text x="518.0" y="96" class="rlabel" text-anchor="middle">«include»</text>
 <polyline points="472,977 564.0,977 564.0,885.3" class="inc" marker-end="url(#small)"/>
 <text x="518.0" y="973" class="rlabel" text-anchor="middle">«include»</text>
-<polyline points="472,1035 576.5,1035 576.5,889.0" class="inc" marker-end="url(#small)"/>
+<polyline points="472,1035 575.1,1035 575.1,888.7" class="inc" marker-end="url(#small)"/>
 <text x="518.0" y="1031" class="rlabel" text-anchor="middle">«include»</text>
-<polyline points="472,1093 589.0,1093 589.0,891.9" class="inc" marker-end="url(#small)"/>
+<polyline points="472,1093 586.2,1093 586.2,891.3" class="inc" marker-end="url(#small)"/>
 <text x="518.0" y="1089" class="rlabel" text-anchor="middle">«include»</text>
-<polyline points="472,1151 601.5,1151 601.5,894.0" class="inc" marker-end="url(#small)"/>
+<polyline points="472,1151 597.3,1151 597.3,893.4" class="inc" marker-end="url(#small)"/>
 <text x="518.0" y="1147" class="rlabel" text-anchor="middle">«include»</text>
-<polyline points="472,1209 614.0,1209 614.0,895.7" class="inc" marker-end="url(#small)"/>
+<polyline points="472,1209 608.4,1209 608.4,895.0" class="inc" marker-end="url(#small)"/>
 <text x="518.0" y="1205" class="rlabel" text-anchor="middle">«include»</text>
-<polyline points="472,1267 626.5,1267 626.5,897.0" class="inc" marker-end="url(#small)"/>
+<polyline points="472,1267 619.6,1267 619.6,896.4" class="inc" marker-end="url(#small)"/>
 <text x="518.0" y="1263" class="rlabel" text-anchor="middle">«include»</text>
-<polyline points="472,1349 639.0,1349 639.0,898.0" class="inc" marker-end="url(#small)"/>
-<text x="518.0" y="1345" class="rlabel" text-anchor="middle">«include»</text>
-<polyline points="472,1407 651.5,1407 651.5,898.6" class="inc" marker-end="url(#small)"/>
+<polyline points="472,1325 630.7,1325 630.7,897.4" class="inc" marker-end="url(#small)"/>
+<text x="518.0" y="1321" class="rlabel" text-anchor="middle">«include»</text>
+<polyline points="472,1407 641.8,1407 641.8,898.2" class="inc" marker-end="url(#small)"/>
 <text x="518.0" y="1403" class="rlabel" text-anchor="middle">«include»</text>
-<polyline points="472,1465 664.0,1465 664.0,898.9" class="inc" marker-end="url(#small)"/>
+<polyline points="472,1465 652.9,1465 652.9,898.7" class="inc" marker-end="url(#small)"/>
 <text x="518.0" y="1461" class="rlabel" text-anchor="middle">«include»</text>
+<polyline points="472,1523 664.0,1523 664.0,898.9" class="inc" marker-end="url(#small)"/>
+<text x="518.0" y="1519" class="rlabel" text-anchor="middle">«include»</text>
 <polyline points="872,728 780.0,728 780.0,848.7" class="inc" marker-end="url(#small)"/>
 <text x="826.0" y="724" class="rlabel" text-anchor="middle">«include»</text>
 <polyline points="872,670 760.0,670 760.0,843.2" class="inc" marker-end="url(#small)"/>
@@ -187,9 +190,10 @@
 <g><ellipse cx="366" cy="1151" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1147.8">Xóa nhân sự và tính lại</tspan><tspan x="366" y="1163.3">tải toàn hệ thống</tspan></text></g>
 <g><ellipse cx="366" cy="1209" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1205.8">Xem và xóa nhật ký</tspan><tspan x="366" y="1221.3">hoạt động công ty</tspan></text></g>
 <g><ellipse cx="366" cy="1267" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1271.5">Cấu hình công ty</tspan></text></g>
-<g><ellipse cx="366" cy="1349" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1345.8">Phong quản trị viên,</tspan><tspan x="366" y="1361.3">cấp quyền đặc biệt</tspan></text></g>
-<g><ellipse cx="366" cy="1407" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1403.8">Đổi email</tspan><tspan x="366" y="1419.3">tài khoản</tspan></text></g>
-<g><ellipse cx="366" cy="1465" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1461.8">Tắt xác thực hai lớp</tspan><tspan x="366" y="1477.3">của người khác</tspan></text></g>
+<g><ellipse cx="366" cy="1325" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1321.8">Xem trạng thái</tspan><tspan x="366" y="1337.3">job định kỳ</tspan></text></g>
+<g><ellipse cx="366" cy="1407" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1403.8">Phong quản trị viên,</tspan><tspan x="366" y="1419.3">cấp quyền đặc biệt</tspan></text></g>
+<g><ellipse cx="366" cy="1465" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1461.8">Đổi email</tspan><tspan x="366" y="1477.3">tài khoản</tspan></text></g>
+<g><ellipse cx="366" cy="1523" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="366" y="1519.8">Tắt xác thực hai lớp</tspan><tspan x="366" y="1535.3">của người khác</tspan></text></g>
 <g><ellipse cx="978" cy="977" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="978" y="973.8">Quản lý nhân sự</tspan><tspan x="978" y="989.3">và ma trận kỹ năng</tspan></text></g>
 <g><ellipse cx="978" cy="1035" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="978" y="1031.8">Nhập nhân sự</tspan><tspan x="978" y="1047.3">từ tệp CSV</tspan></text></g>
 <g><ellipse cx="978" cy="1093" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="978" y="1089.8">Duyệt hoặc trả lại</tspan><tspan x="978" y="1105.3">đánh giá năng lực</tspan></text></g>
@@ -207,13 +211,13 @@
 <g><ellipse cx="978" cy="829" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="978" y="825.8">Đăng nhập bằng liên kết</tspan><tspan x="978" y="841.3">trong email</tspan></text></g>
 <g><ellipse cx="978" cy="905" rx="106" ry="26" class="uc"/><text class="uct" text-anchor="middle"><tspan x="978" y="901.8">Xác thực OTP email</tspan><tspan x="978" y="917.3">(đăng ký, đăng nhập)</tspan></text></g>
 
-<line x1="110" y1="1355" x2="110" y2="1233" class="gen"/><polygon points="110,1217 101,1233 119,1233" class="tri"/>
+<line x1="110" y1="1413" x2="110" y2="1262" class="gen"/><polygon points="110,1246 101,1262 119,1262" class="tri"/>
 <polyline points="1256,893 1329,893 1329,16 110,16 110,360" class="gen" fill="none"/><polygon points="110,376 101,360 119,360" class="tri"/>
-<polyline points="88,1108 22,1108 22,1688 1234,1688 1234,1018" class="gen" fill="none"/><polygon points="1234,1002 1225,1018 1243,1018" class="tri"/>
+<polyline points="88,1137 22,1137 22,1688 1234,1688 1234,1018" class="gen" fill="none"/><polygon points="1234,1002 1225,1018 1243,1018" class="tri"/>
 <g class="actor"><circle cx="110" cy="393" r="11"/><line x1="110" y1="404" x2="110" y2="445"/><line x1="88" y1="417" x2="132" y2="417"/><line x1="110" y1="445" x2="92" y2="477"/><line x1="110" y1="445" x2="128" y2="477"/></g><text x="110" y="499" class="al st" text-anchor="middle">«primary»</text><text x="110" y="516" class="al" text-anchor="middle">Thành viên</text>
 <g class="actor"><circle cx="110" cy="829" r="11"/><line x1="110" y1="840" x2="110" y2="881"/><line x1="88" y1="853" x2="132" y2="853"/><line x1="110" y1="881" x2="92" y2="913"/><line x1="110" y1="881" x2="128" y2="913"/></g><text x="110" y="935" class="al st" text-anchor="middle">«primary»</text><text x="110" y="952" class="al" text-anchor="middle">Người chưa</text><text x="110" y="969" class="al" text-anchor="middle">đăng nhập</text>
-<g class="actor"><circle cx="110" cy="1084" r="11"/><line x1="110" y1="1095" x2="110" y2="1136"/><line x1="88" y1="1108" x2="132" y2="1108"/><line x1="110" y1="1136" x2="92" y2="1168"/><line x1="110" y1="1136" x2="128" y2="1168"/></g><text x="110" y="1190" class="al st" text-anchor="middle">«primary»</text><text x="110" y="1207" class="al" text-anchor="middle">Quản trị viên</text>
-<g class="actor"><circle cx="110" cy="1369" r="11"/><line x1="110" y1="1380" x2="110" y2="1421"/><line x1="88" y1="1393" x2="132" y2="1393"/><line x1="110" y1="1421" x2="92" y2="1453"/><line x1="110" y1="1421" x2="128" y2="1453"/></g><text x="110" y="1475" class="al st" text-anchor="middle">«primary»</text><text x="110" y="1492" class="al" text-anchor="middle">Chủ sở hữu</text>
+<g class="actor"><circle cx="110" cy="1113" r="11"/><line x1="110" y1="1124" x2="110" y2="1165"/><line x1="88" y1="1137" x2="132" y2="1137"/><line x1="110" y1="1165" x2="92" y2="1197"/><line x1="110" y1="1165" x2="128" y2="1197"/></g><text x="110" y="1219" class="al st" text-anchor="middle">«primary»</text><text x="110" y="1236" class="al" text-anchor="middle">Quản trị viên</text>
+<g class="actor"><circle cx="110" cy="1427" r="11"/><line x1="110" y1="1438" x2="110" y2="1479"/><line x1="88" y1="1451" x2="132" y2="1451"/><line x1="110" y1="1479" x2="92" y2="1511"/><line x1="110" y1="1479" x2="128" y2="1511"/></g><text x="110" y="1533" class="al st" text-anchor="middle">«primary»</text><text x="110" y="1550" class="al" text-anchor="middle">Chủ sở hữu</text>
 <g class="actor"><circle cx="1234" cy="120" r="11"/><line x1="1234" y1="131" x2="1234" y2="172"/><line x1="1212" y1="144" x2="1256" y2="144"/><line x1="1234" y1="172" x2="1216" y2="204"/><line x1="1234" y1="172" x2="1252" y2="204"/></g><text x="1234" y="226" class="al st" text-anchor="middle">«secondary»</text><text x="1234" y="243" class="al" text-anchor="middle">Bộ lập lịch</text><text x="1234" y="260" class="al" text-anchor="middle">(job định kỳ)</text>
 <g class="actor"><circle cx="1234" cy="529" r="11"/><line x1="1234" y1="540" x2="1234" y2="581"/><line x1="1212" y1="553" x2="1256" y2="553"/><line x1="1234" y1="581" x2="1216" y2="613"/><line x1="1234" y1="581" x2="1252" y2="613"/></g><text x="1234" y="635" class="al st" text-anchor="middle">«secondary»</text><text x="1234" y="652" class="al" text-anchor="middle">Dịch vụ email</text>
 <g class="actor"><circle cx="1234" cy="869" r="11"/><line x1="1234" y1="880" x2="1234" y2="921"/><line x1="1212" y1="893" x2="1256" y2="893"/><line x1="1234" y1="921" x2="1216" y2="953"/><line x1="1234" y1="921" x2="1252" y2="953"/></g><text x="1234" y="975" class="al st" text-anchor="middle">«primary»</text><text x="1234" y="992" class="al" text-anchor="middle">Quản lý dự án</text>

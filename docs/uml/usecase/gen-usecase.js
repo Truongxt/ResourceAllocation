@@ -69,6 +69,7 @@ const ADMIN = [
   ['A4', 'Xóa nhân sự và tính lại\ntải toàn hệ thống'],
   ['A5', 'Xem và xóa nhật ký\nhoạt động công ty'],
   ['A6', 'Cấu hình công ty'],
+  ['A8', 'Xem trạng thái\njob định kỳ'],
 ];
 const OWNER = [
   ['O1', 'Phong quản trị viên,\ncấp quyền đặc biệt'],

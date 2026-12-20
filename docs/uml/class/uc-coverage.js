@@ -42,12 +42,13 @@ const UC = {
  40:['Xóa nhân sự và tính lại tải toàn hệ thống',['Admin.recalculateWorkload','Resource.remove']],
  41:['Xem và xóa nhật ký hoạt động công ty',['ActivityLog.viewByCompany','Admin.clearActivityLogs','ActivityLog.clear','ActivityLog.record']],
  42:['Cấu hình công ty',['Admin.configureCompany','Company.updateSettings']],
- 43:['Phong quản trị viên, cấp quyền đặc biệt',['Owner.appointAdmin','Owner.grantPermission']],
- 44:['Đổi email tài khoản',['Owner.changeEmail']],
- 45:['Tắt xác thực hai lớp của người khác',['Owner.disableTwoFactor']],
- 46:['Sinh công việc lặp tự động',['JobRun.run','RecurringTask.generateTask','JobRun.status']],
- 47:['Chụp tải hằng ngày của nhân sự',['JobRun.run','WorkloadSnapshot.capture']],
- 48:['Gửi bản tin tổng hợp đầu ngày',['JobRun.run','Notification.sendDailyDigest']],
+ 43:['Xem trạng thái job định kỳ (Chủ sở hữu, Quản trị viên)',['JobRun.status']],
+ 44:['Phong quản trị viên, cấp quyền đặc biệt',['Owner.appointAdmin','Owner.grantPermission']],
+ 45:['Đổi email tài khoản',['Owner.changeEmail']],
+ 46:['Tắt xác thực hai lớp của người khác',['Owner.disableTwoFactor']],
+ 47:['Sinh công việc lặp tự động',['JobRun.run','RecurringTask.generateTask']],
+ 48:['Chụp tải hằng ngày của nhân sự',['JobRun.run','WorkloadSnapshot.capture']],
+ 49:['Gửi bản tin tổng hợp đầu ngày',['JobRun.run','Notification.sendDailyDigest']],
 };
 const ops = {};
 for (const f of ['cls01', 'cls02', 'cls03', 'cls04', 'cls05']) for (const c of require('./' + f).classes) { if (c.stereo && /xem CLS/.test(c.stereo)) continue; ops[c.id] = c.ops.map((o) => o.replace(/^[+\-#~]\s*/, '').replace(/\(.*$/, '')); }
@@ -57,4 +58,4 @@ for (const [n, [, list]] of Object.entries(UC)) for (const m of list) { const [c
 const used = new Set(Object.values(UC).flatMap(([, l]) => l)); const orphan = [];
 for (const [cl, fns] of Object.entries(ops)) for (const fn of fns) if (!used.has(cl + '.' + fn)) orphan.push(cl + '.' + fn);
 module.exports = { UC };
-if (require.main === module) { console.log(miss.length ? 'THIẾU:\n' + miss.join('\n') : 'Cả 48 use case đều có phương thức đảm nhận'); console.log('Phương thức chưa gắn use case:', orphan.join(', ') || '(không)'); }
+if (require.main === module) { console.log(miss.length ? 'THIẾU:\n' + miss.join('\n') : 'Cả 49 use case đều có phương thức đảm nhận'); console.log('Phương thức chưa gắn use case:', orphan.join(', ') || '(không)'); }

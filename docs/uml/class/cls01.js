@@ -1,4 +1,4 @@
-// CLS-01 — Người dùng và phân quyền (UC-01…UC-05, UC-11, UC-14, UC-16, UC-37…UC-45, UC-48)
+// CLS-01 — Người dùng và phân quyền (UC-01…UC-05, UC-11, UC-14, UC-16, UC-37…UC-46, UC-49)
 module.exports = {
   name: 'cls01-nguoi-dung', title: '', y0: 20,
   classes: [

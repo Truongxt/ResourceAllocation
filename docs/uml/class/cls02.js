@@ -1,4 +1,4 @@
-// CLS-02 — Dự án (UC-18…UC-25, UC-46)
+// CLS-02 — Dự án (UC-18…UC-25, UC-47)
 module.exports = {
   name: 'cls02-du-an', title: '', y0: 20,
   classes: [
