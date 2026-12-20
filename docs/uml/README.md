@@ -7,7 +7,7 @@ Mỗi loại sơ đồ có một thư mục riêng. Mã đặc tả và các t�
 | `usecase/` | Use case tổng quát (Hình 3-3) | `gen-usecase.js` | `node gen-usecase.js` |
 | `usecase/chung-minh-usecase.md` | Bảng minh chứng: 76 use case ↔ 154 endpoint ↔ giao diện, kèm tệp:dòng thật | `chung-minh.js` | `node chung-minh.js` (trong `usecase/`; thoát mã 1 nếu có mục không tìm thấy trong mã) |
 | `usecase/chay-thu-usecase.md` | Kết quả chạy thử 76 use case trên server thật (214 phép thử, đạt hết) | `chay-thu-usecase.mjs` | `node chay-thu-usecase-runner.mjs` (trong `usecase/`; cần MongoDB và đã cài node_modules của server) |
-| `usecase/chay-thu-luong/ket-qua.md` | Kết quả chạy thử 14 luồng chi tiết UC-TH01–14 trên server thật (328 phép thử, đạt hết sau khi sửa lỗi 500 ở nhập Excel, kèm các chỗ đặc tả lệch thực tế) | `usecase/chay-thu-luong/*.mjs` | `node usecase/chay-thu-luong/runner.mjs usecase/chay-thu-luong/main.mjs` (cần MongoDB và đã cài node_modules của server) |
+| `usecase/chay-thu-luong/ket-qua.md` | Kết quả chạy thử 14 luồng chi tiết UC-TH01–14 trên server thật (331 phép thử, đạt hết sau khi sửa lỗi 500 ở nhập Excel, kèm các chỗ đặc tả lệch thực tế) | `usecase/chay-thu-luong/*.mjs` | `node usecase/chay-thu-luong/runner.mjs usecase/chay-thu-luong/main.mjs` (cần MongoDB và đã cài node_modules của server) |
 | `activity/` | ACT01–ACT10 (Hình 3-4, 3-6, 3-8, 3-10, 3-11, 3-13, 3-15, 3-17, 3-19, 3-21) | `specs.js` | `node ../engine/build.js act` |
 | `sequence/` | SEQ01–SEQ10 (SEQ01→Hình 3-5, SEQ02→3-9, SEQ03→3-18, SEQ04→3-12, SEQ05→3-14, SEQ06→3-7, SEQ07→3-20, SEQ08→3-16, SEQ09→3-22, SEQ10→3-23) | `specs.js` | `node ../engine/build.js seq` |
 | `architecture/` | Kiến trúc tổng thể (Hình 3-1) | `arch.js` | `node arch.js` |

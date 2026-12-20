@@ -1,6 +1,6 @@
 # Kết quả chạy thử 14 luồng chi tiết (UC-TH01 đến UC-TH14) trên server thật
 
-Chạy ngày 20/12/2026 bằng `runner.mjs` (database test riêng, dữ liệu seed mới, thêm một server thứ hai có SMTP giả để bắt mã OTP email): 328 phép thử, 328 đạt. Lần chạy đầu có 2 lỗi thật ở UC-TH09 (xem mục dưới); đã sửa và chạy lại. Mỗi phép thử đối chiếu một bước của bảng đặc tả (luồng chính, luồng thay thế, luồng ngoại lệ, tiền/hậu điều kiện) hoặc một nút/thông điệp của sơ đồ activity và sequence tương ứng. Kết quả đầy đủ từng phép thử nằm trong `ket-qua.json` khi chạy.
+Chạy lại ngày 20/12/2026 (sau khi sửa lỗi khách mời và lời văn cspFeasible) bằng `runner.mjs` (database test riêng, dữ liệu seed mới, thêm một server thứ hai có SMTP giả để bắt mã OTP email): 331 phép thử, 331 đạt. Lần chạy đầu có 2 lỗi thật ở UC-TH09 (xem mục dưới); đã sửa và chạy lại. Mỗi phép thử đối chiếu một bước của bảng đặc tả (luồng chính, luồng thay thế, luồng ngoại lệ, tiền/hậu điều kiện) hoặc một nút/thông điệp của sơ đồ activity và sequence tương ứng. Kết quả đầy đủ từng phép thử nằm trong `ket-qua.json` khi chạy.
 
 | Luồng | Tên | Sơ đồ | Phép thử | Kết quả |
 |---|---|---|---|---|
@@ -31,7 +31,7 @@ Nguyên tắc: chỗ nào mã đúng thì sửa báo cáo và sơ đồ theo mã
 | UC-TH02 | Khách mời mở thẳng `GET /projects/:id` dự án không liên quan vẫn nhận 200 (danh sách thì ẩn) | Mã sai: sửa mã, trả 403; thêm bộ `guest-project-detail` |
 | UC-TH04, UC-TH12 | `PUT /resources/:id/skills` | Không lệch: là lối tắt của thao tác duyệt, đi qua cùng luồng duyệt (tăng phiên bản, ghi lịch sử); không sửa gì |
 | UC-TH05 | Thiếu dữ liệu: đặc tả ghi lưu thất bại, thực tế trả 400 và không lưu | Sửa đặc tả theo mã |
-| UC-TH05 | Hybrid gặp việc không ai đủ kỹ năng lưu `completed`, `cspFeasible=false` kèm chẩn đoán, không phải `failed` | Sửa đặc tả, ACT05, SEQ04 theo mã |
+| UC-TH05 | Hybrid gặp việc không ai đủ kỹ năng lưu `completed` kèm chẩn đoán (phản hồi trả `cspFeasible=false`, không lưu vào bản ghi), không phải `failed` | Sửa đặc tả, ACT05, SEQ04 theo mã |
 | UC-TH07 | Đặc tả ghi "ghi nhận lý do bỏ qua"; thực tế quy tắc sai bị chặn lúc lưu (400), dự án lưu trữ hoặc mẫu bị job bỏ qua, JobRun chỉ ghi tổng số | Sửa đặc tả theo mã |
 | UC-TH09 | Tệp Excel hỏng hoặc rỗng trả 500 | Mã sai: sửa thành 400; thêm bộ `excel-import` |
 | UC-TH10 | Đặc tả, ACT10, SEQ09 ghi chọn khoảng thời gian và bộ lọc cho mọi báo cáo; thực tế chỉ xu hướng tải, workload-history và kết quả theo người nhận khoảng ngày | Sửa đặc tả, ACT10, SEQ09 theo mã |

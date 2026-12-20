@@ -29,6 +29,7 @@ export default async function run(ctx) {
     const R = r.data?.result; goodRun = R;
     t('Chính 4 (ACT a6)', 'Kết quả completed, có assignments, metrics, constraintReport, lịch sử hội tụ', R?.status === 'completed' && (R?.assignments || []).length === 6 && !!R?.metrics && !!R?.constraintReport && (R?.convergenceHistory || []).length > 0, `status=${R?.status}, ${(R?.assignments || []).length} phân công, ${(R?.convergenceHistory || []).length} thế hệ`);
     t('SEQ04', 'Phản hồi kèm cspFeasible (kết quả pha CSP)', typeof r.data?.cspFeasible === 'boolean', `cspFeasible=${r.data?.cspFeasible}`);
+    t('SEQ04', 'cspFeasible chỉ có trong phản hồi, không được lưu vào bản ghi OptimizationResult', R && !('cspFeasible' in R), 'result.cspFeasible=' + R?.cspFeasible);
     t('Chính 3 (ACT a4)', 'Pha CSP thu hẹp miền: có domainReduction và mọi phân công đúng kỹ năng', !!R?.domainReduction, JSON.stringify(R?.domainReduction || {}).slice(0, 140));
     const byTitle = Object.fromEntries((R?.assignments || []).map((a) => [a.taskTitle, a.resourceName]));
     t('Chính 3', 'Việc cần Figma được giao cho người có Figma (Tuấn), việc React không giao cho Tuấn', ['Figma 0', 'Figma 1'].every((k) => /Tuấn/.test(byTitle[k] || '')) && ![0, 1, 2, 3].some((i) => /Tuấn/.test(byTitle[`React ${i}`] || '')), JSON.stringify(byTitle));
@@ -61,6 +62,7 @@ export default async function run(ctx) {
     const cobol = (FR?.assignments || []).find((a) => a.taskTitle === 'Cần COBOL');
     t('LỆCH SƠ ĐỒ (ACT05 d2→e2, đặc tả ngoại lệ)', 'Hybrid gặp việc không ai đủ kỹ năng: KHÔNG lưu failed — lưu completed, cspFeasible=false, kèm diagnostics; việc COBOL vẫn bị gán với skillMatch=' + cobol?.skillMatch, fail.status === 200 && FR?.status === 'completed' && fail.data?.cspFeasible === false && (FR?.diagnostics || []).length > 0 && cobol?.skillMatch === 0, `status=${FR?.status}; cspFeasible=${fail.data?.cspFeasible}; ${(FR?.diagnostics || []).length} chẩn đoán`);
     t('Ngoại lệ', 'Bản ghi (completed kèm chẩn đoán) vẫn được lưu vào lịch sử', (await history()).length === hF + 1, `${hF} → ${(await history()).length}`);
+    t('Ngoại lệ', 'Phản hồi cspFeasible=false nhưng bản ghi đã lưu không có trường cspFeasible', fail.data?.cspFeasible === false && FR && !('cspFeasible' in FR), 'cspFeasible(phản hồi)=' + fail.data?.cspFeasible);
     t('Ngoại lệ', 'Chẩn đoán nêu đích danh công việc/kỹ năng gây bí (COBOL)', JSON.stringify(FR?.diagnostics || FR?.constraintReport || {}).includes('COBOL'), JSON.stringify(FR?.diagnostics || []).slice(0, 160));
     // Hết ngân sách tìm kiếm khác với vô nghiệm
     const cspTight = await http('POST', '/optimization/run/csp', { token: T.pm, body: { projectId: P._id, maxIterations: 1 } });

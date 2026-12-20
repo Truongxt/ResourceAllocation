@@ -213,7 +213,7 @@ export default async function run(ctx) {
     const gIds = (gList.data?.projects || []).map((x) => x._id);
     t('Luồng thay thế', 'Khách mời không thấy dự án chưa được thêm vào', !gIds.includes(P._id) && !gIds.includes(other.data?.project?._id), `${gIds.length} dự án`);
     const gView = await http('GET', `/projects/${P._id}`, { token: gTok });
-    t('PHÁT HIỆN', 'Khách mời mở thẳng GET /projects/:id của dự án chưa vào vẫn nhận 200 (danh sách thì ẩn): chi tiết dự án chỉ kiểm tra cùng công ty', gView.status === 200, st(gView) + ` — thấy ${(gView.data?.project?.tasks || []).length} công việc`);
+    t('Ngoại lệ (đã sửa)', 'Khách mời mở thẳng GET /projects/:id của dự án chưa vào → 403 (danh sách cũng ẩn), không lộ công việc', gView.status === 403 && (gView.data?.project?.tasks || []).length === 0, st(gView));
     const view = await http('GET', `/projects/${P._id}`, { token: T.nam });
     t('Chính 4', 'Thành viên mở dự án để theo dõi → 200 kèm danh sách thành viên', view.status === 200 && (view.data?.project?.members || []).length >= 2, st(view));
     const rm = await http('DELETE', `/projects/${P._id}/members/${hoaId}`, { token: T.pm });
