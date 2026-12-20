@@ -50,7 +50,6 @@ const edges = [
   { from: 'User', fs: 'L', fa: 0.88, to: 'Session', ts: 'R', align: true, kind: 'comp', sm: '1', tm: '0..*' },
   { from: 'User', fs: 'L', fa: 0.94, to: 'Notification', ts: 'R', ta: 0.5, mx: uL - 28, kind: 'assoc', sm: '1', tm: '0..*' },
   { from: 'User', fs: 'L', fa: 0.98, to: 'ActivityLog', ts: 'R', ta: 0.5, mx: uL - 14, kind: 'assoc', sm: '0..1', tm: '0..*' },
-  { from: 'JobRun', fs: 'T', to: 'Notification', ts: 'B', align: true, kind: 'dep' },
   { from: 'Company', fs: 'B', to: 'Department', ts: 'T', align: true, kind: 'comp', sm: '1', tm: '0..*' },
   // nguồn lực
   { from: 'Resource', fs: 'R', to: 'Department', ts: 'L', align: true, kind: 'nav', sm: '*', tm: '0..1' },

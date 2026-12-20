@@ -48,7 +48,7 @@ const UC = {
  46:['Tắt xác thực hai lớp của người khác',['Owner.disableTwoFactor']],
  47:['Sinh công việc lặp tự động',['JobRun.run','RecurringTask.generateTask']],
  48:['Chụp tải hằng ngày của nhân sự',['JobRun.run','WorkloadSnapshot.capture']],
- 49:['Gửi bản tin tổng hợp đầu ngày',['JobRun.run','Notification.sendDailyDigest']],
+ 49:['Gửi bản tin tổng hợp đầu ngày',['JobRun.run']],
 // UC-50…76 tách từ các use case gộp trước đây; sơ đồ lớp chưa có phương thức riêng cho từng chức năng nên dùng chung phương thức của lớp
  50:['Báo cáo kết quả công việc được giao',['ResultReport.submit']],
  51:['Đính kèm tệp vào công việc',['Attachment.upload','Attachment.download','Attachment.remove']],

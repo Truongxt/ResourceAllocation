@@ -7,9 +7,8 @@
 <polyline points="729,853 729,839" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="729,825 722,839 736,839" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
 <polyline points="604,74.5 572,74.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="620,74.5 612,69.5 604,74.5 612,79.5" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
 <polyline points="604,251.8 530,251.8 530,319.2 440,319.2" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="620,251.8 612,246.8 604,251.8 612,256.8" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
-<polyline points="620,249.4 592,249.4 592,529 503,529" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="620,249.4 592,249.4 592,521.5 446,521.5" fill="none" stroke="#1f2937" stroke-width="1.2"/>
 <polyline points="620,259.1 606,259.1 606,825 258,825" fill="none" stroke="#1f2937" stroke-width="1.2"/>
-<polyline points="403.5,621 403.5,591" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="398,601 403.5,591 409,601" fill="none" stroke="#1f2937" stroke-width="1.3"/>
 <polyline points="400.5,145 400.5,159" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="400.5,129 395.5,137 400.5,145 405.5,137" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
 <polyline points="258,221 304,221" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="294,215.5 304,221 294,226.5" fill="none" stroke="#1f2937" stroke-width="1.3"/>
 <polyline points="99,141 99,129" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="99,157 104,149 99,141 94,149" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
@@ -112,28 +111,27 @@
 <text x="312" y="417.5" class="t">+ rotate(): Session</text>
 <text x="312" y="432.5" class="t">+ revoke(): void</text>
 <line x1="304" y1="335" x2="440" y2="335" stroke="#166534" stroke-width="1.2"/>
-<rect x="304" y="467" width="199" height="124" fill="#fff" stroke="#166534" stroke-width="1.5"/>
-<rect x="304" y="467" width="199" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
-<text x="403.5" y="484" class="tb" text-anchor="middle">Notification</text>
+<rect x="304" y="467" width="142" height="109" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="304" y="467" width="142" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="375" y="484" class="tb" text-anchor="middle">Notification</text>
 <text x="312" y="505.5" class="t">- type: String</text>
 <text x="312" y="520.5" class="t">- title: String</text>
 <text x="312" y="535.5" class="t">- message: String</text>
 <text x="312" y="550.5" class="t">- readAt: Date</text>
-<line x1="304" y1="555" x2="503" y2="555" stroke="#166534" stroke-width="1.2"/>
+<line x1="304" y1="555" x2="446" y2="555" stroke="#166534" stroke-width="1.2"/>
 <text x="312" y="571.5" class="t">+ markAsRead(): void</text>
-<text x="312" y="586.5" class="t">+ sendDailyDigest(user): void</text>
-<line x1="304" y1="489" x2="503" y2="489" stroke="#166534" stroke-width="1.2"/>
-<rect x="304" y="621" width="130" height="124" fill="#fff" stroke="#166534" stroke-width="1.5"/>
-<rect x="304" y="621" width="130" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
-<text x="369" y="638" class="tb" text-anchor="middle">JobRun</text>
-<text x="312" y="659.5" class="t">- name: String</text>
-<text x="312" y="674.5" class="t">- status: String</text>
-<text x="312" y="689.5" class="t">- startedAt: Date</text>
-<text x="312" y="704.5" class="t">- finishedAt: Date</text>
-<line x1="304" y1="709" x2="434" y2="709" stroke="#166534" stroke-width="1.2"/>
-<text x="312" y="725.5" class="t">+ run(): void</text>
-<text x="312" y="740.5" class="t">+ status(): String</text>
-<line x1="304" y1="643" x2="434" y2="643" stroke="#166534" stroke-width="1.2"/>
+<line x1="304" y1="489" x2="446" y2="489" stroke="#166534" stroke-width="1.2"/>
+<rect x="304" y="606" width="130" height="124" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="304" y="606" width="130" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="369" y="623" class="tb" text-anchor="middle">JobRun</text>
+<text x="312" y="644.5" class="t">- name: String</text>
+<text x="312" y="659.5" class="t">- status: String</text>
+<text x="312" y="674.5" class="t">- startedAt: Date</text>
+<text x="312" y="689.5" class="t">- finishedAt: Date</text>
+<line x1="304" y1="694" x2="434" y2="694" stroke="#166534" stroke-width="1.2"/>
+<text x="312" y="710.5" class="t">+ run(): void</text>
+<text x="312" y="725.5" class="t">+ status(): String</text>
+<line x1="304" y1="628" x2="434" y2="628" stroke="#166534" stroke-width="1.2"/>
 <rect x="34" y="748" width="224" height="154" fill="#fff" stroke="#166534" stroke-width="1.5"/>
 <rect x="34" y="748" width="224" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
 <text x="146" y="765" class="tb" text-anchor="middle">ActivityLog</text>
@@ -426,7 +424,7 @@
 <text x="605" y="266.8" class="mu" text-anchor="middle">1</text>
 <text x="455" y="334.2" class="mu" text-anchor="middle">0..*</text>
 <text x="605" y="264.4" class="mu" text-anchor="middle">1</text>
-<text x="518" y="544" class="mu" text-anchor="middle">0..*</text>
+<text x="461" y="536.5" class="mu" text-anchor="middle">0..*</text>
 <text x="605" y="274.1" class="mu" text-anchor="middle">0..1</text>
 <text x="273" y="840" class="mu" text-anchor="middle">0..*</text>
 <text x="411.5" y="148" class="mu" text-anchor="middle">1</text>

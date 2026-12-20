@@ -6,9 +6,8 @@
 <polyline points="153,728 153,706" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="153,692 146,706 160,706" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
 <polyline points="386,820 296,820" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="282,820 296,827 296,813" fill="#fff" stroke="#1f2937" stroke-width="1.3"/>
 <polyline points="298,88 386,88" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="282,88 290,93 298,88 290,83" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
-<polyline points="282,254 386,254" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="282,246 386,246" fill="none" stroke="#1f2937" stroke-width="1.2"/>
 <polyline points="282,270.8 334,270.8 334,622 386,622" fill="none" stroke="#1f2937" stroke-width="1.2"/>
-<polyline points="502,362 502,322" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="496.5,332 502,322 507.5,332" fill="none" stroke="#1f2937" stroke-width="1.3"/>
 <rect x="20" y="20" width="262" height="264" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
 <rect x="20" y="20" width="262" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
 <text x="151" y="37" class="tb" text-anchor="middle" font-style="italic">User</text>
@@ -85,7 +84,7 @@
 <text x="394" y="132.5" class="t">+ rotate(): Session</text>
 <text x="394" y="148.5" class="t">+ revoke(): void</text>
 <line x1="386" y1="44" x2="618" y2="44" stroke="#166534" stroke-width="1.2"/>
-<rect x="386" y="186" width="232" height="136" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="386" y="186" width="232" height="120" fill="#fff" stroke="#166534" stroke-width="1.5"/>
 <rect x="386" y="186" width="232" height="24" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
 <text x="502" y="203" class="tb" text-anchor="middle">Notification</text>
 <text x="394" y="226.5" class="t">- type: String</text>
@@ -94,7 +93,6 @@
 <text x="394" y="274.5" class="t">- readAt: Date</text>
 <line x1="386" y1="282" x2="618" y2="282" stroke="#166534" stroke-width="1.2"/>
 <text x="394" y="298.5" class="t">+ markAsRead(): void</text>
-<text x="394" y="314.5" class="t">+ sendDailyDigest(user): void</text>
 <line x1="386" y1="210" x2="618" y2="210" stroke="#166534" stroke-width="1.2"/>
 <rect x="386" y="362" width="232" height="136" fill="#fff" stroke="#166534" stroke-width="1.5"/>
 <rect x="386" y="362" width="232" height="24" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
@@ -123,11 +121,10 @@
 <text x="334" y="83" class="lab" text-anchor="middle">phiên</text>
 <text x="297" y="81" class="mu" text-anchor="middle">1</text>
 <text x="371" y="81" class="mu" text-anchor="middle">0..*</text>
-<text x="334" y="249" class="lab" text-anchor="middle">nhận</text>
-<text x="297" y="247" class="mu" text-anchor="middle">1</text>
-<text x="371" y="247" class="mu" text-anchor="middle">0..*</text>
+<text x="334" y="241" class="lab" text-anchor="middle">nhận</text>
+<text x="297" y="239" class="mu" text-anchor="middle">1</text>
+<text x="371" y="239" class="mu" text-anchor="middle">0..*</text>
 <text x="284" y="450.4" class="lab" text-anchor="start">thực hiện</text>
 <text x="297" y="263.8" class="mu" text-anchor="middle">0..1</text>
 <text x="371" y="615" class="mu" text-anchor="middle">0..*</text>
-<text x="508" y="346" class="lab" text-anchor="start">«tạo bản tin»</text>
 </svg>

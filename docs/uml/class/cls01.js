@@ -8,7 +8,7 @@ module.exports = {
     { id: 'Admin', name: 'Admin', minW: 262, color: 'core', at: { x: 20, y: 728 }, attrs: [], ops: ['+ createUser(): User', '+ assignRole(user, role): void', '+ resetPassword(user): void', '+ createDepartment(): Department', '+ deleteDepartment(dep): void', '+ recalculateWorkload(): void', '+ clearActivityLogs(): void', '+ configureCompany(): void'] },
     { id: 'Owner', name: 'Owner', minW: 232, color: 'core', at: { x: 386, y: 760 }, attrs: [], ops: ['+ appointAdmin(user): void', '+ grantPermission(user): void', '+ changeEmail(user, email): void', '+ disableTwoFactor(user): void'] },
     { id: 'Session', name: 'Session', minW: 232, color: 'support', at: { x: 386, y: 20 }, attrs: ['- userAgent: String', '- ipAddress: String', '- expiresAt: Date', '- revokedAt: Date'], ops: ['+ rotate(): Session', '+ revoke(): void'] },
-    { id: 'Notification', name: 'Notification', minW: 232, color: 'support', at: { x: 386, y: 186 }, attrs: ['- type: String', '- title: String', '- message: String', '- readAt: Date'], ops: ['+ markAsRead(): void', '+ sendDailyDigest(user): void'] },
+    { id: 'Notification', name: 'Notification', minW: 232, color: 'support', at: { x: 386, y: 186 }, attrs: ['- type: String', '- title: String', '- message: String', '- readAt: Date'], ops: ['+ markAsRead(): void'] },
     { id: 'JobRun', name: 'JobRun', minW: 232, color: 'support', at: { x: 386, y: 362 }, attrs: ['- name: String', '- status: String', '- startedAt: Date', '- finishedAt: Date'], ops: ['+ run(): void', '+ status(): String'] },
     { id: 'ActivityLog', name: 'ActivityLog', minW: 232, color: 'support', at: { x: 386, y: 538 }, attrs: ['- action: String', '- entityType: String', '- description: String', '- createdAt: Date'], ops: ['+ record(action): void', '+ viewByUser(user): ActivityLog[]', '+ viewByCompany(): ActivityLog[]', '+ clear(): void'] },
   ],
@@ -21,7 +21,6 @@ module.exports = {
     { from: 'User', fs: 'R', to: 'Session', ts: 'L', align: true, kind: 'comp', name: 'phiên', sm: '1', tm: '0..*' },
     { from: 'User', fs: 'R', to: 'Notification', ts: 'L', align: true, kind: 'assoc', name: 'nhận', sm: '1', tm: '0..*' },
     { from: 'User', fs: 'R', fa: 0.95, to: 'ActivityLog', ts: 'L', ta: 0.5, mx: 334, dx: -56, kind: 'assoc', name: 'thực hiện', sm: '0..1', tm: '0..*' },
-    { from: 'JobRun', fs: 'T', to: 'Notification', ts: 'B', align: true, kind: 'dep', name: '«tạo bản tin»' },
   ],
   notes: [],
 };
