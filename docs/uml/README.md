@@ -30,7 +30,6 @@ Chạy các lệnh trên từ trong thư mục tương ứng (`cd docs/uml/<thư
 - Sequence: mẫu Visual Paradigm (Actor, `X_GUI` boundary, `X_BUS` control, `X_DAO`, thực thể); số thứ tự 1, 1.1, 1.1.1 do bộ vẽ tự sinh; không vẽ actor ở cuối.
 - Thêm sơ đồ mới: thêm một khối `D['tên'] = {...}` vào `specs.js` của loại đó rồi chạy lệnh dựng.
 - `erd/` dùng chung bộ vẽ của `class/` (`require('../class/lib')`), nên đổi `class/lib.js` sẽ ảnh hưởng cả hai.
-- `docs/drawio/` giữ ba bản draw.io tổng hợp (use case, class, ERD).
 
 ## Lưu ý
 
