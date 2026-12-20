@@ -52,7 +52,7 @@
 <rect x="326" y="370" width="212" height="136" fill="#fff" stroke="#475569" stroke-width="1.5"/>
 <rect x="326" y="370" width="212" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
 <text x="432" y="387" class="tb" text-anchor="middle">Attachment</text>
-<text x="334" y="410.5" class="t">- fileName: String</text>
+<text x="334" y="410.5" class="t">- originalName: String</text>
 <text x="334" y="426.5" class="t">- mimeType: String</text>
 <text x="334" y="442.5" class="t">- size: Number</text>
 <line x1="326" y1="450" x2="538" y2="450" stroke="#475569" stroke-width="1.2"/>

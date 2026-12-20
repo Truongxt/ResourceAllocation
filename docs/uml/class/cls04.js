@@ -3,7 +3,7 @@ module.exports = {
   name: 'cls04-to-chuc-nguon-luc', title: '', y0: 20,
   classes: [
     { id: 'User', name: 'User', stereo: 'xem CLS-01', color: 'ref', at: { x: 20, y: 20 }, attrs: [], ops: [] },
-    { id: 'Company', name: 'Company', minW: 240, color: 'core', at: { x: 350, y: 20 }, attrs: ['- name: String', '- size: String', '- createProjectPermission: Permission', '- createDepartmentPermission: Permission'], ops: ['+ register(owner): Company', '+ updateSettings(): void'] },
+    { id: 'Company', name: 'Company', minW: 240, color: 'core', at: { x: 350, y: 20 }, attrs: ['- companyName: String', '- createProjectPermission: Permission', '- createDepartmentPermission: Permission'], ops: ['+ register(owner): Company', '+ updateSettings(): void'] },
     { id: 'Department', name: 'Department', minW: 240, color: 'core', at: { x: 350, y: 212 }, attrs: ['- name: String', '- code: String', '- color: String'], ops: ['+ create(): Department', '+ rename(name: String): void', '+ delete(): void'] },
     { id: 'Resource', name: 'Resource', minW: 230, color: 'core', at: { x: 20, y: 200 }, attrs: ['- employeeId: String', '- position: String', '- maxCapacity: Number', '- fte: Number', '- currentWorkload: Number', '- hourlyRate: Number', '- availability: Availability'], ops: ['+ importFromCsv(file): Resource[]', '+ updateSkills(skills): void', '+ calculateWorkload(): Number', '+ utilizationRate(): Number', '+ isOverloaded(): Boolean', '+ isAvailable(period): Boolean', '+ remove(): void'] },
     { id: 'WorkloadSnapshot', name: 'WorkloadSnapshot', minW: 240, color: 'core', at: { x: 350, y: 374 }, attrs: ['- date: Date', '- workload: Number', '- capacity: Number', '- utilization: Number'], ops: ['+ capture(): WorkloadSnapshot'] },
