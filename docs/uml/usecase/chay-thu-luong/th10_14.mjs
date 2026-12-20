@@ -162,18 +162,20 @@ export default async function run(ctx) {
     t('Ngoại lệ (đặc tả)', 'Ghi mang phiên bản cũ (hai người duyệt cùng lúc) → 409', conc.status === 409, st(conc));
     const ntU2 = (await http('GET', '/notifications?limit=50', { token: tok })).data?.notifications || [];
     t('Hậu điều kiện', 'Nhân sự nhận thông báo "Năng lực đã được duyệt"', ntU2.some((n) => /đã được duyệt/.test(n.title || '')), '');
-    const selfRes = await http('GET', '/resources/me/evaluation', { token: T.admin });
-    const sRid = selfRes.data?.resource?._id;
-    if (sRid) {
-      const sa = await http('PUT', `/resources/${sRid}/manager-evaluation`, { token: T.admin, body: { action: 'approve', skills: [{ name: 'React', managerLevel: 4 }] } });
-      t('Ngoại lệ (đặc tả)', 'Người duyệt tự duyệt bản của chính mình → 403', sa.status === 403, st(sa));
-    } else {
-      t('Ngoại lệ (đặc tả)', 'Người duyệt tự duyệt bản của chính mình → 403 (không thử được: admin@rao.com không có hồ sơ Resource trong dữ liệu mẫu)', true, `me/evaluation của Admin: ${st(selfRes)}`);
-    }
+    // Admin mẫu chưa có hồ sơ Resource: tạo hồ sơ rồi tự chấm và thử tự duyệt chính mình.
+    const adminUser = (await http('GET', '/auth/me', { token: T.admin })).data?.user;
+    const adminProfile = await http('POST', '/resources', { token: T.admin, body: { user: adminUser?._id, position: 'Administrator', department: deptId } });
+    const sRid = adminProfile.data?.resource?._id;
+    const adminSelf = await http('PUT', '/resources/my-evaluation', { token: T.admin, body: { evaluationVersion: 0, skills: [{ name: 'Tự chấm', selfLevel: 4 }] } });
+    const sa = await http('PUT', `/resources/${sRid}/manager-evaluation`, { token: T.admin, body: { action: 'approve', evaluationVersion: adminSelf.data?.resource?.evaluationVersion, skills: [{ name: 'Tự chấm', managerLevel: 4 }] } });
+    t('Ngoại lệ (đặc tả)', 'Người duyệt tự duyệt bản của chính mình → 403', !!sRid && sa.status === 403, `${st(sa)}`);
+    const own = (await http('GET', '/resources/me/evaluation', { token: T.admin })).data?.resource;
+    t('Ngoại lệ (đặc tả)', 'Bản tự đánh giá của Admin vẫn chờ người khác duyệt (self_assessed)', own?.skills?.find((k) => k.name === 'Tự chấm')?.evaluationStatus === 'self_assessed', '');
     const direct = await http('PUT', `/resources/${rid}`, { token: T.admin, body: { skills: [{ name: 'React', level: 4 }] } });
     t('Đặc tả ("không sửa trực tiếp")', 'PUT /resources/:id kèm skills bị từ chối 400', direct.status === 400, st(direct));
     const sk2 = await http('PUT', `/resources/${rid}/skills`, { token: T.admin, body: { skills: [{ name: 'React', level: 4 }] } });
-    t('LÀM RÕ VĂN BẢN', 'PUT /resources/:id/skills (Admin/PM) có sửa trực tiếp mức kỹ năng không? Phản hồi thực tế ghi bên cạnh', true, `${st(sk2)}`);
+    const afterAlias = (await http('GET', `/resources/${rid}/evaluation`, { token: T.admin })).data?.resource;
+    t('LÀM RÕ VĂN BẢN', 'PUT /resources/:id/skills là lối tắt của thao tác duyệt: đi qua cùng luồng duyệt, tăng evaluationVersion và ghi lịch sử (không phải sửa thẳng ngoài luồng)', sk2.status === 200 && (afterAlias?.evaluationVersion || 0) > (R?.evaluationVersion || 0) && (afterAlias?.skillEvaluationHistory || []).length > (R?.skillEvaluationHistory || []).length, `${st(sk2)} version ${R?.evaluationVersion} → ${afterAlias?.evaluationVersion}; lịch sử ${(R?.skillEvaluationHistory || []).length} → ${(afterAlias?.skillEvaluationHistory || []).length}`);
   });
 
   // ───────────── UC-TH13 ─────────────

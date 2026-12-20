@@ -19,23 +19,24 @@ Chạy ngày 20/12/2026 bằng `runner.mjs` (database test riêng, dữ liệu s
 | UC-TH13 | Lưu trữ, nhân bản và tạo dự án từ mẫu | bảng 3-17 (không có sơ đồ) | 28 | đạt |
 | UC-TH14 | Xem báo cáo kết quả theo người | bảng 3-18 (không có sơ đồ) | 20 | đạt |
 
-## Lỗi thật phát hiện và đã sửa
+## Chỗ lệch giữa đặc tả, sơ đồ và mã, và cách đã xử lý
 
-- **UC-TH09** — nhập tệp Excel chỉ có dòng tiêu đề hoặc không phải Excel trả HTTP 500, lẽ ra là lỗi nhập liệu 400 (`parseTaskExcelBuffer` ném `Error` thường, không gắn mã trạng thái). Đã sửa ở `server/src/services/excelTaskImport.service.js` (gắn `statusCode = 400`) và thêm bộ `server/tests/excel-import.test.mjs`.
+Nguyên tắc: chỗ nào mã đúng thì sửa báo cáo và sơ đồ theo mã; chỗ nào mã sai thì sửa mã theo đặc tả.
 
-## Chỗ đặc tả hoặc sơ đồ ghi khác thực tế
-
-- **UC-TH02** — Tạo KHÔNG kèm thành viên: quản lý chưa được đưa vào members (sơ đồ ghi "đưa quản lý vào thành viên") (members=0)
-- **UC-TH02** — Thành viên thường vẫn THẤY dự án nội bộ chưa tham gia (chỉ khách mời bị giới hạn theo dự án của mình) (thấy dự án chưa vào: true)
-- **UC-TH02** — Khách mời mở thẳng GET /projects/:id của dự án chưa vào vẫn nhận 200 (danh sách thì ẩn): chi tiết dự án chỉ kiểm tra cùng công ty (HTTP 200 — thấy 0 công việc)
-- **UC-TH04** — Endpoint riêng PUT /resources/:id/skills vẫn cho Admin/quản lý sửa mức kỹ năng trực tiếp (đặc tả nói "chỉ đổi qua luồng duyệt") (HTTP 200 — )
-- **UC-TH05** — Đặc tả ghi "Thiếu dữ liệu… lưu trạng thái thất bại", nhưng thiếu dữ liệu thực tế bị từ chối 400 và không lưu bản ghi nào (SEQ04/ACT05 đúng, câu ngoại lệ trong đặc tả chưa chính xác) (HTTP 400)
-- **UC-TH05** — Hybrid gặp việc không ai đủ kỹ năng: KHÔNG lưu failed — lưu completed, cspFeasible=false, kèm diagnostics; việc COBOL vẫn bị gán với skillMatch=0 (status=completed; cspFeasible=false; 3 chẩn đoán)
-- **UC-TH07** — Đặc tả ghi "bỏ qua lần sinh và ghi nhận lý do": JobRun chỉ lưu kết quả tổng, KHÔNG có lý do bỏ qua riêng từng mẫu ({"generated":0})
-- **UC-TH10** — Đặc tả: "Chọn khoảng thời gian và bộ lọc" cho dashboard/báo cáo. Thực tế /analytics/tasks, /dashboard, /utilization KHÔNG nhận from/to (cùng số dòng với không lọc); chỉ workload-trend, workload-history và performance có khoảng ngày (có from/to: 14 dòng; không lọc: 14 dòng (bằng nhau = bộ lọc bị bỏ qua))
-- **UC-TH12** — PUT /resources/:id/skills (Admin/PM) có sửa trực tiếp mức kỹ năng không? Phản hồi thực tế ghi bên cạnh (HTTP 200)
-
-Ngoài các dòng trên, đã ghi nhận: UC-TH01 có thời gian ân hạn refresh token (mặc định 10 giây) chưa nằm trong ACT01/SEQ01; UC-TH12 chưa thử được ca người duyệt tự duyệt chính mình vì tài khoản Admin và PM trong dữ liệu mẫu không có hồ sơ Resource.
+| Luồng | Chỗ lệch | Xử lý |
+|---|---|---|
+| UC-TH01 | Thời gian ân hạn refresh token (10 giây) chưa có trong đặc tả và ACT01 | Sửa đặc tả và ACT01 theo mã |
+| UC-TH02 | ACT02 và SEQ06 ghi quản lý luôn được đưa vào thành viên; thực tế chỉ khi request có danh sách thành viên | Sửa ACT02, SEQ06 theo mã |
+| UC-TH02 | Đặc tả ghi "chỉ thấy dữ liệu theo quyền" mơ hồ: thành viên thường thấy mọi dự án nội bộ | Sửa đặc tả theo mã |
+| UC-TH02 | Khách mời mở thẳng `GET /projects/:id` dự án không liên quan vẫn nhận 200 (danh sách thì ẩn) | Mã sai: sửa mã, trả 403; thêm bộ `guest-project-detail` |
+| UC-TH04, UC-TH12 | `PUT /resources/:id/skills` | Không lệch: là lối tắt của thao tác duyệt, đi qua cùng luồng duyệt (tăng phiên bản, ghi lịch sử); không sửa gì |
+| UC-TH05 | Thiếu dữ liệu: đặc tả ghi lưu thất bại, thực tế trả 400 và không lưu | Sửa đặc tả theo mã |
+| UC-TH05 | Hybrid gặp việc không ai đủ kỹ năng lưu `completed`, `cspFeasible=false` kèm chẩn đoán, không phải `failed` | Sửa đặc tả, ACT05, SEQ04 theo mã |
+| UC-TH07 | Đặc tả ghi "ghi nhận lý do bỏ qua"; thực tế quy tắc sai bị chặn lúc lưu (400), dự án lưu trữ hoặc mẫu bị job bỏ qua, JobRun chỉ ghi tổng số | Sửa đặc tả theo mã |
+| UC-TH09 | Tệp Excel hỏng hoặc rỗng trả 500 | Mã sai: sửa thành 400; thêm bộ `excel-import` |
+| UC-TH10 | Đặc tả, ACT10, SEQ09 ghi chọn khoảng thời gian và bộ lọc cho mọi báo cáo; thực tế chỉ xu hướng tải, workload-history và kết quả theo người nhận khoảng ngày | Sửa đặc tả, ACT10, SEQ09 theo mã |
+| UC-TH10 | `workload-trend` nhận `from > to` và trả 200 | Mã sai: trả 400, thêm phép thử vào `api.test` |
+| UC-TH12 | Ca người duyệt tự duyệt bản của mình chưa thử trong script | Đã thử: tạo hồ sơ cho Admin, nhận 403 |
 
 ## Cách chạy
 
