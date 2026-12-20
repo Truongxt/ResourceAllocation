@@ -42,6 +42,17 @@ await uc(2, 'Đăng nhập', 'Người chưa đăng nhập', async (t) => {
   const noTok = await call('GET', '/auth/me');
   t('Không có token → 401 (đúng quan hệ phải đăng nhập)', noTok.status === 401, st(noTok));
 });
+await uc(76, 'Đăng xuất', 'Thành viên', async (t) => {
+  const lg = await fetch(`${API}/auth/login`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: 'tuan.pham@rao.com', password: 'password123' }) });
+  const cookie = (lg.headers.getSetCookie?.() || []).map((c) => c.split(';')[0]).join('; ');
+  t('Đăng nhập → nhận cookie làm mới phiên', lg.status === 200 && cookie.includes('='), `HTTP ${lg.status}`);
+  const out = await fetch(`${API}/auth/logout`, { method: 'POST', headers: { cookie } });
+  t('Đăng xuất kèm cookie phiên → 200', out.status === 200, `HTTP ${out.status}`);
+  const rf = await fetch(`${API}/auth/refresh`, { method: 'POST', headers: { cookie } });
+  t('Sau đăng xuất, dùng lại cookie cũ để làm mới phiên → 401 (phiên đã bị thu hồi)', rf.status === 401, `HTTP ${rf.status}`);
+  const none = await fetch(`${API}/auth/logout`, { method: 'POST' });
+  t('Đăng xuất khi không còn phiên → vẫn 200 (không lỗi)', none.status === 200, `HTTP ${none.status}`);
+});
 
 // ===== UC-06 … UC-17: Thành viên =====
 const pmProj = (await proj(T.pm, 'Dự án PM live')).data?.project; const adminProj = (await proj(T.admin, 'Dự án Admin live')).data?.project;
@@ -50,7 +61,7 @@ const mkTask = (token, body) => call('POST', '/tasks', { token, body: { title: '
 const t1 = (await mkTask(T.pm, { title: 'Live việc của Nam', assignee: namId })).data?.task;
 const t2 = (await mkTask(T.pm, { title: 'Live việc khác', assignee: pmId })).data?.task;
 
-await uc(6, 'Cập nhật tiến độ và báo cáo kết quả công việc được giao', 'Thành viên', async (t) => {
+await uc(6, 'Cập nhật trạng thái công việc được giao', 'Thành viên', async (t) => {
   const own = await call('PATCH', `/tasks/${t1?._id}/status`, { token: T.nam, body: { status: 'in_progress' } });
   t('Người được giao đổi trạng thái việc của mình → 200', own.status === 200, st(own));
   const foreign = await call('PATCH', `/tasks/${t2?._id}/status`, { token: T.nam, body: { status: 'done' } });
@@ -58,19 +69,67 @@ await uc(6, 'Cập nhật tiến độ và báo cáo kết quả công việc đ
   const prog = await call('PUT', `/tasks/${t1?._id}`, { token: T.nam, body: { progress: 40 } });
   t('Cập nhật tiến độ việc của mình → 200', prog.status === 200, st(prog));
 });
-await uc(7, 'Bình luận, đính kèm, checklist công việc', 'Thành viên', async (t) => {
+await uc(7, 'Bình luận công việc', 'Thành viên', async (t) => {
   const c = await call('POST', `/tasks/${t1?._id}/comments`, { token: T.nam, body: { content: 'Bình luận live' } });
   t('Bình luận vào việc của mình → 201', c.status === 201 || c.status === 200, st(c));
-  const cl = await call('POST', `/tasks/${t1?._id}/checklist`, { token: T.nam, body: { title: 'Mục kiểm tra live' } });
-  t('Thêm mục checklist → thành công', cl.status === 201 || cl.status === 200, st(cl));
   const same = await call('POST', `/tasks/${t2?._id}/comments`, { token: T.hoa, body: { content: 'cùng công ty, ngoài dự án' } });
   t('LƯU Ý: người cùng công ty nhưng ngoài dự án vẫn bình luận được (chỉ chặn theo công ty)', same.status === 201, st(same));
   const other = await call('POST', `/tasks/${t2?._id}/comments`, { token: ownerB, body: { content: 'công ty khác' } });
   t('Người của công ty khác bình luận → 403', other.status === 403, st(other));
 });
-await uc(8, 'Xem lịch, Gantt và đường găng', 'Thành viên', async (t) => {
+await uc(50, 'Báo cáo kết quả công việc được giao', 'Thành viên', async (t) => {
+  const own = await call('POST', `/tasks/${t1?._id}/report-result`, { token: T.nam, body: { summary: 'Đã xong phần việc, báo cáo live' } });
+  t('Người được giao báo cáo kết quả việc của mình → 200/201', own.status === 200 || own.status === 201, st(own));
+  const foreign = await call('POST', `/tasks/${t2?._id}/report-result`, { token: T.nam, body: { summary: 'báo hộ người khác' } });
+  t('Báo cáo kết quả việc của người khác → 403', foreign.status === 403, st(foreign));
+});
+await uc(51, 'Đính kèm tệp vào công việc', 'Thành viên', async (t) => {
+  const mk = () => { const f = new FormData(); f.append('file', new Blob(['nội dung tệp live'], { type: 'text/plain' }), 'live.txt'); return f; };
+  const up = await fetch(`${API}/tasks/${t1?._id}/attachments`, { method: 'POST', headers: { Authorization: `Bearer ${T.nam}` }, body: mk() });
+  t('Tải tệp lên việc của mình → 201', up.status === 201 || up.status === 200, `HTTP ${up.status}`);
+  const list = await call('GET', `/tasks/${t1?._id}/attachments`, { token: T.nam });
+  const items = list.data?.attachments || list.data?.items || []; const aid = items[0]?._id;
+  t('Danh sách tệp đính kèm có tệp vừa tải', list.status === 200 && items.length > 0, `${items.length} tệp`);
+  const dl = await fetch(`${API}/tasks/${t1?._id}/attachments/${aid}/download`, { headers: { Authorization: `Bearer ${T.nam}` } });
+  t('Tải tệp xuống → 200', dl.status === 200, `HTTP ${dl.status}`);
+  const out = await fetch(`${API}/tasks/${t1?._id}/attachments`, { method: 'POST', headers: { Authorization: `Bearer ${ownerB}` }, body: mk() });
+  t('Người của công ty khác tải tệp lên → 403', out.status === 403, `HTTP ${out.status}`);
+  const del = await call('DELETE', `/tasks/${t1?._id}/attachments/${aid}`, { token: T.nam });
+  t('Xóa tệp đính kèm → 200', del.status === 200, st(del));
+});
+await uc(52, 'Quản lý checklist công việc', 'Thành viên', async (t) => {
+  const cl = await call('POST', `/tasks/${t1?._id}/checklist`, { token: T.nam, body: { title: 'Mục kiểm tra live' } });
+  t('Thêm mục checklist vào việc của mình → thành công', cl.status === 201 || cl.status === 200, st(cl));
+  const item = cl.data?.item;
+  const tg = await call('PUT', `/tasks/${t1?._id}/checklist/${item?._id}/toggle`, { token: T.nam });
+  t('Đánh dấu hoàn thành mục checklist → 200', tg.status === 200, st(tg));
+  const out = await call('POST', `/tasks/${t1?._id}/checklist`, { token: ownerB, body: { title: 'công ty khác' } });
+  t('Người của công ty khác thêm mục checklist → 403', out.status === 403, st(out));
+  const rm = await call('DELETE', `/tasks/${t1?._id}/checklist/${item?._id}`, { token: T.nam });
+  t('Xóa mục checklist → 200', rm.status === 200, st(rm));
+});
+await uc(53, 'Theo dõi công việc', 'Thành viên', async (t) => {
+  const add = await call('POST', `/tasks/${t1?._id}/followers`, { token: T.pm, body: { userId: hoaId } });
+  t('PM thêm người theo dõi → 200', add.status === 200 || add.status === 201, st(add));
+  const out = await call('POST', `/tasks/${t1?._id}/followers`, { token: ownerB, body: { userId: hoaId } });
+  t('Người của công ty khác thêm người theo dõi → 403', out.status === 403, st(out));
+  const none = await call('POST', `/tasks/${t1?._id}/followers`, { token: T.pm, body: {} });
+  t('Không chọn người nào → 400', none.status === 400, st(none));
+  const rm = await call('DELETE', `/tasks/${t1?._id}/followers/${hoaId}`, { token: T.pm });
+  t('Gỡ người theo dõi → 200', rm.status === 200, st(rm));
+});
+await uc(8, 'Xem lịch công việc', 'Thành viên', async (t) => {
   const l = await call('GET', '/tasks?limit=50', { token: T.nam });
-  t('Thành viên lấy danh sách công việc cho lịch/Gantt → 200', l.status === 200 && Array.isArray(l.data?.tasks), st(l));
+  t('Thành viên lấy danh sách công việc cho lịch → 200', l.status === 200 && Array.isArray(l.data?.tasks), st(l));
+  const r = await call('GET', '/tasks?from=2026-12-01&to=2027-03-01&limit=50', { token: T.nam });
+  t('Lọc theo khoảng ngày (from/to) để dựng lịch → 200', r.status === 200 && Array.isArray(r.data?.tasks), st(r));
+});
+await uc(54, 'Xem biểu đồ Gantt', 'Thành viên', async (t) => {
+  const l = await call('GET', '/tasks?limit=100&includeSubtasks=true', { token: T.nam });
+  const tasks = l.data?.tasks || [];
+  t('Thành viên lấy công việc (kèm việc con) cho Gantt → 200', l.status === 200 && Array.isArray(tasks), st(l));
+  const dated = tasks.filter((k) => k.startDate && k.endDate);
+  t('Có công việc mang đủ ngày bắt đầu và ngày kết thúc để vẽ thanh Gantt', dated.length > 0, `${dated.length}/${tasks.length} việc có đủ ngày`);
 });
 await uc(9, 'Đăng ký lịch nghỉ cá nhân', 'Thành viên', async (t) => {
   const a = await call('POST', '/resources/me/leaves', { token: T.nam, body: { startDate: '2027-01-10', endDate: '2027-01-12', reason: 'Nghỉ phép live' } });
@@ -88,20 +147,63 @@ await uc(10, 'Tự đánh giá năng lực kèm minh chứng', 'Thành viên', a
   const put = await call('PUT', '/resources/my-evaluation', { token: T.nam, body: { skills, evaluationVersion: me.data?.evaluationVersion } });
   t('Nộp tự đánh giá → 200', put.status === 200, st(put));
 });
-await uc(11, 'Xem và đánh dấu thông báo', 'Thành viên', async (t) => {
+await uc(11, 'Xem thông báo', 'Thành viên', async (t) => {
   const l = await call('GET', '/notifications', { token: T.nam }); t('Xem thông báo → 200', l.status === 200, st(l));
+  const none = await call('GET', '/notifications');
+  t('Không có token → 401', none.status === 401, st(none));
+});
+await uc(56, 'Đánh dấu thông báo đã đọc', 'Thành viên', async (t) => {
+  const l = await call('GET', '/notifications', { token: T.nam });
+  const first = (l.data?.notifications || [])[0];
+  if (first) { const one = await call('PATCH', `/notifications/${first._id}/read`, { token: T.nam }); t('Đánh dấu một thông báo đã đọc → 200', one.status === 200, st(one)); }
+  else t('(không có thông báo nào để đánh dấu từng cái)', true, '0 thông báo');
   const r = await call('PATCH', '/notifications/read-all', { token: T.nam }); t('Đánh dấu đã đọc tất cả → 200', r.status === 200, st(r));
 });
-await uc(12, 'Xem dashboard và báo cáo', 'Thành viên', async (t) => {
+await uc(12, 'Xem dashboard', 'Thành viên', async (t) => {
   const d = await call('GET', '/analytics/dashboard', { token: T.nam }); t('Dashboard → 200', d.status === 200, st(d));
-  const u = await call('GET', '/analytics/utilization', { token: T.nam }); t('Báo cáo sử dụng nguồn lực → 200', u.status === 200, st(u));
+  const s = await call('GET', '/tasks/stats/summary', { token: T.nam }); t('Thống kê công việc cho dashboard → 200', s.status === 200, st(s));
 });
-await uc(14, 'Quản lý hồ sơ cá nhân và bảo mật', 'Thành viên', async (t) => {
+await uc(57, 'Xem báo cáo', 'Thành viên', async (t) => {
+  const u = await call('GET', '/analytics/utilization', { token: T.nam }); t('Báo cáo sử dụng nguồn lực → 200', u.status === 200, st(u));
+  const a = await call('GET', '/analytics/tasks', { token: T.nam }); t('Báo cáo công việc theo dự án → 200', a.status === 200, st(a));
+});
+await uc(14, 'Cập nhật hồ sơ cá nhân', 'Thành viên', async (t) => {
   const p = await call('PUT', '/auth/profile', { token: T.nam, body: { name: 'Trần Văn Nam' } }); t('Sửa hồ sơ → 200', p.status === 200, st(p));
-  const s = await call('GET', '/auth/sessions', { token: T.nam }); t('Xem phiên đăng nhập → 200', s.status === 200, st(s));
-  const f = await call('GET', '/auth/2fa/status', { token: T.nam }); t('Xem trạng thái 2FA → 200', f.status === 200, st(f));
+  const none = await call('PUT', '/auth/profile', { body: { name: 'x' } }); t('Không có token → 401', none.status === 401, st(none));
+});
+await uc(58, 'Đổi mật khẩu', 'Thành viên', async (t) => {
   const bad = await call('PUT', '/auth/password', { token: T.nam, body: { currentPassword: 'sai-mat-khau', newPassword: 'password456' } });
   t('Đổi mật khẩu với mật khẩu cũ sai → từ chối', bad.status >= 400 && bad.status < 500, st(bad));
+  const short = await call('PUT', '/auth/password', { token: T.nam, body: { currentPassword: 'password123', newPassword: '123' } });
+  t('Mật khẩu mới quá ngắn → 400', short.status === 400, st(short));
+  const tk = await login('tuan.pham@rao.com');
+  const ok = await call('PUT', '/auth/password', { token: tk, body: { currentPassword: 'password123', newPassword: 'password456' } });
+  t('Đổi mật khẩu đúng cách → 200', ok.status === 200, st(ok));
+  const again = await login('tuan.pham@rao.com', 'password456');
+  t('Đăng nhập bằng mật khẩu mới được', !!again, '');
+  const back = await call('PUT', '/auth/password', { token: again, body: { currentPassword: 'password456', newPassword: 'password123' } });
+  t('Đổi lại mật khẩu cũ → 200', back.status === 200, st(back));
+});
+await uc(59, 'Quản lý phiên đăng nhập', 'Thành viên', async (t) => {
+  const tk = await login('tuan.pham@rao.com');
+  const s = await call('GET', '/auth/sessions', { token: tk }); const list = s.data?.sessions || [];
+  t('Xem danh sách phiên đăng nhập → 200, có phiên vừa tạo', s.status === 200 && list.length > 0, `${list.length} phiên`);
+  const bogus = await call('DELETE', '/auth/sessions/000000000000000000000000', { token: tk });
+  t('Thu hồi phiên không tồn tại → 404', bogus.status === 404, st(bogus));
+  const all = await call('POST', '/auth/logout-all', { token: tk });
+  t('Đăng xuất khỏi mọi thiết bị → 200', all.status === 200, st(all));
+});
+await uc(60, 'Quản lý xác thực hai lớp', 'Thành viên', async (t) => {
+  const f = await call('GET', '/auth/2fa/status', { token: T.nam }); t('Xem trạng thái 2FA → 200', f.status === 200, st(f));
+  const su = await call('POST', '/auth/2fa/setup', { token: T.nam }); t('Khởi tạo 2FA → 200, có khóa bí mật', su.status === 200 && !!su.data?.secret, st(su));
+  const en = await call('POST', '/auth/2fa/enable', { token: T.nam, body: { code: '000000' } }); t('Bật 2FA với mã sai → 400', en.status === 400, st(en));
+  const di = await call('POST', '/auth/2fa/disable', { token: T.nam, body: { password: 'sai-mat-khau', code: '000000' } }); t('Tắt 2FA khi chưa bật hoặc sai thông tin → bị từ chối', di.status >= 400 && di.status < 500, st(di));
+});
+await uc(61, 'Cấu hình email nhận tin', 'Thành viên', async (t) => {
+  const g = await call('GET', '/auth/email-preferences', { token: T.nam }); t('Xem tùy chọn email → 200', g.status === 200, st(g));
+  const p = await call('PUT', '/auth/email-preferences', { token: T.nam, body: { emailPreferences: { dailyDigest: false } } });
+  t('Lưu tùy chọn email → 200', p.status === 200 && p.data?.emailPreferences?.dailyDigest === false, st(p));
+  const bad = await call('PUT', '/auth/email-preferences', { token: T.nam, body: {} }); t('Thiếu dữ liệu → 400', bad.status === 400, st(bad));
 });
 await uc(15, 'Xem báo cáo kết quả theo người', 'Thành viên', async (t) => {
   const own = await call('GET', '/analytics/performance', { token: T.nam }); t('Xem báo cáo của mình → 200', own.status === 200, st(own));
@@ -117,13 +219,24 @@ await uc(16, 'Xem nhật ký hoạt động của bản thân', 'Thành viên', 
 });
 
 // ===== UC-18 … UC-36: Quản lý dự án =====
-await uc(18, 'Quản lý dự án, thành viên và phân quyền dự án', 'Quản lý dự án', async (t) => {
+await uc(18, 'Quản lý dự án', 'Quản lý dự án', async (t) => {
   t('PM tạo dự án → 201', !!pmProj?._id);
   const m = await proj(T.nam, 'Nam tạo thử'); t('Thành viên tạo dự án → 403', m.status === 403, st(m));
   const up = await call('PUT', `/projects/${pmProj._id}`, { token: T.pm, body: { status: 'in_progress' } }); t('PM sửa dự án mình quản lý → 200', up.status === 200, st(up));
   const other = await call('PUT', `/projects/${adminProj._id}`, { token: T.pm, body: { status: 'in_progress' } }); t('PM sửa dự án của người khác → 403', other.status === 403, st(other));
   const mem = await call('PUT', `/projects/${pmProj._id}`, { token: T.nam, body: { status: 'on_hold' } }); t('Thành viên dự án sửa dự án → 403', mem.status === 403 || mem.status === 409, st(mem));
+  const kind = await call('PATCH', `/projects/${pmProj._id}/convert-kind`, { token: T.nam, body: { targetKind: 'team' } }); t('Thành viên đổi loại dự án → 403', kind.status === 403, st(kind));
+});
+await uc(62, 'Quản lý thành viên dự án', 'Quản lý dự án', async (t) => {
+  const tuanId = idOf('tuan.pham@rao.com');
+  const add = await call('POST', `/projects/${pmProj._id}/members`, { token: T.pm, body: { user: tuanId, role: 'developer', allocation: 10 } }); t('PM thêm thành viên vào dự án mình → 200/201', add.status === 200 || add.status === 201, st(add));
+  const upd = await call('PUT', `/projects/${pmProj._id}/members/${tuanId}`, { token: T.pm, body: { allocation: 30 } }); t('PM đổi phân bổ thành viên → 200', upd.status === 200, st(upd));
+  const mem = await call('POST', `/projects/${pmProj._id}/members`, { token: T.nam, body: { user: hoaId, role: 'developer', allocation: 10 } }); t('Thành viên dự án thêm người khác → 403', mem.status === 403, st(mem));
+  const rm = await call('DELETE', `/projects/${pmProj._id}/members/${tuanId}`, { token: T.pm }); t('PM gỡ thành viên → 200', rm.status === 200, st(rm));
+});
+await uc(63, 'Phân quyền dự án', 'Quản lý dự án', async (t) => {
   const perm = await call('PATCH', `/projects/${pmProj._id}/permissions`, { token: T.pm, body: { allowMembersCreateTasks: true } }); t('PM chỉnh quyền dự án → 200', perm.status === 200, st(perm));
+  const mem = await call('PATCH', `/projects/${pmProj._id}/permissions`, { token: T.nam, body: { allowMembersCreateTasks: false } }); t('Thành viên chỉnh quyền dự án → 403', mem.status === 403, st(mem));
 });
 await uc(20, 'Quản lý trường dữ liệu tùy chỉnh của dự án', 'Quản lý dự án', async (t) => {
   const body = { fields: [{ name: 'Khách hàng', type: 'text' }] };
@@ -131,15 +244,32 @@ await uc(20, 'Quản lý trường dữ liệu tùy chỉnh của dự án', 'Qu
   const b = await call('PUT', `/projects/${pmProj._id}/custom-fields`, { token: T.nam, body }); t('Thành viên khai trường tùy chỉnh → 403', b.status === 403, st(b));
 });
 let grpId;
-await uc(21, 'Quản lý công việc, nhóm công việc và phụ thuộc', 'Quản lý dự án', async (t) => {
+await uc(66, 'Quản lý nhóm công việc', 'Quản lý dự án', async (t) => {
   const g = await call('POST', '/task-groups', { token: T.pm, body: { name: 'Nhóm live', project: pmProj._id } }); grpId = g.data?.group?._id || g.data?.taskGroup?._id;
   t('PM tạo nhóm công việc → 201', g.status === 201, st(g));
   const gm = await call('POST', '/task-groups', { token: T.nam, body: { name: 'Nhóm của Nam', project: pmProj._id } }); t('Thành viên tạo nhóm công việc → 403', gm.status === 403, st(gm));
-  const a = (await mkTask(T.pm, { title: 'Live A' })).data?.task, b = (await mkTask(T.pm, { title: 'Live B' })).data?.task;
-  const dep = await call('PUT', `/tasks/${b?._id}`, { token: T.pm, body: { dependencies: [a?._id] } }); t('PM đặt phụ thuộc B sau A → 200', dep.status === 200, st(dep));
-  const cyc = await call('PUT', `/tasks/${a?._id}`, { token: T.pm, body: { dependencies: [b?._id] } }); t('Đặt phụ thuộc vòng A↔B → bị từ chối', cyc.status === 400, st(cyc));
-  const del = await call('DELETE', `/tasks/${b?._id}`, { token: T.nam }); t('Thành viên xóa việc → 403', del.status === 403, st(del));
-  const pd = await call('DELETE', `/tasks/${b?._id}`, { token: T.pm }); t('PM xóa việc → 200', pd.status === 200, st(pd));
+  const rn = await call('PUT', `/task-groups/${grpId}`, { token: T.pm, body: { name: 'Nhóm live (đổi tên)' } }); t('PM đổi tên nhóm → 200', rn.status === 200, st(rn));
+  const ls = await call('GET', `/task-groups/${pmProj._id}`, { token: T.pm }); t('Xem nhóm công việc của dự án → 200', ls.status === 200, st(ls));
+});
+let depA, depB;
+await uc(67, 'Quản lý phụ thuộc công việc', 'Quản lý dự án', async (t) => {
+  depA = (await mkTask(T.pm, { title: 'Live A' })).data?.task; depB = (await mkTask(T.pm, { title: 'Live B' })).data?.task;
+  const dep = await call('PUT', `/tasks/${depB?._id}`, { token: T.pm, body: { dependencies: [depA?._id] } }); t('PM đặt phụ thuộc B sau A → 200', dep.status === 200, st(dep));
+  const cyc = await call('PUT', `/tasks/${depA?._id}`, { token: T.pm, body: { dependencies: [depB?._id] } }); t('Đặt phụ thuộc vòng A↔B → bị từ chối', cyc.status === 400, st(cyc));
+  const mem = await call('PUT', `/tasks/${depB?._id}`, { token: T.hoa, body: { dependencies: [] } }); t('Người ngoài dự án sửa phụ thuộc → 403', mem.status === 403, st(mem));
+});
+await uc(55, 'Xem đường găng', 'Thành viên', async (t) => {
+  const l = await call('GET', '/tasks?limit=100&includeSubtasks=true', { token: T.pm });
+  const tasks = (l.data?.tasks || []).map((k) => ({ ...k, id: k._id }));
+  const gantt = await import(new URL('../../../client/src/utils/gantt.js', import.meta.url).href).catch((e) => ({ err: e.message }));
+  if (!gantt.computeCriticalPath) { t('Nạp được client/src/utils/gantt.js để tính đường găng', false, gantt.err); return; }
+  const cp = gantt.computeCriticalPath(tasks); const crit = [...(cp.critical || [])];
+  t('Tính đường găng trên dữ liệu thật lấy từ API → có công việc nằm trên đường găng', crit.length > 0, `${crit.length} việc trên đường găng`);
+  t('Đường găng tính ở giao diện: server không có route critical-path', true, '');
+});
+await uc(21, 'Quản lý công việc', 'Quản lý dự án', async (t) => {
+  const del = await call('DELETE', `/tasks/${depB?._id}`, { token: T.nam }); t('Thành viên xóa việc → 403', del.status === 403, st(del));
+  const pd = await call('DELETE', `/tasks/${depB?._id}`, { token: T.pm }); t('PM xóa việc → 200', pd.status === 200, st(pd));
   const memCreate = await mkTask(T.nam, { title: 'Nam tự tạo' });
   t('LƯU Ý: Thành viên dự án tự tạo việc (dự án bật allowMembersCreateTasks) → 201', memCreate.status === 201, st(memCreate));
 });
@@ -170,24 +300,47 @@ await uc(24, 'Điều chỉnh lịch trên biểu đồ Gantt', 'Quản lý dự
   const b = await call('PATCH', `/tasks/${t2?._id}/deadline`, { token: T.hoa, body: { endDate: '2027-02-16' } });
   t('Người ngoài dự án đổi hạn → 403', b.status === 403, st(b));
 });
-await uc(25, 'Bàn giao hàng loạt công việc và dự án', 'Quản lý dự án', async (t) => {
+await uc(25, 'Bàn giao hàng loạt công việc', 'Quản lý dự án', async (t) => {
   const p = await call('GET', `/tasks/reassign-preview?fromUser=${namId}&toUser=${hoaId}`, { token: T.pm }); t('PM xem trước bàn giao → 200 (hoặc 400 nếu thiếu tham số)', p.status === 200 || p.status === 400, st(p));
   const m = await call('GET', `/tasks/reassign-preview?fromUser=${namId}&toUser=${hoaId}`, { token: T.nam }); t('Thành viên xem trước bàn giao → 403', m.status === 403, st(m));
   const m2 = await call('POST', '/tasks/bulk-reassign', { token: T.nam, body: { fromUser: namId, toUser: hoaId } }); t('Thành viên bàn giao hàng loạt → 403', m2.status === 403, st(m2));
 });
+await uc(68, 'Bàn giao hàng loạt dự án', 'Quản lý dự án', async (t) => {
+  const p = await call('GET', `/projects/reassign-preview?fromUser=${pmId}&toUser=${namId}`, { token: T.pm }); t('PM xem trước bàn giao dự án → 200 (hoặc 400 nếu thiếu tham số)', p.status === 200 || p.status === 400, st(p));
+  const m = await call('GET', `/projects/reassign-preview?fromUser=${pmId}&toUser=${namId}`, { token: T.nam }); t('Thành viên xem trước bàn giao dự án → 403', m.status === 403, st(m));
+  const m2 = await call('POST', '/projects/bulk-reassign', { token: T.nam, body: { fromUser: pmId, toUser: namId } }); t('Thành viên bàn giao hàng loạt dự án → 403', m2.status === 403, st(m2));
+});
 let newResId;
-await uc(26, 'Quản lý nhân sự và ma trận kỹ năng', 'Quản lý dự án', async (t) => {
+await uc(26, 'Quản lý nhân sự', 'Quản lý dự án', async (t) => {
   const c = await call('POST', '/resources', { token: T.pm, body: { newUser: { name: 'Nhân sự live', email: `res.live.${stamp}@rao.com`, password: 'password123' }, position: 'QA', department: 'Engineering', maxCapacity: 40, fte: 1, hourlyRate: 20, skills: [{ name: 'Testing', level: 3 }] } });
   newResId = c.data?.resource?._id; t('PM tạo nhân sự → 201', c.status === 201, st(c));
-  const s = await call('PUT', `/resources/${newResId}/skills`, { token: T.pm, body: { skills: [{ name: 'Testing', level: 4 }] } }); t('PM sửa ma trận kỹ năng → 200', s.status === 200, st(s));
+  const u = await call('PUT', `/resources/${newResId}`, { token: T.pm, body: { position: 'QA Lead' } }); t('PM sửa hồ sơ nhân sự → 200', u.status === 200, st(u));
+  const g = await call('GET', `/resources/${newResId}`, { token: T.pm }); t('Xem hồ sơ nhân sự → 200', g.status === 200, st(g));
   const m = await call('POST', '/resources', { token: T.nam, body: { newUser: { name: 'x', email: `x.${stamp}@rao.com`, password: 'password123' }, position: 'x', department: 'Engineering' } }); t('Thành viên tạo nhân sự → 403', m.status === 403, st(m));
 });
-await uc(19, 'Lưu trữ, nhân bản, tạo dự án từ mẫu', 'Quản lý dự án', async (t) => {
-  const p = (await proj(T.pm, 'Dự án để lưu trữ')).data?.project;
+await uc(69, 'Quản lý ma trận kỹ năng', 'Quản lý dự án', async (t) => {
+  const s = await call('PUT', `/resources/${newResId}/skills`, { token: T.pm, body: { skills: [{ name: 'Testing', level: 4 }] } }); t('PM sửa ma trận kỹ năng → 200', s.status === 200, st(s));
+  const m = await call('PUT', `/resources/${newResId}/skills`, { token: T.nam, body: { skills: [{ name: 'Testing', level: 5 }] } }); t('Thành viên sửa ma trận kỹ năng → 403', m.status === 403, st(m));
+});
+let archP;
+await uc(19, 'Lưu trữ dự án', 'Quản lý dự án', async (t) => {
+  const p = (await proj(T.pm, 'Dự án để lưu trữ')).data?.project; archP = p;
   const m = await call('POST', `/projects/${p?._id}/archive`, { token: T.nam }); t('Thành viên lưu trữ dự án → 403', m.status === 403, st(m));
-  const d = await call('POST', `/projects/${p?._id}/duplicate`, { token: T.pm, body: { name: 'Bản sao live ' + stamp, code: 'CP' + String(stamp).slice(-6) } }); t('PM nhân bản dự án → 201', d.status === 201 || d.status === 200, st(d));
   const a = await call('POST', `/projects/${p?._id}/archive`, { token: T.pm }); t('PM lưu trữ dự án (không còn việc dở) → 200', a.status === 200, st(a));
   const u = await call('POST', `/projects/${p?._id}/unarchive`, { token: T.pm }); t('PM mở lại dự án → 200', u.status === 200, st(u));
+});
+await uc(64, 'Nhân bản dự án', 'Quản lý dự án', async (t) => {
+  const d = await call('POST', `/projects/${archP?._id}/duplicate`, { token: T.pm, body: { name: 'Bản sao live ' + stamp, code: 'CP' + String(stamp).slice(-6) } }); t('PM nhân bản dự án → 201', d.status === 201 || d.status === 200, st(d));
+  const m = await call('POST', `/projects/${archP?._id}/duplicate`, { token: T.nam, body: { name: 'Bản sao của Nam', code: 'CN' + String(stamp).slice(-6) } }); t('Thành viên nhân bản dự án → 403', m.status === 403, st(m));
+});
+await uc(65, 'Tạo dự án từ mẫu', 'Quản lý dự án', async (t) => {
+  const c = await call('POST', '/projects', { token: T.pm, body: { name: `Từ mẫu ${stamp}`, code: `T${String(stamp).slice(-6)}${Math.floor(Math.random() * 90 + 10)}`, ...D, template: 'agile_scrum' } });
+  t('PM tạo dự án từ mẫu agile_scrum → 201', c.status === 201, st(c));
+  const g = await call('GET', `/task-groups/${c.data?.project?._id}`, { token: T.pm });
+  const groups = g.data?.groups || g.data?.taskGroups || [];
+  t('Dự án mới có sẵn các nhóm công việc dựng theo mẫu', g.status === 200 && groups.length > 0, `${groups.length} nhóm`);
+  const m = await call('POST', '/projects', { token: T.nam, body: { name: 'Mẫu của Nam', code: 'TN' + String(stamp).slice(-6), ...D, template: 'agile_scrum' } });
+  t('Thành viên tạo dự án từ mẫu → 403', m.status === 403, st(m));
 });
 await uc(27, 'Nhập nhân sự từ tệp CSV', 'Quản lý dự án', async (t) => {
   for (const i of [1, 2]) { const r = await call('POST', '/resources', { token: T.pm, body: { newUser: { name: 'CSV live ' + i, email: `csv${i}.${stamp}@rao.com`, password: 'password123' }, position: 'Dev', department: 'Engineering', maxCapacity: 40, fte: 1 } }); t(`Dòng CSV ${i} → POST /resources → 201 (giao diện gọi lần lượt từng dòng)`, r.status === 201, st(r)); }
@@ -201,10 +354,14 @@ await uc(28, 'Duyệt hoặc trả lại đánh giá năng lực', 'Quản lý d
   const a = await call('GET', '/resources/evaluations/pending', { token: T.pm }); t('PM xem hàng đợi đánh giá → 200', a.status === 200, st(a));
   const b = await call('GET', '/resources/evaluations/pending', { token: T.nam }); t('Thành viên xem hàng đợi → 403', b.status === 403, st(b));
 });
-await uc(29, 'Theo dõi tải và năng suất nhân sự', 'Quản lý dự án', async (t) => {
+await uc(29, 'Theo dõi tải nhân sự', 'Quản lý dự án', async (t) => {
+  const c = await call('GET', '/analytics/workload-trend', { token: T.pm }); t('PM xem xu hướng tải → 200', c.status === 200, st(c));
+  const bad = await call('GET', '/analytics/workload-trend?from=2027-03-01&to=2026-12-01', { token: T.pm }); t('Khoảng thời gian ngược (from > to) → 400', bad.status === 400, st(bad));
+  const s = await call('GET', '/resources/stats/summary', { token: T.pm }); t('Thống kê nhân sự → 200', s.status === 200, st(s));
+});
+await uc(70, 'Theo dõi năng suất nhân sự', 'Quản lý dự án', async (t) => {
   const a = await call('GET', '/resources/productivity/summary', { token: T.pm }); t('PM xem năng suất → 200', a.status === 200, st(a));
   const b = await call('GET', '/resources/productivity/summary', { token: T.nam }); t('Thành viên xem năng suất → 403', b.status === 403, st(b));
-  const c = await call('GET', '/analytics/workload-trend', { token: T.pm }); t('PM xem xu hướng tải → 200', c.status === 200, st(c));
 });
 await uc(30, 'Tạo tài khoản khách mời', 'Quản lý dự án', async (t) => {
   const a = await call('POST', '/auth/guests', { token: T.pm, body: { name: 'Khách live', email: `guest.live.${stamp}@rao.com`, password: 'password123' } }); t('PM tạo khách mời → 201', a.status === 201, st(a));
@@ -218,7 +375,7 @@ await uc(31, 'Sửa phòng ban', 'Quản lý dự án', async (t) => {
   const b = await call('PUT', `/departments/${eng?._id}`, { token: T.nam, body: { name: eng?.name, code: eng?.code, description: 'Nam sửa' } }); t('Thành viên sửa phòng ban → 403', b.status === 403, st(b));
 });
 let runId;
-await uc(32, 'Chạy tối ưu hóa phân bổ (GA / CSP / Hybrid)', 'Quản lý dự án', async (t) => {
+await uc(32, 'Chạy tối ưu hóa phân bổ', 'Quản lý dự án', async (t) => {
   const r = await call('GET', '/optimization/readiness', { token: T.admin }); t('Admin kiểm tra điều kiện chạy → 200', r.status === 200, st(r));
   const a = await call('POST', '/optimization/run/hybrid', { token: T.admin, body: {} }); runId = a.data?.result?._id || a.data?.resultId || a.data?.data?.resultId || a.data?.id;
   t('Admin chạy Hybrid toàn công ty → 200', a.status === 200, st(a));
@@ -245,34 +402,47 @@ await uc(36, 'Hoàn tác phương án', 'Quản lý dự án', async (t) => {
 });
 
 // ===== UC-37 … UC-43: Quản trị viên =====
-await uc(37, 'Quản lý người dùng và phân quyền', 'Quản trị viên', async (t) => {
+let liveUserId;
+await uc(37, 'Quản lý người dùng', 'Quản trị viên', async (t) => {
   const a = await call('GET', '/auth/users', { token: T.admin }); t('Admin xem danh sách người dùng → 200', a.status === 200, st(a));
   const b = await call('GET', '/auth/users', { token: T.pm }); t('PM xem danh sách người dùng → 403', b.status === 403, st(b));
   const c = await call('POST', '/auth/users', { token: T.admin, body: { name: 'User live', email: `user.live.${stamp}@rao.com`, password: 'password123', role: 'member' } }); t('Admin tạo người dùng → 201', c.status === 201, st(c));
-  const uid = c.data?.user?._id;
-  const r = await call('PUT', `/auth/users/${uid}/role`, { token: T.admin, body: { role: 'project_manager' } }); t('Admin đổi vai trò lên PM → 200', r.status === 200, st(r));
-  const s = await call('PUT', `/auth/users/${uid}/status`, { token: T.pm, body: { isActive: false } }); t('PM khóa tài khoản → 403', s.status === 403, st(s));
+  liveUserId = c.data?.user?._id;
+  const s = await call('PUT', `/auth/users/${liveUserId}/status`, { token: T.pm, body: { isActive: false } }); t('PM khóa tài khoản → 403', s.status === 403, st(s));
+});
+await uc(71, 'Phân quyền người dùng', 'Quản trị viên', async (t) => {
+  const r = await call('PUT', `/auth/users/${liveUserId}/role`, { token: T.admin, body: { role: 'project_manager' } }); t('Admin đổi vai trò lên PM → 200', r.status === 200, st(r));
+  const p = await call('PUT', `/auth/users/${liveUserId}/role`, { token: T.pm, body: { role: 'admin' } }); t('PM đổi vai trò → 403', p.status === 403, st(p));
+  const ap = await call('PUT', `/auth/users/${liveUserId}/app-permissions`, { token: T.pm, body: { appPermissions: {} } }); t('PM đổi quyền ứng dụng của người khác → 403', ap.status === 403, st(ap));
 });
 await uc(38, 'Đặt lại mật khẩu cho người dùng', 'Quản trị viên', async (t) => {
   const a = await call('PUT', `/auth/users/${hoaId}/reset-password`, { token: T.admin, body: { newPassword: 'password789' } }); t('Admin đặt lại mật khẩu → 200', a.status === 200, st(a));
   const b = await call('PUT', `/auth/users/${hoaId}/reset-password`, { token: T.pm, body: { newPassword: 'password789' } }); t('PM đặt lại mật khẩu → 403', b.status === 403, st(b));
 });
-await uc(39, 'Tạo, xóa phòng ban', 'Quản trị viên', async (t) => {
-  const c = await call('POST', '/departments', { token: T.admin, body: { name: `Phòng live ${stamp}`, code: `lv${String(stamp).slice(-5)}` } }); const id = c.data?.department?._id;
+let liveDepId;
+await uc(39, 'Tạo phòng ban', 'Quản trị viên', async (t) => {
+  const c = await call('POST', '/departments', { token: T.admin, body: { name: `Phòng live ${stamp}`, code: `lv${String(stamp).slice(-5)}` } }); liveDepId = c.data?.department?._id;
   t('Admin tạo phòng ban → 201', c.status === 201, st(c));
-  const b = await call('DELETE', `/departments/${id}`, { token: T.pm }); t('PM xóa phòng ban → 403', b.status === 403, st(b));
-  const a = await call('DELETE', `/departments/${id}`, { token: T.admin }); t('Admin xóa phòng ban → 200', a.status === 200, st(a));
 });
-await uc(40, 'Xóa nhân sự và tính lại tải toàn hệ thống', 'Quản trị viên', async (t) => {
-  const b = await call('POST', '/resources/recalculate-workload', { token: T.pm }); t('PM tính lại tải toàn hệ thống → 403', b.status === 403, st(b));
-  const a = await call('POST', '/resources/recalculate-workload', { token: T.admin }); t('Admin tính lại tải → 200', a.status === 200, st(a));
+await uc(72, 'Xóa phòng ban', 'Quản trị viên', async (t) => {
+  const b = await call('DELETE', `/departments/${liveDepId}`, { token: T.pm }); t('PM xóa phòng ban → 403', b.status === 403, st(b));
+  const a = await call('DELETE', `/departments/${liveDepId}`, { token: T.admin }); t('Admin xóa phòng ban → 200', a.status === 200, st(a));
+});
+await uc(40, 'Xóa nhân sự', 'Quản trị viên', async (t) => {
   const d1 = await call('DELETE', `/resources/${newResId}`, { token: T.pm }); t('PM xóa nhân sự → 403', d1.status === 403, st(d1));
   const d2 = await call('DELETE', `/resources/${newResId}`, { token: T.admin }); t('Admin xóa nhân sự → 200', d2.status === 200, st(d2));
 });
-await uc(41, 'Xem và xóa nhật ký hoạt động công ty', 'Quản trị viên', async (t) => {
+await uc(73, 'Tính lại tải toàn hệ thống', 'Quản trị viên', async (t) => {
+  const b = await call('POST', '/resources/recalculate-workload', { token: T.pm }); t('PM tính lại tải toàn hệ thống → 403', b.status === 403, st(b));
+  const a = await call('POST', '/resources/recalculate-workload', { token: T.admin }); t('Admin tính lại tải → 200', a.status === 200, st(a));
+});
+await uc(41, 'Xem nhật ký hoạt động công ty', 'Quản trị viên', async (t) => {
   const a = await call('GET', '/activity-logs?limit=200', { token: T.admin });
   const logs = a.data?.logs || a.data?.activityLogs || []; const owners = new Set(logs.map((x) => String(x.user?._id || x.user)));
   t('Admin thấy nhật ký của nhiều người (cả công ty)', a.status === 200 && owners.size > 1, `${owners.size} người khác nhau trong ${logs.length} dòng`);
+  const s = await call('GET', '/activity-logs/stats', { token: T.admin }); t('Admin xem thống kê nhật ký → 200', s.status === 200, st(s));
+});
+await uc(74, 'Xóa nhật ký hoạt động công ty', 'Quản trị viên', async (t) => {
   const b = await call('DELETE', '/activity-logs', { token: T.pm }); t('PM xóa nhật ký công ty → 403', b.status === 403, st(b));
   const c = await call('DELETE', '/activity-logs', { token: T.admin }); t('Admin xóa nhật ký công ty → 200', c.status === 200, st(c));
 });
@@ -294,10 +464,12 @@ const mkUserB = async (name) => { const r = await call('POST', '/auth/users', { 
 const adminBEmail = `adminb.${stamp}@live.test`;
 const adminB_id = (await call('POST', '/auth/users', { token: ownerB, body: { name: 'Admin B', email: adminBEmail, password: 'password123', role: 'member' } })).data?.user?._id;
 const memB = await mkUserB('Thanh vien B'); let adminBTok;
-await uc(44, 'Phong quản trị viên, cấp quyền đặc biệt', 'Chủ sở hữu', async (t) => {
+await uc(44, 'Phong quản trị viên', 'Chủ sở hữu', async (t) => {
   const a = await call('PUT', `/auth/users/${adminB_id}/role`, { token: ownerB, body: { role: 'admin' } }); t('Chủ sở hữu phong Admin → 200', a.status === 200, st(a));
   adminBTok = await login(adminBEmail);
   const b = await call('PUT', `/auth/users/${memB}/role`, { token: adminBTok, body: { role: 'admin' } }); t('Admin phong Admin khác → 403', b.status === 403, st(b));
+});
+await uc(75, 'Cấp quyền đặc biệt', 'Chủ sở hữu', async (t) => {
   const c = await call('PUT', `/auth/users/${memB}/special-grants`, { token: ownerB, body: { specialGrants: ['can_change_email'] } }); t('Chủ sở hữu cấp quyền đặc biệt → 200', c.status === 200, st(c));
   const d = await call('PUT', `/auth/users/${memB}/special-grants`, { token: adminBTok, body: { specialGrants: ['can_change_email'] } }); t('Admin cấp quyền đặc biệt → 403', d.status === 403, st(d));
 });
@@ -363,7 +535,7 @@ await uc(5, 'Đăng nhập bằng liên kết trong email', 'Người chưa đă
   const good = await call('POST', '/auth/magic-login', { body: { token: raw } }); t('Liên kết hợp lệ (không cần token) → 200, được cấp phiên', good.status === 200 && !!good.data?.token, st(good));
   const again = await call('POST', '/auth/magic-login', { body: { token: raw } }); t('Dùng lại liên kết lần hai → 401 (chỉ dùng một lần)', again.status === 401, st(again));
 });
-await uc(13, 'Xuất báo cáo CSV / PDF', 'Thành viên', async (t) => {
+await uc(13, 'Xuất báo cáo', 'Thành viên', async (t) => {
   const u = await call('GET', '/analytics/utilization', { token: T.nam }); const r0 = u.data?.resources?.[0] || {};
   const need = ['name', 'department', 'position', 'capacity', 'workload', 'utilization', 'burnoutRisk', 'taskCount'];
   t('Dữ liệu nguồn cho CSV "sử dụng nguồn lực" có đủ cột giao diện đọc (' + need.join(', ') + ')', u.status === 200 && need.every((k) => k in r0), 'thiếu: ' + need.filter((k) => !(k in r0)).join(',') || 'không thiếu');
