@@ -102,14 +102,18 @@ function normalizePriority(p) {
  * Phân tích buffer file Excel tải lên
  */
 function parseTaskExcelBuffer(buffer) {
-  const wb = XLSX.read(buffer, { type: 'buffer' });
-  const sheetName = wb.SheetNames[0];
-  const ws = wb.Sheets[sheetName];
-  const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
-
-  if (!rows || rows.length < 2) {
-    throw new Error('File Excel rỗng hoặc không đúng định dạng');
+  // Tệp hỏng hay rỗng là lỗi của dữ liệu người dùng gửi lên, không phải lỗi máy chủ: 400.
+  const invalid = () => Object.assign(new Error('File Excel rỗng hoặc không đúng định dạng'), { statusCode: 400 });
+  let rows;
+  try {
+    const wb = XLSX.read(buffer, { type: 'buffer' });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+  } catch {
+    throw invalid();
   }
+
+  if (!rows || rows.length < 2) throw invalid();
 
   // Tiêu đề các cột sau tám cột cố định — để `importTasksFromExcel` khớp với trường tùy chỉnh.
   const extraHeaders = rows[0].slice(FIXED_COLUMNS).map((h) => String(h || '').trim());
