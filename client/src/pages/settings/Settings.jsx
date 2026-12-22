@@ -114,7 +114,7 @@ export default function Settings() {
                 <Badge count="Admin" style={{ backgroundColor: '#0284c7', fontSize: 10 }} />
               </span>
             ),
-            children: <UserDirectoryTab currentUser={user} />,
+            children: <UserDirectoryTab currentUser={user} active={activeTab === 'users'} />,
           },
           {
             key: 'permissions',
@@ -125,7 +125,7 @@ export default function Settings() {
                 <Badge count="Admin" style={{ backgroundColor: '#2563eb', fontSize: 10 }} />
               </span>
             ),
-            children: <AppPermissionsTab />,
+            children: <AppPermissionsTab active={activeTab === 'permissions'} />,
           },
         ]
       : []),

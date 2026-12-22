@@ -53,6 +53,8 @@ import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import authService from '../../services/authService';
+import AppAdminModal, { hasSystemAdminRole } from './AppAdminModal';
+import useSettingsUsers from './useSettingsUsers';
 import companySettingService from '../../services/companySettingService';
 
 const { Title, Text, Paragraph } = Typography;
@@ -70,7 +72,7 @@ const MODULE_PERMISSION_LABELS = {
   get reports() { return translate('nav.reports'); },
 };
 
-export default function AppPermissionsTab() {
+export default function AppPermissionsTab({ active = true }) {
   const { t } = useTranslation();
   const { isDark } = useTheme();
   const { user: currentUser, refreshUser } = useAuth();
@@ -84,11 +86,8 @@ export default function AppPermissionsTab() {
   const [searchTerm, setSearchTerm] = useState('');
 
   // App Admin delegation state
-  const [users, setUsers] = useState([]);
-  const [appAdminModalOpen, setAppAdminModalOpen] = useState(false);
-  const [selectedUserForAppAdmin, setSelectedUserForAppAdmin] = useState(null);
-  const [selectedApps, setSelectedApps] = useState([]);
-  const [savingAppAdmin, setSavingAppAdmin] = useState(false);
+  const { users, loading: loadingUsers, loadUsers, updateAppAdmins } = useSettingsUsers(active);
+  const [appAdminModalUser, setAppAdminModalUser] = useState(null);
 
   // Guest accounts state
   const [guests, setGuests] = useState([]);
@@ -150,23 +149,14 @@ export default function AppPermissionsTab() {
     }
   };
 
-  // Load users for App Admin assignment
-  const loadUsersAndGuests = async () => {
-    try {
-      const [uRes, gRes] = await Promise.all([
-        authService.getUsers({ limit: 100 }).catch(() => ({ data: { users: [] } })),
-        authService.getGuests().catch(() => ({ data: { guests: [] } })),
-      ]);
-      setUsers(uRes.data?.users || []);
-      setGuests(gRes.data?.guests || []);
-    } catch (err) {
-      console.error('Lỗi tải dữ liệu người dùng:', err);
-    }
+  const loadGuests = async () => {
+    const res = await authService.getGuests().catch(() => null);
+    setGuests(res?.data?.guests || []);
   };
 
   useEffect(() => {
     loadMatrix();
-    loadUsersAndGuests();
+    loadGuests();
     loadCompanySettings();
   }, []);
 
@@ -354,32 +344,6 @@ export default function AppPermissionsTab() {
     },
   ];
 
-  // Open App Admin Modal for a specific user
-  const handleOpenAppAdminModal = (user) => {
-    setSelectedUserForAppAdmin(user);
-    setSelectedApps(user.appAdmins || []);
-    setAppAdminModalOpen(true);
-  };
-
-  // Save App Admin changes
-  const handleSaveAppAdmin = async () => {
-    if (!selectedUserForAppAdmin) return;
-    setSavingAppAdmin(true);
-    try {
-      await authService.updateUserAppAdmin(selectedUserForAppAdmin._id, selectedApps);
-      message.success(translate('settings.appAdministratorPermissionsUpdatedFor', { value1: selectedUserForAppAdmin.name }));
-      if (selectedUserForAppAdmin._id === currentUser?._id && refreshUser) {
-        refreshUser();
-      }
-      setAppAdminModalOpen(false);
-      loadUsersAndGuests();
-    } catch (err) {
-      message.error(err.response?.data?.message || translate('settings.unableToUpdateAppAdministratorPermissions'));
-    } finally {
-      setSavingAppAdmin(false);
-    }
-  };
-
   // Đổi mức quyền một phân hệ nghiệp vụ (User.appPermissions). Server thực thi
   // thật ở middleware requireAppPermission trên các route /projects, /tasks,
   // /analytics — không phải chỉ để hiển thị.
@@ -389,7 +353,7 @@ export default function AppPermissionsTab() {
       await authService.updateAppPermissions(user._id, nextPermissions);
       message.success(translate('settings.changedFor', { value1: MODULE_PERMISSION_LABELS[moduleKey], value2: user.name }));
       if (user._id === currentUser?._id && refreshUser) refreshUser();
-      loadUsersAndGuests();
+      loadUsers();
     } catch (err) {
       message.error(err.response?.data?.message || translate('settings.unableToUpdateModuleAccess'));
     }
@@ -405,7 +369,7 @@ export default function AppPermissionsTab() {
     try {
       await authService.updateUserSpecialGrants(user._id, newGrants);
       message.success(translate('settings.specialPermissionsFor', { value1: hasGrant ? translate('settings.revoked') : translate('settings.granted'), value2: user.name }));
-      loadUsersAndGuests();
+      loadUsers();
     } catch (err) {
       message.error(err.response?.data?.message || translate('settings.unableToUpdatePermissions'));
     }
@@ -419,7 +383,8 @@ export default function AppPermissionsTab() {
       message.success(translate('settings.guestAccountCreated'));
       guestForm.resetFields();
       setGuestModalOpen(false);
-      loadUsersAndGuests();
+      loadGuests();
+      loadUsers();
     } catch (err) {
       message.error(err.response?.data?.message || translate('settings.unableToCreateGuestAccount'));
     } finally {
@@ -687,10 +652,11 @@ export default function AppPermissionsTab() {
 
                 <Row gutter={[16, 16]}>
                   {appsCatalog.map((app) => {
-                    const assignedUsers = users.filter((u) => u.appAdmins?.includes(app.key));
+                    const assignedUsers = users.filter((u) => hasSystemAdminRole(u) || u.appAdmins?.includes(app.key));
                     return (
                       <Col xs={24} md={12} lg={8} key={app.key}>
                         <Card
+                          loading={loadingUsers}
                           size="small"
                           style={{
                             borderRadius: 12,
@@ -755,10 +721,10 @@ export default function AppPermissionsTab() {
                                     key={u._id}
                                     color="blue"
                                     style={{ borderRadius: 6, fontSize: 11, cursor: 'pointer' }}
-                                    onClick={() => handleOpenAppAdminModal(u)}
+                                    onClick={() => setAppAdminModalUser(u)}
                                   >
                                     <UserOutlined style={{ marginRight: 4 }} />
-                                    {u.name}
+                                    {u.name}{hasSystemAdminRole(u) && (u.isOwner ? ' · Owner' : ' · Admin')}
                                   </Tag>
                                 ))}
                               </Space>
@@ -779,6 +745,7 @@ export default function AppPermissionsTab() {
                     size="small"
                     rowKey="_id"
                     dataSource={users}
+                    loading={loadingUsers}
                     pagination={{ pageSize: 8 }}
                     columns={[
                       {
@@ -799,9 +766,9 @@ export default function AppPermissionsTab() {
                         dataIndex: 'role',
                         key: 'role',
                         width: 140,
-                        render: (role) => (
+                        render: (role, record) => (
                           <Tag color={role === 'admin' ? 'purple' : role === 'project_manager' ? 'blue' : 'default'}>
-                            {role === 'admin' ? 'Owner / Admin' : role === 'project_manager' ? translate('settings.projectManager') : translate('enums.role.member')}
+                            {record.isOwner ? 'Owner' : role === 'admin' ? 'Admin' : role === 'project_manager' ? translate('settings.projectManager') : translate('enums.role.member')}
                           </Tag>
                         ),
                       },
@@ -809,7 +776,10 @@ export default function AppPermissionsTab() {
                         title: translate('settings.managedApps'),
                         dataIndex: 'appAdmins',
                         key: 'appAdmins',
-                        render: (appAdmins = []) => {
+                        render: (appAdmins = [], record) => {
+                          if (hasSystemAdminRole(record)) {
+                            return <Tag color="blue">{t('settings.allAppsViaRole')}</Tag>;
+                          }
                           if (!appAdmins || appAdmins.length === 0) {
                             return <Text type="secondary" style={{ fontSize: 12 }}>-</Text>;
                           }
@@ -861,7 +831,7 @@ export default function AppPermissionsTab() {
                             size="small"
                             type="link"
                             icon={<SettingOutlined />}
-                            onClick={() => handleOpenAppAdminModal(record)}
+                            onClick={() => setAppAdminModalUser(record)}
                           >
                             {translate('settings.permissions')}
                           </Button>
@@ -896,6 +866,7 @@ export default function AppPermissionsTab() {
                   size="small"
                   rowKey="_id"
                   dataSource={users}
+                  loading={loadingUsers}
                   pagination={{ pageSize: 8 }}
                   columns={[
                     {
@@ -1167,70 +1138,15 @@ export default function AppPermissionsTab() {
         ]}
       />
 
-      {/* Modal: Chỉ định App Admin cho Người dùng */}
-      <Modal
-        title={translate('settings.assignAppAdministratorPermissionsTo', { value1: selectedUserForAppAdmin?.name || '' })}
-        open={appAdminModalOpen}
-        onCancel={() => setAppAdminModalOpen(false)}
-        onOk={handleSaveAppAdmin}
-        confirmLoading={savingAppAdmin}
-        okText={translate('settings.savePermissions')}
-        cancelText={translate('optimizationReview.cancel')}
-        width={560}
-      >
-        <Paragraph type="secondary" style={{ fontSize: 13 }}>
-          {translate('settings.chooseTheAppsWhere')} <strong>{selectedUserForAppAdmin?.name}</strong> {translate('settings.willBeAn')} <strong>{translate('settings.appAdministrator')}</strong>:
-        </Paragraph>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 16 }}>
-          {appsCatalog.map((app) => {
-            const isChecked = selectedApps.includes(app.key);
-            return (
-              <div
-                key={app.key}
-                onClick={() => {
-                  if (isChecked) {
-                    setSelectedApps(selectedApps.filter((k) => k !== app.key));
-                  } else {
-                    setSelectedApps([...selectedApps, app.key]);
-                  }
-                }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '12px 16px',
-                  borderRadius: 10,
-                  cursor: 'pointer',
-                  border: isChecked
-                    ? `1.5px solid ${app.color}`
-                    : isDark
-                    ? '1px solid #334155'
-                    : '1px solid #e2e8f0',
-                  background: isChecked
-                    ? `${app.color}10`
-                    : isDark
-                    ? 'rgba(15, 23, 42, 0.5)'
-                    : '#ffffff',
-                }}
-              >
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: 13.5, color: isChecked ? app.color : undefined }}>
-                    {app.name}
-                  </div>
-                  <Text type="secondary" style={{ fontSize: 12 }}>{app.tagline}</Text>
-                </div>
-
-                {isChecked ? (
-                  <Tag color="success" style={{ fontWeight: 600 }}>{translate('settings.selected')}</Tag>
-                ) : (
-                  <Tag style={{ opacity: 0.6 }}>{translate('settings.notAssigned')}</Tag>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </Modal>
+      {appAdminModalUser && (
+        <AppAdminModal
+          user={appAdminModalUser}
+          apps={appsCatalog}
+          isOwner={currentUser?.isOwner}
+          onSaved={updateAppAdmins}
+          onClose={() => setAppAdminModalUser(null)}
+        />
+      )}
 
       {/* Modal: Tạo tài khoản khách (Guest Account) */}
       <Modal

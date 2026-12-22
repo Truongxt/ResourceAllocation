@@ -53,7 +53,8 @@ import {
 } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../context/ThemeContext';
-import { useAuth } from '../../context/AuthContext';
+import AppAdminModal from './AppAdminModal';
+import useSettingsUsers from './useSettingsUsers';
 import { roleLabel } from '../../i18n/enums';
 import authService from '../../services/authService';
 import departmentService from '../../services/departmentService';
@@ -61,12 +62,10 @@ import departmentService from '../../services/departmentService';
 const { Title, Text, Paragraph } = Typography;
 const { Option } = Select;
 
-export default function UserDirectoryTab({ currentUser }) {
+export default function UserDirectoryTab({ currentUser, active = true }) {
   const { t } = useTranslation();
   const { isDark } = useTheme();
-  const { refreshUser } = useAuth();
-  const [users, setUsers] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const { users, loading, loadUsers, updateAppAdmins } = useSettingsUsers(active);
   const [departments, setDepartments] = useState([]);
 
   // Filter state
@@ -91,14 +90,12 @@ export default function UserDirectoryTab({ currentUser }) {
   const [editProfileForm] = Form.useForm();
 
   // App Admin delegation
-  const [selectedApps, setSelectedApps] = useState([]);
   const [appsCatalog, setAppsCatalog] = useState([]);
 
   // Check if current logged-in user is Owner (Quản trị cấp cao - theo help.base.vn/articles/63000253291)
   const isCurrentOwner = Boolean(currentUser?.isOwner);
 
   useEffect(() => {
-    loadUsers();
     loadDepartments();
     loadCatalog();
   }, []);
@@ -111,19 +108,6 @@ export default function UserDirectoryTab({ currentUser }) {
       }
     } catch (err) {
       console.error(err);
-    }
-  };
-
-  const loadUsers = async () => {
-    setLoading(true);
-    try {
-      const res = await authService.getUsers();
-      setUsers(res.data?.users || []);
-    } catch (err) {
-      console.error('Lỗi khi tải danh sách người dùng:', err);
-      message.error(err.response?.data?.message || translate('settings.unableToLoadAccounts'));
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -365,22 +349,6 @@ export default function UserDirectoryTab({ currentUser }) {
     }
   };
 
-  // 9. Cấp quyền App Admin
-  const handleSaveAppAdmin = async () => {
-    if (!appAdminModalUser) return;
-    try {
-      await authService.updateUserAppAdmin(appAdminModalUser._id, selectedApps);
-      message.success(translate('settings.appAdministratorPermissionsUpdatedFor', { value1: appAdminModalUser.name }));
-      if (appAdminModalUser._id === currentUser?._id && refreshUser) {
-        refreshUser();
-      }
-      setAppAdminModalUser(null);
-      loadUsers();
-    } catch (err) {
-      message.error(translate('settings.unableToAssignAppAdministrator'));
-    }
-  };
-
   // Xuất CSV
   const handleExportCSV = () => {
     if (filteredUsers.length === 0) {
@@ -484,10 +452,7 @@ export default function UserDirectoryTab({ currentUser }) {
               key: 'app_admin',
               icon: <AppstoreOutlined style={{ color: '#0891b2' }} />,
               label: translate('settings.assignAppAdministrator'),
-              onClick: () => {
-                setAppAdminModalUser(record);
-                setSelectedApps(record.appAdmins || []);
-              },
+              onClick: () => setAppAdminModalUser(record),
             },
             {
               key: 'change_email',
@@ -910,53 +875,15 @@ export default function UserDirectoryTab({ currentUser }) {
         </Form>
       </Modal>
 
-      {/* Modal 2: Cấp Quyền App Admin */}
-      <Modal
-        title={translate('settings.assignAppAdministratorAccessTo', { value1: appAdminModalUser?.name || '' })}
-        open={Boolean(appAdminModalUser)}
-        onCancel={() => setAppAdminModalUser(null)}
-        onOk={handleSaveAppAdmin}
-        okText={translate('settings.savePermissions')}
-        cancelText={translate('optimizationReview.cancel')}
-        width={520}
-      >
-        <Paragraph type="secondary" style={{ fontSize: 13 }}>
-          {translate('settings.selectTheAppsThisPersonWillAdminister')} <strong>{translate('settings.appAdministrator')}</strong>:
-        </Paragraph>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 14 }}>
-          {appsCatalog.map((app) => {
-            const isChecked = selectedApps.includes(app.key);
-            return (
-              <div
-                key={app.key}
-                onClick={() => {
-                  if (isChecked) {
-                    setSelectedApps(selectedApps.filter((k) => k !== app.key));
-                  } else {
-                    setSelectedApps([...selectedApps, app.key]);
-                  }
-                }}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '10px 14px',
-                  borderRadius: 8,
-                  cursor: 'pointer',
-                  border: isChecked ? `1.5px solid ${app.color}` : isDark ? '1px solid #334155' : '1px solid #e2e8f0',
-                  background: isChecked ? `${app.color}10` : undefined,
-                }}
-              >
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: 13 }}>{app.name}</div>
-                  <Text type="secondary" style={{ fontSize: 11.5 }}>{app.tagline}</Text>
-                </div>
-                {isChecked ? <Tag color="success">{translate('settings.selected')}</Tag> : <Tag>{translate('settings.notAssigned')}</Tag>}
-              </div>
-            );
-          })}
-        </div>
-      </Modal>
+      {appAdminModalUser && (
+        <AppAdminModal
+          user={appAdminModalUser}
+          apps={appsCatalog}
+          isOwner={currentUser?.isOwner}
+          onSaved={updateAppAdmins}
+          onClose={() => setAppAdminModalUser(null)}
+        />
+      )}
 
       {/* Modal 3: Đặt Lại Mật Khẩu */}
       <Modal
