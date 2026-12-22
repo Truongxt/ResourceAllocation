@@ -253,7 +253,7 @@ export default function TaskDetailDrawer({
   currentUser,
   onTaskUpdated,
   companyUsers = [],
-  knownSkillOptions = [],
+  knownSkillOptions,
   onOpenEdit,
 }) {
   const { isDark } = useTheme();

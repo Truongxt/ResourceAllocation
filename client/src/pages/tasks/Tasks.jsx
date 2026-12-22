@@ -39,7 +39,7 @@ import {
 import dayjs from 'dayjs';
 import taskService, { SCREEN_MAX_PAGES } from '../../services/taskService';
 import projectService from '../../services/projectService';
-import resourceService from '../../services/resourceService';
+import { approvedSkillOptions, loadTaskResources } from '../../utils/taskSkills';
 import taskGroupService from '../../services/taskGroupService';
 import { TASK_STATUSES as STATUS_COLS, ROLES } from '../../constants';
 import { depId, invalidPredecessors } from '../../utils/gantt';
@@ -252,8 +252,7 @@ export default function Tasks() {
    */
   const loadResources = useCallback(async () => {
     try {
-      const res = await resourceService.getAll();
-      setResources(res.data.data.resources || []);
+      setResources(await loadTaskResources());
     } catch {
       // Bỏ qua lỗi kết nối ban đầu
     }
@@ -292,15 +291,7 @@ export default function Tasks() {
       .catch(() => setTaskGroups([]));
   }, [selectedProject]);
 
-  // Gom nhóm các kỹ năng hiện có trong hệ thống để gợi ý AutoComplete
-  const knownSkillOptions = useMemo(() => {
-    const set = new Set();
-    resources.forEach((r) => (r.skills || []).forEach((s) => s?.name && set.add(s.name.trim())));
-    tasks.forEach((tItem) =>
-      (tItem.requiredSkills || []).forEach((s) => s?.name && set.add(s.name.trim()))
-    );
-    return Array.from(set).sort().map((v) => ({ value: v }));
-  }, [resources, tasks]);
+  const knownSkillOptions = useMemo(() => approvedSkillOptions(resources), [resources]);
 
   // Kiểm tra chống chu trình phụ thuộc (Cycle Dependency)
   const dependencyOptions = useMemo(() => {

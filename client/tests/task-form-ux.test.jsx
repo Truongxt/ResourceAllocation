@@ -6,6 +6,7 @@ import { Form } from 'antd';
 import dayjs from 'dayjs';
 import { renderWithProviders } from './helpers.jsx';
 import TaskFormModal from '../src/pages/tasks/components/TaskFormModal';
+import { approvedSkillOptions } from '../src/utils/taskSkills';
 
 const PROJECT = {
   _id: 'p1',
@@ -60,6 +61,65 @@ const disclosure = () => screen.getByText('Cấu hình nâng cao').closest('deta
 const toggle = () => userEvent.click(screen.getByText('Cấu hình nâng cao'));
 
 describe('Task form — focused UX', () => {
+  it('lists approved names once and saves the selected name with its level and weight', async () => {
+    const onSubmit = vi.fn();
+    const options = approvedSkillOptions([
+      { skills: [
+        { name: ' React ', evaluationStatus: 'approved' },
+        { name: 'react', managerLevel: 2 },
+        { name: 'SQL', evaluationStatus: 'self_assessed', managerLevel: 3 },
+        { name: 'Figma', evaluationStatus: 'self_assessed' },
+        { name: 'Rust', evaluationStatus: 'returned' },
+      ] },
+      { isActive: false, skills: [{ name: 'Vue', evaluationStatus: 'approved' }] },
+    ]);
+    expect(options.map(o => o.value)).toEqual(['React', 'SQL']);
+    renderWithProviders(<Harness knownSkillOptions={options} onSubmit={onSubmit} />);
+    await toggle();
+    await userEvent.click(screen.getByText('Thêm kỹ năng'));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Tên kỹ năng' }));
+    expect(await screen.findByText('Kỹ năng đã duyệt')).toBeVisible();
+    await userEvent.click(screen.getByTitle('React'));
+    await userEvent.click(screen.getByRole('button', { name: 'Tạo công việc' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+    expect(onSubmit.mock.calls[0][0].requiredSkills).toEqual([{ name: 'React', level: 3, weight: 1 }]);
+  });
+
+  it('lets a manager use a new name from search without changing the approved list', async () => {
+    const onSubmit = vi.fn();
+    const options = [{ value: 'SQL', label: 'SQL' }];
+    renderWithProviders(<Harness knownSkillOptions={options} onSubmit={onSubmit} />);
+    await toggle();
+    await userEvent.click(screen.getByText('Thêm kỹ năng'));
+    const field = screen.getByRole('combobox', { name: 'Tên kỹ năng' });
+    await userEvent.type(field, 'sql');
+    expect(screen.queryByText('Dùng “sql”')).toBeNull();
+    await userEvent.clear(field);
+    await userEvent.type(field, 'Go');
+    await userEvent.click(await screen.findByText('Dùng “Go”'));
+    expect(screen.getByLabelText('Tên kỹ năng')).toHaveValue('Go');
+    await userEvent.click(screen.getByRole('button', { name: 'Tạo công việc' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+    expect(onSubmit.mock.calls[0][0].requiredSkills[0].name).toBe('Go');
+    expect(options).toHaveLength(1);
+  });
+
+  it('can replace an old custom name with an approved skill without resetting its weight', async () => {
+    const onSubmit = vi.fn();
+    renderWithProviders(<Harness
+      values={{ ...VALUES, requiredSkills: ADVANCED.requiredSkills }}
+      knownSkillOptions={[{ value: 'SQL', label: 'SQL' }]}
+      onSubmit={onSubmit}
+    />);
+    await toggle();
+    await userEvent.click(screen.getByRole('button', { name: 'Chọn từ danh sách đã duyệt' }));
+    await userEvent.click(screen.getByRole('combobox', { name: 'Tên kỹ năng' }));
+    await userEvent.click(await screen.findByTitle('SQL'));
+    await userEvent.click(screen.getByRole('button', { name: 'Tạo công việc' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+    expect(onSubmit.mock.calls[0][0].requiredSkills).toEqual([{ name: 'SQL', level: 3, weight: 0.7 }]);
+  });
+
   it('starts with advanced fields collapsed but mounted, and required custom fields visible', async () => {
     renderWithProviders(<Harness values={{ ...VALUES, ...ADVANCED }} />);
     expect(disclosure()).not.toHaveAttribute('open');
@@ -96,7 +156,7 @@ describe('Task form — focused UX', () => {
       />
     );
     await toggle();
-    const name = screen.getByRole('combobox', { name: 'Tên kỹ năng' });
+    const name = screen.getByRole('textbox', { name: 'Tên kỹ năng' });
     await userEvent.clear(name);
     await toggle();
     expect(disclosure()).not.toHaveAttribute('open');

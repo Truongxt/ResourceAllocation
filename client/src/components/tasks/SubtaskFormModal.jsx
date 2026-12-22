@@ -11,7 +11,9 @@ import { t as translate } from 'i18next';
  * ============================================================================
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import RequiredSkillPicker from './RequiredSkillPicker';
+import { approvedSkillOptions, loadTaskResources } from '../../utils/taskSkills';
 import {
   Modal,
   Form,
@@ -22,7 +24,6 @@ import {
   Avatar,
   Tag,
   Space,
-  AutoComplete,
   InputNumber,
   Button,
   DatePicker,
@@ -56,11 +57,23 @@ export default function SubtaskFormModal({
   parentTask,
   editingSubtask = null,
   companyUsers = [],
-  knownSkillOptions = [],
+  knownSkillOptions,
   onSubmit,
   submitting = false,
 }) {
   const [form] = Form.useForm();
+  const [fallbackSkills, setFallbackSkills] = useState([]);
+
+  // The reminder drawer can open a subtask outside the task and project pages.
+  useEffect(() => {
+    if (!open || knownSkillOptions) return;
+    let cancelled = false;
+    setFallbackSkills([]);
+    loadTaskResources({ isActive: true })
+      .then(resources => { if (!cancelled) setFallbackSkills(approvedSkillOptions(resources)); })
+      .catch(() => {}); // Manual entry remains available.
+    return () => { cancelled = true; };
+  }, [open, knownSkillOptions]);
 
   useEffect(() => {
     if (open) {
@@ -263,15 +276,12 @@ export default function SubtaskFormModal({
                     <Form.Item
                       {...restField}
                       name={[name, 'name']}
-                      rules={[{ required: true, message: translate('tasks.form.skillNameRequired') }]}
+                      rules={[{ required: true, whitespace: true, message: translate('tasks.form.skillNameRequired') }]}
                       style={{ width: 200, marginBottom: 0 }}
                     >
-                      <AutoComplete
-                        placeholder="React, Nodejs, Figma..."
-                        options={knownSkillOptions}
-                        filterOption={(input, option) =>
-                          option.value.toLowerCase().includes(input.toLowerCase())
-                        }
+                      <RequiredSkillPicker
+                        aria-label={translate('resources.skillName')}
+                        options={knownSkillOptions ?? fallbackSkills}
                       />
                     </Form.Item>
 

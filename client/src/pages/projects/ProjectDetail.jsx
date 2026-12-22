@@ -51,7 +51,7 @@ import {
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
 import projectService from '../../services/projectService';
-import resourceService from '../../services/resourceService';
+import { approvedSkillOptions, loadTaskResources } from '../../utils/taskSkills';
 import taskService from '../../services/taskService';
 import taskGroupService from '../../services/taskGroupService';
 import TaskDetailDrawer from '../../components/tasks/TaskDetailDrawer';
@@ -184,8 +184,7 @@ export default function ProjectDetail() {
 
   const loadStaff = useCallback(async () => {
     try {
-      const res = await resourceService.getAll({ isActive: true });
-      setStaff(res.data.data.resources || []);
+      setStaff(await loadTaskResources({ isActive: true }));
     } catch {
       /* ignore */
     }
@@ -210,6 +209,7 @@ export default function ProjectDetail() {
   const members = project?.members || [];
   const tasks = project?.tasks || [];
 
+  const knownSkillOptions = useMemo(() => approvedSkillOptions(staff), [staff]);
   const taskStats = useMemo(() => {
     const total = tasks.length;
     const done = tasks.filter((t) => t.status === 'done').length;
@@ -1596,6 +1596,7 @@ export default function ProjectDetail() {
         currentUser={user}
         onTaskUpdated={load}
         onOpenEdit={handleOpenEditTask}
+        knownSkillOptions={knownSkillOptions}
         companyUsers={staff.map((r) => ({
           _id: r.user?._id || r.userId || r._id,
           name: r.user?.name || r.userName || r.position,
@@ -1615,7 +1616,7 @@ export default function ProjectDetail() {
         currentUser={user}
         projects={project ? [project] : []}
         resources={staff}
-        knownSkillOptions={[]}
+        knownSkillOptions={knownSkillOptions}
         dependencyOptions={(tasks || []).filter((t) => !editingTask || t._id !== editingTask._id)}
         selectedProject={id}
         taskGroups={taskGroups}

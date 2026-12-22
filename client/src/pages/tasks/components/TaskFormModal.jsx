@@ -23,7 +23,6 @@ import {
   Avatar,
   Tag,
   Space,
-  AutoComplete,
   InputNumber,
   Button,
   DatePicker,
@@ -43,6 +42,8 @@ import {
 import { getTaskPermissions } from '../../../utils/taskPermissions';
 import { canCreateTaskIn } from '../../../utils/projectAccess';
 import CustomFieldInputs from '../../../components/tasks/CustomFieldInputs';
+import RequiredSkillPicker from '../../../components/tasks/RequiredSkillPicker';
+import { isApprovedSkill } from '../../../utils/taskSkills';
 import {
   isDateOutsideParent,
   parentDateBoundsHint,
@@ -141,11 +142,11 @@ export default function TaskFormModal({
 
   const competencyAssessment = useMemo(() => {
     if (!assigneeResource) return null;
-    const skills = (assigneeResource.skills || []).filter((skill) => skill.evaluationStatus !== 'self_assessed' || skill.managerLevel);
+    const skills = (assigneeResource.skills || []).filter(isApprovedSkill);
     const maxSkillLevel = Math.max(0, ...skills.map((s) => s.managerLevel || s.level || 0));
     const missingSkills = selectedRequiredSkills.filter((required) => {
       if (!required?.name) return false;
-      const matched = skills.find((skill) => skill.name?.toLowerCase() === required.name.toLowerCase());
+      const matched = skills.find((skill) => skill.name?.trim().toLowerCase() === required.name.trim().toLowerCase());
       return !matched || (matched.managerLevel || matched.level || 0) < Number(required.level || 1);
     });
     const isOverloaded =
@@ -518,17 +519,10 @@ export default function TaskFormModal({
                     <Form.Item
                       {...restField}
                       name={[name, 'name']}
-                      rules={[{ required: true, message: t('tasks.form.skillNameRequired') || 'Nhập tên kỹ năng' }]}
+                      rules={[{ required: true, whitespace: true, message: t('tasks.form.skillNameRequired') || 'Nhập tên kỹ năng' }]}
                       label={translate('resources.skillName')}
-
                     >
-                      <AutoComplete
-                        placeholder="React, Nodejs, SQL..."
-                        options={knownSkillOptions}
-                        filterOption={(input, option) =>
-                          option.value.toLowerCase().includes(input.toLowerCase())
-                        }
-                      />
+                      <RequiredSkillPicker options={knownSkillOptions} />
                     </Form.Item>
 
                     <Form.Item
