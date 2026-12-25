@@ -287,9 +287,13 @@ Thư viện dùng để chạy khớp package-lock của origin/main (client 294
 - Tài liệu tham khảo có DOI đã đối chiếu tên, tập, trang, năm; các liên kết web đều mở được sau khi sửa.
 - Giá Monday, Jira, Tempo, Base nằm trong hoặc gần khoảng báo cáo ghi, theo trang giá xem ngày 25/12/2026.
 
-### Phát hiện ở code, chưa sửa
+### Phát hiện ở code, đã sửa ngày 26/12/2026
 
-Trang Báo cáo: nút "Xuất CSV" không làm gì và không báo gì khi đang ở tab "Phân bổ theo Phòng ban" hoặc "Kết quả theo người", hoặc khi bấm lúc dữ liệu chưa tải xong (`client/src/pages/reports/Reports.jsx`, hàm `exportCSV`).
+Trang Báo cáo: nút "Xuất CSV" không làm gì khi đang ở tab "Phân bổ theo Phòng ban" hoặc "Kết quả theo người", hoặc khi bấm lúc dữ liệu chưa tải xong. Nay cả năm tab đều xuất được, và nút bị khóa khi tab đang tải hoặc không có số liệu (`client/src/pages/reports/Reports.jsx`, `client/src/components/reports/PerformanceReport.jsx`).
+
+- Thêm 3 ca trong `client/tests/reports-page.test.jsx`, cả ba rớt trước khi sửa. Tổng ca giao diện web từ 163 thành 166, báo cáo đã đổi theo ở ba chỗ.
+- Bấm thử trên trình duyệt thật: cả năm tab đều tải được file có số liệu.
+- Sửa một ca có sẵn hay rớt khi máy nặng: test bấm chuyển tab lúc lớp phủ "đang tải" chưa gỡ. Lỗi ở test, không ở trang.
 
 ### Vẫn chưa kiểm được
 
