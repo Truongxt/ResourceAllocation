@@ -5,18 +5,19 @@
 > Mọi endpoint được mô tả ở đây đều đối chiếu trực tiếp với mã nguồn và **kiểm chứng bằng
 > request thật** — không viết theo suy đoán từ tên hàm.
 
-> ✅ **Đã phủ hết 135 endpoint trên 14 file route**, chưa kể `GET /api/health` (khai thẳng ở
-> `server/app.js`, mục 10). Đếm lại ngày 19/10/2026; ba endpoint còn thiếu lúc đó
-> (`POST /optimization/benchmark`, `PATCH /projects/:id/permissions`, `PATCH /projects/:id/quick-edit`)
-> đã được bổ sung vào bảng:
+> ✅ **Đã phủ hết 154 endpoint trên 14 file route**, chưa kể `GET /api/health` (khai thẳng ở
+> `server/app.js`, mục 10). Đếm lại ngày 19/12/2026: lần đếm 19/10 ra 135, còn các endpoint thêm sau đó
+> chưa được ghi vào tài liệu cho tới nay (xác thực hai lớp, OTP email, đăng nhập nhanh, tùy chọn email,
+> bàn giao vai trò dự án hàng loạt, đổi loại dự án, tách/gộp việc con, đóng/mở nhóm công việc, chi tiết
+> phòng ban, xem trước phương án tối ưu), nay đã bổ sung vào bảng:
 >
 > | Nhóm | Endpoint | Trạng thái |
 > |------|---------:|------------|
-> | `/api/auth` | 27 | đầy đủ (mục 1.1 – 1.3) |
-> | `/api/tasks` | 33 | đầy đủ (mục 3.1 – 3.4) |
-> | 12 nhóm còn lại (gồm `jobs` và `internal`) | 75 | đầy đủ |
+> | `/api/auth` | 39 | đầy đủ (mục 1.1 – 1.3) |
+> | `/api/tasks` | 35 | đầy đủ (mục 3.1 – 3.4) |
+> | 12 nhóm còn lại (gồm `jobs` và `internal`) | 80 | đầy đủ |
 >
-> Đếm lại bất cứ lúc nào — con số phải khớp 135:
+> Đếm lại bất cứ lúc nào — con số phải khớp 154:
 >
 > ```bash
 > grep -rcE "^\s*router\.(get|post|put|patch|delete)\(" server/src/routes/
@@ -101,7 +102,7 @@ Cũng không phân trang: `GET /departments`, `GET /auth/users`, `GET /auth/gues
 
 ## 1. Authentication (`/api/auth`)
 
-Nhóm này có **27 endpoint**, chia làm ba mảng: cặp token, tài khoản của chính mình,
+Nhóm này có **39 endpoint**, chia làm ba mảng: cặp token, tài khoản của chính mình,
 và quản trị nhân sự.
 
 ### 1.1. Token và đăng nhập
@@ -112,9 +113,16 @@ và quản trị nhân sự.
 | POST | `/login` | Đăng nhập | 🔓 |
 | POST | `/refresh` | Đổi refresh token lấy access token mới | 🔓¹ |
 | POST | `/logout` | Đăng xuất thiết bị hiện tại | 🔓¹ |
+| POST | `/email-otp/verify` | Nhập mã OTP 6 số gửi qua email để hoàn tất đăng ký hoặc đăng nhập | 🔓² |
+| POST | `/email-otp/resend` | Gửi lại mã OTP (chờ 60 giây giữa hai lần) | 🔓² |
+| POST | `/2fa/verify` | Bước 2 khi đăng nhập: mã TOTP hoặc mã dự phòng | 🔓² |
+| POST | `/magic-login` | Đăng nhập một lần từ liên kết trong email cấp tài khoản mới | 🔓 |
 
 ¹ Không cần access token vì access token hết hạn chính là lý do gọi tới đây. Xác thực bằng
 cookie `rao_refresh`.
+
+² Không cần access token. Xác thực bằng `tempToken` do `/register` hoặc `/login` trả về (xem
+"Đăng nhập nhiều bước" bên dưới). Ba endpoint đánh dấu ² và `/magic-login` đều đi qua `authLimiter`.
 
 ### 1.2. Tài khoản của chính mình
 
@@ -129,6 +137,14 @@ cookie `rao_refresh`.
 | GET | `/company-managers` | Nhân sự cùng công ty (để chọn quản lý trực tiếp) | 🔒 |
 | GET | `/permissions/matrix` | Ma trận phân quyền chuẩn + danh mục phân hệ | 🔒 |
 | GET | `/guests` | Danh sách tài khoản khách | 🔒 |
+| GET | `/2fa/status` | Đã bật 2FA chưa và còn bao nhiêu mã dự phòng | 🔒 |
+| POST | `/2fa/setup` | Bắt đầu bật 2FA: sinh secret tạm và mã QR | 🔒 |
+| POST | `/2fa/enable` | Nhập mã TOTP để bật 2FA, nhận 10 mã dự phòng | 🔒 |
+| POST | `/2fa/disable` | Tắt 2FA (xác nhận bằng mật khẩu hoặc mã TOTP) | 🔒 |
+| POST | `/2fa/regenerate-backup-codes` | Tạo lại 10 mã dự phòng (xác nhận bằng mật khẩu hoặc mã TOTP) | 🔒 |
+| GET | `/email-preferences` | Loại thông báo nhận qua email | 🔒 |
+| PUT | `/email-preferences` | Cập nhật loại thông báo nhận qua email | 🔒 |
+| POST | `/test-email` | Gửi một email thử tới chính mình | 🔒 |
 
 ### 1.3. Quản trị nhân sự
 
@@ -247,6 +263,60 @@ tạo tài khoản; dữ liệu cũ chưa có settings vẫn được kiểm tra
   }
 }
 ```
+
+### Đăng nhập nhiều bước: OTP email và 2FA
+`/register` và `/login` không phải lúc nào cũng trả phiên đăng nhập ngay. Tùy tài khoản và cấu hình,
+phản hồi là một bước trung gian kèm `tempToken` (JWT ngắn hạn, chỉ dùng được cho đúng bước kế tiếp,
+không dùng làm access token được):
+
+| Điều kiện | Phản hồi | `tempToken` sống | Bước kế tiếp |
+|-----------|----------|------------------|---------------|
+| Tài khoản đã bật 2FA (kiểm trước OTP email) | `{ requires2FA: true, tempToken, email }` | 5 phút | `POST /2fa/verify` |
+| Không bật 2FA và `EMAIL_OTP_ENABLED` đang bật | `{ requiresEmailOTP: true, otpPurpose: 'login', tempToken, email, expiresInSeconds, resendCooldownSeconds }` | 10 phút | `POST /email-otp/verify` |
+| Đăng ký công ty mới khi OTP email bật | `201 { requiresEmailOTP: true, otpPurpose: 'register', … }` | 10 phút | `POST /email-otp/verify` |
+
+`EMAIL_OTP_ENABLED` bỏ trống thì **bật** ở mọi môi trường trừ `NODE_ENV=test`. Gửi mã thất bại → **503**
+(đăng ký thì bản ghi vừa tạo bị dọn đi).
+
+**POST `/email-otp/verify`** — body `{ tempToken, code }` (6 chữ số, khoảng trắng được bỏ qua). Thành công trả
+phiên đầy đủ như `/login`: `{ data: { user, token } }` cùng cookie refresh, và đánh dấu `isEmailVerified`.
+Mã chỉ lưu dạng băm, hiệu lực 5 phút. Lỗi: sai định dạng hoặc thiếu trường → **400**; `tempToken` hết hạn
+hoặc sai mục đích → **401**; mã hết hạn hoặc chưa có mã → **400**; sai mã → **400** kèm số lần còn lại (tối đa
+5 lần; lần sai thứ 5 xóa mã, phải gọi `/email-otp/resend` để lấy mã mới).
+
+**POST `/email-otp/resend`** — body `{ tempToken }`. Trong vòng 60 giây từ lần gửi trước trả **429** kèm
+`retryAfterSeconds`; còn lại gửi mã mới và trả `{ tempToken, email, otpPurpose, expiresInSeconds,
+resendCooldownSeconds }` (token mới thay token cũ).
+
+**POST `/2fa/verify`** — body `{ tempToken, code }`, `code` là mã TOTP 6 số **hoặc** một mã dự phòng chưa dùng.
+Dùng mã dự phòng thì mã đó bị đánh dấu đã dùng và phản hồi thêm `usedBackupCode: true` cùng
+`remainingBackupCodes`. Sai cả hai → **400**.
+
+**POST `/magic-login`** — body `{ token }`. Liên kết trong email cấp tài khoản mới chỉ dùng được **một lần**
+và có hạn: token sai định dạng, đã dùng hoặc hết hạn đều trả **401**. Thành công đăng nhập luôn (không qua
+OTP) và đánh dấu email đã xác minh.
+
+### Quản lý 2FA của chính mình
+- `GET /2fa/status` → `{ data: { twoFactorEnabled, remainingBackupCodes } }`.
+- `POST /2fa/setup` → `{ data: { secret, qrCode, otpauthUri } }`. Secret mới nằm ở trường tạm, chưa có hiệu lực.
+  `qrCode` là data URL của ảnh QR để quét bằng ứng dụng xác thực.
+- `POST /2fa/enable` — body `{ code }`. Mã đúng thì kích hoạt và trả `{ data: { twoFactorEnabled: true,
+  backupCodes: [10 mã] } }`. **Đây là lần duy nhất mã dự phòng hiện ở dạng gốc**, server chỉ giữ bản băm.
+  Chưa gọi `setup` → **400**.
+- `POST /2fa/disable` — body `{ password }` hoặc `{ code }`. Chưa bật 2FA hoặc sai xác nhận → **400**.
+  Tắt xong xóa secret và toàn bộ mã dự phòng.
+- `POST /2fa/regenerate-backup-codes` — cùng kiểu xác nhận; tạo 10 mã mới và các mã cũ **hết hiệu lực**.
+- Quản trị viên tắt 2FA của người khác bằng `PUT /users/:id/disable-2fa` (bảng 1.3).
+
+### Tùy chọn email và email thử
+`GET /email-preferences` trả `{ data: { emailPreferences } }` với mặc định đã trộn sẵn:
+`task_assigned`, `task_review`, `task_failed`, `task_deadline`, `optimization_applied`,
+`project_member_added` đều `true`; `daily_digest` mặc định `false`. `PUT /email-preferences` nhận
+`{ emailPreferences: { … } }` (phải là object, nếu không → **400**) và **trộn** vào giá trị hiện có, nên chỉ cần
+gửi khóa muốn đổi.
+
+`POST /test-email` gửi một thư thử tới email của chính người gọi. SMTP chưa cấu hình thì server **mô phỏng**
+gửi và trả `{ success: true, simulated: true }`; cấu hình rồi mà gửi lỗi trả **500**.
 
 ### PUT `/api/auth/password`
 Trả về **access token mới** và cookie refresh mới cho chính thiết bị đang thao tác:
@@ -463,6 +533,9 @@ cả — kể cả công ty vừa tạo ra nó cũng không thấy nó trong `GE
 | PATCH | `/:id/permissions` | Công tắc quyền thao tác (`permissions`), kèm `failureConfig` và `reviewConfig` | Admin/Owner hoặc PM của dự án |
 | PUT | `/:id/custom-fields` | Khai trường dữ liệu tùy chỉnh (xem bên dưới) | Admin/Owner hoặc PM của dự án |
 | PATCH | `/:id/quick-edit` | Sửa nhanh `name`, `department`, `status`, `priority`, `manager` | Admin/Owner hoặc PM của dự án |
+| PATCH | `/:id/convert-kind` | Chuyển giữa dự án có thời hạn (`project`) và phòng ban vận hành (`team`) | Admin/Owner hoặc PM của dự án |
+| GET | `/reassign-preview?fromUserId=` | Xem trước các dự án/phòng ban mà một nhân sự đang quản lý hoặc tham gia | 📋 PM+ |
+| POST | `/bulk-reassign` | Bàn giao vai trò của một nhân sự trên nhiều dự án/phòng ban | 📋 PM+ |
 
 **Query filter cho `GET /`**: `status`, `priority`, `manager`, `search` (tìm trong name/code/description),
 `startDate`, `endDate` (lọc theo `startDate` của dự án), `page`, `limit`, `sort`. Mặc định chỉ trả dự án
@@ -490,6 +563,34 @@ dự án đang chạy.
 Riêng `guest` dành cho tài khoản đối tác: quyền tạo công việc của họ đi theo
 `permissions.allowGuestCreateTask` (mặc định `false`) chứ không theo
 `permissions.allowMembersCreateTasks` như các vai trò còn lại.
+
+### PATCH `/api/projects/:id/convert-kind`
+Body `{ targetKind: 'project' | 'team', startDate?, endDate? }`. Loại đích trùng loại hiện tại → **400**.
+- **Sang `team`**: gỡ `endDate` và đặt `progress` về 0.
+- **Sang `project`**: bắt buộc có `endDate` (thiếu → **400**), `startDate` lấy từ body, từ dự án hoặc hôm nay,
+  và phải trước `endDate`. Tiến độ được tính lại từ các việc gốc chưa `failed`.
+
+Trả `{ data: { project } }` và ghi ActivityLog `CONVERT_PROJECT_KIND`.
+
+### GET `/api/projects/reassign-preview` và POST `/api/projects/bulk-reassign`
+Bản dành cho **dự án** của luồng bàn giao hàng loạt (bản dành cho **công việc** ở mục 3.4).
+
+`GET ?fromUserId=<id>` trả `{ data: { managedProjects, memberProjects, total } }`: dự án mà người đó là
+`manager`, và dự án mà họ chỉ là thành viên. Thiếu hoặc sai `fromUserId` → **400**. Bản xem trước chỉ lọc theo
+công ty, **không** thu hẹp theo dự án PM quản lý; việc ghi mới bị thu hẹp (bên dưới).
+
+`POST` body `{ fromUserId, toUserId?, projectIds: [...], actionType, reason? }`, `actionType` là một trong:
+
+| `actionType` | Tác dụng trên mỗi dự án | Cần `toUserId` |
+|--------------|-------------------------|:--------------:|
+| `replace_manager` | Người nhận thành `manager` (thêm vào thành viên vai `lead` nếu chưa có) | có |
+| `demote_to_member` | Như trên, người cũ hạ xuống thành viên vai `developer` | có |
+| `replace_member` | Thay người cũ bằng người nhận trong danh sách thành viên (giữ vai và allocation); nếu người cũ là `manager` thì đổi luôn | có |
+| `remove_member` | Gỡ người cũ khỏi thành viên; nếu là `manager` và có `toUserId` thì chuyển cho người đó | tùy |
+
+Người nhận phải cùng công ty và còn hoạt động; `fromUserId` trùng `toUserId` → **400**. Admin/Owner thao tác
+trên mọi dự án trong công ty; PM chỉ trên dự án mình là `manager` (id ngoài phạm vi bị bỏ qua, không còn dự án
+nào → **400**). Trả `{ data: { affectedCount } }` và ghi ActivityLog `BULK_PROJECT_REASSIGN` kèm `reason`.
 
 ### POST `/api/projects`
 ```json
@@ -559,7 +660,7 @@ Mỗi phần tử trong `GET /` được bổ sung `taskStats: { totalTasks, com
 
 ## 3. Tasks (`/api/tasks`)
 
-Nhóm lớn nhất — **30 endpoint**. Mọi endpoint đều 🔒; cột Auth dưới đây chỉ ghi phần
+Nhóm có **35 endpoint**. Mọi endpoint đều 🔒; cột Auth dưới đây chỉ ghi phần
 **chặt hơn** mức đăng nhập.
 
 ### 3.1. CRUD và trạng thái
@@ -598,6 +699,11 @@ Nhóm lớn nhất — **30 endpoint**. Mọi endpoint đều 🔒; cột Auth d
 | DELETE | `/:id/checklist/:itemId` | Xóa mục | — |
 | POST | `/:id/followers` | Thêm người theo dõi | — |
 | DELETE | `/:id/followers/:userId` | Gỡ người theo dõi | — |
+| PATCH | `/:id/promote-subtask` | Tách việc con thành công việc độc lập | người sửa được việc² |
+| PATCH | `/:id/demote-to-subtask` | Hạ một công việc độc lập thành việc con của việc khác | người sửa được việc² |
+
+² Cùng điều kiện với `PUT /:id` (middleware `canModifyTask`): PM dự án hoặc người được giao, theo công tắc
+quyền của dự án.
 | GET | `/:id/subtasks` | Danh sách việc con | — |
 | POST | `/:id/subtasks` | Tạo việc con | — |
 | GET | `/:id/attachments` | Danh sách tệp, mới nhất trước | — |
@@ -913,6 +1019,21 @@ Việc con là **Task đầy đủ** với `parentTask` trỏ về cha, nên nó
 
 Tạo việc con **gửi thông báo** cho người phụ trách việc cha, trừ khi đó chính là người tạo.
 
+### PATCH `/api/tasks/:id/promote-subtask` và `/demote-to-subtask`
+**promote-subtask** không cần body. Việc phải đang là việc con (đã có `parentTask`), nếu không → **400**. Server
+xóa `parentTask`, tính lại tiến độ việc cha cũ và dự án, ghi ActivityLog `PROMOTE_SUBTASK`.
+
+**demote-to-subtask** — body `{ targetParentTaskId }`. Các kiểm tra, đều trả **400** (việc cha đích không có → **404**):
+- thiếu `targetParentTaskId`, hoặc trùng chính việc đang hạ cấp;
+- việc cha đích khác dự án;
+- việc cha đích **đã là việc con** (hệ thống chỉ cho 1 cấp việc con);
+- việc đang hạ cấp **đang có việc con riêng**;
+- khoảng ngày của việc không nằm trong khoảng ngày của việc cha.
+
+Thành công: việc nhận `parentTask` mới (và theo `taskGroup` của việc cha nếu có), tính lại tiến độ cả cha cũ,
+cha mới và dự án, ghi `DEMOTE_TO_SUBTASK`. Cả hai trả `{ data: { task } }` với `project`, `assignee`,
+`taskGroup` đã populate.
+
 ### GET `/api/tasks/reassign-preview` và POST `/api/tasks/bulk-reassign`
 
 ```
@@ -1135,11 +1256,18 @@ Phòng ban cộng dồn tải/capacity của thành viên và đỏ khi > 100% h
 | Method | Endpoint | Mô tả | Auth |
 |--------|----------|-------|------|
 | GET | `/` | Danh sách phòng ban (kèm `resourceCount`) | 🔒 |
+| GET | `/:id` | Chi tiết một phòng ban kèm danh sách dự án của phòng ban đó | 🔒 |
 | POST | `/` | Tạo phòng ban | 👑, App Admin `work`, hoặc mọi người khi công ty đặt `createDepartmentPermission: 'all_members'` |
 | PUT | `/:id` | Cập nhật phòng ban | 📋 PM+ |
 | DELETE | `/:id` | Xóa phòng ban | 👑 |
 
 **Query filter**: `isActive` (boolean), `search` (theo `name`).
+
+**GET `/:id`** trả `{ data: { department: { …, projectCount }, projects } }`; `department.managers` đã populate
+(`name`, `email`, `avatar`, `jobTitle`, `department`) và `projects` gồm `name`, `code`, `status`, `priority`,
+`progress`, `manager`, `startDate`, `endDate`, `budget`. Vì có cả ngân sách và người quản lý nên endpoint chỉ
+đọc được phòng ban **của công ty mình** (phòng ban công ty khác → **403**, không có ngoại lệ cho phòng ban mẫu);
+không tìm thấy → **404**.
 
 ```json
 // POST body
@@ -1161,6 +1289,7 @@ Phòng ban cộng dồn tải/capacity của thành viên và đỏ khi > 100% h
 | GET | `/history` | Lịch sử tối ưu hóa (50 bản ghi mới nhất) | 🔒 |
 | GET | `/compare?ids=` | So sánh song song 2–4 phương án | 🔒 |
 | GET | `/:id` | Chi tiết một kết quả | 🔒 |
+| GET | `/:id/preview` | Xem trước tác động của phương án trước khi áp dụng, kèm `previewToken` | 🔒 |
 | GET | `/readiness?projectId=` | Kiểm tra trước khi chạy: số việc, việc chưa giao, tổng giờ so với tổng năng lực, `issues`, cờ `ready` | 🔒 |
 | POST | `/benchmark` | Benchmark Studio: chạy Greedy, CSP, GA, Hybrid trên cùng dữ liệu. Body `{ datasetType: 'small'\|'medium'\|'large'\|'custom', customConfig?, useDatabaseData?, projectId? }` | 🔒 |
 | POST | `/:id/apply` | Áp dụng kết quả vào hệ thống | 📋 PM+ |
@@ -1350,6 +1479,22 @@ trước khi đếm, nên `?ids=X,X` là **400** chứ không phải "hai phươ
 
 Response cố tình **không kèm** `metrics.resourceUtilization` và `constraintReport.details` —
 bảng so sánh không dùng tới, mà 4 phương án kèm đủ hai mảng đó là payload rất nặng.
+
+### GET `/api/optimization/:id/preview`
+Không ghi gì. Trả `{ data: { assignments, workloads, changedCount, blockedCount, unchangedCount,
+recurringLockedCount, recurringCoverCount, canApply, previewToken } }`:
+- `assignments[]`: mỗi dòng có `taskId`, `title`, `currentName`, `proposedName`, `estimatedHours`, `skillMatch` và
+  `change` ∈ `assigned` (chưa có người), `reassigned` (đổi người), `unchanged`, `invalid`. Dòng `invalid` có `issue` ∈
+  `task_missing`, `task_closed`, `resource_unavailable`, `current_resource_missing`, `duplicate_task`.
+- `workloads[]`: với mỗi nhân sự bị ảnh hưởng, tải **trước/sau** của tuần này và tuần sau (`periods[].before/after`).
+- `canApply` chỉ `true` khi kết quả `completed`, chưa áp dụng, có dòng, **không** dòng `invalid` và có ít nhất một
+  thay đổi thật.
+- `previewToken` là SHA-256 của dữ liệu nguồn (người được giao, ước lượng giờ, lịch, kỹ năng, năng lực, nghỉ phép
+  của những người và việc liên quan). Gửi lại token này trong body của `POST /:id/apply`; dữ liệu đã đổi từ lúc xem
+  thì apply trả **409**.
+
+Kiểm phạm vi: chỉ kiểm kết quả có thuộc **công ty** của người gọi hay không (khác công ty → **403**). Khác với
+`GET /:id`, `/apply` và `/rollback`, endpoint này **chưa** thu hẹp theo dự án mà PM quản lý.
 
 ### POST `/api/optimization/:id/apply`
 Ghi `assignee` cho từng task theo `assignments`, dùng `resource.user` (User ID) làm giá trị.
@@ -1606,6 +1751,7 @@ Nhóm công việc trong một dự án — các cột của bảng Kanban.
 | POST | `/` | Tạo nhóm | Admin/Owner hoặc PM của dự án |
 | PUT | `/reorder` | Đổi thứ tự nhiều nhóm một lượt (403 nếu có nhóm thuộc dự án không quản lý) | Admin/Owner hoặc PM của dự án |
 | PUT | `/:id` | Sửa nhóm | Admin/Owner hoặc PM của dự án |
+| PATCH | `/:id/toggle-open` | Đóng hoặc mở nhóm | Admin/Owner hoặc PM của dự án |
 | DELETE | `/:id` | Xóa nhóm | Admin/Owner hoặc PM của dự án |
 
 `PUT /reorder` khai báo **trước** `PUT /:id` trong router — đảo lại thì `/reorder` bị hiểu là
@@ -1634,6 +1780,10 @@ mảng**, nên chỉ cần gửi đúng thứ tự mong muốn, không cần t�
 **GET /:projectId** trả `{ data: { groups: [...] } }` với `createdBy` đã populate
 (`_id`, `name`, `avatar`). **PUT /:id** nhận `{ name?, color?, order?, isOpen? }`.
 `isOpen: false` là nhóm đã đóng, không nhận việc mới.
+
+**PATCH /:id/toggle-open** — body tùy chọn `{ isOpen }`: có thì đặt đúng giá trị đó, không có thì **đảo**
+giá trị hiện tại. Trả `{ data: { group }, message: 'Đã mở nhóm công việc' | 'Đã tạm đóng nhóm công việc' }`.
+Không tìm thấy nhóm trong công ty → **404**; không quản lý dự án của nhóm → **403**.
 
 ---
 
@@ -1710,19 +1860,26 @@ Server không tự hẹn giờ; cron bên ngoài gọi endpoint nội bộ. Cấ
 
 | Method | Endpoint | Mô tả | Auth |
 |--------|----------|-------|------|
-| POST | `/api/internal/jobs/:name` | Chạy một job: `recurring-tasks`, `workload-snapshot` | header `X-Job-Secret` |
+| POST | `/api/internal/jobs/:name` | Chạy một job: `recurring-tasks`, `workload-snapshot`, `daily-digest` | header `X-Job-Secret` |
 | GET | `/api/jobs/status` | Lần chạy gần nhất và cờ `stale` của từng job | Owner/Admin |
 
 - `/api/internal/jobs/:name`: thiếu hoặc sai `X-Job-Secret` → **401** (token đăng nhập, kể cả admin, không thay được);
   server không đặt `JOB_SECRET` → **503**; tên lạ → **404**. Response `{ data: { job, result } }`, ví dụ
-  `{ generated: 3 }` hay `{ date, snapshots: 12 }`.
-- Cả hai job chạy lại an toàn. `recurring-tasks`: mỗi cấu hình được nhận bằng `findOneAndUpdate` có điều kiện
+  `{ generated: 3 }`, `{ date, snapshots: 12 }` hay `{ processed: 5, sent: 3 }`.
+- `recurring-tasks` và `workload-snapshot` chạy lại an toàn. `recurring-tasks`: mỗi cấu hình được nhận bằng `findOneAndUpdate` có điều kiện
   trên `nextRunDate` cũ trước khi sinh việc, nên gọi trùng không sinh trùng. Lỡ nhiều lượt (cron ngừng) thì
   một lần gọi sinh bù **mọi** lượt đã đến hạn, mỗi việc mang đúng ngày của lượt đó, tối đa 31 lượt mỗi cấu
   hình; phần vượt trần được sinh nốt ở lần gọi sau. `workload-snapshot`: upsert theo `(resource, ngày)`.
+- `daily-digest` gửi email tổng hợp đầu ngày (việc đến hạn hôm nay, việc quá hạn, việc đang chờ duyệt mà người nhận
+  được quyền duyệt; mỗi nhóm tối đa 10 việc) cho người dùng đang hoạt động đã bật `emailPreferences.daily_digest`.
+  Người không có việc nào cần chú ý thì bị bỏ qua. Job này **không idempotent**: gọi trùng trong ngày sẽ gửi
+  email trùng, nên cron chỉ nên gọi một lần mỗi sáng và không tự gọi lại khi timeout. Khi chưa cấu hình gửi mail,
+  job trả `{ sent: 0, reason, skipped: true }` và vẫn được ghi là một lần chạy thành công. Có cấu hình thì trả
+  `{ processed, sent }`: số người dùng đã bật tùy chọn và số email gửi đi. Lỗi gửi cho một người chỉ được ghi log,
+  không làm job thất bại.
 - `/api/jobs/status` → `{ jobs: [{ name, schedule, staleAfterHours, lastRunAt, lastStatus, lastError, lastSuccessAt, stale }] }`.
   `stale` = chưa từng chạy thành công, hoặc lần thành công gần nhất cũ hơn `staleAfterHours` (3 giờ cho
-  `recurring-tasks`, 30 giờ cho `workload-snapshot`).
+  `recurring-tasks`, 30 giờ cho `workload-snapshot` và `daily-digest`).
 
 ### GET `/api/analytics/workload-history?from&to`
 

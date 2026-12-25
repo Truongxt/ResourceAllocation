@@ -1,0 +1,373 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1495 692" width="1495" height="692" font-family="Arial, 'Segoe UI', sans-serif">
+<style>.t{font-size:12.5px;fill:#111}.ty{fill:#64748b}.tb{font-size:13.5px;font-weight:700;fill:#111}.ts{font-size:11px;font-style:italic;fill:#334155}.lab{font-size:11.5px;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.mu{font-size:11.5px;fill:#111;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.fr{font-size:13.5px;font-weight:700;fill:#334155}.ttl{font-size:17px;font-weight:700;fill:#111}</style>
+<rect width="1495" height="692" fill="#fff"/>
+<polyline points="220,75.5 264.5,75.5 264.5,60.5 309,60.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="299,55 309,60.5 299,66" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="227,227.5 283,227.5 283,90.5 309,90.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="299,85 309,90.5 299,96" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="233,409.5 265,409.5 265,105.5 309,105.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="299,100 309,105.5 299,111" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="233,591.5 271,591.5 271,263.5 309,263.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="299,258 309,263.5 299,269" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="424.5,231 424.5,191" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="419,201 424.5,191 430,201" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="309,556.5 295,556.5 295,180.5 309,180.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="299,175 309,180.5 299,186" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="424.5,424 424.5,444 405.5,444 405.5,464" fill="none" stroke="#1f2937" stroke-width="1.2" stroke-dasharray="6 4"/><polyline points="411,454 405.5,464 400,454" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="616,165.5 578,165.5 578,60.5 540,60.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="550,66 540,60.5 550,55" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="616,180.5 592,180.5 592,496.5 502,496.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="512,502 502,496.5 512,491" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="696.5,272 696.5,254 712.5,254 712.5,236" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="707,246 712.5,236 718,246" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="918,75.5 863.5,75.5 863.5,60.5 809,60.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="819,66 809,60.5 819,55" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="918,90.5 847.5,90.5 847.5,304.5 777,304.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="787,310 777,304.5 787,299" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1066.4,28 1066.4,8 1113,8 1113,28" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="1118.5,18 1113,28 1107.5,18" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="981.6,28 981.6,12 447.6,12 447.6,28" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="453.1,18 447.6,28 442.1,18" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="918,398.5 848,398.5 848,60.5 809,60.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="819,66 809,60.5 819,55" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="918,413.5 847.5,413.5 847.5,304.5 777,304.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="787,310 777,304.5 787,299" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1024,311 1024,331 1008,331 1008,351" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="1013.5,341 1008,351 1002.5,341" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="1190,75.5 1160,75.5 1160,60.5 1130,60.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="1140,66 1130,60.5 1140,55" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="828,473.5 868,473.5 868,105.5 809,105.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="819,111 809,105.5 819,100" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="828,533.5 884,533.5 884,210.5 918,210.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="908,205 918,210.5 908,216" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="616,548.5 570,548.5 570,263.5 540,263.5" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="550,269 540,263.5 550,258" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<rect x="309" y="28" width="231" height="163" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="309" y="28" width="231" height="22" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="424.5" y="45" class="tb" text-anchor="middle">Users</text>
+<text x="317" y="66.5" class="t">        _id</text>
+<text x="532" y="66.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="317" y="81.5" class="t">unique  email</text>
+<text x="532" y="81.5" class="t ty" text-anchor="end">String</text>
+<text x="317" y="96.5" class="t">        name</text>
+<text x="532" y="96.5" class="t ty" text-anchor="end">String</text>
+<text x="317" y="111.5" class="t">        role</text>
+<text x="532" y="111.5" class="t ty" text-anchor="end">Enum</text>
+<text x="317" y="126.5" class="t">        isOwner</text>
+<text x="532" y="126.5" class="t ty" text-anchor="end">Boolean</text>
+<text x="317" y="141.5" class="t">        companyName</text>
+<text x="532" y="141.5" class="t ty" text-anchor="end">String</text>
+<text x="317" y="156.5" class="t">ref  manager</text>
+<text x="532" y="156.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="317" y="171.5" class="t">        twoFactorEnabled</text>
+<text x="532" y="171.5" class="t ty" text-anchor="end">Boolean</text>
+<text x="317" y="186.5" class="t">        isActive</text>
+<text x="532" y="186.5" class="t ty" text-anchor="end">Boolean</text>
+<line x1="309" y1="50" x2="540" y2="50" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="40" y="28" width="180" height="118" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="40" y="28" width="180" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="130" y="45" class="tb" text-anchor="middle">RefreshTokens</text>
+<text x="48" y="66.5" class="t">        _id</text>
+<text x="212" y="66.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="81.5" class="t">ref  user</text>
+<text x="212" y="81.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="96.5" class="t">unique  tokenHash</text>
+<text x="212" y="96.5" class="t ty" text-anchor="end">String</text>
+<text x="48" y="111.5" class="t">        family</text>
+<text x="212" y="111.5" class="t ty" text-anchor="end">String</text>
+<text x="48" y="126.5" class="t">        expiresAt</text>
+<text x="212" y="126.5" class="t ty" text-anchor="end">Date</text>
+<text x="48" y="141.5" class="t">        revokedAt</text>
+<text x="212" y="141.5" class="t ty" text-anchor="end">Date</text>
+<line x1="40" y1="50" x2="220" y2="50" stroke="#166534" stroke-width="1.2"/>
+<rect x="40" y="180" width="187" height="148" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="40" y="180" width="187" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="133.5" y="197" class="tb" text-anchor="middle">Notifications</text>
+<text x="48" y="218.5" class="t">        _id</text>
+<text x="219" y="218.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="233.5" class="t">ref  recipient</text>
+<text x="219" y="233.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="248.5" class="t">ref  actor</text>
+<text x="219" y="248.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="263.5" class="t">        type</text>
+<text x="219" y="263.5" class="t ty" text-anchor="end">Enum</text>
+<text x="48" y="278.5" class="t">        title</text>
+<text x="219" y="278.5" class="t ty" text-anchor="end">String</text>
+<text x="48" y="293.5" class="t">        entityType</text>
+<text x="219" y="293.5" class="t ty" text-anchor="end">Enum</text>
+<text x="48" y="308.5" class="t">        entityId</text>
+<text x="219" y="308.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="323.5" class="t">        readAt</text>
+<text x="219" y="323.5" class="t ty" text-anchor="end">Date</text>
+<line x1="40" y1="202" x2="227" y2="202" stroke="#166534" stroke-width="1.2"/>
+<rect x="40" y="362" width="193" height="148" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="40" y="362" width="193" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="136.5" y="379" class="tb" text-anchor="middle">ActivityLogs</text>
+<text x="48" y="400.5" class="t">        _id</text>
+<text x="225" y="400.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="415.5" class="t">ref  user</text>
+<text x="225" y="415.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="430.5" class="t">        action</text>
+<text x="225" y="430.5" class="t ty" text-anchor="end">String</text>
+<text x="48" y="445.5" class="t">        entityType</text>
+<text x="225" y="445.5" class="t ty" text-anchor="end">Enum</text>
+<text x="48" y="460.5" class="t">        entityId</text>
+<text x="225" y="460.5" class="t ty" text-anchor="end">Mixed</text>
+<text x="48" y="475.5" class="t">        description</text>
+<text x="225" y="475.5" class="t ty" text-anchor="end">String</text>
+<text x="48" y="490.5" class="t">        companyName</text>
+<text x="225" y="490.5" class="t ty" text-anchor="end">String</text>
+<text x="48" y="505.5" class="t">        createdAt</text>
+<text x="225" y="505.5" class="t ty" text-anchor="end">Date</text>
+<line x1="40" y1="384" x2="233" y2="384" stroke="#166534" stroke-width="1.2"/>
+<rect x="1190" y="351" width="275" height="88" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="1190" y="351" width="275" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="1327.5" y="368" class="tb" text-anchor="middle">CompanySettings</text>
+<text x="1198" y="389.5" class="t">        _id</text>
+<text x="1457" y="389.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="1198" y="404.5" class="t">unique  companyName</text>
+<text x="1457" y="404.5" class="t ty" text-anchor="end">String</text>
+<text x="1198" y="419.5" class="t">        createProjectPermission</text>
+<text x="1457" y="419.5" class="t ty" text-anchor="end">Enum</text>
+<text x="1198" y="434.5" class="t">        createDepartmentPermission</text>
+<text x="1457" y="434.5" class="t ty" text-anchor="end">Enum</text>
+<line x1="1190" y1="373" x2="1465" y2="373" stroke="#166534" stroke-width="1.2"/>
+<rect x="1190" y="197" width="174" height="118" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="1190" y="197" width="174" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="1277" y="214" class="tb" text-anchor="middle">JobRuns</text>
+<text x="1198" y="235.5" class="t">        _id</text>
+<text x="1356" y="235.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="1198" y="250.5" class="t">        name</text>
+<text x="1356" y="250.5" class="t ty" text-anchor="end">String</text>
+<text x="1198" y="265.5" class="t">        status</text>
+<text x="1356" y="265.5" class="t ty" text-anchor="end">Enum</text>
+<text x="1198" y="280.5" class="t">        startedAt</text>
+<text x="1356" y="280.5" class="t ty" text-anchor="end">Date</text>
+<text x="1198" y="295.5" class="t">        finishedAt</text>
+<text x="1356" y="295.5" class="t ty" text-anchor="end">Date</text>
+<text x="1198" y="310.5" class="t">        error</text>
+<text x="1356" y="310.5" class="t ty" text-anchor="end">String</text>
+<line x1="1190" y1="219" x2="1364" y2="219" stroke="#166534" stroke-width="1.2"/>
+<rect x="309" y="464" width="193" height="118" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="309" y="464" width="193" height="22" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="405.5" y="481" class="tb" text-anchor="middle">Departments</text>
+<text x="317" y="502.5" class="t">        _id</text>
+<text x="494" y="502.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="317" y="517.5" class="t">unique  name</text>
+<text x="494" y="517.5" class="t ty" text-anchor="end">String</text>
+<text x="317" y="532.5" class="t">unique  code</text>
+<text x="494" y="532.5" class="t ty" text-anchor="end">String</text>
+<text x="317" y="547.5" class="t">        companyName</text>
+<text x="494" y="547.5" class="t ty" text-anchor="end">String</text>
+<text x="317" y="562.5" class="t">ref  managers</text>
+<text x="494" y="562.5" class="t ty" text-anchor="end">ObjectId[]</text>
+<text x="317" y="577.5" class="t">        isActive</text>
+<text x="494" y="577.5" class="t ty" text-anchor="end">Boolean</text>
+<line x1="309" y1="486" x2="502" y2="486" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="309" y="231" width="231" height="193" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="309" y="231" width="231" height="22" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="424.5" y="248" class="tb" text-anchor="middle">Resources</text>
+<text x="317" y="269.5" class="t">        _id</text>
+<text x="532" y="269.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="317" y="284.5" class="t">ref  user</text>
+<text x="532" y="284.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="317" y="299.5" class="t">unique  employeeId</text>
+<text x="532" y="299.5" class="t ty" text-anchor="end">String</text>
+<text x="317" y="314.5" class="t">        position</text>
+<text x="532" y="314.5" class="t ty" text-anchor="end">String</text>
+<text x="317" y="329.5" class="t">        department</text>
+<text x="532" y="329.5" class="t ty" text-anchor="end">String</text>
+<text x="317" y="344.5" class="t">        maxCapacity</text>
+<text x="532" y="344.5" class="t ty" text-anchor="end">Number</text>
+<text x="317" y="359.5" class="t">        fte</text>
+<text x="532" y="359.5" class="t ty" text-anchor="end">Number</text>
+<text x="317" y="374.5" class="t">        availability</text>
+<text x="532" y="374.5" class="t ty" text-anchor="end">Enum</text>
+<text x="317" y="389.5" class="t">{}  skills</text>
+<text x="532" y="389.5" class="t ty" text-anchor="end">Array</text>
+<text x="317" y="404.5" class="t">{}  unavailablePeriods</text>
+<text x="532" y="404.5" class="t ty" text-anchor="end">Array</text>
+<text x="317" y="419.5" class="t">{}  skillEvaluationHistory</text>
+<text x="532" y="419.5" class="t ty" text-anchor="end">Array</text>
+<line x1="309" y1="253" x2="540" y2="253" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="40" y="544" width="193" height="118" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="40" y="544" width="193" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="136.5" y="561" class="tb" text-anchor="middle">WorkloadSnapshots</text>
+<text x="48" y="582.5" class="t">        _id</text>
+<text x="225" y="582.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="597.5" class="t">ref  resource</text>
+<text x="225" y="597.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="48" y="612.5" class="t">unique  date</text>
+<text x="225" y="612.5" class="t ty" text-anchor="end">Date</text>
+<text x="48" y="627.5" class="t">        workload</text>
+<text x="225" y="627.5" class="t ty" text-anchor="end">Number</text>
+<text x="48" y="642.5" class="t">        capacity</text>
+<text x="225" y="642.5" class="t ty" text-anchor="end">Number</text>
+<text x="48" y="657.5" class="t">        utilization</text>
+<text x="225" y="657.5" class="t ty" text-anchor="end">Number</text>
+<line x1="40" y1="566" x2="233" y2="566" stroke="#166534" stroke-width="1.2"/>
+<rect x="616" y="28" width="193" height="208" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="616" y="28" width="193" height="22" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="712.5" y="45" class="tb" text-anchor="middle">Projects</text>
+<text x="624" y="66.5" class="t">        _id</text>
+<text x="801" y="66.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="624" y="81.5" class="t">        name</text>
+<text x="801" y="81.5" class="t ty" text-anchor="end">String</text>
+<text x="624" y="96.5" class="t">unique  code</text>
+<text x="801" y="96.5" class="t ty" text-anchor="end">String</text>
+<text x="624" y="111.5" class="t">        status</text>
+<text x="801" y="111.5" class="t ty" text-anchor="end">Enum</text>
+<text x="624" y="126.5" class="t">        priority</text>
+<text x="801" y="126.5" class="t ty" text-anchor="end">Enum</text>
+<text x="624" y="141.5" class="t">        startDate</text>
+<text x="801" y="141.5" class="t ty" text-anchor="end">Date</text>
+<text x="624" y="156.5" class="t">        endDate</text>
+<text x="801" y="156.5" class="t ty" text-anchor="end">Date</text>
+<text x="624" y="171.5" class="t">ref  manager</text>
+<text x="801" y="171.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="624" y="186.5" class="t">ref  department</text>
+<text x="801" y="186.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="624" y="201.5" class="t">        isArchived</text>
+<text x="801" y="201.5" class="t ty" text-anchor="end">Boolean</text>
+<text x="624" y="216.5" class="t">{}  members</text>
+<text x="801" y="216.5" class="t ty" text-anchor="end">Array</text>
+<text x="624" y="231.5" class="t">{}  customFields</text>
+<text x="801" y="231.5" class="t ty" text-anchor="end">Array</text>
+<line x1="616" y1="50" x2="809" y2="50" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="616" y="272" width="161" height="88" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="616" y="272" width="161" height="22" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="696.5" y="289" class="tb" text-anchor="middle">TaskGroups</text>
+<text x="624" y="310.5" class="t">        _id</text>
+<text x="769" y="310.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="624" y="325.5" class="t">ref  project</text>
+<text x="769" y="325.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="624" y="340.5" class="t">        name</text>
+<text x="769" y="340.5" class="t ty" text-anchor="end">String</text>
+<text x="624" y="355.5" class="t">        order</text>
+<text x="769" y="355.5" class="t ty" text-anchor="end">Number</text>
+<line x1="616" y1="294" x2="777" y2="294" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="918" y="351" width="180" height="148" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="918" y="351" width="180" height="22" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="1008" y="368" class="tb" text-anchor="middle">RecurringTasks</text>
+<text x="926" y="389.5" class="t">        _id</text>
+<text x="1090" y="389.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="404.5" class="t">ref  project</text>
+<text x="1090" y="404.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="419.5" class="t">ref  taskGroup</text>
+<text x="1090" y="419.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="434.5" class="t">ref  assignee</text>
+<text x="1090" y="434.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="449.5" class="t">        title</text>
+<text x="1090" y="449.5" class="t ty" text-anchor="end">String</text>
+<text x="926" y="464.5" class="t">        frequency</text>
+<text x="1090" y="464.5" class="t ty" text-anchor="end">Enum</text>
+<text x="926" y="479.5" class="t">        nextRunDate</text>
+<text x="1090" y="479.5" class="t ty" text-anchor="end">Date</text>
+<text x="926" y="494.5" class="t">        isActive</text>
+<text x="1090" y="494.5" class="t ty" text-anchor="end">Boolean</text>
+<line x1="918" y1="373" x2="1098" y2="373" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="918" y="28" width="212" height="283" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="918" y="28" width="212" height="22" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="1024" y="45" class="tb" text-anchor="middle">Tasks</text>
+<text x="926" y="66.5" class="t">        _id</text>
+<text x="1122" y="66.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="81.5" class="t">ref  project</text>
+<text x="1122" y="81.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="96.5" class="t">ref  taskGroup</text>
+<text x="1122" y="96.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="111.5" class="t">ref  parentTask</text>
+<text x="1122" y="111.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="126.5" class="t">ref  assignee</text>
+<text x="1122" y="126.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="141.5" class="t">ref  recurringTaskId</text>
+<text x="1122" y="141.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="926" y="156.5" class="t">        title</text>
+<text x="1122" y="156.5" class="t ty" text-anchor="end">String</text>
+<text x="926" y="171.5" class="t">        status</text>
+<text x="1122" y="171.5" class="t ty" text-anchor="end">Enum</text>
+<text x="926" y="186.5" class="t">        priority</text>
+<text x="1122" y="186.5" class="t ty" text-anchor="end">Enum</text>
+<text x="926" y="201.5" class="t">        startDate</text>
+<text x="1122" y="201.5" class="t ty" text-anchor="end">Date</text>
+<text x="926" y="216.5" class="t">        endDate</text>
+<text x="1122" y="216.5" class="t ty" text-anchor="end">Date</text>
+<text x="926" y="231.5" class="t">        estimatedHours</text>
+<text x="1122" y="231.5" class="t ty" text-anchor="end">Number</text>
+<text x="926" y="246.5" class="t">        progress</text>
+<text x="1122" y="246.5" class="t ty" text-anchor="end">Number</text>
+<text x="926" y="261.5" class="t">{}  checklist</text>
+<text x="1122" y="261.5" class="t ty" text-anchor="end">Array</text>
+<text x="926" y="276.5" class="t">{}  comments</text>
+<text x="1122" y="276.5" class="t ty" text-anchor="end">Array</text>
+<text x="926" y="291.5" class="t">{}  dependencies</text>
+<text x="1122" y="291.5" class="t ty" text-anchor="end">Array</text>
+<text x="926" y="306.5" class="t">{}  resultReport</text>
+<text x="1122" y="306.5" class="t ty" text-anchor="end">Object</text>
+<line x1="918" y1="50" x2="1130" y2="50" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="1190" y="28" width="199" height="133" fill="#fff" stroke="#166534" stroke-width="1.5"/>
+<rect x="1190" y="28" width="199" height="22" fill="#dcfce7" stroke="#166534" stroke-width="1.5"/>
+<text x="1289.5" y="45" class="tb" text-anchor="middle">Attachments</text>
+<text x="1198" y="66.5" class="t">        _id</text>
+<text x="1381" y="66.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="1198" y="81.5" class="t">ref  task</text>
+<text x="1381" y="81.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="1198" y="96.5" class="t">ref  uploadedBy</text>
+<text x="1381" y="96.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="1198" y="111.5" class="t">        originalName</text>
+<text x="1381" y="111.5" class="t ty" text-anchor="end">String</text>
+<text x="1198" y="126.5" class="t">        mimeType</text>
+<text x="1381" y="126.5" class="t ty" text-anchor="end">String</text>
+<text x="1198" y="141.5" class="t">        size</text>
+<text x="1381" y="141.5" class="t ty" text-anchor="end">Number</text>
+<text x="1198" y="156.5" class="t">        storageKey</text>
+<text x="1381" y="156.5" class="t ty" text-anchor="end">String</text>
+<line x1="1190" y1="50" x2="1389" y2="50" stroke="#166534" stroke-width="1.2"/>
+<rect x="616" y="396" width="212" height="193" fill="#fff" stroke="#9d174d" stroke-width="1.5"/>
+<rect x="616" y="396" width="212" height="22" fill="#fce7f3" stroke="#9d174d" stroke-width="1.5"/>
+<text x="722" y="413" class="tb" text-anchor="middle">OptimizationResults</text>
+<text x="624" y="434.5" class="t">        _id</text>
+<text x="820" y="434.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="624" y="449.5" class="t">        algorithm</text>
+<text x="820" y="449.5" class="t ty" text-anchor="end">Enum</text>
+<text x="624" y="464.5" class="t">        status</text>
+<text x="820" y="464.5" class="t ty" text-anchor="end">Enum</text>
+<text x="624" y="479.5" class="t">ref  projectFilter</text>
+<text x="820" y="479.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="624" y="494.5" class="t">ref  runBy</text>
+<text x="820" y="494.5" class="t ty" text-anchor="end">ObjectId</text>
+<text x="624" y="509.5" class="t">        fitness</text>
+<text x="820" y="509.5" class="t ty" text-anchor="end">Number</text>
+<text x="624" y="524.5" class="t">        isApplied</text>
+<text x="820" y="524.5" class="t ty" text-anchor="end">Boolean</text>
+<text x="624" y="539.5" class="t">{}  assignments</text>
+<text x="820" y="539.5" class="t ty" text-anchor="end">Array</text>
+<text x="624" y="554.5" class="t">{}  previousAssignments</text>
+<text x="820" y="554.5" class="t ty" text-anchor="end">Array</text>
+<text x="624" y="569.5" class="t">{}  parameters</text>
+<text x="820" y="569.5" class="t ty" text-anchor="end">Object</text>
+<text x="624" y="584.5" class="t">{}  metrics</text>
+<text x="820" y="584.5" class="t ty" text-anchor="end">Object</text>
+<line x1="616" y1="418" x2="828" y2="418" stroke="#9d174d" stroke-width="1.2"/>
+<text x="235" y="68.5" class="mu" text-anchor="middle">N</text>
+<text x="294" y="53.5" class="mu" text-anchor="middle">1</text>
+<text x="242" y="220.5" class="mu" text-anchor="middle">N</text>
+<text x="294" y="83.5" class="mu" text-anchor="middle">1</text>
+<text x="248" y="402.5" class="mu" text-anchor="middle">N</text>
+<text x="294" y="98.5" class="mu" text-anchor="middle">1</text>
+<text x="248" y="584.5" class="mu" text-anchor="middle">N</text>
+<text x="294" y="256.5" class="mu" text-anchor="middle">1</text>
+<text x="413.5" y="220" class="mu" text-anchor="middle">0..1</text>
+<text x="413.5" y="210" class="mu" text-anchor="middle">1</text>
+<text x="294" y="571.5" class="mu" text-anchor="middle">N</text>
+<text x="294" y="173.5" class="mu" text-anchor="middle">N</text>
+<text x="435.5" y="443" class="mu" text-anchor="middle">N</text>
+<text x="416.5" y="453" class="mu" text-anchor="middle">0..1</text>
+<text x="601" y="180.5" class="mu" text-anchor="middle">N</text>
+<text x="555" y="75.5" class="mu" text-anchor="middle">1</text>
+<text x="601" y="195.5" class="mu" text-anchor="middle">N</text>
+<text x="517" y="511.5" class="mu" text-anchor="middle">1</text>
+<text x="685.5" y="261" class="mu" text-anchor="middle">N</text>
+<text x="701.5" y="255" class="mu" text-anchor="middle">1</text>
+<text x="903" y="90.5" class="mu" text-anchor="middle">N</text>
+<text x="824" y="75.5" class="mu" text-anchor="middle">1</text>
+<text x="903" y="105.5" class="mu" text-anchor="middle">N</text>
+<text x="792" y="319.5" class="mu" text-anchor="middle">1</text>
+<text x="1055.4" y="17" class="mu" text-anchor="middle">N</text>
+<text x="1124" y="17" class="mu" text-anchor="middle">0..1</text>
+<text x="970.6" y="17" class="mu" text-anchor="middle">N</text>
+<text x="458.6" y="17" class="mu" text-anchor="middle">1</text>
+<text x="903" y="413.5" class="mu" text-anchor="middle">N</text>
+<text x="824" y="75.5" class="mu" text-anchor="middle">1</text>
+<text x="903" y="428.5" class="mu" text-anchor="middle">N</text>
+<text x="792" y="319.5" class="mu" text-anchor="middle">1</text>
+<text x="1035" y="330" class="mu" text-anchor="middle">N</text>
+<text x="1019" y="340" class="mu" text-anchor="middle">0..1</text>
+<text x="1175" y="90.5" class="mu" text-anchor="middle">N</text>
+<text x="1145" y="75.5" class="mu" text-anchor="middle">1</text>
+<text x="843" y="466.5" class="mu" text-anchor="middle">N</text>
+<text x="824" y="120.5" class="mu" text-anchor="middle">0..1</text>
+<text x="843" y="526.5" class="mu" text-anchor="middle">N</text>
+<text x="903" y="203.5" class="mu" text-anchor="middle">1</text>
+<text x="601" y="563.5" class="mu" text-anchor="middle">N</text>
+<text x="555" y="278.5" class="mu" text-anchor="middle">1</text>
+</svg>

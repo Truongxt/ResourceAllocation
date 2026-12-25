@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 652 758" width="652" height="758" font-family="Arial, 'Segoe UI', sans-serif">
+<style>.t{font-size:12.5px;fill:#111}.ty{fill:#64748b}.tb{font-size:13.5px;font-weight:700;fill:#111}.ts{font-size:11px;font-style:italic;fill:#334155}.lab{font-size:11.5px;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.mu{font-size:11.5px;fill:#111;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.fr{font-size:13.5px;font-weight:700;fill:#334155}.ttl{font-size:17px;font-weight:700;fill:#111}</style>
+<rect width="652" height="758" fill="#fff"/>
+<polyline points="156,80 350,80" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="140,80 148,85 156,80 148,75" fill="#fff" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="134,104 134,200" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="470,156 470,212" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="470,140 465,148 470,156 475,148" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="250,280 350,280" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="340,274.5 350,280 340,285.5" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="350,380 250,380" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="260,385.5 250,380 260,374.5" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="135,480 135,560" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="135,464 130,472 135,480 140,472" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="238.5,480 238.5,530 470,530 470,580" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="238.5,464 233.5,472 238.5,480 243.5,472" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<rect x="20" y="20" width="120" height="84" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="20" y="20" width="120" height="36" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="80" y="37" class="ts" text-anchor="middle">«xem CLS-01»</text>
+<text x="80" y="52" class="tb" text-anchor="middle">User</text>
+<line x1="20" y1="80" x2="140" y2="80" stroke="#64748b" stroke-width="1.2"/>
+<line x1="20" y1="56" x2="140" y2="56" stroke="#64748b" stroke-width="1.2"/>
+<rect x="350" y="20" width="272" height="120" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="350" y="20" width="272" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="486" y="37" class="tb" text-anchor="middle">Company</text>
+<text x="358" y="60.5" class="t">- companyName: String</text>
+<text x="358" y="76.5" class="t">- createProjectPermission: Permission</text>
+<text x="358" y="92.5" class="t">- createDepartmentPermission: Permission</text>
+<line x1="350" y1="100" x2="622" y2="100" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="358" y="116.5" class="t">+ register(owner): Company</text>
+<text x="358" y="132.5" class="t">+ updateSettings(): void</text>
+<line x1="350" y1="44" x2="622" y2="44" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="350" y="212" width="240" height="136" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="350" y="212" width="240" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="470" y="229" class="tb" text-anchor="middle">Department</text>
+<text x="358" y="252.5" class="t">- name: String</text>
+<text x="358" y="268.5" class="t">- code: String</text>
+<text x="358" y="284.5" class="t">- color: String</text>
+<line x1="350" y1="292" x2="590" y2="292" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="358" y="308.5" class="t">+ create(): Department</text>
+<text x="358" y="324.5" class="t">+ rename(name: String): void</text>
+<text x="358" y="340.5" class="t">+ delete(): void</text>
+<line x1="350" y1="236" x2="590" y2="236" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="20" y="200" width="230" height="264" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="200" width="230" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="135" y="217" class="tb" text-anchor="middle">Resource</text>
+<text x="28" y="240.5" class="t">- employeeId: String</text>
+<text x="28" y="256.5" class="t">- position: String</text>
+<text x="28" y="272.5" class="t">- maxCapacity: Number</text>
+<text x="28" y="288.5" class="t">- fte: Number</text>
+<text x="28" y="304.5" class="t">- currentWorkload: Number</text>
+<text x="28" y="320.5" class="t">- hourlyRate: Number</text>
+<text x="28" y="336.5" class="t">- availability: Availability</text>
+<line x1="20" y1="344" x2="250" y2="344" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="28" y="360.5" class="t">+ importFromCsv(file): Resource[]</text>
+<text x="28" y="376.5" class="t">+ updateSkills(skills): void</text>
+<text x="28" y="392.5" class="t">+ calculateWorkload(): Number</text>
+<text x="28" y="408.5" class="t">+ utilizationRate(): Number</text>
+<text x="28" y="424.5" class="t">+ isOverloaded(): Boolean</text>
+<text x="28" y="440.5" class="t">+ isAvailableFor(task): Boolean</text>
+<text x="28" y="456.5" class="t">+ remove(): void</text>
+<line x1="20" y1="224" x2="250" y2="224" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="350" y="374" width="240" height="120" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="350" y="374" width="240" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="470" y="391" class="tb" text-anchor="middle">WorkloadSnapshot</text>
+<text x="358" y="414.5" class="t">- date: Date</text>
+<text x="358" y="430.5" class="t">- workload: Number</text>
+<text x="358" y="446.5" class="t">- capacity: Number</text>
+<text x="358" y="462.5" class="t">- utilization: Number</text>
+<line x1="350" y1="470" x2="590" y2="470" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="358" y="486.5" class="t">+ capture(): WorkloadSnapshot</text>
+<line x1="350" y1="398" x2="590" y2="398" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="20" y="560" width="230" height="168" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="20" y="560" width="230" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="135" y="577" class="tb" text-anchor="middle">Skill</text>
+<text x="28" y="600.5" class="t">- name: String</text>
+<text x="28" y="616.5" class="t">- level: Number</text>
+<text x="28" y="632.5" class="t">- selfLevel: Number</text>
+<text x="28" y="648.5" class="t">- managerLevel: Number</text>
+<text x="28" y="664.5" class="t">- evaluationStatus: String</text>
+<line x1="20" y1="672" x2="250" y2="672" stroke="#475569" stroke-width="1.2"/>
+<text x="28" y="688.5" class="t">+ selfEvaluate(level): void</text>
+<text x="28" y="704.5" class="t">+ managerApprove(level): void</text>
+<text x="28" y="720.5" class="t">+ returnForRevision(note): void</text>
+<line x1="20" y1="584" x2="250" y2="584" stroke="#475569" stroke-width="1.2"/>
+<rect x="350" y="580" width="240" height="120" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="350" y="580" width="240" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="470" y="597" class="tb" text-anchor="middle">LeavePeriod</text>
+<text x="358" y="620.5" class="t">- startDate: Date</text>
+<text x="358" y="636.5" class="t">- endDate: Date</text>
+<text x="358" y="652.5" class="t">- reason: String</text>
+<line x1="350" y1="660" x2="590" y2="660" stroke="#475569" stroke-width="1.2"/>
+<text x="358" y="676.5" class="t">+ register(): void</text>
+<text x="358" y="692.5" class="t">+ cancel(): void</text>
+<line x1="350" y1="604" x2="590" y2="604" stroke="#475569" stroke-width="1.2"/>
+<text x="245" y="75" class="lab" text-anchor="middle">thuộc</text>
+<text x="155" y="73" class="mu" text-anchor="middle">1..*</text>
+<text x="335" y="73" class="mu" text-anchor="middle">1</text>
+<text x="140" y="156" class="lab" text-anchor="start">là</text>
+<text x="145" y="123" class="mu" text-anchor="middle">1</text>
+<text x="145" y="189" class="mu" text-anchor="middle">0..1</text>
+<text x="481" y="159" class="mu" text-anchor="middle">1</text>
+<text x="481" y="201" class="mu" text-anchor="middle">0..*</text>
+<text x="300" y="275" class="lab" text-anchor="middle">thuộc</text>
+<text x="265" y="273" class="mu" text-anchor="middle">*</text>
+<text x="335" y="273" class="mu" text-anchor="middle">0..1</text>
+<text x="300" y="375" class="lab" text-anchor="middle">của</text>
+<text x="335" y="395" class="mu" text-anchor="middle">*</text>
+<text x="265" y="395" class="mu" text-anchor="middle">1</text>
+<text x="141" y="516" class="lab" text-anchor="start">kỹ năng</text>
+<text x="146" y="483" class="mu" text-anchor="middle">1</text>
+<text x="146" y="549" class="mu" text-anchor="middle">0..*</text>
+<text x="354.3" y="525" class="lab" text-anchor="middle">lịch nghỉ</text>
+<text x="249.5" y="483" class="mu" text-anchor="middle">1</text>
+<text x="481" y="569" class="mu" text-anchor="middle">0..*</text>
+</svg>

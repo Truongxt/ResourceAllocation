@@ -1,0 +1,469 @@
+
+=== ActivityLog.js collection=activitylogs
+user : ObjectId ref:User
+userName : String 
+userEmail : String 
+action : String req
+entityType : String enum:project|task|resource|department|optimization|auth|system
+entityId : Mixed 
+entityTitle : String 
+description : String req
+details : Mixed 
+ipAddress : String 
+userAgent : String 
+companyName : String 
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"user":1},{"background":true}],[{"action":1},{"background":true}],[{"entityType":1},{"background":true}],[{"companyName":1},{"background":true}],[{"createdAt":-1},{"background":true}],[{"entityType":1,"action":1},{"background":true}],[{"companyName":1,"createdAt":-1},{"background":true}]]
+
+=== Attachment.js collection=attachments
+task : ObjectId ref:Task req
+companyName : String 
+originalName : String req
+mimeType : String 
+size : Number req
+storageKey : String req
+uploadedBy : ObjectId ref:User req
+_id : ObjectId 
+createdAt : Date 
+indexes: [[{"task":1},{"background":true}]]
+
+=== CompanySetting.js collection=companysettings
+companyName : String unique req
+createProjectPermission : String enum:only_admin|all_members
+createDepartmentPermission : String enum:only_admin|all_members
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"companyName":1},{"unique":true,"background":true}]]
+
+=== Department.js collection=departments
+name : String req
+companyName : String 
+code : String 
+description : String 
+managerName : String 
+managers : Array<ObjectId> ref:User
+color : String 
+isActive : Boolean 
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"code":1},{"sparse":true,"background":true}],[{"name":1,"companyName":1},{"unique":true,"background":true}],[{"code":1,"companyName":1},{"unique":true,"partialFilterExpression":{"code":{"$type":"string"}},"background":true}],[{"isActive":1,"companyName":1,"name":1},{"background":true}]]
+
+=== JobRun.js collection=jobruns
+name : String req
+status : String enum:running|success|failed
+startedAt : Date 
+finishedAt : Date 
+result : Mixed 
+error : String 
+_id : ObjectId 
+indexes: [[{"name":1},{"background":true}],[{"name":1,"startedAt":-1},{"background":true}],[{"startedAt":1},{"expireAfterSeconds":7776000,"background":true}]]
+
+=== Notification.js collection=notifications
+recipient : ObjectId ref:User req
+actor : ObjectId ref:User
+type : String enum:task_assigned|task_status_changed|task_updated|task_comment|task_follower_added|task_subtask_added|task_review_requested|task_review_approved|task_review_rejected|task_failed|task_deadline_changed|project_updated|project_member_added|optimization_completed|optimization_applied|system|system_alert
+title : String req
+message : String req
+entityType : String enum:task|project|resource|optimization|user|system
+entityId : ObjectId 
+link : String 
+readAt : Date 
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"recipient":1},{"background":true}],[{"type":1},{"background":true}],[{"readAt":1},{"background":true}],[{"recipient":1,"createdAt":-1},{"background":true}]]
+
+=== OptimizationResult.js collection=optimizationresults
+algorithm : String req enum:genetic|csp|hybrid
+status : String enum:running|completed|failed
+parameters.populationSize : Number 
+parameters.maxGenerations : Number 
+parameters.crossoverRate : Number 
+parameters.mutationRate : Number 
+parameters.weights.workloadBalance : Number 
+parameters.weights.skillMatch : Number 
+parameters.weights.cost : Number 
+parameters.weights.overallocation : Number 
+projectFilter : ObjectId ref:Project
+taskCount : Number 
+resourceCount : Number 
+fitness : Number 
+assignments : Array<?> 
+   .task : ObjectId ref:Task
+   .taskTitle : String 
+   .resource : ObjectId ref:Resource
+   .resourceName : String 
+   .skillMatch : Number 
+   .estimatedHours : Number 
+   ._id : ObjectId 
+metrics.workloadVariance : Number 
+metrics.averageSkillMatch : Number 
+metrics.totalCost : Number 
+metrics.overallocatedResources : Number 
+metrics.averageUtilization : Number 
+metrics.contextSwitches : Number 
+metrics.convergenceGeneration : Number 
+metrics.resourceUtilization : Array<?> 
+   .resource : ObjectId ref:Resource
+   .name : String 
+   .workload : Number 
+   .capacity : Number 
+   .utilization : Number 
+   .isOverloaded : Boolean 
+   ._id : ObjectId 
+convergenceHistory : Array<?> 
+   .generation : Number 
+   .fitness : Number 
+   ._id : ObjectId 
+constraintReport.satisfied : Number 
+constraintReport.violated : Number 
+constraintReport.details.satisfied : Array<?> 
+   .type : String 
+   .subject : String 
+   .detail : String 
+constraintReport.details.violated : Array<?> 
+   .type : String 
+   .subject : String 
+   .detail : String 
+domainReduction.restricted : Boolean 
+domainReduction.totalPairs : Number 
+domainReduction.feasiblePairs : Number 
+domainReduction.tasksReopened : Number 
+executionTime : Number 
+generations : Number 
+iterations : Number 
+isApplied : Boolean 
+appliedAt : Date 
+appliedBy : ObjectId ref:User
+previousAssignments : Array<?> 
+   .task : ObjectId ref:Task
+   .previousAssignee : ObjectId ref:User
+   ._id : ObjectId 
+isRolledBack : Boolean 
+rolledBackAt : Date 
+rolledBackBy : ObjectId ref:User
+errorMessage : String 
+diagnostics : Array<String> 
+runBy : ObjectId ref:User
+companyName : String 
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"companyName":1},{"background":true}],[{"algorithm":1,"createdAt":-1},{"background":true}],[{"status":1},{"background":true}],[{"companyName":1,"createdAt":-1},{"background":true}]]
+
+=== Project.js collection=projects
+name : String req
+description : String 
+code : String 
+status : String enum:planning|in_progress|on_hold|completed|cancelled
+priority : String enum:low|medium|high|critical
+kind : String enum:project|team
+startDate : Date req
+endDate : Date req
+budget : Number 
+progress : Number 
+manager : ObjectId ref:User req
+members : Array<?> 
+   .user : ObjectId ref:User
+   .role : String enum:lead|developer|designer|tester|devops|guest
+   .allocation : Number 
+   .joinedAt : Date 
+   ._id : ObjectId 
+tags : Array<String> 
+companyName : String 
+createdBy : ObjectId ref:User
+department : ObjectId ref:Department
+projectType : String enum:internal|client
+color : String 
+template : String 
+isArchived : Boolean 
+archivedAt : Date 
+archivedBy : ObjectId ref:User
+isTemplate : Boolean 
+customFields : Array<?> 
+   .key : String req
+   .name : String req
+   .type : String req enum:text|number|date|select
+   .options : Array<String> 
+   .required : Boolean 
+   .order : Number 
+   .target : String enum:task|result
+permissions.allowAssigneeEditDeadline : Boolean 
+permissions.allowAssigneeEditTitleDesc : Boolean 
+permissions.allowAssigneeReassign : Boolean 
+permissions.allowFollowerComment : Boolean 
+permissions.allowMembersCreateTasks : Boolean 
+permissions.allowCreatorDeleteTask : Boolean 
+permissions.allowAssigneeDeleteTask : Boolean 
+permissions.allowFollowerMarkDone : Boolean 
+permissions.allowFollowerManageChecklist : Boolean 
+permissions.allowMembersViewAllTasks : Boolean 
+permissions.allowGuestCreateTask : Boolean 
+failureConfig.enabled : Boolean 
+failureConfig.allowedRoles : Array<String> enum:assigner|assignee|follower
+reviewConfig.enabled : Boolean 
+reviewConfig.reviewers : Array<ObjectId> ref:User
+reviewConfig.slaHours : Number 
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"code":1},{"sparse":true,"background":true}],[{"isArchived":1},{"background":true}],[{"isTemplate":1},{"background":true}],[{"status":1},{"background":true}],[{"manager":1},{"background":true}],[{"department":1},{"background":true}],[{"companyName":1},{"background":true}],[{"code":1,"companyName":1},{"unique":true,"partialFilterExpression":{"code":{"$type":"string"}},"background":true}],[{"startDate":1,"endDate":1},{"background":true}]]
+
+=== RecurringTask.js collection=recurringtasks
+title : String req
+description : String 
+project : ObjectId ref:Project req
+taskGroup : ObjectId ref:TaskGroup
+assignee : ObjectId ref:User
+followers : Array<ObjectId> ref:User
+priority : String enum:low|medium|high|critical
+estimatedHours : Number 
+checklist : Array<?> 
+   .title : String req
+   .assignee : ObjectId ref:User
+   ._id : ObjectId 
+subtasks : Array<?> 
+   .title : String req
+   .assignee : ObjectId ref:User
+   .estimatedHours : Number 
+   ._id : ObjectId 
+frequency : String enum:daily|weekly|monthly|quarterly|yearly
+interval : Number 
+daysOfWeek : Array<Number> 
+dayOfMonth : Number 
+durationHours : Number 
+startDate : Date req
+endDate : Date 
+isActive : Boolean 
+lastGeneratedAt : Date 
+nextRunDate : Date 
+companyName : String 
+createdBy : ObjectId ref:User
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"project":1,"isActive":1},{"background":true}],[{"nextRunDate":1,"isActive":1},{"background":true}],[{"companyName":1},{"background":true}]]
+
+=== RefreshToken.js collection=refreshtokens
+user : ObjectId ref:User req
+tokenHash : String unique req
+family : String req
+expiresAt : Date req
+revokedAt : Date 
+revokedReason : String 
+replacedBy : String 
+userAgent : String 
+ipAddress : String 
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"user":1},{"background":true}],[{"tokenHash":1},{"unique":true,"background":true}],[{"family":1},{"background":true}],[{"expiresAt":1},{"expireAfterSeconds":0,"background":true}]]
+
+=== Resource.js collection=resources
+user : ObjectId ref:User req
+employeeId : String 
+position : String req
+department : String 
+companyName : String 
+skills : Array<?> 
+   .name : String req
+   .level : Number req enum:1|2|3|4
+   .selfLevel : Number enum:1|2|3|4
+   .managerLevel : Number enum:1|2|3|4
+   .yearsOfExperience : Number 
+   .evaluationStatus : String enum:draft|self_assessed|approved|returned
+   .managerFeedback : String 
+   .evidence : String 
+   .submittedAt : Date 
+   .evaluatedAt : Date 
+   .evaluatedBy : ObjectId ref:User
+   ._id : ObjectId 
+evaluationVersion : Number 
+skillEvaluationHistory : Array<?> 
+   .action : String req enum:submitted|approved|returned
+   .actor : ObjectId ref:User
+   .actorName : String 
+   .at : Date 
+   .changes : Array<?> 
+   .   .name : String 
+   .   .previousLevel : Number 
+   .   .selfLevel : Number 
+   .   .approvedLevel : Number 
+   .   .feedback : String 
+   .   .evidence : String 
+   .   ._id : ObjectId 
+   ._id : ObjectId 
+performanceRating : Number 
+performanceNotes : String 
+maxCapacity : Number 
+fte : Number 
+currentWorkload : Number 
+unscheduledWorkload : Number 
+hourlyRate : Number 
+availability : String enum:available|partially_available|unavailable
+unavailablePeriods : Array<?> 
+   .startDate : Date 
+   .endDate : Date 
+   .reason : String 
+   ._id : ObjectId 
+isActive : Boolean 
+createdBy : ObjectId ref:User
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"employeeId":1},{"sparse":true,"background":true}],[{"skills.name":1,"skills.level":1},{"background":true}],[{"availability":1},{"background":true}],[{"department":1},{"background":true}],[{"companyName":1},{"background":true}],[{"employeeId":1,"companyName":1},{"unique":true,"partialFilterExpression":{"employeeId":{"$type":"string"}},"background":true}]]
+
+=== Task.js collection=tasks
+title : String req
+description : String 
+project : ObjectId ref:Project req
+taskGroup : ObjectId ref:TaskGroup
+parentTask : ObjectId ref:Task
+status : String enum:todo|in_progress|review|done|blocked|failed
+priority : String enum:low|medium|high|critical
+difficulty : String enum:easy|medium|hard|expert
+difficultyLevel : Number enum:1|2|3|4
+startDate : Date 
+endDate : Date 
+estimatedHours : Number 
+actualHours : Number 
+progress : Number 
+assignee : ObjectId ref:User
+followers : Array<ObjectId> ref:User
+checklist : Array<?> 
+   .title : String req
+   .isCompleted : Boolean 
+   .assignee : ObjectId ref:User
+   .order : Number 
+   ._id : ObjectId 
+comments : Array<?> 
+   .user : ObjectId ref:User req
+   .content : String req
+   .createdAt : Date 
+   ._id : ObjectId 
+requiredSkills : Array<?> 
+   .name : String 
+   .level : Number 
+   .weight : Number 
+   ._id : ObjectId 
+dependencies : Array<?> 
+   .task : ObjectId ref:Task req
+   .type : String enum:finish_to_start|start_to_start|finish_to_finish|start_to_finish
+companyName : String 
+createdBy : ObjectId ref:User
+customValues : Map 
+customValues.$* : Mixed 
+resultReport.summary : String 
+resultReport.deliverableLinks : Array<?> 
+   .title : String 
+   .url : String 
+   ._id : ObjectId 
+resultReport.attachments : Array<?> 
+   .name : String 
+   .url : String 
+   .size : Number 
+   ._id : ObjectId 
+resultReport.actualHours : Number 
+resultReport.customValues : Map 
+resultReport.customValues.$* : Mixed 
+resultReport.submittedBy : ObjectId ref:User
+resultReport.submittedAt : Date 
+resultReport.approvedBy : ObjectId ref:User
+resultReport.approvedAt : Date 
+deadlineHistory : Array<?> 
+   .oldEndDate : Date 
+   .newEndDate : Date 
+   .changedBy : ObjectId ref:User
+   .reason : String 
+   .changedAt : Date 
+   ._id : ObjectId 
+reviewers : Array<ObjectId> ref:User
+completedAt : Date 
+reviewRequestedAt : Date 
+reviewedAt : Date 
+reviewedBy : ObjectId ref:User
+reviewDecision : String enum:pending|approved|rejected
+reviewComment : String 
+failureReason : String 
+failedAt : Date 
+failedBy : ObjectId ref:User
+recurringTaskId : ObjectId ref:RecurringTask
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"project":1,"status":1},{"background":true}],[{"assignee":1},{"background":true}],[{"createdBy":1},{"background":true}],[{"followers":1},{"background":true}],[{"startDate":1,"endDate":1},{"background":true}]]
+
+=== TaskGroup.js collection=taskgroups
+name : String req
+project : ObjectId ref:Project req
+color : String 
+order : Number 
+isOpen : Boolean 
+companyName : String 
+createdBy : ObjectId ref:User
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"project":1,"order":1},{"background":true}],[{"companyName":1},{"background":true}]]
+
+=== User.js collection=users
+name : String req
+email : String unique req
+password : String req
+role : String enum:admin|project_manager|member
+avatar : String 
+department : String 
+phone : String 
+companyName : String 
+jobTitle : String 
+companySize : String 
+interestedProduct : String 
+location : String 
+manager : ObjectId ref:User
+isEmailVerified : Boolean 
+emailOtpHash : String 
+emailOtpExpiresAt : Date 
+emailOtpPurpose : String enum:register|login|
+emailOtpAttempts : Number 
+emailOtpLastSentAt : Date 
+twoFactorEnabled : Boolean 
+twoFactorSecret : String 
+twoFactorTempSecret : String 
+twoFactorBackupCodes : Array<?> 
+   .codeHash : String 
+   .used : Boolean 
+   .usedAt : Date 
+   ._id : ObjectId 
+appPermissions : Mixed 
+emailPreferences : Mixed 
+lastLoginAt : Date 
+inviteLoginTokenHash : String 
+inviteLoginTokenExpiresAt : Date 
+isActive : Boolean 
+isOwner : Boolean 
+isGuest : Boolean 
+guestCompany : String 
+appAdmins : Array<String> 
+specialGrants : Array<String> 
+_id : ObjectId 
+createdAt : Date 
+updatedAt : Date 
+indexes: [[{"email":1},{"unique":true,"background":true}],[{"companyName":1},{"background":true}],[{"inviteLoginTokenHash":1},{"sparse":true,"background":true}]]
+
+=== WorkloadSnapshot.js collection=workloadsnapshots
+date : Date req
+resource : ObjectId ref:Resource req
+user : ObjectId ref:User
+companyName : String 
+workload : Number 
+unscheduled : Number 
+capacity : Number 
+utilization : Number 
+openTasks : Number 
+_id : ObjectId 
+updatedAt : Date 
+indexes: [[{"companyName":1},{"background":true}],[{"resource":1,"date":1},{"unique":true,"background":true}],[{"companyName":1,"date":1},{"background":true}]]

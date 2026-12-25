@@ -510,7 +510,7 @@ const getWorkloadTrend = async (req, res, next) => {
     };
     const fromDate = parseDate(from);
     const toDate = parseDate(to);
-    if (fromDate === undefined || toDate === undefined) {
+    if (fromDate === undefined || toDate === undefined || (fromDate && toDate && fromDate > toDate)) {
       return res.status(400).json({ success: false, message: 'Khoảng thời gian không hợp lệ' });
     }
 

@@ -15,6 +15,7 @@ const RecurringTask = require('../models/RecurringTask');
 const CompanySetting = require('../models/CompanySetting');
 const JobRun = require('../models/JobRun');
 const WorkloadSnapshot = require('../models/WorkloadSnapshot');
+const Attachment = require('../models/Attachment');
 const { syncResourceWorkload } = require('../services/workload.service');
 const { seedRefusal } = require('./seedGuard');
 
@@ -54,6 +55,8 @@ async function seedData() {
       TaskGroup, RecurringTask, CompanySetting,
       // Lịch sử job nói về dữ liệu đã bị xóa; để lại thì /jobs/status báo "đã chạy" sai.
       JobRun, WorkloadSnapshot,
+      // Tệp đính kèm trỏ vào công việc đã bị xóa; để lại thì thành bản ghi mồ côi.
+      Attachment,
     ];
     await Promise.all(collections.map((model) => model.deleteMany({})));
     console.log(`Cleared all ${collections.length} collections.`);

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 582 854" width="582" height="854" font-family="Arial, 'Segoe UI', sans-serif">
+<style>.t{font-size:12.5px;fill:#111}.ty{fill:#64748b}.tb{font-size:13.5px;font-weight:700;fill:#111}.ts{font-size:11px;font-style:italic;fill:#334155}.lab{font-size:11.5px;fill:#111;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}.mu{font-size:11.5px;fill:#111;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}.fr{font-size:13.5px;font-weight:700;fill:#334155}.ttl{font-size:17px;font-weight:700;fill:#111}</style>
+<rect width="582" height="854" fill="#fff"/>
+<polyline points="134,104 134,170" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="139.5,160 134,170 128.5,160" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="196,104 196,170" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="286,222 340,222" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="270,222 278,227 286,222 278,217" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="400,274 400,330" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="405.5,320 400,330 394.5,320" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="286,528 340,528" fill="none" stroke="#1f2937" stroke-width="1.2"/><polygon points="270,528 278,533 286,528 278,523" fill="#1f2937" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="400,596 400,660" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<polyline points="145,640 145,562" fill="none" stroke="#1f2937" stroke-width="1.2"/><polyline points="139.5,572 145,562 150.5,572" fill="none" stroke="#1f2937" stroke-width="1.3"/>
+<polyline points="192,702 340,702" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+<rect x="20" y="20" width="120" height="84" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="20" y="20" width="120" height="36" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="80" y="37" class="ts" text-anchor="middle">«xem CLS-01»</text>
+<text x="80" y="52" class="tb" text-anchor="middle">ProjectManager</text>
+<line x1="20" y1="80" x2="140" y2="80" stroke="#64748b" stroke-width="1.2"/>
+<line x1="20" y1="56" x2="140" y2="56" stroke="#64748b" stroke-width="1.2"/>
+<rect x="190" y="20" width="120" height="84" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="190" y="20" width="120" height="36" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="250" y="37" class="ts" text-anchor="middle">«xem CLS-04»</text>
+<text x="250" y="52" class="tb" text-anchor="middle">Department</text>
+<line x1="190" y1="80" x2="310" y2="80" stroke="#64748b" stroke-width="1.2"/>
+<line x1="190" y1="56" x2="310" y2="56" stroke="#64748b" stroke-width="1.2"/>
+<rect x="20" y="170" width="250" height="392" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="170" width="250" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="145" y="187" class="tb" text-anchor="middle">Project</text>
+<text x="28" y="210.5" class="t">- name: String</text>
+<text x="28" y="226.5" class="t">- code: String</text>
+<text x="28" y="242.5" class="t">- status: ProjectStatus</text>
+<text x="28" y="258.5" class="t">- priority: Priority</text>
+<text x="28" y="274.5" class="t">- startDate: Date</text>
+<text x="28" y="290.5" class="t">- endDate: Date</text>
+<text x="28" y="306.5" class="t">- budget: Number</text>
+<text x="28" y="322.5" class="t">- progress: Number</text>
+<text x="28" y="338.5" class="t">- isArchived: Boolean</text>
+<text x="28" y="354.5" class="t">- isTemplate: Boolean</text>
+<line x1="20" y1="362" x2="270" y2="362" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="28" y="378.5" class="t">+ create(): Project</text>
+<text x="28" y="394.5" class="t">+ update(): void</text>
+<text x="28" y="410.5" class="t">+ addMember(user, role): void</text>
+<text x="28" y="426.5" class="t">+ removeMember(user): void</text>
+<text x="28" y="442.5" class="t">+ setPermissions(): void</text>
+<text x="28" y="458.5" class="t">+ archive(): void</text>
+<text x="28" y="474.5" class="t">+ duplicate(): Project</text>
+<text x="28" y="490.5" class="t">+ createFromTemplate(): Project</text>
+<text x="28" y="506.5" class="t">+ defineCustomFields(): void</text>
+<text x="28" y="522.5" class="t">+ importTasksFromExcel(file): Task[]</text>
+<text x="28" y="538.5" class="t">+ bulkReassign(from, to): void</text>
+<text x="28" y="554.5" class="t">+ viewGantt(): Chart</text>
+<line x1="20" y1="194" x2="270" y2="194" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="340" y="170" width="172" height="104" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<rect x="340" y="170" width="172" height="24" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+<text x="426" y="187" class="tb" text-anchor="middle">ProjectMember</text>
+<text x="348" y="210.5" class="t">- role: String</text>
+<text x="348" y="226.5" class="t">- allocation: Number</text>
+<text x="348" y="242.5" class="t">- joinedAt: Date</text>
+<line x1="340" y1="250" x2="512" y2="250" stroke="#475569" stroke-width="1.2"/>
+<text x="348" y="266.5" class="t">+ changeRole(role): void</text>
+<line x1="340" y1="194" x2="512" y2="194" stroke="#475569" stroke-width="1.2"/>
+<rect x="340" y="330" width="120" height="84" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="340" y="330" width="120" height="36" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="400" y="347" class="ts" text-anchor="middle">«xem CLS-01»</text>
+<text x="400" y="362" class="tb" text-anchor="middle">Member</text>
+<line x1="340" y1="390" x2="460" y2="390" stroke="#64748b" stroke-width="1.2"/>
+<line x1="340" y1="366" x2="460" y2="366" stroke="#64748b" stroke-width="1.2"/>
+<rect x="340" y="460" width="212" height="136" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="340" y="460" width="212" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="446" y="477" class="tb" text-anchor="middle">TaskGroup</text>
+<text x="348" y="500.5" class="t">- name: String</text>
+<text x="348" y="516.5" class="t">- color: String</text>
+<text x="348" y="532.5" class="t">- order: Number</text>
+<line x1="340" y1="540" x2="552" y2="540" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="348" y="556.5" class="t">+ create(): TaskGroup</text>
+<text x="348" y="572.5" class="t">+ rename(name: String): void</text>
+<text x="348" y="588.5" class="t">+ reorder(order: Number): void</text>
+<line x1="340" y1="484" x2="552" y2="484" stroke="#1e3a8a" stroke-width="1.2"/>
+<rect x="340" y="660" width="120" height="84" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+<rect x="340" y="660" width="120" height="36" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+<text x="400" y="677" class="ts" text-anchor="middle">«xem CLS-03»</text>
+<text x="400" y="692" class="tb" text-anchor="middle">Task</text>
+<line x1="340" y1="720" x2="460" y2="720" stroke="#64748b" stroke-width="1.2"/>
+<line x1="340" y1="696" x2="460" y2="696" stroke="#64748b" stroke-width="1.2"/>
+<rect x="20" y="640" width="172" height="184" fill="#fff" stroke="#1e3a8a" stroke-width="1.5"/>
+<rect x="20" y="640" width="172" height="24" fill="#dbeafe" stroke="#1e3a8a" stroke-width="1.5"/>
+<text x="106" y="657" class="tb" text-anchor="middle">RecurringTask</text>
+<text x="28" y="680.5" class="t">- title: String</text>
+<text x="28" y="696.5" class="t">- frequency: Frequency</text>
+<text x="28" y="712.5" class="t">- interval: Number</text>
+<text x="28" y="728.5" class="t">- nextRunDate: Date</text>
+<text x="28" y="744.5" class="t">- isActive: Boolean</text>
+<line x1="20" y1="752" x2="192" y2="752" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="28" y="768.5" class="t">+ schedule(): void</text>
+<text x="28" y="784.5" class="t">+ previewDates(): Date[]</text>
+<text x="28" y="800.5" class="t">+ generateTask(): Task</text>
+<text x="28" y="816.5" class="t">+ pause(): void</text>
+<line x1="20" y1="664" x2="192" y2="664" stroke="#1e3a8a" stroke-width="1.2"/>
+<text x="140" y="141" class="lab" text-anchor="start">quản lý</text>
+<text x="145" y="123" class="mu" text-anchor="middle">0..*</text>
+<text x="145" y="159" class="mu" text-anchor="middle">1</text>
+<text x="207" y="123" class="mu" text-anchor="middle">0..1</text>
+<text x="207" y="159" class="mu" text-anchor="middle">0..*</text>
+<text x="285" y="215" class="mu" text-anchor="middle">1</text>
+<text x="325" y="215" class="mu" text-anchor="middle">0..*</text>
+<text x="406" y="306" class="lab" text-anchor="start">là</text>
+<text x="411" y="293" class="mu" text-anchor="middle">*</text>
+<text x="411" y="319" class="mu" text-anchor="middle">1</text>
+<text x="285" y="521" class="mu" text-anchor="middle">1</text>
+<text x="325" y="521" class="mu" text-anchor="middle">0..*</text>
+<text x="406" y="632" class="lab" text-anchor="start">chứa</text>
+<text x="411" y="615" class="mu" text-anchor="middle">0..1</text>
+<text x="411" y="649" class="mu" text-anchor="middle">0..*</text>
+<text x="151" y="605" class="lab" text-anchor="start">thuộc</text>
+<text x="134" y="629" class="mu" text-anchor="middle">*</text>
+<text x="134" y="581" class="mu" text-anchor="middle">1</text>
+<text x="266" y="697" class="lab" text-anchor="middle">sinh ra</text>
+<text x="207" y="695" class="mu" text-anchor="middle">1</text>
+<text x="325" y="695" class="mu" text-anchor="middle">0..*</text>
+</svg>

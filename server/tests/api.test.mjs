@@ -731,6 +731,8 @@ S('7. Analytics');
 
   const badRange = await call('GET', '/analytics/workload-trend?from=hom-qua', { token: TOK.admin });
   ok(badRange.status === 400, 'Khoảng thời gian sai định dạng → 400');
+  const reversed = await call('GET', '/analytics/workload-trend?from=2027-01-01&to=2026-01-01', { token: TOK.admin });
+  ok(reversed.status === 400, 'Khoảng thời gian đảo ngược (from > to) → 400', `status=${reversed.status}`);
   const badProject = await call('GET', '/analytics/workload-trend?projectId=abc', { token: TOK.admin });
   ok(badProject.status === 400, 'ID dự án sai định dạng → 400');
 }

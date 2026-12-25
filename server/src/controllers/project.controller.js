@@ -202,6 +202,19 @@ const getProjectById = async (req, res, next) => {
       });
     }
 
+    // Khách mời chỉ xem dự án mình có dính vào, đúng như danh sách (`buildProjectQuery`):
+    // trước đây chỉ danh sách bị lọc, còn mở thẳng theo id thì vẫn ra đủ chi tiết và việc.
+    if (req.user?.isGuest && req.user.role !== 'admin' && !req.user.isOwner) {
+      const uid = String(req.user._id);
+      const linked = String(project.manager?._id || project.manager || '') === uid
+        || String(project.createdBy || '') === uid
+        || (project.members || []).some((m) => String(m.user?._id || m.user) === uid)
+        || Boolean(await Task.exists({ project: project._id, $or: [{ assignee: req.user._id }, { createdBy: req.user._id }] }));
+      if (!linked) {
+        return res.status(403).json({ success: false, message: 'Không có quyền truy cập dự án này' });
+      }
+    }
+
     // Thực thi quyền allowMembersViewAllTasks khi thành viên thường xem chi tiết dự án
     if (
       req.user &&

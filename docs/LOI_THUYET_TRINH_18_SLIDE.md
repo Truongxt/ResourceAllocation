@@ -2,7 +2,7 @@
 
 - **Đề tài:** *Multi-Project Workflow Management System with Resource Allocation Optimization* (Hệ thống Quản lý Quy trình Đa dự án tích hợp Tối ưu hóa Phân bổ Nguồn lực)
 - **Nhóm thực hiện:** Trần Xuân Trường & Lê Minh Tiến
-- **Giảng viên hướng dẫn:** ThS. Bùi Đình Tiến
+- **Giảng viên hướng dẫn:** ThS. Bùi Đình Tiền
 - **File slide tương ứng:** [RAO_KLTN_Presentation_Compact.pptx](file:///d:/ResourceAllocation/docs/RAO_KLTN_Presentation_Compact.pptx)
 - **Tổng thời lượng dự kiến:** **~12–13 phút thuyết trình slide + 2–3 phút Live Demo** *(Tổng 15 phút chuẩn hội đồng)*
 
@@ -19,9 +19,9 @@
 - **Hành động:** Đứng thẳng, nhìn giảng viên/hội đồng, mỉm cười tự tin.
 
 ### Lời thuyết trình
-> "Em xin kính chào thầy Bùi Đình Tiến cùng quý thầy cô trong hội đồng. Em là Trần Xuân Trường *(và bạn đồng hành Lê Minh Tiến)*, sinh viên chuyên ngành Kỹ thuật Phần mềm, Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp TP.HCM.
+> "Em xin kính chào thầy Bùi Đình Tiền cùng quý thầy cô trong hội đồng. Em là Trần Xuân Trường *(và bạn đồng hành Lê Minh Tiến)*, sinh viên chuyên ngành Kỹ thuật Phần mềm, Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp TP.HCM.
 >
-> Hôm nay, nhóm em xin phép trình bày báo cáo khóa luận tốt nghiệp với đề tài: **'Xây dựng Hệ thống Quản lý Quy trình Đa dự án tích hợp Tối ưu hóa Phân bổ Nguồn lực'** *(Multi-Project Workflow Management System with Resource Allocation Optimization)*, dưới sự hướng dẫn của thầy ThS. Bùi Đình Tiến."
+> Hôm nay, nhóm em xin phép trình bày báo cáo khóa luận tốt nghiệp với đề tài: **'Xây dựng Hệ thống Quản lý Quy trình Đa dự án tích hợp Tối ưu hóa Phân bổ Nguồn lực'** *(Multi-Project Workflow Management System with Resource Allocation Optimization)*, dưới sự hướng dẫn của thầy ThS. Bùi Đình Tiền."
 
 ---
 
@@ -120,7 +120,7 @@
 ### Lời thuyết trình
 > "Hệ thống được thiết kế theo **kiến trúc 3 tầng (Three-Tier Layered Architecture)** tách biệt rõ ràng:
 > - **Tầng Presentation (Web & Mobile):** Phía Web SPA xây dựng bằng **React 18, Vite 5, Ant Design 6**, hỗ trợ đa ngôn ngữ Việt/Anh (809 khóa i18n) và giao diện Sáng/Tối. Phía Mobile dùng **Expo 57 & React Native**, dùng chung hoàn toàn REST API và luật phân quyền RBAC với Web.
-> - **Tầng Application & Optimization:** Xây dựng trên **Node.js, Express 4 và Socket.IO 4** với **14 module route gồm 135 REST endpoint**. Về bảo mật, hệ thống lưu JWT Access Token hoàn toàn trong bộ nhớ (in-memory) kết hợp **HTTP-only Refresh Token xoay vòng băm SHA-256 có phát hiện tái sử dụng (reuse detection)**, đi kèm Helmet và Rate Limit. Đặc biệt, **Hybrid Engine (CSP → GA)** nằm trực tiếp tại tầng này, cùng các dịch vụ thời gian thực Socket.IO theo phòng `user:<id>`, gửi email SMTP, ghi nhật ký hoạt động và Cron Job nội bộ.
+> - **Tầng Application & Optimization:** Xây dựng trên **Node.js, Express 4 và Socket.IO 4** với **14 module route gồm 154 REST endpoint**. Về bảo mật, hệ thống lưu JWT Access Token hoàn toàn trong bộ nhớ (in-memory) kết hợp **HTTP-only Refresh Token xoay vòng băm SHA-256 có phát hiện tái sử dụng (reuse detection)**, đi kèm Helmet và Rate Limit. Đặc biệt, **Hybrid Engine (CSP → GA)** nằm trực tiếp tại tầng này, cùng các dịch vụ thời gian thực Socket.IO theo phòng `user:<id>`, gửi email SMTP, ghi nhật ký hoạt động và Cron Job nội bộ.
 > - **Tầng Data & Persistence:** Sử dụng **MongoDB 7 với Mongoose 8** gồm **15 collection**, tối ưu truy vấn bằng index và hỗ trợ transaction nguyên tử — đặc biệt collection `OptimizationResults` lưu sẵn bản chụp `rollbackSnapshot` để người dùng hoàn tác phương án bất cứ lúc nào."
 
 ---
@@ -253,8 +253,8 @@
 >   2. Chuẩn hóa **mô hình năng lực theo tuần** kết hợp tải liên dự án `B_i(w)`, loại bỏ lỗi quá tải giả (từ `6/6 → 0/6`);
 >   3. Chứng minh thực nghiệm thuyết phục: vượt trội Greedy trên mọi quy mô và thắng Pure GA trên **30/30 bộ dữ liệu Medium** (`+0.106` fitness, `+30%` skill match).
 > - **Về mặt kỹ thuật hệ thống, kiểm thử và nghiên cứu khoa học (cột bên phải):**
->   1. Hoàn thiện nền tảng **Full-stack Multi-tenant** đầy đủ Web SPA + Mobile Expo, 135 REST endpoint, 15 MongoDB collection, Socket.IO thời gian thực và bảo mật chuẩn doanh nghiệp (in-memory JWT, rotating refresh token, RBAC, audit logs);
->   2. Kiểm chứng chất lượng nghiêm ngặt qua **4 lớp kiểm thử tự động**: 40 bộ test server (**1.448 assertions**), Vitest web & jest-expo mobile, **93/93 kịch bản E2E chạy trình duyệt thật bằng Playwright Chromium** và **1.122 assertions** kiểm tra ranh giới bảo mật;
+>   1. Hoàn thiện nền tảng **Full-stack Multi-tenant** đầy đủ Web SPA + Mobile Expo, 154 REST endpoint, 15 MongoDB collection, Socket.IO thời gian thực và bảo mật chuẩn doanh nghiệp (in-memory JWT, rotating refresh token, RBAC, audit logs);
+>   2. Kiểm chứng chất lượng nghiêm ngặt qua **4 lớp kiểm thử tự động**: 53 bộ test server (**2.797 ca kiểm thử**), Vitest web & jest-expo mobile, **95/95 kịch bản E2E chạy trình duyệt thật bằng Playwright Chromium** và **1.122 assertions** kiểm tra ranh giới bảo mật;
 >   3. Đóng góp nghiên cứu của nhóm đã được viết thành bài báo khoa học tham dự hội nghị **SSRC-II'2026** (*Student Scientific Research Communication, Vol. II*, Khoa CNTT – IUH, tháng 11/2026) với tựa đề *'Combining Constraint Satisfaction and Genetic Algorithm for Multi-Project Resource Allocation'*."
 
 ---
@@ -281,7 +281,7 @@
 - **Hành động:** Cúi nhẹ chào giảng viên/hội đồng, giữ thái độ bình tĩnh sẵn sàng ghi chú câu hỏi.
 
 ### Lời thuyết trình
-> "Phần trình bày của nhóm em đến đây là kết thúc. Nhóm em xin chân thành cảm ơn thầy hướng dẫn ThS. Bùi Đình Tiến cùng quý thầy cô đã lắng nghe. Nhóm em rất mong nhận được những ý kiến đóng góp và câu hỏi phản biện từ quý thầy cô để hoàn thiện đề tài tốt hơn ạ. Em xin cảm ơn!"
+> "Phần trình bày của nhóm em đến đây là kết thúc. Nhóm em xin chân thành cảm ơn thầy hướng dẫn ThS. Bùi Đình Tiền cùng quý thầy cô đã lắng nghe. Nhóm em rất mong nhận được những ý kiến đóng góp và câu hỏi phản biện từ quý thầy cô để hoàn thiện đề tài tốt hơn ạ. Em xin cảm ơn!"
 
 ---
 
