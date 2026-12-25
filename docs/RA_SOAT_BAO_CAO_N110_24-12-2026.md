@@ -181,7 +181,7 @@ Kiểm thử trên code đã sửa (25/12/2026):
 
 | Lớp | Kết quả |
 |---|---|
-| Máy chủ | 52/52 bộ. Bộ mới `account-audit` có 35 mục; bản 30 mục đầu chạy trên code cũ hỏng 22 mục |
+| Máy chủ | 54/54 bộ sau khi gộp nhánh Mr.Tien (thêm `guest-project-detail`, `excel-import`). Bộ mới `account-audit` có 35 mục; bản 30 mục đầu chạy trên code cũ hỏng 22 mục |
 | Web, logic | 152/152 ca, 2.882 khóa Việt/Anh |
 | Web, giao diện | 163/163 ca, 35 tệp |
 | Di động | Logic 70/70; giao diện 64/64, 12 tệp |
@@ -189,3 +189,108 @@ Kiểm thử trên code đã sửa (25/12/2026):
 | Bản dựng | 7.061 mô-đun, gói chính 1.000,57 kB |
 
 Sơ đồ sửa theo code mới: tuần tự dự án, tuần tự áp dụng/hoàn tác, hoạt động dự án, hoạt động áp dụng/hoàn tác, triển khai VPS (chỉ chỉnh vị trí chữ). Hình 4-3 đến 4-13 chụp lại từ một công ty mẫu, email dạng `@ecolar.example.com`.
+
+## 10. Kiểm lại từng chương trên bản đã gộp Mr.Tien (25/12/2026)
+
+| Phần | Sai hoặc thiếu | Đã sửa | Minh chứng |
+|---|---|---|---|
+| Lời mở đầu | Tên tác giả và chữ "NP-hard" viết khác phần sau | "Błażewicz", "NP-khó" | Tài liệu [3], mục 2.2 |
+| Chương 1 | Nói chỉ quản trị viên tạo tài khoản nhân sự | Thêm: tạo kèm khi quản trị viên hoặc quản lý dự án thêm hồ sơ nhân sự | `server/src/routes/resource.routes.js` (`newUser.role`) |
+| Chương 2 | Không thấy sai | | Tham số GA, CSP, Greedy, JWT khớp code |
+| Chương 3 | UC-26, UC-27 thiếu tác nhân Dịch vụ email | Bảng 3-2, Hình 3-1, Hình 3-5 | `resource.controller.js` gọi `sendAccountInvite` |
+| Chương 3 | Nhật ký thiếu nhóm tài khoản | Bảng 3-1 và mục bảo mật | `auth.controller.js`, `logUserChange` |
+| Chương 3 | Chưa nêu khách mời chỉ mở được dự án có liên quan | Mục bảo mật | `project.controller.js`; bộ `guest-project-detail` |
+| Chương 4 | Bảng 4-1 ghi lẫn phiên bản khai báo và phiên bản đã cài | React Router 6.30, Express 4.22, Mongoose 8.24, multer 2.4 | `package-lock.json` của client và server |
+| Chương 5 | Gói chính ghi 996 kB, Bảng 4-2 ghi 1.000,57 kB | 1.000 kB | Bản dựng 25/12/2026 |
+| Phụ lục C | Ghi `companyId`; nói kiểm thử chạy trên mọi PR | `companyName`; chạy trước mỗi lần triển khai | `server/src` không có `companyId`; `.github/workflows` chỉ triển khai |
+| Chương 3, 4 | Nhiều bảng, hình không được nhắc trong bài | Thêm câu dẫn cho Bảng 3-1, 3-3 đến 3-6, 3-8, 3-10, 4-1, 4-4 đến 4-9, 4-11, 4-12, 4-18 và Hình 3-7 đến 3-14, 3-16, 3-17 | |
+
+## 11. Dò từng dòng, từng bảng, từng hình (25/12/2026)
+
+### Đã sửa trong báo cáo
+
+| # | Vị trí | Trước | Sau | Minh chứng |
+|---|---|---|---|---|
+| 1 | Hình 3-17 | "Gửi email (SMTP)" | "Gửi email (HTTPS/SMTP)" | `server/src/services/email.service.js` gửi qua API HTTPS hoặc SMTP; Hình 3-18 cũng ghi vậy |
+| 2 | TC_SEC03 | Mã dự phòng bị "xóa", "tiêu hủy" | "đánh dấu đã dùng" | `twoFactor.service.js`, `consumeBackupCode` gán `used = true` |
+| 3 | TC_SEC07 | `assignedTo`, `departmentId` | `assignee`, `reviewers`, `taskGroup`, `department` | `server/tests/cross-company-refs.test.mjs` |
+| 4 | TC_CSP09 | Gọi thứ tự thử ứng viên là "LCV" | Bỏ chữ "LCV" | `CSPSolver.js` xếp theo điểm ràng buộc mềm S1-S3 |
+| 5 | Lời mở đầu | NP-khó là "không có thuật toán nào" chạy đa thức | "đến nay chưa có thuật toán nào" | Định nghĩa NP-khó |
+| 6 | Mục 2.6, 4.3, 4.6 | "10 000", "10 250" | "10.000", "10.250" | Cùng cách viết số với phần còn lại |
+| 7 | Phụ lục, chi phí | Jira + Tempo "13-18 triệu"/tháng cho 30 người; rẻ hơn "75-85%" | "13,5-21 triệu"; "80-87%" | Tính từ bảng so sánh đối thủ: 450.000-700.000 đ so với 89.000 đ mỗi người |
+| 8 | Phụ lục, LTV | 30 tháng "tương ứng" churn 2,5% | "thấp hơn mức 40 tháng ứng với" churn 2,5% | 1 / 0,025 = 40 |
+| 9 | Bìa phụ tiếng Anh | Tên đề tài màu đỏ | Màu đen | |
+
+### Cách kiểm và kết quả
+
+| Phần | Cách kiểm | Kết quả |
+|---|---|---|
+| Toàn bộ chữ | Đọc hết nội dung trích từ tệp Word | Các chỗ sai nằm ở bảng trên |
+| 36 hình | Xem từng hình ở cỡ gốc, so với chữ trong bài và code | Sai một nhãn (dòng 1) |
+| Bảng 3-2 | So tự động tên 76 use case với 5 tệp sơ đồ `usecase/uc-a` đến `uc-e` | 76/76 khớp, mỗi use case đúng một lần |
+| Bảng 4-1 | So với `package-lock.json` của client, server, mobile | Khớp |
+| Bảng 4-4 đến 4-9 | So 45 ca với mã kiểm thử | Sai chữ ở ba ca (dòng 2 đến 4) |
+| TC_WF03, WF06, WF07 | Không có ca tự động đúng tình huống, nên gọi API thật trên cơ sở dữ liệu tạm | 7/7 bước đúng như mô tả |
+| Bảng 4-11, 4-12, 4-13 | Chạy lại script đo | Khớp; riêng cột thời gian phụ thuộc máy |
+| Mục 4.6.1 | Chạy lại `analyze-theta.js` | Khớp |
+| Bảng 4-14, 4-15, 4-16 | Tính lại từ `docs/paper/scale-results/*.json` | Khớp từng ô. Không chạy lại thuật toán ở các cỡ này |
+| Miền giảm "64-71%" | Dựng lại miền trên 30 bộ mỗi cỡ | 63,5% / 70,3% / 71,0% |
+| Bảng 4-17 | Đo lại API ở cả năm cỡ trên cơ sở dữ liệu tạm, máy đang chạy thêm việc khác | Cùng xu hướng, chi tiết bên dưới |
+
+Đo lại Bảng 4-17 ở cỡ 200 người × 1.000 việc:
+
+| Thao tác | Báo cáo (ms) | Đo lại (ms) |
+|---|---|---|
+| Tối ưu CSP | 1.758 | 2.030 |
+| Tối ưu GA (80/250) | 4.334 | 5.472 |
+| Tối ưu Hybrid (80/250) | 99.098 | 106.840 |
+| Xem trước | 1.416 | 1.824 |
+| Áp dụng 1.002 phân công | 12.047 | 14.260 |
+| Hoàn tác | 7.281 | 7.800 |
+
+Các API đọc chậm hơn báo cáo, nhất là danh sách công việc (374 đến 1.067 ms so với 235 đến 256 ms). Lần đo lại chạy cùng lúc với việc khác trên máy nên giữ số trong báo cáo; bài đã ghi mỗi cỡ chỉ đo một lần và số chỉ để tham khảo.
+
+### Chưa kiểm được
+
+Đã kiểm tiếp ở mục 12.
+
+## 12. Chạy lại toàn bộ kiểm thử, thực nghiệm và tra nguồn (25/12/2026)
+
+Thư viện dùng để chạy khớp package-lock của origin/main (client 294 gói, server 218, mobile 770, lệch 0). Node 20, cùng bản chính với Dockerfile và workflow trên main. Code được kiểm là nhánh Mr.Tien (ceca128), đã chứa toàn bộ origin/main.
+
+### Sửa thêm trong báo cáo
+
+| Chỗ | Trước | Sau |
+|---|---|---|
+| SWOT và bảng rủi ro (phụ lục khởi nghiệp) | Nghị định 13/2023/NĐ-CP | Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15, Nghị định 356/2025/NĐ-CP |
+| Tài liệu [1] Asana | Liên kết báo lỗi 404 | Trang Workload hiện hành |
+| Tài liệu [19] Microsoft Project | Liên kết chuyển sang Planner | Trang tài liệu Project |
+| Lời mở đầu, đoạn Asana | "vẫn hoàn toàn thủ công" | Chủ yếu do người quản lý tự chọn hoặc theo luật đặt sẵn |
+| Đề cương, tài liệu tham khảo | Thiếu hai nguồn có nhắc trong bài | Thêm Gómez Sánchez (2023), Pellerin (2020) |
+| Bảng PL-15 | "tiết kiệm 75% chi phí", "triệt tiêu quá tải" | "khoảng 80%", "giảm quá tải" cho khớp phần còn lại |
+
+### Kiểm thử
+
+| Bộ | Kết quả |
+|---|---|
+| Server | 54/54 bộ đạt; trust-proxy hết giờ khi máy quá tải, chạy riêng đạt 11/11 |
+| Web, logic | 152/152 |
+| Web, giao diện | 162/163 trong lượt chung; ca còn lại (subtask-dates) đạt khi chạy riêng ba lượt |
+| Mobile | 70/70 logic, 64/64 giao diện |
+| Playwright | 95 ca: 93 đạt ngay, 2 ca đạt ở lần thử lại (xuất CSV trang Báo cáo, thông báo thời gian thực); chạy riêng lúc máy rảnh cả hai đạt ngay, không thử lại |
+| Build production | Đạt, 7.061 mô-đun, gói chính 1.000,57 kB |
+
+### Thực nghiệm và nguồn
+
+- Cỡ lớn: chạy lại đủ 11 nhóm cấu hình; 83/83 lượt đối chiếu trùng khít số gốc (mọi chỉ số trừ thời gian chạy và RAM). Thời gian chạy lâu hơn vì bốn nhóm chạy song song, nên giữ thời gian trong báo cáo.
+- Máy chủ bị chặn khi chạy GA: đo ba lần, GA xong sau 3,7, 4,4 và 4,1 giây (báo cáo 3,4 giây). Mọi yêu cầu /api/health gửi trong lúc đó đều chờ tới khi GA xong, sau đó trả lời trong 5–8 ms. Cùng hiện tượng, giữ số trong báo cáo.
+- Tài liệu tham khảo có DOI đã đối chiếu tên, tập, trang, năm; các liên kết web đều mở được sau khi sửa.
+- Giá Monday, Jira, Tempo, Base nằm trong hoặc gần khoảng báo cáo ghi, theo trang giá xem ngày 25/12/2026.
+
+### Phát hiện ở code, chưa sửa
+
+Trang Báo cáo: nút "Xuất CSV" không làm gì và không báo gì khi đang ở tab "Phân bổ theo Phòng ban" hoặc "Kết quả theo người", hoặc khi bấm lúc dữ liệu chưa tải xong (`client/src/pages/reports/Reports.jsx`, hàm `exportCSV`).
+
+### Vẫn chưa kiểm được
+
+Nhật ký làm việc của nhóm, điểm Turnitin ngày 08/12, chữ ký, các ước tính thị trường và tài chính trong phụ lục (chỉ kiểm phép tính).

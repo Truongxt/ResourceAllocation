@@ -80,7 +80,7 @@ lbl(790, 102, 'Sử dụng', 'middle');
 box(EX, 392, EW, 134, 'Bộ hẹn giờ bên ngoài', ['Cron hệ điều hành,', 'Cloud Scheduler…', 'Tự gọi API nội bộ', '/api/internal/jobs/:name', 'kèm mã X-Job-Secret'], { round: true });
 arrow([[920, 392], [920, 330], [402, 330], [402, 392]]);
 lbl(910, 322, 'Gọi định kỳ qua HTTP (đi qua Nginx)', 'end');
-box(EX, 570, EW, 97, 'Gửi email (SMTP)', ['Mã OTP đăng nhập và', 'email tóm tắt hằng ngày'], { round: true });
+box(EX, 570, EW, 97, 'Gửi email (HTTPS/SMTP)', ['Mã OTP đăng nhập và', 'email tóm tắt hằng ngày'], { round: true });
 arrow([[740, 618], [EX, 618]]);
 lbl(792, 602, 'Gửi mail', 'middle');
 const H = 920;
