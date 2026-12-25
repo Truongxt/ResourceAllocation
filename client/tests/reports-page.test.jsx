@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders, authState } from './helpers.jsx';
 import i18n from '../src/i18n';
@@ -68,18 +68,24 @@ beforeEach(async () => {
   await i18n.changeLanguage('vi');
 });
 
+// Spin phủ `pointer-events: none` lên cả trang và gỡ ra sau khi số liệu đã hiện, nên thấy chữ chưa chắc đã bấm được tab.
+const openTab = async (name) => {
+  await waitFor(() => expect(document.querySelector('.ant-spin-spinning')).not.toBeInTheDocument());
+  await userEvent.click(screen.getByRole('tab', { name }));
+};
+
 describe('Reports page', () => {
   it('renders utilization, departments, projects, trend and performance tabs cleanly', async () => {
     renderWithProviders(<Reports />);
     expect(await screen.findByText('Lan')).toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole('tab', { name: /Phân bổ theo Phòng ban/i }));
+    await openTab(/Phân bổ theo Phòng ban/i);
     expect((await screen.findAllByText(/25%/)).length).toBeGreaterThan(0);
 
-    await userEvent.click(screen.getByRole('tab', { name: /Báo cáo Dự án/i }));
+    await openTab(/Báo cáo Dự án/i);
     expect((await screen.findAllByText('Ecolar')).length).toBeGreaterThan(0);
 
-    await userEvent.click(screen.getByRole('tab', { name: /Xu hướng theo thời gian/i }));
+    await openTab(/Xu hướng theo thời gian/i);
     expect((await screen.findAllByText('Lan')).length).toBeGreaterThan(0);
   });
 
@@ -98,7 +104,80 @@ describe('Reports page', () => {
     });
     renderWithProviders(<Reports />);
     expect(await screen.findByText('Lan')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('tab', { name: /Xu hướng theo thời gian/i }));
+    await openTab(/Xu hướng theo thời gian/i);
     expect((await screen.findAllByText('Lan')).length).toBeGreaterThan(1);
+  });
+});
+
+describe('Reports page CSV export', () => {
+  const originalUrl = { create: URL.createObjectURL, revoke: URL.revokeObjectURL };
+  let files;
+
+  const readText = (blob) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsText(blob);
+  });
+  const exportButton = () => screen.getByRole('button', { name: /Xuất CSV/ });
+
+  beforeEach(() => {
+    files = [];
+    URL.createObjectURL = (blob) => { files.push(blob); return 'blob:report'; };
+    URL.revokeObjectURL = () => {};
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    URL.createObjectURL = originalUrl.create;
+    URL.revokeObjectURL = originalUrl.revoke;
+    vi.restoreAllMocks();
+  });
+
+  it('exports the department breakdown shown on the departments tab', async () => {
+    renderWithProviders(<Reports />);
+    await screen.findByText('Lan');
+    await openTab(/Phân bổ theo Phòng ban/i);
+    await userEvent.click(exportButton());
+
+    expect(files).toHaveLength(1);
+    expect(await readText(files[0])).toContain('"IT",1,25');
+  });
+
+  it('exports each person on the performance tab', async () => {
+    state.getPerformance.mockResolvedValue({
+      data: {
+        data: {
+          people: [{
+            user: { _id: 'u1', name: 'Minh' }, department: 'IT', total: 6, onTime: 3, late: 1, failed: 0,
+            overdue: 2, pendingReview: 0, extensions: 1, onTimeRate: 75,
+          }],
+          totals: { total: 6, onTimeRate: 75, late: 1, overdue: 2, failed: 0 },
+        },
+      },
+    });
+    renderWithProviders(<Reports />);
+    await screen.findByText('Lan');
+    await openTab(/Kết quả theo người/i);
+    await screen.findByText('Minh');
+    await userEvent.click(exportButton());
+
+    expect(files).toHaveLength(1);
+    expect(await readText(files[0])).toContain('"Minh","IT",6,3,1,0,2,0,1,75');
+  });
+
+  it('keeps the button disabled until the open tab has data', async () => {
+    let finishLoading;
+    const response = await state.getUtilization();
+    state.getUtilization.mockReturnValue(new Promise((resolve) => { finishLoading = () => resolve(response); }));
+    renderWithProviders(<Reports />);
+    expect(exportButton()).toBeDisabled();
+
+    finishLoading();
+    await waitFor(() => expect(exportButton()).toBeEnabled());
+
+    // Tab kết quả theo người ở đây không có ai trong kỳ, nên không có gì để xuất
+    await openTab(/Kết quả theo người/i);
+    await waitFor(() => expect(exportButton()).toBeDisabled());
   });
 });

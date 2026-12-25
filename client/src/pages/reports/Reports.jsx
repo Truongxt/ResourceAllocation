@@ -106,6 +106,7 @@ export default function Reports() {
   const [trendLoading, setTrendLoading] = useState(false);
   const [granularity, setGranularity] = useState('week');
   const [trendProject, setTrendProject] = useState('');
+  const [performance, setPerformance] = useState(null);
   const [reportModalOpen, setReportModalOpen] = useState(false);
 
   const load = useCallback(async () => {
@@ -147,22 +148,36 @@ export default function Reports() {
     loadTrend();
   }, [loadTrend]);
 
+  // Tab nào có số liệu thì mới xuất được; đang tải hoặc trống thì khóa nút thay vì bấm không ra gì.
+  const canExport = Boolean({
+    utilization: utilData?.resources?.length,
+    departments: utilData?.departments?.length,
+    projects: taskData?.byProject?.length,
+    trend: !trendLoading && trend?.buckets?.length,
+    performance: performance?.people?.length,
+  }[activeTab]);
+
   const exportCSV = (type) => {
     // Tiêu đề cột là chuỗi i18n nối bằng dấu phẩy; tách ra để `toCsv` escape từng ô.
     const header = (key) => t(key).split(',');
     let rows = null;
-    if (type === 'utilization' && utilData?.resources) {
+    if (type === 'utilization') {
       rows = [header('reports.csv.utilHeader')];
       for (const r of utilData.resources) {
         const risk = t(`reports.burnout.${r.burnoutRisk}`, { defaultValue: r.burnoutRisk });
         rows.push([r.name, r.department, r.position, r.capacity, r.workload, r.utilization, risk, r.taskCount]);
       }
-    } else if (type === 'projects' && taskData?.byProject) {
+    } else if (type === 'departments') {
+      rows = [[t('reports.columns.department'), t('reports.columns.resource'), `${t('reports.avgUtilShort')} (%)`]];
+      for (const dept of utilData.departments) {
+        rows.push([dept.name, dept.count, dept.utilization]);
+      }
+    } else if (type === 'projects') {
       rows = [header('reports.csv.projectHeader')];
       for (const p of taskData.byProject) {
         rows.push([p.projectName, p.count, p.done, p.totalHours, `${Math.round(p.completion)}%`]);
       }
-    } else if (type === 'trend' && trend?.buckets?.length) {
+    } else if (type === 'trend') {
       // Mỗi mốc thời gian một cột, để dán thẳng vào Excel rồi vẽ lại được.
       const loadRow = t('reports.csv.loadRow');
       const capacityRow = t('reports.csv.capacityRow');
@@ -174,9 +189,15 @@ export default function Reports() {
       }
       rows.push([totalRow, loadRow, ...trend.totals.map((point) => point.load)]);
       rows.push([totalRow, capacityRow, ...trend.totals.map((point) => point.capacity)]);
+    } else if (type === 'performance') {
+      const counts = ['total', 'onTime', 'late', 'failed', 'overdue', 'pendingReview', 'extensions'];
+      const title = (key) => t(`reports.performance.columns.${key}`);
+      rows = [[title('person'), t('reports.columns.department'), ...counts.map(title), `${title('onTimeRate')} (%)`]];
+      for (const person of performance.people) {
+        rows.push([person.user?.name, person.department, ...counts.map((key) => person[key]), person.onTimeRate]);
+      }
     }
 
-    if (!rows) return;
     downloadCsv(`report_${type}_${new Date().toISOString().slice(0, 10)}.csv`, rows);
   };
 
@@ -296,7 +317,7 @@ export default function Reports() {
               { title: translate('reports.exportReports'), desc: translate('reports.selectExportCsvForRawDataOr') },
             ]}
           />
-          <Button icon={<DownloadOutlined />} onClick={() => exportCSV(activeTab)}>
+          <Button icon={<DownloadOutlined />} disabled={!canExport} onClick={() => exportCSV(activeTab)}>
             {t('reports.exportCsv')}
           </Button>
           <Button
@@ -666,7 +687,7 @@ export default function Reports() {
                 </span>
               ),
               // Chỉ dựng khi mở tab: component tự gọi API, không cần gọi lúc trang vừa tải.
-              children: activeTab === 'performance' ? <PerformanceReport /> : null,
+              children: activeTab === 'performance' ? <PerformanceReport onData={setPerformance} /> : null,
             },
           ]}
         />

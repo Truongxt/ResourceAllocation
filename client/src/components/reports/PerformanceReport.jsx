@@ -15,8 +15,10 @@ const { Text } = Typography;
  * Kỳ báo cáo lọc theo deadline: việc có hạn trong kỳ thì thuộc kỳ đó. Đúng/trễ hạn do
  * server tính từ `completedAt`. "Toàn công ty" chỉ hiện với Owner/Admin, vì server trả
  * 403 cho người khác.
+ *
+ * `onData` báo cho trang cha số liệu đang hiện để xuất CSV; `null` khi đang tải hoặc lỗi.
  */
-export default function PerformanceReport() {
+export default function PerformanceReport({ onData }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const canSeeAll = Boolean(user?.isOwner || user?.role === 'admin');
@@ -47,6 +49,10 @@ export default function PerformanceReport() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useEffect(() => {
+    onData?.(loading ? null : data);
+  }, [onData, loading, data]);
 
   const rate = (value) => (value === null || value === undefined ? '—' : `${value}%`);
   const num = (key, title, danger) => ({
