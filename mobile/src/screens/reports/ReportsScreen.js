@@ -60,13 +60,13 @@ export default function ReportsScreen({ navigation }) {
   const validList = Array.isArray(utilizationList) ? utilizationList : [];
 
   const highBurnoutCount = validList.filter(
-    (r) => r.burnoutRisk === 'high' || (r.utilizationRate || 0) > 100
+    (r) => r.burnoutRisk === 'high' || (r.utilization || 0) > 100
   ).length;
 
   const avgUtilization =
     validList.length > 0
       ? Math.round(
-          validList.reduce((sum, r) => sum + (r.utilizationRate || 0), 0) /
+          validList.reduce((sum, r) => sum + (r.utilization || 0), 0) /
             validList.length
         )
       : 0;
@@ -74,7 +74,7 @@ export default function ReportsScreen({ navigation }) {
   // Group by department
   const deptMap = {};
   validList.forEach((r) => {
-    const deptName = r.department?.name || 'Chung';
+    const deptName = (typeof r.department === 'object' ? r.department?.name : r.department) || 'Chung';
     if (!deptMap[deptName]) {
       deptMap[deptName] = { name: deptName, count: 0, totalLoad: 0, totalCap: 0 };
     }
@@ -203,7 +203,7 @@ export default function ReportsScreen({ navigation }) {
             />
           ) : (
             validList.map((item) => {
-              const util = item.utilizationRate || 0;
+              const util = item.utilization || 0;
               const riskKey =
                 item.burnoutRisk || (util > 100 ? 'high' : util > 80 ? 'medium' : 'low');
               const bMeta = BURNOUT_MAP[riskKey] || BURNOUT_MAP.low;

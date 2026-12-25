@@ -107,6 +107,7 @@ section('Kết quả trên dự án người khác: không thấy, không đụn
   ok(!ids.includes(String(adminResultId)), 'Lịch sử của PM không có lượt chạy trên dự án người khác');
 
   ok((await call('GET', `/optimization/${adminResultId}`, { token: pm })).status === 403, 'PM xem kết quả đó → 403');
+  ok((await call('GET', `/optimization/${adminResultId}/preview`, { token: pm })).status === 403, 'PM xem trước kết quả đó → 403');
   ok((await call('POST', `/optimization/${adminResultId}/apply`, { token: pm })).status === 403, 'PM áp dụng kết quả đó → 403');
   ok((await call('POST', `/optimization/${adminResultId}/rollback`, { token: pm })).status === 403, 'PM hoàn tác kết quả đó → 403');
   const cmp = await call('GET', `/optimization/compare?ids=${pmResultId},${adminResultId}`, { token: pm });

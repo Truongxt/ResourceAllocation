@@ -8,6 +8,7 @@ const Department = require('../models/Department');
 const mongoose = require('mongoose');
 const { logActivity } = require('../services/activityLog.service');
 const { syncResourceWorkload } = require('../services/workload.service');
+const { generatePassword, createInvite, sendAccountInvite } = require('../services/accountInvite.service');
 const { generateEmployeeId } = require('../utils/employeeId.util');
 const { stripProtected } = require('../services/companyRefs.service');
 const { getUserAnalyticsScope } = require('../services/analyticsScope.service');
@@ -182,6 +183,7 @@ const getResourceById = async (req, res, next) => {
 const createResource = async (req, res, next) => {
   let createdUser = null;
   let resourceCreated = false;
+  let invite = null;
 
   try {
     const { user, newUser, ...resourceData } = req.body;
@@ -200,13 +202,16 @@ const createResource = async (req, res, next) => {
     if (!linkedUserId && (newUser || resourceData.name)) {
       const uName = (newUser && newUser.name) || resourceData.name;
       const uEmail = (newUser && newUser.email) || resourceData.email || `nv_${Date.now()}@rao.com`;
-      const uPassword = (newUser && newUser.password) || 'password123';
+      // Người tạo không đặt mật khẩu thì tự sinh và gửi thư mời, nếu không sẽ không ai đăng nhập được.
+      const givenPassword = newUser && newUser.password;
+      const uPassword = givenPassword || generatePassword();
       const uRole = (newUser && newUser.role) || 'member';
 
       let existingUser = await User.findOne({ email: uEmail });
       if (existingUser) {
         linkedUserId = existingUser._id;
       } else {
+        if (!givenPassword) invite = { ...createInvite(), plainPassword: uPassword };
         createdUser = await User.create({
           name: uName,
           email: uEmail,
@@ -214,6 +219,7 @@ const createResource = async (req, res, next) => {
           role: uRole,
           department: department.name,
           companyName: userCompany,
+          ...(invite && invite.fields),
         });
         linkedUserId = createdUser._id;
       }
@@ -257,9 +263,13 @@ const createResource = async (req, res, next) => {
     const populated = await Resource.findById(resource._id)
       .populate('user', 'name email avatar role');
 
+    const emailStatus = invite && await sendAccountInvite({
+      req, user: createdUser, plainPassword: invite.plainPassword, rawToken: invite.rawToken, companyName: userCompany,
+    });
+
     res.status(201).json({
       success: true,
-      data: { resource: populated },
+      data: { resource: populated, ...(emailStatus && { emailStatus }) },
       message: 'Thêm nhân sự thành công',
     });
   } catch (error) {
@@ -315,6 +325,17 @@ const updateResource = async (req, res, next) => {
         });
       }
       updateData.department = department.name;
+    }
+
+    // Email là tên đăng nhập, nên theo cùng luật với `updateUserEmail`.
+    if (resource.user && newEmail && !req.user.isOwner && !(req.user.specialGrants || []).includes('can_change_email')) {
+      const linked = await User.findById(resource.user).select('email');
+      if (linked && linked.email !== String(newEmail).toLowerCase().trim()) {
+        return res.status(403).json({
+          success: false,
+          message: 'Chỉ Quản trị cấp cao (Owner) hoặc người được cấp quyền 🔑 mới có thể thay đổi email nhân sự',
+        });
+      }
     }
 
     if (resource.user && (newName || newEmail)) {

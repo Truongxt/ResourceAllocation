@@ -20,7 +20,11 @@ test('desktop: điều hướng bàn phím, lọc ưu tiên và form nâng cao',
   await page.getByRole('button', { name: 'Mở rộng menu', exact: true }).click();
   await page.getByRole('combobox', { name: 'Độ ưu tiên', exact: true }).click();
   await expect(page.locator('.ant-select-dropdown:visible .ant-select-item-option')).not.toHaveCount(0);
-  await page.keyboard.press('Escape');
+  // Trong trình duyệt kiểm thử, hiệu ứng đóng đôi khi không kết thúc và để lại một lớp trong suốt làm sai
+  // phép đo tràn ngang bên dưới. Tải lại trang để đo trên trang sạch.
+  await page.reload();
+  await showTaskList(page);
+  await expect(page.locator('.task-title-link').first()).toBeVisible();
   await expectNoPageOverflow(page);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: testInfo.outputPath('tasks-desktop.png'), fullPage: true, animations: 'disabled' });
@@ -34,10 +38,11 @@ test('desktop: điều hướng bàn phím, lọc ưu tiên và form nâng cao',
   await expect(modal.locator('.task-form-advanced')).not.toHaveAttribute('open');
   await modal.getByText('Cấu hình nâng cao', { exact: true }).click();
   await modal.getByRole('button', { name: /Thêm kỹ năng/ }).click();
-  await modal.getByRole('combobox', { name: 'Tên kỹ năng' }).fill('React');
+  // Tên chưa duyệt, gõ xong rời ô mà không chọn trong danh sách: chữ phải được giữ lại.
+  await modal.getByRole('combobox', { name: 'Tên kỹ năng' }).fill('Kỹ năng tự nhập');
   await modal.getByText('Cấu hình nâng cao', { exact: true }).click();
   await modal.getByText('Cấu hình nâng cao', { exact: true }).click();
-  await expect(modal.getByRole('combobox', { name: 'Tên kỹ năng' })).toHaveValue('React');
+  await expect(modal.getByRole('textbox', { name: 'Tên kỹ năng' })).toHaveValue('Kỹ năng tự nhập');
   await modal.getByRole('button', { name: 'Hủy', exact: true }).click();
   expect(problems).toEqual([]);
 });

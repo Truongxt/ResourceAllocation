@@ -110,7 +110,7 @@ export default function TaskKanbanView({
               ) : (
                 colTasks.map((task) => {
                   const priorityOpt = PRIORITY_OPTIONS.find((p) => p.value === task.priority);
-                  const checklistDone = (task.checklist || []).filter((c) => c.completed).length;
+                  const checklistDone = (task.checklist || []).filter((c) => c.isCompleted).length;
                   const checklistTotal = (task.checklist || []).length;
                   const commentsCount = (task.comments || []).length;
                   const followersCount = (task.followers || []).length;

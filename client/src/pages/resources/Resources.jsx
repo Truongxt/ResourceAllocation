@@ -397,6 +397,7 @@ export default function Resources() {
     }
     setSubmitting(true);
     let count = 0;
+    let notInvited = 0;
     const lines = csvContent.trim().split('\n');
 
     for (let i = 0; i < lines.length; i++) {
@@ -406,11 +407,11 @@ export default function Resources() {
       if (!parts[0] || !parts[1] || !parts[3]) continue;
 
       try {
-        await resourceService.create({
+        const res = await resourceService.create({
           newUser: {
             name: parts[0],
             email: parts[1],
-            password: parts[2] || 'password123',
+            password: parts[2] || undefined,
             role: ROLES.MEMBER,
           },
           position: parts[3],
@@ -420,12 +421,14 @@ export default function Resources() {
           hourlyRate: Number(parts[7]) || 0,
         });
         count++;
+        if (res.data?.data?.emailStatus?.sent === false) notInvited++;
       } catch {
         /* skip error row */
       }
     }
 
     message.success(t('resources.csvImported', { count }));
+    if (notInvited) message.warning(t('resources.csvInvitesNotSent', { count: notInvited }), 8);
     setSubmitting(false);
     setCsvModalOpen(false);
     setCsvContent('');

@@ -63,7 +63,7 @@ export default function TaskTableView({
       key: 'title',
       width: isMobile ? undefined : 300,
       render: (title, record) => {
-        const checklistDone = (record.checklist || []).filter((c) => c.completed).length;
+        const checklistDone = (record.checklist || []).filter((c) => c.isCompleted).length;
         const checklistTotal = (record.checklist || []).length;
         const commentsCount = (record.comments || []).length;
         const followersCount = (record.followers || []).length;

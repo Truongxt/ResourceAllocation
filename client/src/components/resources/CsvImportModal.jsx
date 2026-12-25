@@ -44,6 +44,8 @@ export default function CsvImportModal({
       <Paragraph type="secondary" style={{ fontSize: 13, marginBottom: 12 }}>
         {t('projects.csvFormat') || 'Định dạng các cột:'}{' '}
         <code>{t('resources.csvColumns') || 'Name, Email, Password, Position, Department, FTE, Capacity, HourlyRate'}</code>
+        <br />
+        {t('resources.csvPasswordHint')}
       </Paragraph>
       <TextArea
         rows={8}
@@ -51,7 +53,7 @@ export default function CsvImportModal({
         onChange={(e) => setContent(e.target.value)}
         placeholder={
           t('resources.csvExample') ||
-          'Nguyen Van A, nva@company.internal, password123, Frontend Dev, IT, 1, 40, 150000'
+          'Nguyen Van A, nva@company.internal, , Frontend Dev, IT, 1, 40, 150000'
         }
         style={{ fontFamily: 'monospace', fontSize: 12 }}
       />

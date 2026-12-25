@@ -9,7 +9,7 @@ const CompanySetting = require('../models/CompanySetting');
 const { logActivity } = require('../services/activityLog.service');
 const { syncResourceWorkload } = require('../services/workload.service');
 const { stripProtected, usersError, departmentError } = require('../services/companyRefs.service');
-const { archiveBlocker, cloneProject } = require('../services/projectLifecycle.service');
+const { archiveBlocker, cloneProject, ARCHIVED_MESSAGE } = require('../services/projectLifecycle.service');
 const { removeAttachments } = require('../services/attachment.service');
 const { normalizeFieldDefinitions } = require('../services/customFields.service');
 const { canManageProject, MANAGE_DENIED } = require('../services/projectAccess');
@@ -713,8 +713,11 @@ const addProjectMember = async (req, res, next) => {
     }
     if (!ensureManagesProject(req, res, project)) return;
 
-    const userToAdd = await User.findById(user);
-    if (userToAdd && userToAdd.companyName && userToAdd.companyName !== userCompany && req.user.role !== 'superadmin') {
+    const userToAdd = mongoose.isValidObjectId(user) ? await User.findById(user) : null;
+    if (!userToAdd) {
+      return res.status(404).json({ success: false, message: 'Không tìm thấy người dùng cần thêm vào dự án' });
+    }
+    if (userToAdd.companyName && userToAdd.companyName !== userCompany && req.user.role !== 'superadmin') {
       return res.status(403).json({
         success: false,
         message: 'Không thể thêm nhân sự từ công ty khác vào dự án',
@@ -731,6 +734,15 @@ const addProjectMember = async (req, res, next) => {
 
     project.members.push({ user, role, allocation });
     await project.save();
+    await logActivity({
+      req,
+      action: 'ADD_PROJECT_MEMBER',
+      entityType: 'project',
+      entityId: project._id,
+      entityTitle: project.name,
+      description: `Thêm ${userToAdd.name} vào dự án: ${project.name}`,
+      details: { userId: String(userToAdd._id), role, allocation },
+    });
 
     const updatedProject = await Project.findById(req.params.id)
       .populate('manager', 'name email role avatar department')
@@ -777,6 +789,15 @@ const updateProjectMember = async (req, res, next) => {
     if (req.body.allocation !== undefined) member.allocation = req.body.allocation;
 
     await project.save();
+    await logActivity({
+      req,
+      action: 'UPDATE_PROJECT_MEMBER',
+      entityType: 'project',
+      entityId: project._id,
+      entityTitle: project.name,
+      description: `Cập nhật vai trò, tỷ lệ tham gia của một thành viên trong dự án: ${project.name}`,
+      details: { userId: req.params.userId, role: member.role, allocation: member.allocation },
+    });
 
     const updatedProject = await Project.findById(req.params.id)
       .populate('manager', 'name email role avatar department')
@@ -818,8 +839,21 @@ const removeProjectMember = async (req, res, next) => {
       });
     }
 
+    const memberCount = project.members.length;
     project.members = project.members.filter((member) => member.user.toString() !== req.params.userId);
     await project.save();
+    if (project.members.length < memberCount) {
+      const removedUser = await User.findById(req.params.userId).select('name');
+      await logActivity({
+        req,
+        action: 'REMOVE_PROJECT_MEMBER',
+        entityType: 'project',
+        entityId: project._id,
+        entityTitle: project.name,
+        description: `Đưa ${removedUser?.name || 'một thành viên'} ra khỏi dự án: ${project.name}`,
+        details: { userId: req.params.userId },
+      });
+    }
 
     const updatedProject = await Project.findById(req.params.id)
       .populate('manager', 'name email role avatar department')
@@ -960,6 +994,15 @@ const updateProjectPermissions = async (req, res, next) => {
 
     project.markModified('permissions');
     await project.save();
+    await logActivity({
+      req,
+      action: 'UPDATE_PROJECT_PERMISSIONS',
+      entityType: 'project',
+      entityId: project._id,
+      entityTitle: project.name,
+      description: `Cập nhật cấu hình phân quyền của dự án: ${project.name}`,
+      details: req.body,
+    });
 
     res.json({
       success: true,
@@ -1251,7 +1294,7 @@ const convertProjectKind = async (req, res, next) => {
     res.json({
       success: true,
       data: { project: updated },
-      message: `Đã chuyển loại thành ${targetKind === 'team' ? 'Phòng ban' : 'Dự án'} thành công (Base Wework Bài 63)`,
+      message: `Đã chuyển loại thành ${targetKind === 'team' ? 'Phòng ban' : 'Dự án'} thành công`,
     });
   } catch (error) {
     next(error);
@@ -1354,6 +1397,11 @@ const bulkReassignProjects = async (req, res, next) => {
     if (!projects.length) {
       return res.status(400).json({ success: false, message: 'Không tìm thấy dự án phù hợp để thao tác' });
     }
+    // Từ chối cả loạt chứ không âm thầm bỏ qua, để người dùng biết dự án nào đang chỉ đọc.
+    const archived = projects.filter((p) => p.isArchived);
+    if (archived.length) {
+      return res.status(409).json({ success: false, message: `${ARCHIVED_MESSAGE} (${archived.map((p) => p.name).join(', ')})` });
+    }
 
     let affectedCount = 0;
 
@@ -1437,7 +1485,7 @@ const bulkReassignProjects = async (req, res, next) => {
     res.json({
       success: true,
       data: { affectedCount },
-      message: `Đã cập nhật vai trò trên ${affectedCount} dự án/phòng ban (Base Wework Bài 75)`,
+      message: `Đã cập nhật vai trò trên ${affectedCount} dự án/phòng ban`,
     });
   } catch (error) {
     next(error);

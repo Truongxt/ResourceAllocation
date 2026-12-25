@@ -98,12 +98,12 @@ export default function QuickCreateModal({ open, onClose, defaultType = 'task', 
           newUser: {
             name: values.name,
             email: values.email,
-            password: values.password || '123456',
             role: 'member',
           },
         };
-        await resourceService.create(payload);
-        message.success(translate('common.resourceCreated'));
+        const res = await resourceService.create(payload);
+        if (res.data?.data?.emailStatus?.sent === false) message.warning(translate('resources.inviteNotSent', { name: values.name }), 8);
+        else message.success(translate('common.resourceCreated'));
       }
 
       onClose();

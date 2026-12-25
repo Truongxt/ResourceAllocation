@@ -36,7 +36,7 @@ beforeEach(async () => {
         resources: [
           { id: 'r1', name: 'Lan', department: 'IT', position: 'PM', capacity: 40, workload: 10, utilization: 25, burnoutRisk: 'low', taskCount: 1 },
         ],
-        byDepartment: [{ name: 'IT', count: 1, avgUtil: 25 }],
+        departments: [{ name: 'IT', count: 1, utilization: 25 }],
       },
     },
   });

@@ -3,6 +3,7 @@ const Project = require('../models/Project');
 const Task = require('../models/Task');
 const RecurringTask = require('../models/RecurringTask');
 const { canManageProject, MANAGE_DENIED } = require('../services/projectAccess');
+const { ARCHIVED_MESSAGE } = require('../services/projectLifecycle.service');
 
 /**
  * Nhóm công việc là cấu trúc của dự án: chỉ Admin/Owner hoặc PM của dự án đó tạo, sửa, xóa,
@@ -15,6 +16,10 @@ const managesGroups = async (user, groups) => {
   const projects = await Project.find({ _id: { $in: projectIds } }).select('manager');
   return projects.length === projectIds.length && projects.every((proj) => canManageProject(user, proj));
 };
+
+/** Dự án đã lưu trữ là chỉ đọc, nên nhóm việc trong đó cũng không sửa được (409). */
+const inArchivedProject = async (groups) =>
+  Boolean(await Project.exists({ _id: { $in: groups.map((g) => g.project) }, isArchived: true }));
 
 /**
  * @desc    Lấy danh sách nhóm công việc trong project kèm thống kê tiến độ (Bài 25, 40)
@@ -120,6 +125,10 @@ const createGroup = async (req, res, next) => {
       return res.status(403).json({ success: false, message: MANAGE_DENIED });
     }
 
+    if (proj.isArchived) {
+      return res.status(409).json({ success: false, message: ARCHIVED_MESSAGE });
+    }
+
     // Tính order tự động: lấy vị trí cuối
     const lastGroup = await TaskGroup.findOne({ project }).sort('-order');
     const order = lastGroup ? lastGroup.order + 1 : 0;
@@ -156,6 +165,9 @@ const updateGroup = async (req, res, next) => {
     if (!(await managesGroups(req.user, [existing]))) {
       return res.status(403).json({ success: false, message: MANAGE_DENIED });
     }
+    if (await inArchivedProject([existing])) {
+      return res.status(409).json({ success: false, message: ARCHIVED_MESSAGE });
+    }
 
     const group = await TaskGroup.findOneAndUpdate(
       { _id: req.params.id, companyName: userCompany },
@@ -183,6 +195,9 @@ const deleteGroup = async (req, res, next) => {
     }
     if (!(await managesGroups(req.user, [group]))) {
       return res.status(403).json({ success: false, message: MANAGE_DENIED });
+    }
+    if (await inArchivedProject([group])) {
+      return res.status(409).json({ success: false, message: ARCHIVED_MESSAGE });
     }
     await group.deleteOne();
 
@@ -217,6 +232,9 @@ const reorderGroups = async (req, res, next) => {
     if (!(await managesGroups(req.user, groups))) {
       return res.status(403).json({ success: false, message: MANAGE_DENIED });
     }
+    if (await inArchivedProject(groups)) {
+      return res.status(409).json({ success: false, message: ARCHIVED_MESSAGE });
+    }
     const bulkOps = orderedIds.map((id, index) => ({
       updateOne: {
         filter: { _id: id, companyName: userCompany },
@@ -245,6 +263,9 @@ const toggleGroupOpen = async (req, res, next) => {
     }
     if (!(await managesGroups(req.user, [existing]))) {
       return res.status(403).json({ success: false, message: MANAGE_DENIED });
+    }
+    if (await inArchivedProject([existing])) {
+      return res.status(409).json({ success: false, message: ARCHIVED_MESSAGE });
     }
 
     const nextState = req.body.isOpen !== undefined ? Boolean(req.body.isOpen) : !existing.isOpen;

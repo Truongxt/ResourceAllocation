@@ -99,6 +99,7 @@ const createValidation = [
     .normalizeEmail(),
   body('newUser.password')
     .if((value, { req }) => Boolean(req.body.newUser))
+    .optional({ values: 'falsy' })
     .isLength({ min: 6 })
     .withMessage('Mật khẩu phải có ít nhất 6 ký tự'),
   body('newUser.role')

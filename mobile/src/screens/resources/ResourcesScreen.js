@@ -96,11 +96,10 @@ export default function ResourcesScreen() {
 
     setCreating(true);
     try {
-      await resourceApi.create({
+      const res = await resourceApi.create({
         newUser: {
           name: name.trim(),
           email: email.trim() || `nv_${Date.now()}@rao.com`,
-          password: 'password123',
           role: 'member',
         },
         name: name.trim(),
@@ -110,7 +109,12 @@ export default function ResourcesScreen() {
         maxCapacity: Number(maxCapacity) || 40,
         fte: 1,
       });
-      Alert.alert('Thành công', 'Đã thêm nhân sự mới');
+      Alert.alert(
+        'Thành công',
+        res.data?.data?.emailStatus?.sent === false
+          ? 'Đã thêm nhân sự mới nhưng chưa gửi được email đăng nhập. Quản trị viên cần đặt lại mật khẩu cho người này trên web.'
+          : 'Đã thêm nhân sự mới. Thông tin đăng nhập đã gửi qua email.'
+      );
       setShowCreateModal(false);
       setName('');
       setEmail('');

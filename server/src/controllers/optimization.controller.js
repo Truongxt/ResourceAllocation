@@ -745,6 +745,7 @@ const getResultPreview = async (req, res, next) => {
     const result = await OptimizationResult.findById(req.params.id);
     if (!result) return res.status(404).json({ success: false, message: 'Không tìm thấy kết quả' });
     if (!resultBelongsTo(result, req.user)) return res.status(403).json({ success: false, message: 'Không có quyền xem kết quả tối ưu của công ty khác' });
+    if (denyResult(req, res, result)) return;
     res.json({ success: true, data: await loadOptimizationPreview(result) });
   } catch (error) { next(error); }
 };

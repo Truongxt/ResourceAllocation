@@ -27,13 +27,10 @@ const {
   getResendCooldownRemainingSeconds,
 } = require('../services/emailOtp.service');
 const {
-  INVITE_LOGIN_TTL_DAYS,
-  INVITE_LOGIN_TTL_MS,
-  generateInviteLoginToken,
   hashInviteLoginToken,
   isValidInviteTokenFormat,
-  buildMagicLoginUrl,
 } = require('../services/inviteLogin.service');
+const { generatePassword, createInvite, sendAccountInvite } = require('../services/accountInvite.service');
 const { logActivity } = require('../services/activityLog.service');
 const { disconnectUser } = require('../services/socket.service');
 const { companyOf, usersError } = require('../services/companyRefs.service');
@@ -587,6 +584,23 @@ const getUsers = async (req, res, next) => {
   }
 };
 
+const ROLE_LABELS = { admin: 'Quản trị viên', project_manager: 'Quản lý dự án', member: 'Thành viên' };
+
+/**
+ * Vết của các thao tác lên tài khoản và quyền của người khác. Không bao giờ đưa mật khẩu
+ * vào mô tả hay `details`.
+ */
+const logUserChange = (req, targetUser, action, description, details) =>
+  logActivity({
+    req,
+    action,
+    entityType: 'auth',
+    entityId: targetUser._id,
+    entityTitle: targetUser.name,
+    description,
+    details,
+  });
+
 /**
  * @desc    Admin tạo tài khoản thành viên mới trong công ty của mình
  * @route   POST /api/auth/users
@@ -596,6 +610,14 @@ const createUser = async (req, res, next) => {
   try {
     const { name, email, password, role, department, position, phone, jobTitle, manager } = req.body;
     const userCompany = req.user.companyName || 'Công ty Công nghệ RAO';
+
+    // Cùng luật với đổi vai trò (`updateUserRole`): không thì Admin thường tạo được Admin mới.
+    if (role === 'admin' && !req.user.isOwner) {
+      return res.status(403).json({
+        success: false,
+        message: 'Chỉ Quản trị cấp cao (Owner) mới có quyền tạo tài khoản Quản trị hệ thống (Admin)',
+      });
+    }
 
     const normalizedEmail = String(email || '').toLowerCase().trim();
     const existingUser = await User.findOne({ email: normalizedEmail });
@@ -614,10 +636,8 @@ const createUser = async (req, res, next) => {
     const finalRole = role || 'member';
     const finalJobTitle = jobTitle || position || (finalRole === 'project_manager' ? 'Project Manager' : 'Developer');
 
-    const plainPassword = password || '123456';
-    const rawInviteToken = generateInviteLoginToken();
-    const inviteLoginTokenHash = hashInviteLoginToken(rawInviteToken);
-    const inviteLoginTokenExpiresAt = new Date(Date.now() + INVITE_LOGIN_TTL_MS);
+    const plainPassword = password || generatePassword();
+    const invite = createInvite();
 
     const user = await User.create({
       name,
@@ -630,8 +650,7 @@ const createUser = async (req, res, next) => {
       companyName: userCompany,
       manager: manager || null,
       isActive: true,
-      inviteLoginTokenHash,
-      inviteLoginTokenExpiresAt,
+      ...invite.fields,
     });
 
     try {
@@ -660,40 +679,16 @@ const createUser = async (req, res, next) => {
       });
     }
 
-    // Gửi email chứa thông tin tài khoản, mật khẩu và đường dẫn đăng nhập nhanh cho người dùng
-    let emailStatus = { sent: false };
-    try {
-      const effectiveClientUrl = req.headers.origin || process.env.CLIENT_URL;
-      const magicLoginUrl = buildMagicLoginUrl(effectiveClientUrl, rawInviteToken);
-      emailStatus = await sendUserWelcomeEmail({
-        user: {
-          name: user.name,
-          email: user.email,
-          role: user.role,
-          jobTitle: user.jobTitle,
-          department: user.department,
-        },
-        plainPassword,
-        companyName: userCompany,
-        clientUrl: effectiveClientUrl,
-        magicLoginUrl,
-        magicLoginExpiresDays: INVITE_LOGIN_TTL_DAYS,
-      });
-    } catch (mailErr) {
-      console.error('Lỗi khi gửi email thông tin tài khoản:', mailErr.message);
-      emailStatus = { sent: false, reason: mailErr.message };
-    }
+    await logUserChange(req, user, 'CREATE_USER', `Tạo tài khoản ${user.name} với vai trò ${ROLE_LABELS[user.role] || user.role}`);
 
-    // emailStatus.preview.plainPassword chỉ phục vụ log console nội bộ (xem
-    // sendUserWelcomeEmail) — không được lộ ra response, kể cả khi email đang
-    // tắt (mặc định) hay đang chạy kiểm thử.
-    const safeEmailStatus = emailStatus.preview
-      ? { ...emailStatus, preview: { email: emailStatus.preview.email } }
-      : emailStatus;
+    // Gửi email chứa thông tin tài khoản, mật khẩu và đường dẫn đăng nhập nhanh cho người dùng
+    const emailStatus = await sendAccountInvite({
+      req, user, plainPassword, rawToken: invite.rawToken, companyName: userCompany,
+    });
 
     res.status(201).json({
       success: true,
-      data: { user, emailStatus: safeEmailStatus },
+      data: { user, emailStatus },
       message: emailStatus.sent
         ? `Tạo tài khoản thành công! Thông tin đăng nhập và mật khẩu đã được gửi đến email ${user.email}.`
         : 'Tạo tài khoản thành công',
@@ -762,8 +757,14 @@ const updateUserRole = async (req, res, next) => {
       targetUser.isOwner = false;
     }
 
+    const previousRole = targetUser.role;
     targetUser.role = role;
     await targetUser.save();
+    await logUserChange(
+      req, targetUser, 'UPDATE_USER_ROLE',
+      `Đổi vai trò của ${targetUser.name} từ ${ROLE_LABELS[previousRole] || previousRole} sang ${ROLE_LABELS[role]}`,
+      { from: previousRole, to: role }
+    );
 
     res.json({ success: true, data: { user: targetUser }, message: 'Cập nhật vai trò thành công' });
   } catch (error) {
@@ -830,6 +831,12 @@ const updateUserStatus = async (req, res, next) => {
       disconnectUser(targetUser._id);
     }
 
+    await logUserChange(
+      req, targetUser, 'UPDATE_USER_STATUS',
+      isActive ? `Kích hoạt lại tài khoản ${targetUser.name}` : `Vô hiệu hóa tài khoản ${targetUser.name}`,
+      { isActive: Boolean(isActive) }
+    );
+
     res.json({
       success: true,
       data: { user: targetUser },
@@ -864,6 +871,7 @@ const adminResetPassword = async (req, res, next) => {
     user.password = newPassword;
     await user.save();
     await revokeAllForUser(user._id);
+    await logUserChange(req, user, 'RESET_USER_PASSWORD', `Đặt lại mật khẩu cho ${user.name}`);
 
     // Gửi email thông báo mật khẩu mới cho thành viên
     try {
@@ -1044,6 +1052,7 @@ const updateAppPermissions = async (req, res, next) => {
 
     targetUser.appPermissions = appPermissions;
     await targetUser.save();
+    await logUserChange(req, targetUser, 'UPDATE_USER_APP_PERMISSIONS', `Đổi quyền phân hệ của ${targetUser.name}`, { appPermissions });
     res.json({ success: true, data: { user: targetUser }, message: 'Đã cập nhật quyền phân hệ' });
   } catch (error) {
     next(error);
@@ -1144,6 +1153,11 @@ const updateUserOwnerStatus = async (req, res, next) => {
       targetUser.role = 'admin'; // Owner luôn đi kèm vai trò admin
     }
     await targetUser.save();
+    await logUserChange(
+      req, targetUser, 'UPDATE_USER_OWNER',
+      isOwner ? `Chọn ${targetUser.name} làm Quản trị cấp cao (Owner)` : `Hủy quyền Quản trị cấp cao (Owner) của ${targetUser.name}`,
+      { isOwner: Boolean(isOwner) }
+    );
 
     res.json({
       success: true,
@@ -1188,9 +1202,11 @@ const updateUserEmail = async (req, res, next) => {
       return res.status(400).json({ success: false, message: 'Email này đã được sử dụng bởi tài khoản khác' });
     }
 
+    const previousEmail = targetUser.email;
     targetUser.email = email.toLowerCase().trim();
     await targetUser.save();
     await Resource.updateOne({ user: targetUser._id }, { email: targetUser.email });
+    await logUserChange(req, targetUser, 'UPDATE_USER_EMAIL', `Đổi email tài khoản của ${targetUser.name}`, { from: previousEmail, to: targetUser.email });
 
     res.json({
       success: true,
@@ -1230,6 +1246,7 @@ const disableUser2FA = async (req, res, next) => {
     targetUser.twoFactorTempSecret = undefined;
     targetUser.twoFactorBackupCodes = [];
     await targetUser.save();
+    await logUserChange(req, targetUser, 'DISABLE_USER_2FA', `Tắt xác thực hai lớp của ${targetUser.name}`);
 
     res.json({
       success: true,
@@ -1435,7 +1452,6 @@ const updateUserAppAdmin = async (req, res, next) => {
 
     try {
       const { sendNotification } = require('../services/socket.service');
-      const { logActivity } = require('../services/activityLog.service');
 
       const appLabels = (user.appAdmins || []).map((k) => (k === 'optimize' ? 'Base Optimize+' : k)).join(', ');
       // sendNotification nhận MỘT object có `recipient`. Gọi kiểu (id, {...}) thì
@@ -1452,13 +1468,7 @@ const updateUserAppAdmin = async (req, res, next) => {
         entityId: user._id,
       });
 
-      logActivity({
-        user: req.user._id,
-        action: 'UPDATE_APP_ADMIN',
-        description: `Quản trị cấp cao phân quyền App Admin cho nhân sự ${user.name} (${appLabels || 'Chưa cấp'})`,
-        entityType: 'User',
-        entityId: user._id,
-      });
+      await logUserChange(req, user, 'UPDATE_APP_ADMIN', `Phân quyền Quản trị ứng dụng cho ${user.name} (${appLabels || 'bỏ hết quyền'})`);
     } catch {
       // Non-blocking
     }
@@ -1505,6 +1515,7 @@ const updateUserSpecialGrants = async (req, res, next) => {
     const { specialGrants } = req.body;
     targetUser.specialGrants = Array.isArray(specialGrants) ? specialGrants : [];
     const user = await targetUser.save();
+    await logUserChange(req, user, 'UPDATE_USER_SPECIAL_GRANTS', `Cập nhật quyền đặc biệt của ${user.name}`, { specialGrants: user.specialGrants });
     res.json({
       success: true,
       data: { user },

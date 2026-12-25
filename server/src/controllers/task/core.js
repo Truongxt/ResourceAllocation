@@ -430,7 +430,7 @@ const createTask = async (req, res, next) => {
           tasks: createdTasks,
           count: createdTasks.length,
         },
-        message: `Đã giao công việc cho ${createdTasks.length} thành viên thành công (Base Wework Bài 19)`,
+        message: `Đã giao công việc cho ${createdTasks.length} thành viên thành công`,
       });
     }
 

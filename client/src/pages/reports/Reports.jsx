@@ -200,7 +200,7 @@ export default function Reports() {
       render: (dept) => (dept ? <Text>{dept}</Text> : '—'),
     },
     {
-      title: 'Capacity / Workload',
+      title: t('reports.columns.workloadCapacity'),
       key: 'capacity',
       render: (_, r) => (
         <Text type="secondary" style={{ fontSize: 13 }}>
@@ -353,12 +353,12 @@ export default function Reports() {
               key: 'departments',
               label: (
                 <span>
-                  <PieChartOutlined /> {t('reports.tabs.departments')} ({utilData?.byDepartment?.length || 0})
+                  <PieChartOutlined /> {t('reports.tabs.departments')} ({utilData?.departments?.length || 0})
                 </span>
               ),
               children: (
                 <Row gutter={[16, 16]}>
-                  {(utilData?.byDepartment || []).map((dept) => (
+                  {(utilData?.departments || []).map((dept) => (
                     <Col xs={24} sm={12} lg={8} key={dept.name}>
                       <Card title={dept.name} hoverable>
                         <Space orientation="vertical" style={{ width: '100%' }} size="small">
@@ -368,13 +368,13 @@ export default function Reports() {
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                             <Text type="secondary">{t('reports.avgUtilShort')}:</Text>
-                            <Text strong style={{ color: dept.avgUtil > 100 ? '#ef4444' : '#10b981' }}>
-                              {dept.avgUtil}%
+                            <Text strong style={{ color: dept.utilization > 100 ? '#ef4444' : '#10b981' }}>
+                              {dept.utilization}%
                             </Text>
                           </div>
                           <Progress
-                            percent={Math.min(dept.avgUtil, 100)}
-                            strokeColor={dept.avgUtil > 100 ? '#ef4444' : '#0284c7'}
+                            percent={Math.min(dept.utilization, 100)}
+                            strokeColor={dept.utilization > 100 ? '#ef4444' : '#0284c7'}
                             size="small"
                           />
                         </Space>

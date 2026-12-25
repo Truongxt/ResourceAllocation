@@ -337,7 +337,9 @@ export default function UserDirectoryTab({ currentUser, active = true }) {
         message.success(translate('settings.createdAnAccountForAndSentSign', { value1: values.name, value2: values.email }), 6);
       } else {
         const reason = emailStatus?.reason ? translate('settings.emailDeliveryFailed', { value1: emailStatus.reason }) : '';
-        message.warning(translate('settings.accountCreatedForTemporaryPassword', { value1: values.name, value2: reason, value3: values.password || '123456' }), 8);
+        message.warning(values.password
+          ? translate('settings.accountCreatedForTemporaryPassword', { value1: values.name, value2: reason, value3: values.password })
+          : translate('resources.inviteNotSent', { name: values.name }), 8);
       }
       setCreateModalOpen(false);
       createForm.resetFields();
@@ -1079,13 +1081,10 @@ export default function UserDirectoryTab({ currentUser, active = true }) {
               <Form.Item
                 name="password"
                 label={translate('auth.register.password')}
-                rules={[
-                  { required: true, message: translate('auth.required.password') },
-                  { min: 6, message: translate('auth.register.passwordMin') },
-                ]}
-                initialValue="123123"
+                rules={[{ min: 6, message: translate('auth.register.passwordMin') }]}
+                extra={translate('resources.passwordAutoHint')}
               >
-                <Input.Password placeholder={translate('settings.initialPassword')} />
+                <Input.Password autoComplete="new-password" placeholder={translate('settings.initialPassword')} />
               </Form.Item>
             </Col>
             <Col xs={24} sm={12}>

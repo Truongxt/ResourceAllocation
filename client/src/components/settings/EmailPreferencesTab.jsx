@@ -20,8 +20,6 @@ import {
   NotificationOutlined,
   ClockCircleOutlined,
   WarningOutlined,
-  ThunderboltOutlined,
-  FolderOpenOutlined,
   ScheduleOutlined,
   InfoCircleOutlined,
 } from '@ant-design/icons';
@@ -42,8 +40,6 @@ export default function EmailPreferencesTab({ user }) {
     task_review: true,
     task_failed: true,
     task_deadline: true,
-    optimization_applied: true,
-    project_member_added: true,
     daily_digest: false,
   });
 
@@ -134,18 +130,6 @@ export default function EmailPreferencesTab({ user }) {
       title: translate('settings.deadlineChanges'),
       desc: translate('settings.notifyMeWhenATaskDeadlineChanges'),
       icon: <ClockCircleOutlined style={{ color: '#8b5cf6', fontSize: 18 }} />,
-    },
-    {
-      key: 'optimization_applied',
-      title: translate('settings.allocationApplied'),
-      desc: translate('settings.notifyMeWhenAGaOrCsp'),
-      icon: <ThunderboltOutlined style={{ color: '#0284c7', fontSize: 18 }} />,
-    },
-    {
-      key: 'project_member_added',
-      title: translate('settings.newProjectMembership'),
-      desc: translate('settings.notifyMeWhenIJoinAProject'),
-      icon: <FolderOpenOutlined style={{ color: '#059669', fontSize: 18 }} />,
     },
     {
       key: 'daily_digest',

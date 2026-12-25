@@ -104,6 +104,38 @@ describe('Task form — focused UX', () => {
     expect(options).toHaveLength(1);
   });
 
+  it('keeps typed text when leaving the field and matches approved names', async () => {
+    const onSubmit = vi.fn();
+    renderWithProviders(<Harness knownSkillOptions={[{ value: 'SQL', label: 'SQL' }]} onSubmit={onSubmit} />);
+    await toggle();
+    await userEvent.click(screen.getByText('Thêm kỹ năng'));
+    await userEvent.type(screen.getByRole('combobox', { name: 'Tên kỹ năng' }), 'React');
+    await userEvent.click(screen.getByLabelText('Tiêu đề công việc'));
+    await waitFor(() => expect(screen.getByRole('textbox', { name: 'Tên kỹ năng' })).toHaveValue('React'));
+
+    await userEvent.click(screen.getByText('Thêm kỹ năng'));
+    await userEvent.type(screen.getByRole('combobox', { name: 'Tên kỹ năng' }), 'sql');
+    await userEvent.click(screen.getByLabelText('Tiêu đề công việc'));
+    await waitFor(() => expect(document.querySelector('.ant-select-content[title="SQL"]')).toBeInTheDocument());
+    await userEvent.click(screen.getByRole('button', { name: 'Tạo công việc' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+    expect(onSubmit.mock.calls[0][0].requiredSkills.map(s => s.name)).toEqual(['React', 'SQL']);
+  });
+
+  it('prefers the picked option over the typed text', async () => {
+    const onSubmit = vi.fn();
+    renderWithProviders(<Harness knownSkillOptions={[{ value: 'SQL', label: 'SQL' }]} onSubmit={onSubmit} />);
+    await toggle();
+    await userEvent.click(screen.getByText('Thêm kỹ năng'));
+    const field = screen.getByRole('combobox', { name: 'Tên kỹ năng' });
+    await userEvent.type(field, 'sq');
+    await userEvent.click(await screen.findByTitle('SQL'));
+    await userEvent.click(screen.getByLabelText('Tiêu đề công việc'));
+    await userEvent.click(screen.getByRole('button', { name: 'Tạo công việc' }));
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+    expect(onSubmit.mock.calls[0][0].requiredSkills[0].name).toBe('SQL');
+  });
+
   it('can replace an old custom name with an approved skill without resetting its weight', async () => {
     const onSubmit = vi.fn();
     renderWithProviders(<Harness

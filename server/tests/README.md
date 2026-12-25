@@ -75,6 +75,7 @@ thường vì MongoDB chưa chạy, hoặc máy đang quá tải (chạy ngay sa
 | `regex-search` | `regex-search.test.mjs` | Gửi `(`, `[`, `*`, `\` vào tham số tìm kiếm của 7 endpoint: phải trả 200 chứ không 500, khớp theo nghĩa đen, và mẫu ReDoS `(a+)+$` trả lời ngay |
 | `error-handler` | `error-handler.test.mjs` | Bộ bắt lỗi toàn cục ở mức đơn vị — chính nó từng ném lỗi với lỗi `insertMany` trùng khóa, trả 500 rỗng |
 | `refresh-token` | `refresh-token.test.mjs` | `classifyToken` ở mức đơn vị cho mọi nhánh, cộng gọi API thật tự giữ cookie: xoay vòng, thu hồi, phát hiện tái sử dụng, ân hạn đa tab, refresh token trong body chỉ cho client tự khai `X-Client-Type: mobile` |
+| `account-audit` | `account-audit.test.mjs` | Ai tạo được Admin, ai đổi được email đăng nhập, và vết của các thao tác tài khoản, quyền trong nhật ký |
 | `task-permissions` | `task-permissions.test.mjs` | Ma trận phân quyền thao tác trên công việc theo tài liệu Base Wework |
 | `followers` | `followers.test.mjs` | Người theo dõi: trần số lượng, ai được gỡ ai, và người theo dõi **không** sinh ra khối lượng công việc |
 | `task-failed` | `task-failed.test.mjs` | Trạng thái Thất bại: dự án phải bật, bắt buộc có lý do, không nhảy thẳng từ "Chờ đánh giá", và vết để lại trong DB |

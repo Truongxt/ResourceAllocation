@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button, Input, Select, Space } from 'antd';
 import { UnorderedListOutlined } from '@ant-design/icons';
 import { useTranslation } from 'react-i18next';
@@ -11,15 +11,17 @@ export default function RequiredSkillPicker({ options, value, onChange, ...field
   const { t } = useTranslation();
   const [manual, setManual] = useState(false);
   const [search, setSearch] = useState('');
+  const typed = useRef('');
   const query = search.trim();
   const existing = value && options.find(option => matches(option.value, value));
+
+  const approvedName = name => options.find(option => matches(option.value, name))?.value ?? name;
 
   // Preserve custom requirements when editing a previously saved task.
   if (manual || (value && !existing)) {
     const back = t('tasks.form.chooseApprovedSkill');
     const normalize = event => {
-      const name = event.target.value.trim();
-      const normalized = options.find(option => matches(option.value, name))?.value ?? name;
+      const normalized = approvedName(event.target.value.trim());
       if (normalized !== value) onChange(normalized);
     };
     return (
@@ -61,9 +63,21 @@ export default function RequiredSkillPicker({ options, value, onChange, ...field
       allowClear
       value={existing?.value || undefined}
       placeholder={t('tasks.form.chooseOrEnterSkill')}
-      showSearch={{ filterOption: false, onSearch: setSearch, searchValue: search }}
-      onOpenChange={open => { if (!open) setSearch(''); }}
+      showSearch={{
+        filterOption: false,
+        searchValue: search,
+        onSearch: text => { typed.current = text; setSearch(text); },
+      }}
+      onOpenChange={open => {
+        if (open) return;
+        // Leaving the field keeps what was typed.
+        const name = typed.current.trim();
+        typed.current = '';
+        setSearch('');
+        if (name) onChange(approvedName(name));
+      }}
       onChange={next => {
+        typed.current = '';
         setManual(next === MANUAL);
         if (next !== MANUAL || query || value) onChange(next === MANUAL ? query : next);
         setSearch('');
