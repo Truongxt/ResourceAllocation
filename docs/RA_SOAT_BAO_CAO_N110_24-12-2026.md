@@ -297,4 +297,30 @@ Trang Báo cáo: nút "Xuất CSV" không làm gì khi đang ở tab "Phân bổ
 
 ### Vẫn chưa kiểm được
 
-Nhật ký làm việc của nhóm, điểm Turnitin ngày 08/12, chữ ký, các ước tính thị trường và tài chính trong phụ lục (chỉ kiểm phép tính).
+Nhật ký làm việc của nhóm, điểm Turnitin ngày 08/12, chữ ký. Ước tính thị trường và tài chính đã kiểm ở mục 13.
+
+## 13. Kiểm số liệu kế hoạch khởi nghiệp (26/12/2026)
+
+Các phép cộng trừ, tỷ lệ, cơ cấu vốn ở PL-12, PL-15, PL-18, PL-19 đều khớp (doanh thu thuê bao tính lại lệch tối đa 1,5% do làm tròn).
+
+| # | Trước | Sau | Căn cứ |
+|---|---|---|---|
+| 1 | Hòa vốn tháng 15–16, khoảng 45 khách | Tháng 17–18, khoảng 38–40 khách | Khách tăng đều từ 18 lên 65: tháng 16 thu 112,7 triệu, tháng 17 thu 124 triệu, chi bình quân 120 triệu |
+| 2 | ROI khách hàng trên 500% | Nêu mức tiết kiệm và điều kiện hòa vốn | 2 PM × 13 giờ/quý × 200.000 đ = 5,2 triệu, phí 8,01 triệu/quý, còn thiếu 2,8 triệu |
+| 3 | LTV/CAC 6,6x, hoàn vốn 4,6 tháng, lãi gộp 88% nêu như mức chắc chắn | Ghi là kịch bản lạc quan, kèm trung vị khảo sát và kịch bản thận trọng | SaaS Capital 2025: 2,1x; KnowledgeLib: 11 tháng (SMB), lãi gộp 78%; Benchmarkit: 16 tháng |
+| 4 | Không nêu giả định lương Năm 1 | Ghi rõ hai nhà sáng lập nhận lương thấp hơn thị trường | CareerLink: junior 20–25 triệu/tháng |
+| 5 | "55-65 giờ/tuần", "giảm 50-70%" như sự thật | Ghi là ví dụ và mục tiêu cần kiểm chứng | Không có nguồn |
+| 6 | Jira + Tempo "trên 20-30 USD" | "khoảng 18-28 USD" | Khớp bảng PL-13 |
+| 7 | Quy mô thị trường không có nguồn | Thêm cơ sở ước lượng và nguồn | Bên dưới |
+
+Nguồn đã mở trang gốc:
+
+- https://www.cognitivemarketresearch.com/regional-analysis/asia-pacific-project-management-software-market-report (hai số trong cùng trang không khớp nhau: 113,49 triệu USD năm 2024 và 185,76 triệu USD năm 2025)
+- https://vneconomy.vn/doanh-nghiep-cong-nghe-kien-tao-nang-luc-canh-tranh-moi-cho-nen-kinh-te.htm
+- https://vcci.com.vn/tin-tuc/thach-thuc-muc-tieu-2-trieu-doanh-nghiep-vao-nam-2030
+- https://stealthagents.com/research/saas-startup-metrics-statistics-2026
+- https://knowledgelib.io/finance/industry-benchmarks/saas-industry-benchmarks-2026/2026
+- https://www.digitalapplied.com/blog/saas-marketing-statistics-2026-data-points-trends
+- https://www.careerlink.vn/cam-nang-luong/muc-luong-lap-trinh-vien/
+
+Chưa có thống kê trực tiếp cho 120.000 doanh nghiệp Đông Nam Á và số doanh nghiệp Việt Nam đúng cỡ 15–200 nhân sự; báo cáo đã ghi rõ đây là giả định.
