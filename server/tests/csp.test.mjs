@@ -466,4 +466,69 @@ S('Hết ngân sách tìm kiếm khác với vô nghiệm');
     'Dừng ngay khi chạm trần, không đếm vượt', `iterations=${capped.iterations}`);
 }
 
+// "Không tìm thấy giải pháp" mà không kèm lý do thì người quản lý không biết nên dời hạn,
+// thêm người hay đổi lịch nghỉ. Mỗi kiểu vô nghiệm phải nói được ai vướng và vướng vì gì.
+S('Vô nghiệm phải nói rõ lý do');
+{
+  const names = (overrides = {}) => [resource('R1', { userName: 'An', ...overrides }), resource('R2', { userName: 'Bình', ...overrides })];
+  const sized = (id, hours) => ({ ...task(id, 2, 4), estimatedHours: hours });
+  const why = async (tasks, people, options = {}) => {
+    const result = await new CSPSolver({ timeout: 5000, ...options }).solve(tasks, people);
+    return { result, text: (result.diagnostics || []).join('\n') };
+  };
+
+  const leave = [{ startDate: day(1), endDate: day(6), reason: 'Nghỉ phép' }];
+  const away = await why([task('A', 2, 4)], names({ unavailablePeriods: leave }));
+  ok(!away.result.success && /Task A/.test(away.text) && /An .*nghỉ/.test(away.text) && /Bình .*nghỉ/.test(away.text),
+    'Cả đội nghỉ phép → nêu tên từng người đang nghỉ', away.text);
+
+  const off = await why([task('A', 2, 4)], names({ availability: 'unavailable' }));
+  ok(/An .*không khả dụng/.test(off.text), 'Người bị đánh dấu không khả dụng cũng được nêu', off.text);
+
+  const mixed = await why([needing('A', 2, 4, 'React')], [
+    resource('R1', { userName: 'An', skills: [{ name: 'React', level: 4 }], unavailablePeriods: leave }),
+    resource('R2', { userName: 'Bình' }),
+  ]);
+  ok(/An .*nghỉ/.test(mixed.text) && /Bình không đạt yêu cầu kỹ năng/.test(mixed.text),
+    'Mỗi người một lý do khác nhau thì nêu đủ cả hai', mixed.text);
+
+  const undated = { ...sized('A', 50), startDate: undefined, endDate: undefined };
+  const big = await why([undated], names());
+  ok(/An thiếu 10h/.test(big.text), 'Việc chưa xếp lịch quá lớn cũng nêu số giờ thiếu', big.text);
+
+  // 3 × 30h = 90h, hai người còn 80h: cộng giờ là thấy ngay không đủ.
+  const joint = await why([sized('A', 30), sized('B', 30), sized('C', 30)], names());
+  ok(/90h/.test(joint.text) && /80h/.test(joint.text) && /Task A/.test(joint.text) && /An, Bình/.test(joint.text),
+    'Từng việc vừa nhưng tổng giờ vượt sức cả nhóm → nêu số giờ cần và còn trống', joint.text);
+
+  // 3 × 25h = 75h < 80h: đủ giờ trên giấy, nhưng không ai ôm được hai việc 25h.
+  const packing = await why([sized('A', 25), sized('B', 25), sized('C', 25)], names());
+  ok(packing.result.exhaustive === true && /75h/.test(packing.text) && /giao trọn cho một người/.test(packing.text),
+    'Đủ tổng giờ nhưng không chia trọn việc được → nói đúng lý do', packing.text);
+
+  // Người ngoài nhóm có kỹ năng còn rảnh cũng không cứu được: chỉ tính người làm được việc.
+  const scarce = await why([1, 2].map((i) => ({ ...needing(`N${i}`, 2, 4, 'React'), estimatedHours: 30 })), [
+    resource('R1', { userName: 'An', skills: [{ name: 'React', level: 4 }] }),
+    resource('R2', { userName: 'Bình' }),
+  ]);
+  ok(/60h/.test(scarce.text) && /40h/.test(scarce.text) && !/Bình/.test(scarce.text),
+    'Chỉ cộng giờ của người đủ kỹ năng', scarce.text);
+
+  const chain = await why([task('A', 1, 10), task('B', 5, 15, ['A'])], [resource('R1', { userName: 'An' })]);
+  ok(/Task A/.test(chain.text) && /Task B/.test(chain.text) && /phụ thuộc/.test(chain.text),
+    'Hai việc phụ thuộc chồng lịch mà chỉ có một người → nêu đúng cặp việc', chain.text);
+
+  // Ba việc nhẹ đôi một phụ thuộc và chồng lịch, chỉ có hai người: giờ còn thừa, vướng là do H4.
+  const triangle = await why([task('A', 2, 4), task('B', 2, 4, ['A']), task('C', 2, 4, ['A', 'B'])], names());
+  ok(triangle.result.exhaustive === true && /phụ thuộc/.test(triangle.text) && !/giờ trống lẻ/.test(triangle.text),
+    'Vướng vì phụ thuộc thì không đổ cho giờ trống', triangle.text);
+
+  // Hết ngân sách thì chưa biết có vô nghiệm hay không: không được khẳng định là không chia được.
+  const cut = await why([sized('A', 8), sized('B', 8), sized('C', 8)], names(), { maxIterations: 1 });
+  ok(cut.result.stopReason === 'maxIterations' && cut.text === '', 'Hết ngân sách → không bịa lý do vô nghiệm', cut.text);
+
+  const fine = await why([sized('A', 8)], names());
+  ok(fine.result.success && fine.text === '', 'Có lời giải thì không có dòng chẩn đoán', fine.text);
+}
+
 process.exit(summary() === 0 ? 0 : 1);

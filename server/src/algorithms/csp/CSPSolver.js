@@ -85,7 +85,7 @@ class CSPSolver {
       return {
         ...this._emptyResult('Ràng buộc quá chặt, không tìm thấy giải pháp'),
         infeasibleTasks: prepared.emptyAfterPropagation.map((t) => tasks[t].title || `Task ${t}`),
-        diagnostics: this._explainFailure(tasks, resources),
+        diagnostics: this._explainFailure(tasks, resources, { stuck: prepared.emptyAfterPropagation }),
         solveTime: Date.now() - startTime,
       };
     }
@@ -140,7 +140,7 @@ class CSPSolver {
         ...this._emptyResult(message),
         stopReason: this._stopReason,
         exhaustive: !this._stopReason,
-        diagnostics: this._explainFailure(tasks, resources),
+        diagnostics: this._explainFailure(tasks, resources, { proven: !this._stopReason }),
         iterations: this._iterations,
         solveTime,
       };
@@ -659,9 +659,14 @@ class CSPSolver {
    *
    * "Không tìm thấy giải pháp" là một câu đúng nhưng vô dụng: người dùng không biết
    * nên tuyển thêm người, dời hạn, hay hạ yêu cầu kỹ năng. Hàm này chỉ ra ai đã kín
-   * chỗ và mỗi công việc kẹt vì thiếu bao nhiêu giờ hoặc thiếu kỹ năng gì.
+   * chỗ và mỗi công việc kẹt vì thiếu giờ, thiếu kỹ năng hay vướng lịch nghỉ. Khi
+   * từng việc đều có người nhận được, nó chỉ ra nhóm việc gộp lại thì không đủ chỗ.
+   *
+   * @param {Object}   context
+   * @param {number[]} context.stuck  công việc hết ứng viên sau khi lan truyền ràng buộc
+   * @param {boolean}  context.proven đã thử hết mọi cách chia (khác với hết ngân sách)
    */
-  _explainFailure(tasks, resources) {
+  _explainFailure(tasks, resources, { stuck = [], proven = false } = {}) {
     const lines = [];
     const nameOf = (r, i) => r.userName || r.position || `Nhân sự ${i + 1}`;
     const round1 = (n) => Math.round(n * 10) / 10;
@@ -682,15 +687,26 @@ class CSPSolver {
     });
 
     // Từng công việc vướng ở đâu
+    const candidates = tasks.map(() => []);
+    const blockedTasks = new Set();
     tasks.forEach((task, t) => {
       const demand = weeklyDemandOf(task);
       const needed = round1(Math.max(demand.peakWeekHours, demand.unscheduledHours));
       const blockers = [];
+      // Việc đang chờ duyệt giữ nguyên người làm nên chỉ còn đúng một ứng viên.
+      const lockedIdx = lockedAssigneeIndex(task, resources);
 
       resources.forEach((r, i) => {
         const capacity = capOf(r);
-        if (computeSkillMatch(task, r) < this.minSkillMatchThreshold) {
+        if (lockedIdx >= 0 && i !== lockedIdx) return;
+        if (lockedIdx < 0 && computeSkillMatch(task, r) < this.minSkillMatchThreshold) {
           blockers.push(`${nameOf(r, i)} không đạt yêu cầu kỹ năng`);
+          return;
+        }
+        if (lockedIdx < 0 && !this._checkAvailabilityConstraint(r, task)) {
+          blockers.push(r.availability === 'unavailable'
+            ? `${nameOf(r, i)} đang không khả dụng`
+            : `${nameOf(r, i)} có lịch nghỉ trùng thời gian làm việc`);
           return;
         }
         const committed = this._committedLoads && this._committedLoads[i];
@@ -699,11 +715,17 @@ class CSPSolver {
           const total = ((committed && committed.weeks.get(week)) || 0) + hours;
           if (total - capacity > shortfall) shortfall = total - capacity;
         }
+        // Việc chưa xếp lịch được coi như dồn vào một tuần, giống lúc tìm kiếm.
+        const unscheduled = ((committed && committed.unscheduled) || 0) + demand.unscheduledHours;
+        if (demand.unscheduledHours > 0) shortfall = Math.max(shortfall, unscheduled - capacity);
+
         if (shortfall > 0) blockers.push(`${nameOf(r, i)} thiếu ${round1(shortfall)}h năng lực tuần`);
+        else candidates[t].push(i);
       });
 
       // Chỉ báo những việc mà KHÔNG ai nhận nổi — việc còn ứng viên thì không phải nút thắt.
-      if (resources.length > 0 && blockers.length === resources.length) {
+      if (resources.length > 0 && !candidates[t].length) {
+        blockedTasks.add(t);
         lines.push(
           `Công việc "${task.title || `Task ${t + 1}`}" cần ${needed}h trong tuần cao điểm — ` +
           `không ai nhận được: ${blockers.join('; ')}.`
@@ -711,7 +733,101 @@ class CSPSolver {
       }
     });
 
+    // Còn người nhận được, nhưng H4 cấm giao cùng người với việc phụ thuộc chồng lịch.
+    const titleOf = (t) => `"${tasks[t].title || `Task ${t + 1}`}"`;
+    const listOf = (items) => items.slice(0, 5).join(', ') + (items.length > 5 ? ` và ${items.length - 5} mục khác` : '');
+    const stuckByDependency = stuck.filter((t) => !blockedTasks.has(t) && this._conflicts[t].size);
+    stuckByDependency.forEach((t) => {
+      lines.push(
+        `Công việc ${titleOf(t)} phụ thuộc và chồng lịch với ${listOf([...this._conflicts[t]].map(titleOf))} ` +
+        `nên không giao cùng một người, nhưng chỉ có ${listOf(candidates[t].map((i) => nameOf(resources[i], i)))} nhận được.`
+      );
+    });
+
+    const dependencyPairs = [];
+    this._conflicts.forEach((others, t) => others.forEach((o) => {
+      if (t < o) dependencyPairs.push(`${titleOf(t)} và ${titleOf(o)}`);
+    }));
+
+    // Từng việc đều vừa sức ai đó, nhưng gộp lại thì không đủ chỗ.
+    const tight = this._tightestWeek(tasks, resources, candidates);
+    if (tight) {
+      const needed = round1(tight.needed);
+      const left = round1(tight.left);
+      // Mốc tuần là thứ Hai, lưu dạng mili giây.
+      const monday = new Date(tight.week);
+      const twoDigits = (n) => String(n).padStart(2, '0');
+      const when = tight.week === null
+        ? 'Phần việc chưa xếp lịch'
+        : `Tuần ${twoDigits(monday.getDate())}/${twoDigits(monday.getMonth() + 1)}`;
+      const summary = `${when}: ${tight.tasks.length} công việc (${listOf(tight.tasks.map(titleOf))}) cần ${needed}h, ` +
+        `những người nhận được (${listOf(tight.people.map((i) => nameOf(resources[i], i)))}) còn trống ${left}h`;
+      if (needed > left) {
+        lines.push(`${summary}. Cần dời lịch bớt việc hoặc thêm người.`);
+      } else if (proven && !blockedTasks.size && !dependencyPairs.length) {
+        lines.push(
+          `Từng công việc đều có người nhận được nhưng không xếp được cùng lúc. Căng nhất là ${summary.charAt(0).toLowerCase()}${summary.slice(1)}; ` +
+          'mỗi việc phải giao trọn cho một người nên giờ trống lẻ không dùng hết.'
+        );
+      }
+    }
+
+    // Đã thử hết mà giờ vẫn đủ: thủ phạm có thể là H4, một mình hoặc cùng với năng lực tuần.
+    if (proven && !blockedTasks.size && dependencyPairs.length && !(tight && tight.needed > tight.left)) {
+      lines.push(
+        `Các công việc phụ thuộc và chồng lịch phải giao cho người khác nhau (${listOf(dependencyPairs)}); ` +
+        'không có cách chia nào vừa thỏa điều này vừa giữ mỗi người trong năng lực tuần.'
+      );
+    }
+
     return lines;
+  }
+
+  /**
+   * Tuần có tỉ lệ "giờ cần / giờ còn trống" cao nhất, xét trên từng nhóm người nhận được việc.
+   *
+   * Với mỗi nhóm ứng viên U, lấy mọi việc mà ứng viên của nó nằm trọn trong U: số giờ đó chỉ
+   * có thể rơi vào U, nên cần nhiều hơn chỗ trống của U là chắc chắn vô nghiệm.
+   */
+  _tightestWeek(tasks, resources, candidates) {
+    const UNSCHEDULED = null;
+    const demands = tasks.map((task) => weeklyDemandOf(task));
+    const groups = new Map();
+    candidates.forEach((people) => {
+      if (people.length) groups.set(people.join(','), people);
+    });
+
+    let worst = null;
+    for (const people of groups.values()) {
+      const inGroup = new Set(people);
+      const needed = new Map();
+      const add = (week, hours, t) => {
+        if (!(hours > 0)) return;
+        const entry = needed.get(week) || { hours: 0, tasks: [] };
+        entry.hours += hours;
+        entry.tasks.push(t);
+        needed.set(week, entry);
+      };
+      candidates.forEach((own, t) => {
+        if (!own.length || !own.every((i) => inGroup.has(i))) return;
+        for (const [week, hours] of demands[t].weeks) add(week, hours, t);
+        add(UNSCHEDULED, demands[t].unscheduledHours, t);
+      });
+
+      for (const [week, entry] of needed) {
+        if (entry.tasks.length < 2) continue;
+        const left = people.reduce((sum, i) => {
+          const committed = this._committedLoads && this._committedLoads[i];
+          const used = !committed ? 0 : week === UNSCHEDULED ? committed.unscheduled : committed.weeks.get(week) || 0;
+          return sum + Math.max(0, (resources[i].maxCapacity ?? 40) * (resources[i].fte ?? 1) - used);
+        }, 0);
+        const ratio = entry.hours / Math.max(left, 1e-9);
+        if (!worst || ratio > worst.ratio + 1e-9) {
+          worst = { ratio, week, needed: entry.hours, left, tasks: entry.tasks, people };
+        }
+      }
+    }
+    return worst;
   }
 
   _emptyResult(message) {

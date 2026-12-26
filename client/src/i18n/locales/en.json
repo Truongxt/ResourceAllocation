@@ -1534,7 +1534,7 @@
     "allocationReverted": "Allocation reverted",
     "generationFitness": "Generation {{value1}} · Fitness = {{value2}}",
     "tryExtendingDeadlinesAddingQualifiedStaffOr": "Try extending deadlines, adding qualified staff or lowering skill requirements.",
-    "thisPlanExceedsSomeTeamMembersCapacity": "This plan exceeds some team members’ capacity",
+    "thisPlanExceedsSomeTeamMembersCapacity": "This plan may not meet every constraint",
     "noAllocationPlanFound": "No allocation plan found",
     "optimizeAccessRequired": "Optimize+ access required",
     "unableToComparePlans": "Unable to compare plans",

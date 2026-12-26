@@ -1534,7 +1534,7 @@
     "allocationReverted": "Đã hoàn tác phân bổ",
     "generationFitness": "Thế hệ {{value1}}: Fitness = {{value2}}",
     "tryExtendingDeadlinesAddingQualifiedStaffOr": "Hãy thử nới hạn công việc, bổ sung nhân sự có kỹ năng phù hợp, hoặc giảm mức kỹ năng yêu cầu.",
-    "thisPlanExceedsSomeTeamMembersCapacity": "Phương án này vượt năng lực của một số nhân sự",
+    "thisPlanExceedsSomeTeamMembersCapacity": "Phương án này có thể chưa đáp ứng hết ràng buộc",
     "noAllocationPlanFound": "Không tìm được phương án phân bổ",
     "optimizeAccessRequired": "Chưa được cấp quyền Base Optimize+",
     "unableToComparePlans": "Lỗi khi so sánh đối sánh",
