@@ -324,3 +324,21 @@ Nguồn đã mở trang gốc:
 - https://www.careerlink.vn/cam-nang-luong/muc-luong-lap-trinh-vien/
 
 Chưa có thống kê trực tiếp cho 120.000 doanh nghiệp Đông Nam Á và số doanh nghiệp Việt Nam đúng cỡ 15–200 nhân sự; báo cáo đã ghi rõ đây là giả định.
+
+## 14. Nhận xét của giảng viên hướng dẫn và người đánh giá (26/12/2026)
+
+Đã chép nguyên văn hai phiếu vào trang Nhận xét ở đầu báo cáo: ThS. Bùi Đình Tiền (ngày 17/12/2026) vào trang giáo viên hướng dẫn, TS. Nguyễn Vũ Lâm (vai trò ghi trên phiếu: Thành viên 1, phiếu chưa điền ngày) vào trang phản biện 1. Chỗ ký để trống.
+
+| Góp ý | Báo cáo hiện tại |
+|---|---|
+| Thêm ví dụ cho các công thức đánh giá | Mới có ví dụ cho SkillMatch (2.2); hàm thích nghi (2.11) chưa có |
+| Làm rõ lợi ích ở 20 việc × 12 người | Đã nêu ở mục 4.6 và 5.1: fitness gần bằng nhau, dừng sớm hơn khoảng 37% số thế hệ. GA nay là 0,8068 (phiếu ghi 0,8070 theo bản cũ) |
+| Quy mô nhỏ, chưa thử dữ liệu doanh nghiệp | Đã đo tới 1.000 việc × 200 người; mục 5.2 chưa ghi hạn chế về dữ liệu doanh nghiệp thực |
+| Nội dung bổ sung theo đợt | Không còn "chín giai đoạn", "gộp nhánh"; còn vài câu kiểu "trước bản sửa", "bản cũ" ở mục 2.6, 4.3, 4.6 |
+
+Đo thêm cỡ 100 việc × 50 người, 30 bộ dữ liệu, `docs/paper/run-scale-benchmark.js` (thời gian Hybrid gồm cả bước lọc miền, chưa gồm lần giải CSP riêng khi gọi API):
+
+| Cấu hình GA | GA (ms) | Hybrid (ms) | Fitness GA | Fitness Hybrid | Hybrid điểm cao hơn |
+|---|---|---|---|---|---|
+| 80 cá thể, 250 thế hệ | 264 ± 23 | 205 ± 87 | 0,861 | 0,874 | 30/30 bộ |
+| 100 cá thể, 500 thế hệ (mặc định) | 606 ± 51 | 267 ± 143 | 0,869 | 0,876 | 26/30 bộ |
