@@ -329,12 +329,14 @@ Chưa có thống kê trực tiếp cho 120.000 doanh nghiệp Đông Nam Á và
 
 Đã chép nguyên văn hai phiếu vào trang Nhận xét ở đầu báo cáo: ThS. Bùi Đình Tiền (ngày 17/12/2026) vào trang giáo viên hướng dẫn, TS. Nguyễn Vũ Lâm (vai trò ghi trên phiếu: Thành viên 1, phiếu chưa điền ngày) vào trang phản biện 1. Chỗ ký để trống.
 
-| Góp ý | Báo cáo hiện tại |
+| Góp ý | Đã sửa trong báo cáo |
 |---|---|
-| Thêm ví dụ cho các công thức đánh giá | Mới có ví dụ cho SkillMatch (2.2); hàm thích nghi (2.11) chưa có |
-| Làm rõ lợi ích ở 20 việc × 12 người | Đã nêu ở mục 4.6 và 5.1: fitness gần bằng nhau, dừng sớm hơn khoảng 37% số thế hệ. GA nay là 0,8068 (phiếu ghi 0,8070 theo bản cũ) |
-| Quy mô nhỏ, chưa thử dữ liệu doanh nghiệp | Đã đo tới 1.000 việc × 200 người; mục 5.2 chưa ghi hạn chế về dữ liệu doanh nghiệp thực |
-| Nội dung bổ sung theo đợt | Không còn "chín giai đoạn", "gộp nhánh"; còn vài câu kiểu "trước bản sửa", "bản cũ" ở mục 2.6, 4.3, 4.6 |
+| Thêm ví dụ cho các công thức đánh giá | Mục 2.5.2 có ví dụ tính F cho 3 việc × 2 người: chia hợp lý 0,788, dồn một người 0,542 (tính bằng chính `scoring.js`) |
+| Làm rõ lợi ích ở 20 việc × 12 người | Mục 4.6 và 5.1 nói thẳng: lợi ích là dừng sớm hơn khoảng 37% số thế hệ, không phải điểm cao hơn. GA nay là 0,8068 (phiếu ghi 0,8070 theo bản cũ) |
+| Quy mô nhỏ, chưa thử dữ liệu doanh nghiệp | Mục 4.6.3 thêm cỡ 100 × 50; mục 5.2 ghi hạn chế chưa chạy thử với doanh nghiệp thật |
+| Nội dung bổ sung theo đợt | Đã viết lại các câu "trước bản sửa", "bản cũ", "bộ sinh cũ", "sau đợt nâng cấp" ở mục 2.6, 4.3, 4.6 và Bảng 4-18 |
+
+Câu hỏi về bài toán vô nghiệm: `CSPSolver._explainFailure` nay nêu được cả lý do nghỉ phép/không khả dụng, việc chưa xếp lịch quá lớn, nhóm việc gộp lại vượt giờ còn trống trong tuần và các cặp việc phụ thuộc phải khác người. Hết ngân sách tìm kiếm thì không khẳng định vô nghiệm. Kiểm thử ở `server/tests/csp.test.mjs`, mục 4.3.2 của báo cáo mô tả lại.
 
 Đo thêm cỡ 100 việc × 50 người, 30 bộ dữ liệu, `docs/paper/run-scale-benchmark.js` (thời gian Hybrid gồm cả bước lọc miền, chưa gồm lần giải CSP riêng khi gọi API):
 
