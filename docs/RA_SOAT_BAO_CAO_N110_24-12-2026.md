@@ -358,3 +358,12 @@ Báo cáo còn 134 trang (trước: 169 trang). Bản đã nộp Turnitin là b�
 - Bảng 4.4 đến 4.9 giữ đủ 45 ca, bỏ cột "Dữ liệu đầu vào" và "Kết quả thực tế".
 - Phụ lục A chỉ giữ thông tin chung và kế hoạch; các phần trùng Lời mở đầu, Chương 1, 2, 4 đã bỏ. Nhật ký không đổi.
 - Viết gọn mục 1.4, 2.9.5, 3.4, 3.11, 3.12, 4.2 đến 4.6, Chương 5 và phần mở đầu, kết luận của phụ lục C. Vài số đo phụ ở mục 4.6 không còn nêu (thời gian ở cỡ 100 × 50, fitness khi chạy cấu hình mặc định của API, bộ nhớ, số người quá tải trung bình của GA).
+
+## 16. Đối chiếu lại sơ đồ use case tổng với code (27/12/2026)
+
+Đọc quan hệ từ file draw.io đã xuất, so với route, controller và giao diện. Sửa thẳng trên hình, bỏ các đoạn ghi chú quanh Hình 3.1 và Bảng 3.2.
+
+- Dịch vụ email: vẽ đủ 13 quan hệ (UC-04, 06, 17, 21, 24, 25, 26, 27, 35, 37, 38, 49, 61). Tác nhân này được vẽ ở cả hai bên khung để đường nối không cắt ngang hình; vẫn tính là một tác nhân.
+- UC-30 Tạo tài khoản khách mời chuyển sang Quản trị viên: server cho cả Quản lý dự án, nhưng giao diện chỉ có nút trong tab của Quản trị viên.
+- Bỏ "Tính lại tải toàn hệ thống" vì chỉ có API, giao diện không có nút; còn 75 use case, Đăng xuất đổi mã từ UC-76 thành UC-73. Bảng 1.1 và mục 1.4.2 bỏ cụm từ tương ứng.
+- Chưa sửa trong code: trang Nhân sự vẫn hiện nút xóa nhân sự và xóa phòng ban cho Quản lý dự án, bấm vào thì server trả 403.

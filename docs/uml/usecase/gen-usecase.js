@@ -28,7 +28,7 @@ const GLYPH = { 222: "iỉịlj", 278: "IÍÌỈĨỊíìĩtf /,", 333: "r()-", 
 const CW = {}; for (const [w, s] of Object.entries(GLYPH)) for (const c of s) CW[c] = +w / 1000;
 const tw = (s) => [...s].reduce((a, c) => a + (CW[c] || 0.556), 0);
 
-// ---- Dữ liệu use case: khóa là SỐ use case (UC-01…UC-76 trong Bảng 3.2), mỗi chức năng một use case ----
+// ---- Dữ liệu use case: khóa là SỐ use case (UC-01…UC-75 trong Bảng 3.2), mỗi chức năng một use case ----
 const LABEL = {
   1: 'Đăng ký công ty\n(tạo Chủ sở hữu)', 2: 'Đăng nhập', 3: 'Xác minh mã\nxác thực hai lớp', 4: 'Xác thực OTP email\n(đăng ký, đăng nhập)',
   5: 'Đăng nhập bằng liên kết\ntrong email', 6: 'Cập nhật trạng thái\ncông việc được giao', 7: 'Bình luận\ncông việc', 8: 'Xem lịch\ncông việc',
@@ -47,7 +47,7 @@ const LABEL = {
   59: 'Quản lý phiên\nđăng nhập', 60: 'Quản lý xác thực\nhai lớp', 61: 'Cấu hình email\nnhận tin', 62: 'Quản lý thành viên\ndự án',
   63: 'Phân quyền dự án', 64: 'Nhân bản dự án', 65: 'Tạo dự án từ mẫu', 66: 'Quản lý nhóm\ncông việc', 67: 'Quản lý phụ thuộc\ncông việc',
   68: 'Bàn giao hàng loạt\ndự án', 69: 'Quản lý ma trận\nkỹ năng', 70: 'Theo dõi năng suất\nnhân sự', 71: 'Phân quyền\nngười dùng',
-  72: 'Xóa phòng ban', 73: 'Tính lại tải\ntoàn hệ thống', 74: 'Xóa nhật ký hoạt động\ncông ty', 75: 'Cấp quyền đặc biệt', 76: 'Đăng xuất',
+  72: 'Xóa phòng ban', 73: 'Đăng xuất', 74: 'Xóa nhật ký hoạt động\ncông ty', 75: 'Cấp quyền đặc biệt',
 };
 const PAD = 8;                                   // khoảng hở giữa chữ và mép elip
 /** Cỡ chữ lớn nhất để các dòng nằm gọn trong elip (rx, ry), tính theo góc ngoài của từng dòng. */
@@ -67,11 +67,12 @@ for (const [n, t] of Object.entries(LABEL)) {
   if (SHAPE[n].fs < FS_MIN) { SHAPE[n].ry = RY2 + 3; SHAPE[n].fs = fit(two, RX, RY2 + 3); }
 }
 
-const MEMBER = [6, 50, 7, 51, 52, 53, 8, 54, 55, 9, 10, 11, 56, 12, 57, 13, 14, 58, 59, 60, 61, 15, 16, 17, 76];
+// UC-17, 06, 61 đặt cuối cột và UC-37, 38 đặt đầu cột dưới để nằm cạnh tác nhân Dịch vụ email bên trái
+const MEMBER = [50, 7, 51, 52, 53, 8, 54, 55, 9, 10, 11, 56, 12, 57, 13, 15, 16, 14, 58, 59, 60, 73, 17, 6, 61];
 const JOBS = [47, 48, 49];
-const PM_ABOVE = [18, 19, 64, 65, 62, 63, 20, 21, 22, 66, 67, 23, 24, 25, 68, 26, 69, 27, 28, 29, 70, 30];
+const PM_ABOVE = [18, 19, 64, 65, 62, 63, 20, 21, 22, 66, 67, 23, 24, 25, 68, 26, 69, 27, 28, 29, 70];
 const PM_BELOW = [31, 32, 33, 34, 35, 36];
-const ADMIN = [37, 71, 38, 39, 72, 40, 73, 41, 74, 42, 43];
+const ADMIN = [37, 38, 71, 30, 39, 72, 40, 41, 74, 42, 43];
 const OWNER = [44, 75, 45, 46];
 const PM = [...PM_ABOVE, ...PM_BELOW];
 const BELOW_BASE = [13, 19, 22, 33];             // use case «extend» đặt ngay dưới use case gốc
@@ -94,12 +95,14 @@ const ACTORS = {
   member: [LX, mid(MEMBER), '«primary»\nThành viên'], guest: [LX, HY, '«primary»\nNgười chưa\nđăng nhập'],
   admin: [LX, mid(ADMIN), '«primary»\nQuản trị viên'], owner: [RXA - 10, mid(OWNER) - 40, '«primary»\nChủ sở hữu'],
   sched: [RXA - 12, UC[48][1] + 14, '«secondary»\nBộ lập lịch\n(job định kỳ)'], mail: [RXA + 8, UC[68][1] - 60, '«secondary»\nDịch vụ\nemail'],
+  // cùng tác nhân Dịch vụ email, vẽ lặp ở bên trái để đường nối không cắt ngang khung
+  mail2: [LX - 18, HY - 275, '«secondary»\nDịch vụ\nemail'],
   pm: [RXA, HY + 40, '«primary»\nQuản lý\ndự án'],
 };
 const ASSOC = [
   ...MEMBER.map((u) => ['member', u]), ...PM.map((u) => ['pm', u]), ...ADMIN.map((u) => ['admin', u]), ...OWNER.map((u) => ['owner', u]),
-  ['guest', 1], ['guest', 2], ...JOBS.map((u) => ['sched', u]), ['mail', 49], ['mail', 26], ['mail', 27], ['mail', 4],
-]; // Dịch vụ email còn là tác nhân phụ của UC-37, UC-38 và UC-61 (cột đối diện), ghi ở Bảng 3.2
+  ['guest', 1], ['guest', 2], ...JOBS.map((u) => ['sched', u]), ...[49, 21, 24, 25, 26, 27, 4, 35].map((u) => ['mail', u]), ...[61, 17, 6, 37, 38].map((u) => ['mail2', u]),
+]; // Dịch vụ email: mọi use case có gửi thư (OTP, tài khoản mới, đặt lại mật khẩu, thư thử, thông báo công việc, bản tin)
 const EXT_ALL = [13, 19, 64, 65, 22, 33];
 const NEED_LOGIN = [...MEMBER, ...PM, ...ADMIN, ...OWNER].filter((u) => !EXT_ALL.includes(u));
 const EXTEND = [[3, 2], [4, 2], [5, 2], [4, 1], [13, 57], [19, 18], [22, 21], [33, 32]]; // [mở rộng, gốc], đường thẳng

@@ -3,7 +3,7 @@
  *
  *   node chung-minh.js      # ghi chung-minh-usecase.md cạnh file này (và in tóm tắt)
  *
- * Với mỗi use case (UC-01…UC-76 trong Bảng 3-4) script tự tìm trong mã nguồn:
+ * Với mỗi use case (UC-01…UC-75 trong Bảng 3-4) script tự tìm trong mã nguồn:
  *   1. endpoint thật (file route : dòng)                 — regex trên server/src/routes
  *   2. chốt chặn quyền ở route (authorize, can…, …)     — đọc đúng câu lệnh router.<method>(...)
  *   3. kiểm tra quyền thêm trong controller (nếu có)     — regex trong thân hàm
@@ -84,7 +84,7 @@ const UCS = [
   [27, 'Nhập nhân sự từ tệp CSV', [R('resource', 'POST /')], [], [X('client/src/components/resources/CsvImportModal.jsx', /csv/i, 'hộp thoại nhập CSV'), X('client/src/pages/resources/Resources.jsx', /const handleImportCSV/, 'xử lý nhập CSV (tạo từng nhân sự qua POST /resources)')]],
   [28, 'Duyệt hoặc trả lại đánh giá năng lực', [R('resource', 'GET /evaluations/pending'), R('resource', 'GET /:id/evaluation'), R('resource', 'PUT /:id/manager-evaluation')], [], []],
   [29, 'Theo dõi tải nhân sự', [R('analytics', 'GET /workload-trend'), R('analytics', 'GET /workload-history'), R('resource', 'GET /stats/summary')], [C('server/src/controllers/resource.controller.js', 'getResourceSummary', /getUserAnalyticsScope/, 'thống kê nhân sự tự thu hẹp theo phạm vi của người gọi')], []],
-  [30, 'Tạo tài khoản khách mời', [R('auth', 'POST /guests'), R('auth', 'GET /guests')], [], []],
+  [30, 'Tạo tài khoản khách mời', [R('auth', 'POST /guests'), R('auth', 'GET /guests')], [], [X('client/src/pages/settings/Settings.jsx', /const canManageUsers = isAdmin/, 'giao diện chỉ hiện tab Phân quyền ứng dụng (nơi có nút tạo khách mời) cho Quản trị viên')]],
   [31, 'Sửa phòng ban', [R('department', 'PUT /:id'), R('department', 'GET /'), R('department', 'GET /:id')], [], []],
   [32, 'Chạy tối ưu hóa phân bổ', [R('optimization', 'POST /run/genetic'), R('optimization', 'POST /run/csp'), R('optimization', 'POST /run/hybrid'), R('optimization', 'GET /readiness')], [], [X('server/src/routes/optimization.routes.js', /resolveOptimizeScope\(req\.user\)/, 'chặn 403 nếu chưa có quyền dùng tối ưu hóa; PM chỉ trong phạm vi dự án mình quản lý')]],
   [33, 'So sánh các phương án', [R('optimization', 'GET /compare'), R('optimization', 'GET /history'), R('optimization', 'GET /:id'), R('analytics', 'GET /optimization-comparison/:id')], [], [X('server/src/routes/optimization.routes.js', /resolveOptimizeScope\(req\.user\)/, 'chặn 403 nếu chưa có quyền dùng tối ưu hóa; PM chỉ trong phạm vi dự án mình quản lý')]],
@@ -127,20 +127,20 @@ const UCS = [
   [70, 'Theo dõi năng suất nhân sự', [R('resource', 'GET /productivity/summary')], [], []],
   [71, 'Phân quyền người dùng', [R('auth', 'PUT /users/:id/role'), R('auth', 'PUT /users/:id/app-permissions')], [], []],
   [72, 'Xóa phòng ban', [R('department', 'DELETE /:id')], [], []],
-  [73, 'Tính lại tải toàn hệ thống', [R('resource', 'POST /recalculate-workload')], [], []],
+  [73, 'Đăng xuất', [R('auth', 'POST /logout')], [], []],
   [74, 'Xóa nhật ký hoạt động công ty', [R('activityLog', 'DELETE /')], [], []],
   [75, 'Cấp quyền đặc biệt', [R('auth', 'PUT /users/:id/special-grants')], [C('server/src/controllers/auth.controller.js', 'updateUserSpecialGrants', /!req\.user\.isOwner/, 'cấp quyền đặc biệt: chỉ Owner')], []],
-  [76, 'Đăng xuất', [R('auth', 'POST /logout')], [], []],
 ];
 
 // tác nhân trên sơ đồ theo nhóm số thứ tự (đúng như Bảng 3-4)
-// UC-50…76 là phần tách ra từ use case cũ nên cùng tác nhân với use case gốc
-const SPLIT_FROM = { 50: 6, 51: 7, 52: 7, 53: 7, 54: 8, 55: 8, 56: 11, 57: 12, 58: 14, 59: 14, 60: 14, 61: 14, 62: 18, 63: 18, 64: 19, 65: 19, 66: 21, 67: 21, 68: 25, 69: 26, 70: 29, 71: 37, 72: 39, 73: 40, 74: 41, 75: 44, 76: 2 };
-const diagramActor = (n0) => { const n = n0 === 76 ? 6 : (SPLIT_FROM[n0] || n0); return (n <= 5 ? 'Người chưa đăng nhập' : n <= 17 ? 'Thành viên' : n <= 36 ? 'Quản lý dự án' : n <= 43 ? 'Quản trị viên' : n <= 46 ? 'Chủ sở hữu' : 'Bộ lập lịch'); };
+// UC-50…75 là phần tách ra từ use case cũ nên cùng tác nhân với use case gốc
+const SPLIT_FROM = { 50: 6, 51: 7, 52: 7, 53: 7, 54: 8, 55: 8, 56: 11, 57: 12, 58: 14, 59: 14, 60: 14, 61: 14, 62: 18, 63: 18, 64: 19, 65: 19, 66: 21, 67: 21, 68: 25, 69: 26, 70: 29, 71: 37, 72: 39, 73: 14, 74: 41, 75: 44 };
+const diagramActor = (n0) => { const n = n0 === 30 ? 37 : (SPLIT_FROM[n0] || n0); return (n <= 5 ? 'Người chưa đăng nhập' : n <= 17 ? 'Thành viên' : n <= 36 ? 'Quản lý dự án' : n <= 43 ? 'Quản trị viên' : n <= 46 ? 'Chủ sở hữu' : 'Bộ lập lịch'); };
 const LEVEL = { 'Người chưa đăng nhập': 0, 'Thành viên': 0, 'Quản lý dự án': 1, 'Quản trị viên': 2, 'Chủ sở hữu': 3, 'Bộ lập lịch': 0 };
 const CTX = /^can[A-Z]|^authorizeApplyOptimization$/;
 const routeLevel = (guards, actor) => { const a = guards.find((g) => g.startsWith('authorize(')); if (!a) return guards.some((g) => CTX.test(g)) ? LEVEL[actor] : 0; return /project_manager/.test(a) ? 1 : /admin/.test(a) ? 2 : 0; };
 const NOTES = {
+  30: 'Route POST /guests cho cả Quản lý dự án, nhưng giao diện chỉ có nút trong tab Phân quyền ứng dụng của Quản trị viên nên sơ đồ nối với Quản trị viên.',
   21: 'Sơ đồ nối cả Quản lý dự án và Thành viên: Thành viên dự án cũng TẠO được công việc nếu dự án bật allowMembersCreateTasks (mặc định bật); sửa/xóa/chuyển/phụ thuộc vẫn theo can…() của từng thao tác.',
   22: 'Sơ đồ nối cả Quản lý dự án và Thành viên: Thành viên dự án cũng nhập Excel được nếu dự án bật allowMembersCreateTasks (mặc định bật); xem trước (preview) chỉ đọc tệp, không cần quyền dự án.',
   29: 'Sơ đồ ghi Quản lý dự án (tác nhân đại diện): các route workload-trend, workload-history, stats/summary mở cho người có quyền module reports và tự thu hẹp theo phạm vi người dùng. GET /analytics/workload-history có ở máy chủ nhưng giao diện web chưa gọi (dữ liệu do job UC-48 ghi).',
@@ -193,6 +193,7 @@ for (const [n, name, routes, ctrls, extras] of UCS) {
   // so khớp: nếu route chặn CAO hơn tác nhân trên sơ đồ thì sơ đồ sai; nếu route chặn THẤP hơn thì phải có kiểm tra thêm trong mã
   let verdict = 'Khớp';
   if (levels.length && Math.max(...levels) > LEVEL[actor]) { verdict = 'LỆCH: mã chặn cao hơn sơ đồ'; flagged++; }
+  else if (xEv.some((e) => e.at && /giao diện chỉ hiện/.test(e.x.label))) verdict = 'Khớp (giao diện chỉ mở cho tác nhân này)';
   else if (levels.length && LEVEL[actor] > Math.min(...levels) && !levels.includes(LEVEL[actor]) && !cEv.some((x) => x.at) && !xEv.some((e) => e.at && /chặn 403/.test(e.x.label))) { verdict = 'Cần xem: mã không chặn bằng vai trò ở route'; flagged++; }
   else if (levels.length && LEVEL[actor] > Math.min(...levels)) verdict = 'Khớp (có kiểm tra thêm trong controller)';
   if (!routes.length && xEv.every((e) => e.at)) verdict = 'Khớp (xử lý ở giao diện)';
@@ -231,7 +232,7 @@ for (const e of unassigned) md.push(`| \`${e.method} /api${MOUNT[e.key]}${e.path
 {
   const pub = ENDPOINTS.filter((e) => !/router\.use\(\s*protect\b/.test(routeFiles[e.key].text) && !/\bprotect\b/.test(e.stmt));
   md.push('', '## Quan hệ «include» Đăng nhập: chỉ những endpoint này không đòi đăng nhập', '');
-  md.push(`Trong ${ENDPOINTS.length} endpoint, **${ENDPOINTS.length - pub.length}** nằm sau middleware \`protect\` (phải có token hợp lệ, \`middleware/auth.js:7\`); chỉ **${pub.length}** endpoint công khai, và chúng đúng là các use case không có mũi tên «include» (UC-01…UC-05 và job gọi bằng X-Job-Secret). Riêng UC-76 Đăng xuất: route không đặt protect vì chỉ cần cookie làm mới phiên, nhưng chỉ có nghĩa khi đã đăng nhập nên vẫn vẽ «include»:`, '');
+  md.push(`Trong ${ENDPOINTS.length} endpoint, **${ENDPOINTS.length - pub.length}** nằm sau middleware \`protect\` (phải có token hợp lệ, \`middleware/auth.js:7\`); chỉ **${pub.length}** endpoint công khai, và chúng đúng là các use case không có mũi tên «include» (UC-01…UC-05 và job gọi bằng X-Job-Secret). Riêng UC-73 Đăng xuất: route không đặt protect vì chỉ cần cookie làm mới phiên, nhưng chỉ có nghĩa khi đã đăng nhập nên vẫn vẽ «include»:`, '');
   md.push('| Endpoint công khai | Route (tệp:dòng) | Use case |', '|---|---|---|');
   for (const e of pub) { const uc = out.filter((o) => o.rows.some((r) => r.ep === `${e.method} /api${MOUNT[e.key]}${e.path}`)).map((o) => o.code).join(', '); md.push(`| \`${e.method} /api${MOUNT[e.key]}${e.path}\` | ${e.file}:${e.line} | ${uc} |`); }
   const noInc = new Set([1, 2, 3, 4, 5, 13, 19, 22, 33, 47, 48, 49, 64, 65]);

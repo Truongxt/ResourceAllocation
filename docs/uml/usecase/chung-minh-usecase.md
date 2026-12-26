@@ -2,10 +2,10 @@
 
 Tệp này do `chung-minh.js` sinh tự động: mỗi dòng dẫn tới **tệp:dòng** có thật trong kho mã. Chạy lại: `node chung-minh.js` (thư mục `docs/uml/usecase`).
 
-- Số use case trên sơ đồ và Bảng 3-4: **76**
+- Số use case trên sơ đồ và Bảng 3-4: **75**
 - Tổng số endpoint của máy chủ quét được: **154** (14 nhóm route)
-- Endpoint đã gán cho ít nhất một use case: **154**; chưa gán trực tiếp: **0** (xem mục cuối)
-- Kết quả so khớp quyền: **76/76 khớp**, 0 mục cần xem lại; 7 use case có lưu ý nghiệp vụ (mã cho phép rộng hơn tác nhân ghi trên sơ đồ, xem từng mục)
+- Endpoint đã gán cho ít nhất một use case: **153**; chưa gán trực tiếp: **1** (xem mục cuối)
+- Kết quả so khớp quyền: **75/75 khớp**, 0 mục cần xem lại; 8 use case có lưu ý nghiệp vụ (mã cho phép rộng hơn tác nhân ghi trên sơ đồ, xem từng mục)
 - Mục không tìm thấy trong mã (THIẾU): **0**
 
 Cách đọc cột quyền: "Chốt chặn ở route" lấy nguyên câu lệnh `router.<method>(...)`; `protect` = phải đăng nhập; `authorize(...)` = giới hạn vai trò (Owner luôn qua, xem `middleware/auth.js:47`); `can…()` = kiểm tra theo công việc/dự án trong `middleware/taskAccess.js`.
@@ -43,7 +43,7 @@ Cách đọc cột quyền: "Chốt chặn ở route" lấy nguyên câu lệnh 
 | UC-27 | Nhập nhân sự từ tệp CSV | Quản lý dự án | 1 | Khớp |
 | UC-28 | Duyệt hoặc trả lại đánh giá năng lực | Quản lý dự án | 3 | Khớp |
 | UC-29 | Theo dõi tải nhân sự | Quản lý dự án | 3 | Khớp (có kiểm tra thêm trong controller) |
-| UC-30 | Tạo tài khoản khách mời | Quản lý dự án | 2 | Khớp |
+| UC-30 | Tạo tài khoản khách mời | Quản trị viên | 2 | Khớp (giao diện chỉ mở cho tác nhân này) |
 | UC-31 | Sửa phòng ban | Quản lý dự án | 3 | Khớp |
 | UC-32 | Chạy tối ưu hóa phân bổ | Quản lý dự án | 4 | Khớp (có kiểm tra thêm trong controller) |
 | UC-33 | So sánh các phương án | Quản lý dự án | 4 | Khớp (có kiểm tra thêm trong controller) |
@@ -86,10 +86,9 @@ Cách đọc cột quyền: "Chốt chặn ở route" lấy nguyên câu lệnh 
 | UC-70 | Theo dõi năng suất nhân sự | Quản lý dự án | 1 | Khớp |
 | UC-71 | Phân quyền người dùng | Quản trị viên | 2 | Khớp |
 | UC-72 | Xóa phòng ban | Quản trị viên | 1 | Khớp |
-| UC-73 | Tính lại tải toàn hệ thống | Quản trị viên | 1 | Khớp |
+| UC-73 | Đăng xuất | Thành viên | 1 | Khớp |
 | UC-74 | Xóa nhật ký hoạt động công ty | Quản trị viên | 1 | Khớp |
 | UC-75 | Cấp quyền đặc biệt | Chủ sở hữu | 1 | Khớp (có kiểm tra thêm trong controller) |
-| UC-76 | Đăng xuất | Thành viên | 1 | Khớp |
 
 ## Chi tiết từng use case
 
@@ -103,7 +102,7 @@ Tác nhân trên sơ đồ: **Người chưa đăng nhập** · Kết quả: **K
 
 Kiểm tra quyền thêm trong controller:
 
-- tài khoản đăng ký đầu tiên của công ty được đặt isOwner: true — `server/src/controllers/auth.controller.js:223`
+- tài khoản đăng ký đầu tiên của công ty được đặt isOwner: true — `server/src/controllers/auth.controller.js:220`
 
 ### UC-02 — Đăng nhập
 
@@ -114,7 +113,7 @@ Tác nhân trên sơ đồ: **Người chưa đăng nhập** · Kết quả: **K
 | `POST /api/auth/login` | server/src/routes/auth.routes.js:127 | `authLimiter` | client/src/services/authService.js:16 (`login`) → client/src/context/AuthContext.jsx:90 |
 | `POST /api/auth/refresh` | server/src/routes/auth.routes.js:134 | — | client/src/services/authService.js:57 (`refresh`) → client/src/context/AuthContext.jsx:44 |
 | `GET /api/auth/me` | server/src/routes/auth.routes.js:138 | — | client/src/services/authService.js:24 (`getMe`) → client/src/context/AuthContext.jsx:30 |
-| `GET /api/auth/permissions/matrix` | server/src/routes/auth.routes.js:174 | — | client/src/services/authService.js:153 (`getPermissionsMatrix`) → client/src/components/settings/AppPermissionsTab.jsx:141 |
+| `GET /api/auth/permissions/matrix` | server/src/routes/auth.routes.js:174 | — | client/src/services/authService.js:153 (`getPermissionsMatrix`) → client/src/components/settings/AppPermissionsTab.jsx:140 |
 
 ### UC-03 — Xác minh mã xác thực hai lớp
 
@@ -183,9 +182,9 @@ Tác nhân trên sơ đồ: **Thành viên** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/resources/me/leaves` | server/src/routes/resource.routes.js:215 | `protect` | client/src/services/resourceService.js:37 (`getMyLeaves`) → client/src/components/settings/MyLeavesCard.jsx:57 |
-| `POST /api/resources/me/leaves` | server/src/routes/resource.routes.js:216 | `protect` | client/src/services/resourceService.js:41 (`addMyLeave`) → client/src/components/settings/MyLeavesCard.jsx:88 |
-| `DELETE /api/resources/me/leaves/:leaveId` | server/src/routes/resource.routes.js:217 | `protect` | client/src/services/resourceService.js:63 (`deleteMyLeave`) → client/src/components/settings/MyLeavesCard.jsx:108 |
+| `GET /api/resources/me/leaves` | server/src/routes/resource.routes.js:216 | `protect` | client/src/services/resourceService.js:37 (`getMyLeaves`) → client/src/components/settings/MyLeavesCard.jsx:57 |
+| `POST /api/resources/me/leaves` | server/src/routes/resource.routes.js:217 | `protect` | client/src/services/resourceService.js:41 (`addMyLeave`) → client/src/components/settings/MyLeavesCard.jsx:88 |
+| `DELETE /api/resources/me/leaves/:leaveId` | server/src/routes/resource.routes.js:218 | `protect` | client/src/services/resourceService.js:63 (`deleteMyLeave`) → client/src/components/settings/MyLeavesCard.jsx:108 |
 
 ### UC-10 — Tự đánh giá năng lực kèm minh chứng
 
@@ -193,8 +192,8 @@ Tác nhân trên sơ đồ: **Thành viên** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/resources/me/evaluation` | server/src/routes/resource.routes.js:223 | `protect` | client/src/services/resourceService.js:49 (`getMyEvaluation`) → client/src/components/settings/MySkillAssessmentTab.jsx:20 |
-| `PUT /api/resources/my-evaluation` | server/src/routes/resource.routes.js:224 | `protect` | client/src/services/resourceService.js:45 (`selfEvaluate`) → client/src/components/settings/MySkillAssessmentTab.jsx:34 |
+| `GET /api/resources/me/evaluation` | server/src/routes/resource.routes.js:224 | `protect` | client/src/services/resourceService.js:49 (`getMyEvaluation`) → client/src/components/settings/MySkillAssessmentTab.jsx:20 |
+| `PUT /api/resources/my-evaluation` | server/src/routes/resource.routes.js:225 | `protect` | client/src/services/resourceService.js:45 (`selfEvaluate`) → client/src/components/settings/MySkillAssessmentTab.jsx:34 |
 
 ### UC-11 — Xem thông báo
 
@@ -220,7 +219,7 @@ Tác nhân trên sơ đồ: **Thành viên** · Kết quả: **Khớp (xử lý 
 
 Bằng chứng khác:
 
-- xuất CSV ngay trên trình duyệt — `client/src/pages/reports/Reports.jsx:150`
+- xuất CSV ngay trên trình duyệt — `client/src/pages/reports/Reports.jsx:160`
 - xuất PDF bằng hộp thoại in — `client/src/components/reports/ExecutiveReportModal.jsx:41`
 
 ### UC-14 — Cập nhật hồ sơ cá nhân
@@ -237,7 +236,7 @@ Tác nhân trên sơ đồ: **Thành viên** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/analytics/performance` | server/src/routes/analytics.routes.js:24 | `protect`, `requireAppPermission('reports')` | client/src/services/analyticsService.js:23 (`getPerformance`) → client/src/components/reports/PerformanceReport.jsx:33 |
+| `GET /api/analytics/performance` | server/src/routes/analytics.routes.js:24 | `protect`, `requireAppPermission('reports')` | client/src/services/analyticsService.js:23 (`getPerformance`) → client/src/components/reports/PerformanceReport.jsx:35 |
 
 Kiểm tra quyền thêm trong controller:
 
@@ -253,7 +252,7 @@ Tác nhân trên sơ đồ: **Thành viên** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/activity-logs/` | server/src/routes/activityLog.routes.js:13 | `protect` | client/src/services/activityLogService.js:5 (`getAll`) → client/src/pages/activity-logs/ActivityLogs.jsx:101 |
+| `GET /api/activity-logs/` | server/src/routes/activityLog.routes.js:13 | `protect` | client/src/services/activityLogService.js:5 (`getAll`) → client/src/pages/activity-logs/ActivityLogs.jsx:144 |
 
 Kiểm tra quyền thêm trong controller:
 
@@ -291,7 +290,7 @@ Kiểm tra quyền thêm trong controller:
 
 - tạo dự án: Owner, Admin, App Admin hoặc Quản lý dự án — `server/src/controllers/project.controller.js:305`
 - sửa dự án: chỉ Admin/Owner hoặc PM là người quản lý dự án đó — `server/src/controllers/project.controller.js:465`
-- hàm kiểm tra quyền quản lý dự án dùng chung — `server/src/controllers/project.controller.js:1012`
+- hàm kiểm tra quyền quản lý dự án dùng chung — `server/src/controllers/project.controller.js:1055`
 
 ### UC-19 — Lưu trữ dự án
 
@@ -304,7 +303,7 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp (c�
 
 Kiểm tra quyền thêm trong controller:
 
-- lưu trữ dự án: Admin/Owner hoặc PM quản lý dự án đó — `server/src/controllers/project.controller.js:1024`
+- lưu trữ dự án: Admin/Owner hoặc PM quản lý dự án đó — `server/src/controllers/project.controller.js:1067`
 
 ### UC-20 — Quản lý trường dữ liệu tùy chỉnh của dự án
 
@@ -316,7 +315,7 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp (c�
 
 Kiểm tra quyền thêm trong controller:
 
-- chỉ Admin/Owner hoặc Quản lý dự án của dự án đó — `server/src/controllers/project.controller.js:1135`
+- chỉ Admin/Owner hoặc Quản lý dự án của dự án đó — `server/src/controllers/project.controller.js:1178`
 
 ### UC-21 — Quản lý công việc
 
@@ -401,10 +400,10 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `POST /api/resources/` | server/src/routes/resource.routes.js:231 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:17 (`create`) → client/src/components/common/QuickCreateModal.jsx:105 |
-| `PUT /api/resources/:id` | server/src/routes/resource.routes.js:232 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:21 (`update`) → client/src/pages/resources/Resources.jsx:268 |
-| `GET /api/resources/` | server/src/routes/resource.routes.js:229 | `protect` | client/src/services/resourceService.js:5 (`getAll`) → client/src/components/common/GlobalSearchModal.jsx:67 |
-| `GET /api/resources/:id` | server/src/routes/resource.routes.js:230 | `protect` | client/src/services/resourceService.js:13 (`getById`) |
+| `POST /api/resources/` | server/src/routes/resource.routes.js:232 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:17 (`create`) → client/src/components/common/QuickCreateModal.jsx:104 |
+| `PUT /api/resources/:id` | server/src/routes/resource.routes.js:233 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:21 (`update`) → client/src/pages/resources/Resources.jsx:268 |
+| `GET /api/resources/` | server/src/routes/resource.routes.js:230 | `protect` | client/src/services/resourceService.js:5 (`getAll`) → client/src/components/common/GlobalSearchModal.jsx:67 |
+| `GET /api/resources/:id` | server/src/routes/resource.routes.js:231 | `protect` | client/src/services/resourceService.js:13 (`getById`) |
 
 ### UC-27 — Nhập nhân sự từ tệp CSV
 
@@ -412,7 +411,7 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `POST /api/resources/` | server/src/routes/resource.routes.js:231 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:17 (`create`) → client/src/components/common/QuickCreateModal.jsx:105 |
+| `POST /api/resources/` | server/src/routes/resource.routes.js:232 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:17 (`create`) → client/src/components/common/QuickCreateModal.jsx:104 |
 
 Bằng chứng khác:
 
@@ -425,9 +424,9 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/resources/evaluations/pending` | server/src/routes/resource.routes.js:225 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:52 (`getPendingEvaluations`) → client/src/components/resources/EvaluationQueue.jsx:16 |
-| `GET /api/resources/:id/evaluation` | server/src/routes/resource.routes.js:226 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:53 (`getManagerEvaluation`) → client/src/pages/resources/Resources.jsx:237 |
-| `PUT /api/resources/:id/manager-evaluation` | server/src/routes/resource.routes.js:227 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:55 (`managerEvaluate`) → client/src/pages/resources/Resources.jsx:318 |
+| `GET /api/resources/evaluations/pending` | server/src/routes/resource.routes.js:226 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:52 (`getPendingEvaluations`) → client/src/components/resources/EvaluationQueue.jsx:16 |
+| `GET /api/resources/:id/evaluation` | server/src/routes/resource.routes.js:227 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:53 (`getManagerEvaluation`) → client/src/pages/resources/Resources.jsx:237 |
+| `PUT /api/resources/:id/manager-evaluation` | server/src/routes/resource.routes.js:228 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:55 (`managerEvaluate`) → client/src/pages/resources/Resources.jsx:318 |
 
 ### UC-29 — Theo dõi tải nhân sự
 
@@ -437,22 +436,28 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp (c�
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/analytics/workload-trend` | server/src/routes/analytics.routes.js:23 | `protect`, `requireAppPermission('reports')` | client/src/services/analyticsService.js:18 (`getWorkloadTrend`) → client/src/pages/reports/Reports.jsx:130 |
+| `GET /api/analytics/workload-trend` | server/src/routes/analytics.routes.js:23 | `protect`, `requireAppPermission('reports')` | client/src/services/analyticsService.js:18 (`getWorkloadTrend`) → client/src/pages/reports/Reports.jsx:131 |
 | `GET /api/analytics/workload-history` | server/src/routes/analytics.routes.js:25 | `protect`, `requireAppPermission('reports')` | — |
-| `GET /api/resources/stats/summary` | server/src/routes/resource.routes.js:211 | `protect` | client/src/services/resourceService.js:9 (`getSummary`) |
+| `GET /api/resources/stats/summary` | server/src/routes/resource.routes.js:212 | `protect` | client/src/services/resourceService.js:9 (`getSummary`) |
 
 Kiểm tra quyền thêm trong controller:
 
-- thống kê nhân sự tự thu hẹp theo phạm vi của người gọi — `server/src/controllers/resource.controller.js:472`
+- thống kê nhân sự tự thu hẹp theo phạm vi của người gọi — `server/src/controllers/resource.controller.js:493`
 
 ### UC-30 — Tạo tài khoản khách mời
 
-Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp**
+Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp (giao diện chỉ mở cho tác nhân này)**
+
+> **Lưu ý nghiệp vụ:** Route POST /guests cho cả Quản lý dự án, nhưng giao diện chỉ có nút trong tab Phân quyền ứng dụng của Quản trị viên nên sơ đồ nối với Quản trị viên.
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `POST /api/auth/guests` | server/src/routes/auth.routes.js:177 | `authorize('admin', 'project_manager')` | client/src/services/authService.js:177 (`createGuest`) → client/src/components/settings/AppPermissionsTab.jsx:418 |
-| `GET /api/auth/guests` | server/src/routes/auth.routes.js:178 | — | client/src/services/authService.js:185 (`getGuests`) → client/src/components/settings/AppPermissionsTab.jsx:158 |
+| `POST /api/auth/guests` | server/src/routes/auth.routes.js:177 | `authorize('admin', 'project_manager')` | client/src/services/authService.js:177 (`createGuest`) → client/src/components/settings/AppPermissionsTab.jsx:382 |
+| `GET /api/auth/guests` | server/src/routes/auth.routes.js:178 | — | client/src/services/authService.js:185 (`getGuests`) → client/src/components/settings/AppPermissionsTab.jsx:153 |
+
+Bằng chứng khác:
+
+- giao diện chỉ hiện tab Phân quyền ứng dụng (nơi có nút tạo khách mời) cho Quản trị viên — `client/src/pages/settings/Settings.jsx:51`
 
 ### UC-31 — Sửa phòng ban
 
@@ -500,7 +505,7 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp (c�
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `POST /api/optimization/benchmark` | server/src/routes/optimization.routes.js:63 | `protect`, `async (req, res, next) => { try { req.optimizeScope = await resolveOptimizeScope(req.user` | client/src/services/optimizationService.js:78 (`runBenchmark`) → client/src/pages/benchmark/BenchmarkStudio.jsx:94 |
+| `POST /api/optimization/benchmark` | server/src/routes/optimization.routes.js:63 | `protect`, `async (req, res, next) => { try { req.optimizeScope = await resolveOptimizeScope(req.user` | client/src/services/optimizationService.js:78 (`runBenchmark`) → client/src/pages/benchmark/BenchmarkStudio.jsx:102 |
 
 Bằng chứng khác:
 
@@ -539,10 +544,10 @@ Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp**
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
 | `GET /api/auth/users` | server/src/routes/auth.routes.js:159 | `authorize('admin')` | client/src/services/authService.js:81 (`getUsers`) → client/src/components/departments/DepartmentModal.jsx:54 |
-| `POST /api/auth/users` | server/src/routes/auth.routes.js:160 | `authorize('admin')` | client/src/services/authService.js:89 (`createUser`) → client/src/components/settings/UserDirectoryTab.jsx:350 |
-| `PUT /api/auth/users/:id/status` | server/src/routes/auth.routes.js:162 | `authorize('admin')` | client/src/services/authService.js:105 (`updateUserStatus`) → client/src/components/settings/UserDirectoryTab.jsx:206 |
-| `PUT /api/auth/users/:id/manager` | server/src/routes/auth.routes.js:164 | `authorize('admin')` | client/src/services/authService.js:121 (`updateUserManager`) → client/src/components/settings/UserDirectoryTab.jsx:311 |
-| `PUT /api/auth/users/:id/profile` | server/src/routes/auth.routes.js:171 | `authorize('admin')` | client/src/services/authService.js:217 (`adminUpdateUserProfile`) → client/src/components/settings/UserDirectoryTab.jsx:336 |
+| `POST /api/auth/users` | server/src/routes/auth.routes.js:160 | `authorize('admin')` | client/src/services/authService.js:89 (`createUser`) → client/src/components/settings/UserDirectoryTab.jsx:334 |
+| `PUT /api/auth/users/:id/status` | server/src/routes/auth.routes.js:162 | `authorize('admin')` | client/src/services/authService.js:105 (`updateUserStatus`) → client/src/components/settings/UserDirectoryTab.jsx:190 |
+| `PUT /api/auth/users/:id/manager` | server/src/routes/auth.routes.js:164 | `authorize('admin')` | client/src/services/authService.js:121 (`updateUserManager`) → client/src/components/settings/UserDirectoryTab.jsx:295 |
+| `PUT /api/auth/users/:id/profile` | server/src/routes/auth.routes.js:171 | `authorize('admin')` | client/src/services/authService.js:217 (`adminUpdateUserProfile`) → client/src/components/settings/UserDirectoryTab.jsx:320 |
 
 ### UC-38 — Đặt lại mật khẩu cho người dùng
 
@@ -550,7 +555,7 @@ Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `PUT /api/auth/users/:id/reset-password` | server/src/routes/auth.routes.js:163 | `authorize('admin')` | client/src/services/authService.js:113 (`adminResetPassword`) → client/src/components/settings/UserDirectoryTab.jsx:252 |
+| `PUT /api/auth/users/:id/reset-password` | server/src/routes/auth.routes.js:163 | `authorize('admin')` | client/src/services/authService.js:113 (`adminResetPassword`) → client/src/components/settings/UserDirectoryTab.jsx:236 |
 
 ### UC-39 — Tạo phòng ban
 
@@ -572,7 +577,7 @@ Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `DELETE /api/resources/:id` | server/src/routes/resource.routes.js:234 | `protect`, `authorize('admin')` | client/src/services/resourceService.js:29 (`remove`) → client/src/pages/resources/Resources.jsx:339 |
+| `DELETE /api/resources/:id` | server/src/routes/resource.routes.js:235 | `protect`, `authorize('admin')` | client/src/services/resourceService.js:29 (`remove`) → client/src/pages/resources/Resources.jsx:339 |
 
 ### UC-41 — Xem nhật ký hoạt động công ty
 
@@ -580,8 +585,8 @@ Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp (có
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/activity-logs/` | server/src/routes/activityLog.routes.js:13 | `protect` | client/src/services/activityLogService.js:5 (`getAll`) → client/src/pages/activity-logs/ActivityLogs.jsx:101 |
-| `GET /api/activity-logs/stats` | server/src/routes/activityLog.routes.js:14 | `protect` | client/src/services/activityLogService.js:9 (`getStats`) → client/src/pages/activity-logs/ActivityLogs.jsx:102 |
+| `GET /api/activity-logs/` | server/src/routes/activityLog.routes.js:13 | `protect` | client/src/services/activityLogService.js:5 (`getAll`) → client/src/pages/activity-logs/ActivityLogs.jsx:144 |
+| `GET /api/activity-logs/stats` | server/src/routes/activityLog.routes.js:14 | `protect` | client/src/services/activityLogService.js:9 (`getStats`) → client/src/pages/activity-logs/ActivityLogs.jsx:145 |
 
 Kiểm tra quyền thêm trong controller:
 
@@ -593,8 +598,8 @@ Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp (có
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/company-settings/` | server/src/routes/companySetting.routes.js:12 | `protect` | client/src/services/companySettingService.js:4 (`getSettings`) → client/src/components/settings/AppPermissionsTab.jsx:111 |
-| `PUT /api/company-settings/` | server/src/routes/companySetting.routes.js:13 | `protect` | client/src/services/companySettingService.js:5 (`updateSettings`) → client/src/components/settings/AppPermissionsTab.jsx:125 |
+| `GET /api/company-settings/` | server/src/routes/companySetting.routes.js:12 | `protect` | client/src/services/companySettingService.js:4 (`getSettings`) → client/src/components/settings/AppPermissionsTab.jsx:110 |
+| `PUT /api/company-settings/` | server/src/routes/companySetting.routes.js:13 | `protect` | client/src/services/companySettingService.js:5 (`updateSettings`) → client/src/components/settings/AppPermissionsTab.jsx:124 |
 
 Kiểm tra quyền thêm trong controller:
 
@@ -619,15 +624,15 @@ Tác nhân trên sơ đồ: **Chủ sở hữu** · Kết quả: **Khớp (có k
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `PUT /api/auth/users/:id/role` | server/src/routes/auth.routes.js:161 | `authorize('admin')` | client/src/services/authService.js:97 (`updateUserRole`) → client/src/components/settings/UserDirectoryTab.jsx:194 |
-| `PUT /api/auth/users/:id/owner` | server/src/routes/auth.routes.js:168 | `authorize('admin')` | client/src/services/authService.js:193 (`updateUserOwnerStatus`) → client/src/components/settings/UserDirectoryTab.jsx:175 |
-| `PUT /api/auth/users/:id/app-admin` | server/src/routes/auth.routes.js:166 | `authorize('admin')` | client/src/services/authService.js:161 (`updateUserAppAdmin`) → client/src/components/settings/AppPermissionsTab.jsx:369 |
+| `PUT /api/auth/users/:id/role` | server/src/routes/auth.routes.js:161 | `authorize('admin')` | client/src/services/authService.js:97 (`updateUserRole`) → client/src/components/settings/UserDirectoryTab.jsx:178 |
+| `PUT /api/auth/users/:id/owner` | server/src/routes/auth.routes.js:168 | `authorize('admin')` | client/src/services/authService.js:193 (`updateUserOwnerStatus`) → client/src/components/settings/UserDirectoryTab.jsx:159 |
+| `PUT /api/auth/users/:id/app-admin` | server/src/routes/auth.routes.js:166 | `authorize('admin')` | client/src/services/authService.js:161 (`updateUserAppAdmin`) → client/src/components/settings/AppAdminModal.jsx:21 |
 
 Kiểm tra quyền thêm trong controller:
 
-- phong Admin: chỉ Owner — `server/src/controllers/auth.controller.js:719`
-- cấp App Admin: chỉ Owner — `server/src/controllers/auth.controller.js:1413`
-- đặt Owner: chỉ Owner — `server/src/controllers/auth.controller.js:1110`
+- phong Admin: chỉ Owner — `server/src/controllers/auth.controller.js:714`
+- cấp App Admin: chỉ Owner — `server/src/controllers/auth.controller.js:1430`
+- đặt Owner: chỉ Owner — `server/src/controllers/auth.controller.js:1119`
 
 ### UC-45 — Đổi email tài khoản
 
@@ -637,11 +642,11 @@ Tác nhân trên sơ đồ: **Chủ sở hữu** · Kết quả: **Khớp (có k
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `PUT /api/auth/users/:id/email` | server/src/routes/auth.routes.js:169 | `authorize('admin')` | client/src/services/authService.js:201 (`updateUserEmail`) → client/src/components/settings/UserDirectoryTab.jsx:218 |
+| `PUT /api/auth/users/:id/email` | server/src/routes/auth.routes.js:169 | `authorize('admin')` | client/src/services/authService.js:201 (`updateUserEmail`) → client/src/components/settings/UserDirectoryTab.jsx:202 |
 
 Kiểm tra quyền thêm trong controller:
 
-- Owner, hoặc người được Owner cấp riêng quyền can_change_email — `server/src/controllers/auth.controller.js:1165`
+- Owner, hoặc người được Owner cấp riêng quyền can_change_email — `server/src/controllers/auth.controller.js:1179`
 
 ### UC-46 — Tắt xác thực hai lớp của người khác
 
@@ -649,11 +654,11 @@ Tác nhân trên sơ đồ: **Chủ sở hữu** · Kết quả: **Khớp (có k
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `PUT /api/auth/users/:id/disable-2fa` | server/src/routes/auth.routes.js:170 | `authorize('admin')` | client/src/services/authService.js:209 (`disableUser2FA`) → client/src/components/settings/UserDirectoryTab.jsx:238 |
+| `PUT /api/auth/users/:id/disable-2fa` | server/src/routes/auth.routes.js:170 | `authorize('admin')` | client/src/services/authService.js:209 (`disableUser2FA`) → client/src/components/settings/UserDirectoryTab.jsx:222 |
 
 Kiểm tra quyền thêm trong controller:
 
-- chỉ Owner — `server/src/controllers/auth.controller.js:1212`
+- chỉ Owner — `server/src/controllers/auth.controller.js:1228`
 
 ### UC-47 — Sinh công việc lặp tự động
 
@@ -775,8 +780,8 @@ Tác nhân trên sơ đồ: **Thành viên** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/analytics/utilization` | server/src/routes/analytics.routes.js:21 | `protect`, `requireAppPermission('reports')` | client/src/services/analyticsService.js:9 (`getUtilization`) → client/src/pages/reports/Reports.jsx:115 |
-| `GET /api/analytics/tasks` | server/src/routes/analytics.routes.js:22 | `protect`, `requireAppPermission('reports')` | client/src/services/analyticsService.js:13 (`getTaskAnalytics`) → client/src/pages/reports/Reports.jsx:116 |
+| `GET /api/analytics/utilization` | server/src/routes/analytics.routes.js:21 | `protect`, `requireAppPermission('reports')` | client/src/services/analyticsService.js:9 (`getUtilization`) → client/src/pages/reports/Reports.jsx:116 |
+| `GET /api/analytics/tasks` | server/src/routes/analytics.routes.js:22 | `protect`, `requireAppPermission('reports')` | client/src/services/analyticsService.js:13 (`getTaskAnalytics`) → client/src/pages/reports/Reports.jsx:117 |
 
 ### UC-58 — Đổi mật khẩu
 
@@ -814,9 +819,9 @@ Tác nhân trên sơ đồ: **Thành viên** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/auth/email-preferences` | server/src/routes/auth.routes.js:154 | — | client/src/services/authService.js:305 (`getEmailPreferences`) → client/src/components/settings/EmailPreferencesTab.jsx:57 |
-| `PUT /api/auth/email-preferences` | server/src/routes/auth.routes.js:155 | — | client/src/services/authService.js:313 (`updateEmailPreferences`) → client/src/components/settings/EmailPreferencesTab.jsx:81 |
-| `POST /api/auth/test-email` | server/src/routes/auth.routes.js:156 | — | client/src/services/authService.js:321 (`sendTestEmail`) → client/src/components/settings/EmailPreferencesTab.jsx:95 |
+| `GET /api/auth/email-preferences` | server/src/routes/auth.routes.js:154 | — | client/src/services/authService.js:305 (`getEmailPreferences`) → client/src/components/settings/EmailPreferencesTab.jsx:53 |
+| `PUT /api/auth/email-preferences` | server/src/routes/auth.routes.js:155 | — | client/src/services/authService.js:313 (`updateEmailPreferences`) → client/src/components/settings/EmailPreferencesTab.jsx:77 |
+| `POST /api/auth/test-email` | server/src/routes/auth.routes.js:156 | — | client/src/services/authService.js:321 (`sendTestEmail`) → client/src/components/settings/EmailPreferencesTab.jsx:91 |
 
 ### UC-62 — Quản lý thành viên dự án
 
@@ -842,7 +847,7 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp (c�
 
 Kiểm tra quyền thêm trong controller:
 
-- đổi phân quyền dự án: chỉ Admin/Owner hoặc PM quản lý dự án đó — `server/src/controllers/project.controller.js:938`
+- đổi phân quyền dự án: chỉ Admin/Owner hoặc PM quản lý dự án đó — `server/src/controllers/project.controller.js:972`
 
 ### UC-64 — Nhân bản dự án
 
@@ -885,7 +890,7 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp (c�
 
 Kiểm tra quyền thêm trong controller:
 
-- nhóm công việc: chỉ người quản lý dự án — `server/src/controllers/taskGroup.controller.js:119`
+- nhóm công việc: chỉ người quản lý dự án — `server/src/controllers/taskGroup.controller.js:124`
 
 ### UC-67 — Quản lý phụ thuộc công việc
 
@@ -915,8 +920,8 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `PUT /api/resources/:id/skills` | server/src/routes/resource.routes.js:233 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:25 (`updateSkills`) |
-| `GET /api/resources/` | server/src/routes/resource.routes.js:229 | `protect` | client/src/services/resourceService.js:5 (`getAll`) → client/src/components/common/GlobalSearchModal.jsx:67 |
+| `PUT /api/resources/:id/skills` | server/src/routes/resource.routes.js:234 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:25 (`updateSkills`) |
+| `GET /api/resources/` | server/src/routes/resource.routes.js:230 | `protect` | client/src/services/resourceService.js:5 (`getAll`) → client/src/components/common/GlobalSearchModal.jsx:67 |
 
 ### UC-70 — Theo dõi năng suất nhân sự
 
@@ -926,7 +931,7 @@ Tác nhân trên sơ đồ: **Quản lý dự án** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `GET /api/resources/productivity/summary` | server/src/routes/resource.routes.js:220 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:59 (`getProductivitySummary`) → client/src/pages/dashboard/Dashboard.jsx:58 |
+| `GET /api/resources/productivity/summary` | server/src/routes/resource.routes.js:221 | `protect`, `authorize('admin', 'project_manager')` | client/src/services/resourceService.js:59 (`getProductivitySummary`) → client/src/pages/dashboard/Dashboard.jsx:58 |
 
 ### UC-71 — Phân quyền người dùng
 
@@ -934,8 +939,8 @@ Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp**
 
 | Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
 |---|---|---|---|
-| `PUT /api/auth/users/:id/role` | server/src/routes/auth.routes.js:161 | `authorize('admin')` | client/src/services/authService.js:97 (`updateUserRole`) → client/src/components/settings/UserDirectoryTab.jsx:194 |
-| `PUT /api/auth/users/:id/app-permissions` | server/src/routes/auth.routes.js:165 | `authorize('admin')` | client/src/services/authService.js:129 (`updateAppPermissions`) → client/src/components/settings/AppPermissionsTab.jsx:389 |
+| `PUT /api/auth/users/:id/role` | server/src/routes/auth.routes.js:161 | `authorize('admin')` | client/src/services/authService.js:97 (`updateUserRole`) → client/src/components/settings/UserDirectoryTab.jsx:178 |
+| `PUT /api/auth/users/:id/app-permissions` | server/src/routes/auth.routes.js:165 | `authorize('admin')` | client/src/services/authService.js:129 (`updateAppPermissions`) → client/src/components/settings/AppPermissionsTab.jsx:353 |
 
 ### UC-72 — Xóa phòng ban
 
@@ -947,35 +952,7 @@ Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp**
 |---|---|---|---|
 | `DELETE /api/departments/:id` | server/src/routes/department.routes.js:41 | `protect`, `authorize('admin')` | client/src/services/departmentService.js:21 (`remove`) → client/src/components/settings/GroupsTab.jsx:64 |
 
-### UC-73 — Tính lại tải toàn hệ thống
-
-Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp**
-
-| Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
-|---|---|---|---|
-| `POST /api/resources/recalculate-workload` | server/src/routes/resource.routes.js:212 | `protect`, `authorize('admin')` | client/src/services/resourceService.js:33 (`recalculateWorkload`) |
-
-### UC-74 — Xóa nhật ký hoạt động công ty
-
-Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp**
-
-| Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
-|---|---|---|---|
-| `DELETE /api/activity-logs/` | server/src/routes/activityLog.routes.js:15 | `protect`, `authorize('admin')` | client/src/services/activityLogService.js:13 (`clear`) → client/src/pages/activity-logs/ActivityLogs.jsx:123 |
-
-### UC-75 — Cấp quyền đặc biệt
-
-Tác nhân trên sơ đồ: **Chủ sở hữu** · Kết quả: **Khớp (có kiểm tra thêm trong controller)**
-
-| Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
-|---|---|---|---|
-| `PUT /api/auth/users/:id/special-grants` | server/src/routes/auth.routes.js:167 | `authorize('admin')` | client/src/services/authService.js:169 (`updateUserSpecialGrants`) → client/src/components/settings/AppPermissionsTab.jsx:406 |
-
-Kiểm tra quyền thêm trong controller:
-
-- cấp quyền đặc biệt: chỉ Owner — `server/src/controllers/auth.controller.js:1486`
-
-### UC-76 — Đăng xuất
+### UC-73 — Đăng xuất
 
 Tác nhân trên sơ đồ: **Thành viên** · Kết quả: **Khớp**
 
@@ -983,16 +960,37 @@ Tác nhân trên sơ đồ: **Thành viên** · Kết quả: **Khớp**
 |---|---|---|---|
 | `POST /api/auth/logout` | server/src/routes/auth.routes.js:135 | — | client/src/services/authService.js:67 (`logout`) → client/src/context/AuthContext.jsx:213 |
 
+### UC-74 — Xóa nhật ký hoạt động công ty
+
+Tác nhân trên sơ đồ: **Quản trị viên** · Kết quả: **Khớp**
+
+| Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
+|---|---|---|---|
+| `DELETE /api/activity-logs/` | server/src/routes/activityLog.routes.js:15 | `protect`, `authorize('admin')` | client/src/services/activityLogService.js:13 (`clear`) → client/src/pages/activity-logs/ActivityLogs.jsx:166 |
+
+### UC-75 — Cấp quyền đặc biệt
+
+Tác nhân trên sơ đồ: **Chủ sở hữu** · Kết quả: **Khớp (có kiểm tra thêm trong controller)**
+
+| Endpoint thật | Route (tệp:dòng) | Chốt chặn ở route | Giao diện gọi (service:dòng → nơi dùng) |
+|---|---|---|---|
+| `PUT /api/auth/users/:id/special-grants` | server/src/routes/auth.routes.js:167 | `authorize('admin')` | client/src/services/authService.js:169 (`updateUserSpecialGrants`) → client/src/components/settings/AppPermissionsTab.jsx:370 |
+
+Kiểm tra quyền thêm trong controller:
+
+- cấp quyền đặc biệt: chỉ Owner — `server/src/controllers/auth.controller.js:1496`
+
 ## Endpoint của máy chủ chưa gán trực tiếp cho use case nào
 
 Đây là các endpoint phụ trợ (đọc dữ liệu cho màn hình, thao tác nhỏ gộp vào use case cha). Liệt kê để thấy không có chức năng nào bị bỏ sót mà không được xét.
 
 | Endpoint | Route (tệp:dòng) |
 |---|---|
+| `POST /api/resources/recalculate-workload` | server/src/routes/resource.routes.js:213 |
 
 ## Quan hệ «include» Đăng nhập: chỉ những endpoint này không đòi đăng nhập
 
-Trong 154 endpoint, **145** nằm sau middleware `protect` (phải có token hợp lệ, `middleware/auth.js:7`); chỉ **9** endpoint công khai, và chúng đúng là các use case không có mũi tên «include» (UC-01…UC-05 và job gọi bằng X-Job-Secret). Riêng UC-76 Đăng xuất: route không đặt protect vì chỉ cần cookie làm mới phiên, nhưng chỉ có nghĩa khi đã đăng nhập nên vẫn vẽ «include»:
+Trong 154 endpoint, **145** nằm sau middleware `protect` (phải có token hợp lệ, `middleware/auth.js:7`); chỉ **9** endpoint công khai, và chúng đúng là các use case không có mũi tên «include» (UC-01…UC-05 và job gọi bằng X-Job-Secret). Riêng UC-73 Đăng xuất: route không đặt protect vì chỉ cần cookie làm mới phiên, nhưng chỉ có nghĩa khi đã đăng nhập nên vẫn vẽ «include»:
 
 | Endpoint công khai | Route (tệp:dòng) | Use case |
 |---|---|---|
@@ -1003,27 +1001,27 @@ Trong 154 endpoint, **145** nằm sau middleware `protect` (phải có token h�
 | `POST /api/auth/magic-login` | server/src/routes/auth.routes.js:130 | UC-05 |
 | `POST /api/auth/2fa/verify` | server/src/routes/auth.routes.js:131 | UC-03 |
 | `POST /api/auth/refresh` | server/src/routes/auth.routes.js:134 | UC-02 |
-| `POST /api/auth/logout` | server/src/routes/auth.routes.js:135 | UC-76 |
+| `POST /api/auth/logout` | server/src/routes/auth.routes.js:135 | UC-73 |
 | `POST /api/internal/jobs/:name` | server/src/routes/internal.routes.js:29 | UC-47, UC-48, UC-49 |
 
-Số use case có mũi tên «include» tới Đăng nhập = 76 − 14 (UC-01…UC-05 không cần đăng nhập; UC-13, UC-19, UC-22, UC-33, UC-64, UC-65 là use case «extend» thừa hưởng từ use case gốc; UC-47…UC-49 là job) = **62**, khớp số mũi tên include trên sơ đồ (62) và dòng "Được «include» bởi 62 use case" ở UC-02 trong Bảng 3-4.
+Số use case có mũi tên «include» tới Đăng nhập = 75 − 14 (UC-01…UC-05 không cần đăng nhập; UC-13, UC-19, UC-22, UC-33, UC-64, UC-65 là use case «extend» thừa hưởng từ use case gốc; UC-47…UC-49 là job) = **61**, khớp số mũi tên include trên sơ đồ (61) và dòng "Được «include» bởi 61 use case" ở UC-02 trong Bảng 3-4.
 
 ## Kế thừa tác nhân: Thành viên ← Quản lý dự án ← Quản trị viên ← Chủ sở hữu
 
 - Owner luôn qua mọi authorize(...) — Chủ sở hữu làm được mọi việc của Quản trị viên — `server/src/middleware/auth.js:49`
 - Owner luôn có role admin (không phải cờ riêng ngoài chuỗi kế thừa) — `server/src/middleware/taskAccess.js:20`
 - authorize('admin', 'project_manager') cho phép cả Admin lẫn PM — Admin làm được việc của PM — `server/src/routes/department.routes.js:40`
-- authorize('admin') loại PM ra — việc chỉ của Quản trị viên — `server/src/routes/resource.routes.js:212`
-- Route không có authorize mở cho mọi người đã đăng nhập — PM làm được việc của Thành viên — `server/src/routes/resource.routes.js:215`
+- authorize('admin') loại PM ra — việc chỉ của Quản trị viên — `server/src/routes/resource.routes.js:213`
+- Route không có authorize mở cho mọi người đã đăng nhập — PM làm được việc của Thành viên — `server/src/routes/resource.routes.js:216`
 
 ## Quan hệ «extend»
 
-- UC-03 mở rộng UC-02: đăng nhập trả về yêu cầu mã 2FA, rồi mới gọi /2fa/verify — `server/src/controllers/auth.controller.js:130`
-- UC-04 mở rộng UC-02: xác thực OTP email khi đăng nhập/đăng ký — `server/src/controllers/auth.controller.js:1609`
-- UC-05 mở rộng UC-02: đăng nhập bằng liên kết gửi qua email — `server/src/controllers/auth.controller.js:667`
-- UC-13 mở rộng UC-57: nút xuất nằm ngay trên trang báo cáo — `client/src/pages/reports/Reports.jsx:299`
-- UC-19 mở rộng UC-18: lưu trữ là thao tác trên dự án đã có — `server/src/controllers/project.controller.js:1022`
-- UC-64 mở rộng UC-18: nhân bản là thao tác trên dự án đã có — `server/src/controllers/project.controller.js:1078`
+- UC-03 mở rộng UC-02: đăng nhập trả về yêu cầu mã 2FA, rồi mới gọi /2fa/verify — `server/src/controllers/auth.controller.js:127`
+- UC-04 mở rộng UC-02: xác thực OTP email khi đăng nhập/đăng ký — `server/src/controllers/auth.controller.js:1620`
+- UC-05 mở rộng UC-02: đăng nhập bằng liên kết gửi qua email — `server/src/controllers/auth.controller.js:1822`
+- UC-13 mở rộng UC-57: nút xuất nằm ngay trên trang báo cáo — `client/src/pages/reports/Reports.jsx:320`
+- UC-19 mở rộng UC-18: lưu trữ là thao tác trên dự án đã có — `server/src/controllers/project.controller.js:1065`
+- UC-64 mở rộng UC-18: nhân bản là thao tác trên dự án đã có — `server/src/controllers/project.controller.js:1121`
 - UC-65 mở rộng UC-18: tạo dự án từ mẫu (nhóm công việc dựng sẵn theo mẫu) — `server/src/controllers/project.controller.js:386`
 - UC-22 mở rộng UC-21: nhập Excel tạo TaskGroup và công việc như tạo tay — `server/src/controllers/task/operations.js:750`
 - UC-33 mở rộng UC-32: so sánh các phương án sau khi chạy — `server/src/controllers/optimization.controller.js:595`

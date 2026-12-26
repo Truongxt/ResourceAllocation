@@ -49,7 +49,7 @@ const UC = {
  47:['Sinh công việc lặp tự động',['JobRun.run','RecurringTask.generateTask']],
  48:['Chụp tải hằng ngày của nhân sự',['JobRun.run','WorkloadSnapshot.capture']],
  49:['Gửi bản tin tổng hợp đầu ngày',['JobRun.run']],
-// UC-50…76 tách từ các use case gộp trước đây; sơ đồ lớp chưa có phương thức riêng cho từng chức năng nên dùng chung phương thức của lớp
+// UC-50…75 tách từ các use case gộp trước đây; sơ đồ lớp chưa có phương thức riêng cho từng chức năng nên dùng chung phương thức của lớp
  50:['Báo cáo kết quả công việc được giao',['ResultReport.submit']],
  51:['Đính kèm tệp vào công việc',['Attachment.upload','Attachment.download','Attachment.remove']],
  52:['Quản lý checklist công việc',['ChecklistItem.toggle']],
@@ -73,10 +73,9 @@ const UC = {
  70:['Theo dõi năng suất nhân sự',['Resource.utilizationRate']],
  71:['Phân quyền người dùng',['Admin.assignRole']],
  72:['Xóa phòng ban',['Admin.deleteDepartment','Department.delete']],
- 73:['Tính lại tải toàn hệ thống',['Admin.recalculateWorkload']],
+ 73:['Đăng xuất',['User.logout','Session.revoke']],
  74:['Xóa nhật ký hoạt động công ty',['Admin.clearActivityLogs','ActivityLog.clear']],
  75:['Cấp quyền đặc biệt',['Owner.grantPermission']],
- 76:['Đăng xuất',['User.logout','Session.revoke']],
 };
 const ops = {};
 for (const f of ['cls01', 'cls02', 'cls03', 'cls04', 'cls05']) for (const c of require('./' + f).classes) { if (c.stereo && /xem CLS/.test(c.stereo)) continue; ops[c.id] = c.ops.map((o) => o.replace(/^[+\-#~]\s*/, '').replace(/\(.*$/, '')); }
