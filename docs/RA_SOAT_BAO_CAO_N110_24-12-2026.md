@@ -344,3 +344,5 @@ Câu hỏi về bài toán vô nghiệm: `CSPSolver._explainFailure` nay nêu đ
 |---|---|---|---|---|---|
 | 80 cá thể, 250 thế hệ | 264 ± 23 | 205 ± 87 | 0,861 | 0,874 | 30/30 bộ |
 | 100 cá thể, 500 thế hệ (mặc định) | 606 ± 51 | 267 ± 143 | 0,869 | 0,876 | 26/30 bộ |
+
+Nộp lại Turnitin ngày 26/12/2026 (link 1, mã `trn:oid:::1:3744942942`, 169 trang, 53.162 từ): 4% (Internet 3%, ấn phẩm 4%, bài sinh viên 4%); nguồn lớn nhất là cntt.ntt.edu.vn 2%, không trùng với bài nộp ngày 08/12. Phụ lục D và Hình PL-1 đã cập nhật.
