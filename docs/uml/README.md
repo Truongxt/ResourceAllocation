@@ -4,7 +4,7 @@ Mỗi loại sơ đồ có một thư mục riêng. Mã đặc tả và các t�
 
 | Thư mục | Nội dung | Mã nguồn | Dựng lại |
 |---|---|---|---|
-| `usecase/` | Use case tổng quát (Hình 3-3) | `gen-usecase.js` | `node gen-usecase.js` |
+| `usecase/` | Use case tổng thể, một sơ đồ 155 × 221 mm in trọn trang A4 (Hình 3.1 của báo cáo TheoMau) | `gen-usecase.js` | `node gen-usecase.js` |
 | `usecase/chung-minh-usecase.md` | Bảng minh chứng: 76 use case ↔ 154 endpoint ↔ giao diện, kèm tệp:dòng thật | `chung-minh.js` | `node chung-minh.js` (trong `usecase/`; thoát mã 1 nếu có mục không tìm thấy trong mã) |
 | `usecase/chay-thu-usecase.md` | Kết quả chạy thử 76 use case trên server thật (214 phép thử, đạt hết) | `chay-thu-usecase.mjs` | `node chay-thu-usecase-runner.mjs` (trong `usecase/`; cần MongoDB và đã cài node_modules của server) |
 | `usecase/chay-thu-luong/ket-qua.md` | Kết quả chạy thử 14 luồng chi tiết UC-TH01–14 trên server thật (331 phép thử, đạt hết sau khi sửa lỗi 500 ở nhập Excel, kèm các chỗ đặc tả lệch thực tế) | `usecase/chay-thu-luong/*.mjs` | `node usecase/chay-thu-luong/runner.mjs usecase/chay-thu-luong/main.mjs` (cần MongoDB và đã cài node_modules của server) |

@@ -27,7 +27,7 @@ const FIG = {
   'seq09-bao-cao': 'Hình 3-22 · SEQ09 Tải dashboard và báo cáo',
   'seq10-gantt': 'Hình 3-23 · SEQ10 Lịch và Gantt',
   'arch01-kien-truc': 'Hình 3-1 · Kiến trúc tổng thể hệ thống',
-  'usecase-tong-quat': 'Hình 3-3 · Use case tổng quát',
+  'usecase-tong-quat': 'Hình 3.1 · Use case tổng thể',
 };
 
 // loại -> thư mục nguồn + tiền tố tên tệp được lấy

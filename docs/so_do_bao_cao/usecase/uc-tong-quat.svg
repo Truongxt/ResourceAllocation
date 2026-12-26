@@ -1,1 +1,335 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 1056" width="850" height="1056" font-family="Arial, sans-serif"><defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1L11 6L1 11" fill="none" stroke="#222" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="17" markerHeight="17" orient="auto"><path d="M1 1L17 9L1 17z" fill="#fff" stroke="#222" stroke-width="1.5"/></marker></defs><rect width="850" height="1056" fill="#fff"/><rect x="210" y="24" width="450" height="1008" fill="#eaf4fe" stroke="#2b5fa5" stroke-width="2"/><text x="435" y="52.3" font-size="18" text-anchor="middle" fill="#111" font-weight="700">HỆ THỐNG OPTIWORK</text><polyline points="118.0,98.0 235.0,112.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,304.8 235.0,190.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,304.8 235.0,268.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,304.8 235.0,346.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,304.8 235.0,424.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,585.6 235.0,502.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,585.6 235.0,580.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,585.6 235.0,658.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,585.6 235.0,736.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,784.5 235.0,814.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="118.0,966.0 235.0,892.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="739.0,920.0 635.0,970.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="733.0,574.0 635.0,658.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="739.0,492.0 635.0,112.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="739.0,492.0 635.0,190.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="743.0,574.0 635.0,814.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="757.0,574.0 631.0,962.0" fill="none" stroke="#222" stroke-width="1.4"/><polyline points="92.0,541.6 92.0,386.8" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#tri)"/><polyline points="92.0,740.5 92.0,667.6" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#tri)"/><polyline points="92.0,922.0 92.0,866.5" fill="none" stroke="#222" stroke-width="1.4" marker-end="url(#tri)"/><ellipse cx="435" cy="112" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="107.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Đăng ký và đăng nhập</text><text x="435" y="128.6" font-size="17" text-anchor="middle" fill="#111">UC-01 đến UC-05</text><ellipse cx="435" cy="190" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="185.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Tài khoản, phiên và thông báo</text><text x="435" y="206.6" font-size="17" text-anchor="middle" fill="#111">UC-11, 14, 56, 58 đến 61, 76</text><ellipse cx="435" cy="268" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="263.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Thực hiện và cộng tác công việc</text><text x="435" y="284.6" font-size="17" text-anchor="middle" fill="#111">UC-06, 07, 17, 50 đến 53</text><ellipse cx="435" cy="346" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="341.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Theo dõi lịch, tiến độ và báo cáo</text><text x="435" y="362.6" font-size="17" text-anchor="middle" fill="#111">UC-08, 12, 13, 15, 16, 54, 55, 57</text><ellipse cx="435" cy="424" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="419.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Lịch nghỉ và tự đánh giá năng lực</text><text x="435" y="440.6" font-size="17" text-anchor="middle" fill="#111">UC-09, UC-10</text><ellipse cx="435" cy="502" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="497.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Quản lý dự án</text><text x="435" y="518.6" font-size="17" text-anchor="middle" fill="#111">UC-18 đến 20, 62 đến 65, 68</text><ellipse cx="435" cy="580" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="575.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Quản lý công việc</text><text x="435" y="596.6" font-size="17" text-anchor="middle" fill="#111">UC-21 đến 25, 66, 67</text><ellipse cx="435" cy="658" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="653.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Quản lý nhân sự và năng lực</text><text x="435" y="674.6" font-size="17" text-anchor="middle" fill="#111">UC-26 đến 31, 69, 70</text><ellipse cx="435" cy="736" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="731.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Tối ưu hóa phân bổ nhân sự</text><text x="435" y="752.6" font-size="17" text-anchor="middle" fill="#111">UC-32 đến UC-36</text><ellipse cx="435" cy="814" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="809.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Quản trị tài khoản và tổ chức</text><text x="435" y="830.6" font-size="17" text-anchor="middle" fill="#111">UC-37 đến 43, 71 đến 74</text><ellipse cx="435" cy="892" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="887.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Quyền của chủ sở hữu</text><text x="435" y="908.6" font-size="17" text-anchor="middle" fill="#111">UC-44 đến 46, 75</text><ellipse cx="435" cy="970" rx="200" ry="33" fill="#fff" stroke="#333" stroke-width="1.4"/><text x="435" y="965.3" font-size="17" text-anchor="middle" fill="#111" font-weight="700">Tác vụ tự động</text><text x="435" y="986.6" font-size="17" text-anchor="middle" fill="#111">UC-47 đến UC-49</text><g stroke="#2b5fa5" stroke-width="2" fill="none"><circle cx="92" cy="68" r="12" fill="#fff"/><path d="M92 80V120M69 93H115M92 120L74 150M92 120L110 150"/></g><text x="92" y="171.9" font-size="17" text-anchor="middle" fill="#111" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">Người chưa</text><text x="92" y="193.2" font-size="17" text-anchor="middle" fill="#111" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">đăng nhập</text><g stroke="#2b5fa5" stroke-width="2" fill="none"><circle cx="92" cy="274.8" r="12" fill="#fff"/><path d="M92 286.8V326.8M69 299.8H115M92 326.8L74 356.8M92 326.8L110 356.8"/></g><text x="92" y="378.8" font-size="17" text-anchor="middle" fill="#111" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">Thành viên</text><g stroke="#2b5fa5" stroke-width="2" fill="none"><circle cx="92" cy="555.6" r="12" fill="#fff"/><path d="M92 567.6V607.6M69 580.6H115M92 607.6L74 637.6M92 607.6L110 637.6"/></g><text x="92" y="659.6" font-size="17" text-anchor="middle" fill="#111" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">Quản lý dự án</text><g stroke="#2b5fa5" stroke-width="2" fill="none"><circle cx="92" cy="754.5" r="12" fill="#fff"/><path d="M92 766.5V806.5M69 779.5H115M92 806.5L74 836.5M92 806.5L110 836.5"/></g><text x="92" y="858.5" font-size="17" text-anchor="middle" fill="#111" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">Quản trị viên</text><g stroke="#2b5fa5" stroke-width="2" fill="none"><circle cx="92" cy="936" r="12" fill="#fff"/><path d="M92 948V988M69 961H115M92 988L74 1018M92 988L110 1018"/></g><text x="92" y="1040.0" font-size="17" text-anchor="middle" fill="#111" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">Chủ sở hữu</text><g stroke="#2b5fa5" stroke-width="2" fill="none"><circle cx="765" cy="890" r="12" fill="#fff"/><path d="M765 902V942M742 915H788M765 942L747 972M765 942L783 972"/></g><text x="765" y="994.0" font-size="17" text-anchor="middle" fill="#111" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">Bộ lập lịch</text><g stroke="#2b5fa5" stroke-width="2" fill="none"><circle cx="765" cy="462" r="12" fill="#fff"/><path d="M765 474V514M742 487H788M765 514L747 544M765 514L783 544"/></g><text x="765" y="566.0" font-size="17" text-anchor="middle" fill="#111" font-weight="700" paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round">Dịch vụ email</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1550 2214" width="1550" height="2214" font-family="Arial, 'Segoe UI', sans-serif">
+<defs>
+<marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#222" stroke-width="1.3"/></marker>
+<marker id="small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#222" stroke-width="1.5"/></marker>
+</defs>
+<style>
+.assoc{stroke:#333;stroke-width:1.3}
+.gen{stroke:#333;stroke-width:1.7}
+.tri{fill:#fff;stroke:#333;stroke-width:1.7}
+.rel{stroke:#222;stroke-width:1.5;stroke-dasharray:7 5}
+.inc{stroke:#222;stroke-width:1.05;stroke-dasharray:5 3.5;fill:none}
+.rlabel{font-size:18.5px;fill:#222;font-style:italic;paint-order:stroke;stroke:#c9e3fb;stroke-width:4px}
+.uc{fill:#eef6ff;stroke:#333;stroke-width:1.4}
+.uc.hub{fill:#fff7d6;stroke:#222;stroke-width:2}
+.uct{fill:#111}
+.uct.hub{font-weight:700}
+.actor circle,.actor path{stroke:#2b5fa5;stroke-width:2.2;fill:none}
+.actor circle{fill:#fff}
+.al{font-size:26px;fill:#111;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:7px;stroke-linejoin:round}
+.al.st{font-weight:400;font-style:italic;font-size:20px}
+.title{font-size:28px;font-weight:700;fill:#111}
+</style>
+<rect width="1550" height="2214" fill="#fff"/>
+<rect x="216" y="50" width="1148" height="2096" fill="#c9e3fb" stroke="#2b5fa5" stroke-width="2.4"/>
+<text x="790" y="86" class="title" text-anchor="middle">HỆ THỐNG QUẢN LÝ CÔNG VIỆC ĐA DỰ ÁN VÀ TỐI ƯU HÓA PHÂN BỔ NHÂN SỰ</text>
+<line x1="118.0" y1="733.0" x2="233.0" y2="128.0" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="191.8" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="246.1" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="290.9" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="335.8" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="380.6" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="425.4" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="470.2" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="515.0" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="559.8" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="614.1" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="668.4" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="713.3" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="758.1" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="802.9" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="887.7" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="932.5" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="977.3" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="1022.1" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="1066.9" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="1111.8" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="1166.1" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="1229.9" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="1296.7" class="assoc"/>
+<line x1="118.0" y1="733.0" x2="233.0" y2="1354.0" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="297.4" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="381.2" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="425.0" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="468.8" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="512.5" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="556.3" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="609.6" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="662.9" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="746.7" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="790.5" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="834.3" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="878.1" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="931.4" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="984.7" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1028.5" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1072.2" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1116.0" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1159.8" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1213.1" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1266.4" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1310.2" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1354.0" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1598.0" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1643.2" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1728.3" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1783.0" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1847.2" class="assoc"/>
+<line x1="1462.0" y1="1506.0" x2="1317.0" y2="1901.8" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="1598.0" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="1643.3" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="1698.1" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="1752.9" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="1798.2" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="1843.5" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="1888.8" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="1943.6" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="2007.9" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="2062.7" class="assoc"/>
+<line x1="118.0" y1="1845.0" x2="233.0" y2="2108.0" class="assoc"/>
+<line x1="1452.0" y1="1987.5" x2="1317.0" y2="1963.0" class="assoc"/>
+<line x1="1452.0" y1="1987.5" x2="1317.0" y2="2008.2" class="assoc"/>
+<line x1="1452.0" y1="1987.5" x2="1317.0" y2="2053.3" class="assoc"/>
+<line x1="1452.0" y1="1987.5" x2="1317.0" y2="2108.0" class="assoc"/>
+<line x1="118.0" y1="1466.0" x2="233.0" y2="1538.0" class="assoc"/>
+<line x1="118.0" y1="1466.0" x2="625.0" y2="1474.0" class="assoc"/>
+<line x1="1450.0" y1="187.3" x2="1317.0" y2="128.0" class="assoc"/>
+<line x1="1450.0" y1="187.3" x2="1317.0" y2="181.3" class="assoc"/>
+<line x1="1450.0" y1="187.3" x2="1317.0" y2="244.1" class="assoc"/>
+<line x1="1470.0" y1="960.5" x2="1317.0" y2="244.1" class="assoc"/>
+<line x1="1470.0" y1="960.5" x2="1317.0" y2="1072.2" class="assoc"/>
+<line x1="1470.0" y1="960.5" x2="1317.0" y2="1159.8" class="assoc"/>
+<line x1="1470.0" y1="960.5" x2="1317.0" y2="1538.0" class="assoc"/>
+<polyline points="575.0,1354.0 659.0,1354.0 659.0,1447.4" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1296.7 663.9,1296.7 663.9,1445.8" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1229.9 668.7,1229.9 668.7,1444.4" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1166.1 673.6,1166.1 673.6,1443.0" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1111.8 678.5,1111.8 678.5,1441.9" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1066.9 683.3,1066.9 683.3,1440.8" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1022.1 688.2,1022.1 688.2,1439.7" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,977.3 693.1,977.3 693.1,1438.8" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,932.5 698.0,932.5 698.0,1438.0" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,802.9 702.8,802.9 702.8,1437.2" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,758.1 707.7,758.1 707.7,1436.5" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,713.3 712.6,713.3 712.6,1435.8" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,668.4 717.4,668.4 717.4,1435.2" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,614.1 722.3,614.1 722.3,1434.7" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,559.8 727.2,559.8 727.2,1434.2" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,515.0 732.0,515.0 732.0,1433.8" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,470.2 736.9,470.2 736.9,1433.4" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,425.4 741.8,425.4 741.8,1433.0" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,380.6 746.7,380.6 746.7,1432.8" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,335.8 751.5,335.8 751.5,1432.5" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,290.9 756.4,290.9 756.4,1432.3" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,246.1 761.3,246.1 761.3,1432.2" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,191.8 766.1,191.8 766.1,1432.1" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,128.0 771.0,128.0 771.0,1432.0" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1598.0 659.0,1598.0 659.0,1500.6" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1643.3 670.2,1643.3 670.2,1504.0" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1698.1 681.4,1698.1 681.4,1506.8" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1752.9 692.6,1752.9 692.6,1509.1" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1798.2 703.8,1798.2 703.8,1511.0" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1843.5 715.0,1843.5 715.0,1512.5" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1888.8 726.2,1888.8 726.2,1513.7" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,1943.6 737.4,1943.6 737.4,1514.7" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,2007.9 748.6,2007.9 748.6,1515.3" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,2062.7 759.8,2062.7 759.8,1515.8" class="inc" marker-end="url(#small)"/>
+<polyline points="575.0,2108.0 771.0,2108.0 771.0,1516.0" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1354.0 891.0,1354.0 891.0,1447.4" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1310.2 884.4,1310.2 884.4,1445.3" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1266.4 877.8,1266.4 877.8,1443.4" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1213.1 871.2,1213.1 871.2,1441.8" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1159.8 864.6,1159.8 864.6,1440.3" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1116.0 858.1,1116.0 858.1,1439.0" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1072.2 851.5,1072.2 851.5,1437.9" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1028.5 844.9,1028.5 844.9,1436.8" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,984.7 838.3,984.7 838.3,1435.9" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,931.4 831.7,931.4 831.7,1435.1" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,878.1 825.1,878.1 825.1,1434.4" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,834.3 818.5,834.3 818.5,1433.8" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,790.5 811.9,790.5 811.9,1433.3" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,662.9 805.4,662.9 805.4,1432.9" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,609.6 798.8,609.6 798.8,1432.5" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,556.3 792.2,556.3 792.2,1432.3" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,512.5 785.6,512.5 785.6,1432.1" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,297.4 779.0,297.4 779.0,1432.0" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1598.0 891.0,1598.0 891.0,1500.6" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1643.2 877.0,1643.2 877.0,1504.8" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1783.0 863.0,1783.0 863.0,1508.0" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1847.2 849.0,1847.2 849.0,1510.5" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1901.8 835.0,1901.8 835.0,1512.5" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,1963.0 821.0,1963.0 821.0,1514.0" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,2008.2 807.0,2008.2 807.0,1515.0" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,2053.3 793.0,2053.3 793.0,1515.7" class="inc" marker-end="url(#small)"/>
+<polyline points="975.0,2108.0 779.0,2108.0 779.0,1516.0" class="inc" marker-end="url(#small)"/>
+<line x1="575.0" y1="1410.0" x2="676.2" y2="1442.4" class="rel" marker-end="url(#open)"/>
+<line x1="987.0" y1="1527.4" x2="886.5" y2="1502.1" class="rel" marker-end="url(#open)"/>
+<line x1="975.0" y1="1410.0" x2="873.8" y2="1442.4" class="rel" marker-end="url(#open)"/>
+<line x1="975.0" y1="1538.0" x2="575.0" y2="1538.0" class="rel" marker-end="url(#open)"/>
+<line x1="404.0" y1="868.2" x2="404.0" y2="822.4" class="rel" marker-end="url(#open)"/>
+<line x1="1146.0" y1="361.7" x2="1146.0" y2="316.9" class="rel" marker-end="url(#open)"/>
+<line x1="1146.0" y1="727.2" x2="1146.0" y2="682.4" class="rel" marker-end="url(#open)"/>
+<line x1="1146.0" y1="1708.8" x2="1146.0" y2="1662.7" class="rel" marker-end="url(#open)"/>
+<polyline points="975.0,425.0 953.0,425.0 953.0,309.4 1011.2,309.4" class="rel" fill="none" marker-end="url(#open)"/>
+<polyline points="975.0,468.8 931.0,468.8 931.0,303.4 983.3,303.4" class="rel" fill="none" marker-end="url(#open)"/>
+<polyline points="90.0,723.0 42.0,723.0 42.0,32.0 1349.0,32.0 1349.0,662.9 1317.0,662.9" class="assoc" fill="none"/>
+<polyline points="90.0,723.0 42.0,723.0 42.0,32.0 1349.0,32.0 1349.0,746.7 1317.0,746.7" class="assoc" fill="none"/>
+<text x="618.0" y="1350.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1292.7" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1225.9" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1162.1" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1107.8" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1062.9" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1018.1" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="973.3" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="928.5" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="798.9" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="754.1" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="709.3" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="664.4" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="610.1" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="555.8" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="511.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="466.2" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="421.4" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="376.6" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="331.8" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="286.9" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="242.1" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="187.8" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="124.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1594.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1639.3" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1694.1" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1748.9" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1794.2" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1839.5" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1884.8" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="1939.6" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="2003.9" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="2058.7" class="rlabel" text-anchor="middle">«include»</text>
+<text x="618.0" y="2104.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1350.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1306.2" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1262.4" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1209.1" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1155.8" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1112.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1068.2" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1024.5" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="980.7" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="927.4" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="874.1" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="830.3" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="786.5" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="658.9" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="605.6" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="552.3" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="508.5" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="293.4" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1594.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1639.2" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1779.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1843.2" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1897.8" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="1959.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="2004.2" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="2049.3" class="rlabel" text-anchor="middle">«include»</text>
+<text x="932.0" y="2104.0" class="rlabel" text-anchor="middle">«include»</text>
+<text x="619.0" y="1403.0" class="rlabel" text-anchor="middle">«extend»</text>
+<text x="961.0" y="1494.0" class="rlabel" text-anchor="middle">«extend»</text>
+<text x="931.0" y="1403.0" class="rlabel" text-anchor="middle">«extend»</text>
+<text x="933.0" y="1558.0" class="rlabel" text-anchor="middle">«extend»</text>
+<text x="416.0" y="851.3" class="rlabel" text-anchor="start">«extend»</text>
+<text x="1158.0" y="345.3" class="rlabel" text-anchor="start">«extend»</text>
+<text x="1158.0" y="710.8" class="rlabel" text-anchor="start">«extend»</text>
+<text x="1158.0" y="1691.8" class="rlabel" text-anchor="start">«extend»</text>
+<text x="923.0" y="431.0" class="rlabel" text-anchor="end">«extend»</text>
+<text x="923.0" y="474.8" class="rlabel" text-anchor="end">«extend»</text>
+<g><ellipse cx="404.0" cy="1538.0" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1534.0">Đăng ký công ty</tspan><tspan x="404.0" y="1559.0">(tạo Chủ sở hữu)</tspan></text></g>
+<g><ellipse cx="775.0" cy="1474.0" rx="150" ry="42" class="uc hub"/><text class="uct hub" style="font-size:37.0px" text-anchor="middle"><tspan x="775.0" y="1486.6">Đăng nhập</tspan></text></g>
+<g><ellipse cx="404.0" cy="1410.0" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1406.0">Xác minh mã</tspan><tspan x="404.0" y="1431.0">xác thực hai lớp</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1538.0" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:23.8px" text-anchor="middle"><tspan x="1146.0" y="1534.2">Xác thực OTP email</tspan><tspan x="1146.0" y="1558.0">(đăng ký, đăng nhập)</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1410.0" rx="171" ry="32" class="uc"/><text class="uct" style="font-size:23.1px" text-anchor="middle"><tspan x="1146.0" y="1406.3">Đăng nhập bằng liên kết</tspan><tspan x="1146.0" y="1429.4">trong email</tspan></text></g>
+<g><ellipse cx="404.0" cy="128.0" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:24.3px" text-anchor="middle"><tspan x="404.0" y="124.1">Cập nhật trạng thái</tspan><tspan x="404.0" y="148.5">công việc được giao</tspan></text></g>
+<g><ellipse cx="404.0" cy="246.1" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="254.6">Bình luận công việc</tspan></text></g>
+<g><ellipse cx="404.0" cy="425.4" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="433.9">Xem lịch công việc</tspan></text></g>
+<g><ellipse cx="404.0" cy="559.8" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="568.3">Đăng ký lịch nghỉ cá nhân</tspan></text></g>
+<g><ellipse cx="404.0" cy="614.1" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:23.6px" text-anchor="middle"><tspan x="404.0" y="610.3">Tự đánh giá năng lực</tspan><tspan x="404.0" y="634.0">kèm minh chứng</tspan></text></g>
+<g><ellipse cx="404.0" cy="668.4" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="677.0">Xem thông báo</tspan></text></g>
+<g><ellipse cx="404.0" cy="758.1" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="766.6">Xem dashboard</tspan></text></g>
+<g><ellipse cx="404.0" cy="887.7" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="896.2">Xuất báo cáo</tspan></text></g>
+<g><ellipse cx="404.0" cy="932.5" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="941.0">Cập nhật hồ sơ cá nhân</tspan></text></g>
+<g><ellipse cx="404.0" cy="1166.1" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:23.8px" text-anchor="middle"><tspan x="404.0" y="1162.2">Xem báo cáo kết quả</tspan><tspan x="404.0" y="1186.1">theo người</tspan></text></g>
+<g><ellipse cx="404.0" cy="1229.9" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:22.8px" text-anchor="middle"><tspan x="404.0" y="1226.2">Xem nhật ký hoạt động</tspan><tspan x="404.0" y="1249.1">của bản thân</tspan></text></g>
+<g><ellipse cx="404.0" cy="1296.7" rx="171" ry="32" class="uc"/><text class="uct" style="font-size:21.6px" text-anchor="middle"><tspan x="404.0" y="1293.2">Đánh giá kết quả công việc</tspan><tspan x="404.0" y="1314.9">(người được chỉ định)</tspan></text></g>
+<g><ellipse cx="1146.0" cy="297.4" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="305.9">Quản lý dự án</tspan></text></g>
+<g><ellipse cx="1146.0" cy="381.2" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="389.7">Lưu trữ dự án</tspan></text></g>
+<g><ellipse cx="1146.0" cy="609.6" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:23.0px" text-anchor="middle"><tspan x="1146.0" y="605.9">Quản lý trường dữ liệu</tspan><tspan x="1146.0" y="629.0">tùy chỉnh của dự án</tspan></text></g>
+<g><ellipse cx="1146.0" cy="662.9" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="671.4">Quản lý công việc</tspan></text></g>
+<g><ellipse cx="1146.0" cy="746.7" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="755.2">Nhập công việc từ Excel</tspan></text></g>
+<g><ellipse cx="1146.0" cy="878.1" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="886.6">Quản lý công việc lặp</tspan></text></g>
+<g><ellipse cx="1146.0" cy="931.4" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="927.4">Điều chỉnh lịch</tspan><tspan x="1146.0" y="952.4">trên biểu đồ Gantt</tspan></text></g>
+<g><ellipse cx="1146.0" cy="984.7" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:22.8px" text-anchor="middle"><tspan x="1146.0" y="992.4">Bàn giao hàng loạt công việc</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1072.2" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1080.8">Quản lý nhân sự</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1159.8" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:24.8px" text-anchor="middle"><tspan x="1146.0" y="1168.3">Nhập nhân sự từ tệp CSV</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1213.1" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1209.1">Duyệt hoặc trả lại</tspan><tspan x="1146.0" y="1234.2">đánh giá năng lực</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1266.4" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1274.9">Theo dõi tải nhân sự</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1354.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1362.5">Tạo tài khoản khách mời</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1598.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1606.5">Sửa phòng ban</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1643.2" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1651.7">Chạy tối ưu hóa phân bổ</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1728.3" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1736.8">So sánh các phương án</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1783.0" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1779.0">Chạy benchmark</tspan><tspan x="1146.0" y="1804.0">so sánh thuật toán</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1847.2" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:24.4px" text-anchor="middle"><tspan x="1146.0" y="1843.3">Áp dụng phương án</tspan><tspan x="1146.0" y="1867.7">(có xem trước)</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1901.8" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1910.3">Hoàn tác phương án</tspan></text></g>
+<g><ellipse cx="404.0" cy="1598.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1606.5">Quản lý người dùng</tspan></text></g>
+<g><ellipse cx="404.0" cy="1698.1" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1694.1">Đặt lại mật khẩu</tspan><tspan x="404.0" y="1719.1">cho người dùng</tspan></text></g>
+<g><ellipse cx="404.0" cy="1752.9" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1761.4">Tạo phòng ban</tspan></text></g>
+<g><ellipse cx="404.0" cy="1843.5" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1852.0">Xóa nhân sự</tspan></text></g>
+<g><ellipse cx="404.0" cy="1943.6" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:22.8px" text-anchor="middle"><tspan x="404.0" y="1939.9">Xem nhật ký hoạt động</tspan><tspan x="404.0" y="1962.8">công ty</tspan></text></g>
+<g><ellipse cx="404.0" cy="2062.7" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="2071.2">Cấu hình công ty</tspan></text></g>
+<g><ellipse cx="404.0" cy="2108.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:24.8px" text-anchor="middle"><tspan x="404.0" y="2116.4">Xem trạng thái job định kỳ</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1963.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1971.5">Phong quản trị viên</tspan></text></g>
+<g><ellipse cx="1146.0" cy="2053.3" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="2061.8">Đổi email tài khoản</tspan></text></g>
+<g><ellipse cx="1146.0" cy="2108.0" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:24.5px" text-anchor="middle"><tspan x="1146.0" y="2104.1">Tắt xác thực hai lớp</tspan><tspan x="1146.0" y="2128.6">của người khác</tspan></text></g>
+<g><ellipse cx="1146.0" cy="128.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:24.3px" text-anchor="middle"><tspan x="1146.0" y="136.3">Sinh công việc lặp tự động</tspan></text></g>
+<g><ellipse cx="1146.0" cy="181.3" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:24.7px" text-anchor="middle"><tspan x="1146.0" y="177.3">Chụp tải hằng ngày</tspan><tspan x="1146.0" y="202.1">của nhân sự</tspan></text></g>
+<g><ellipse cx="1146.0" cy="244.1" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:24.1px" text-anchor="middle"><tspan x="1146.0" y="240.2">Gửi bản tin tổng hợp</tspan><tspan x="1146.0" y="264.4">đầu ngày</tspan></text></g>
+<g><ellipse cx="404.0" cy="191.8" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:24.3px" text-anchor="middle"><tspan x="404.0" y="187.9">Báo cáo kết quả</tspan><tspan x="404.0" y="212.3">công việc được giao</tspan></text></g>
+<g><ellipse cx="404.0" cy="290.9" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:23.5px" text-anchor="middle"><tspan x="404.0" y="298.9">Đính kèm tệp vào công việc</tspan></text></g>
+<g><ellipse cx="404.0" cy="335.8" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:24.0px" text-anchor="middle"><tspan x="404.0" y="343.9">Quản lý checklist công việc</tspan></text></g>
+<g><ellipse cx="404.0" cy="380.6" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="389.1">Theo dõi công việc</tspan></text></g>
+<g><ellipse cx="404.0" cy="470.2" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="478.7">Xem biểu đồ Gantt</tspan></text></g>
+<g><ellipse cx="404.0" cy="515.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="523.5">Xem đường găng</tspan></text></g>
+<g><ellipse cx="404.0" cy="713.3" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:23.5px" text-anchor="middle"><tspan x="404.0" y="721.3">Đánh dấu thông báo đã đọc</tspan></text></g>
+<g><ellipse cx="404.0" cy="802.9" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="811.4">Xem báo cáo</tspan></text></g>
+<g><ellipse cx="404.0" cy="977.3" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="985.8">Đổi mật khẩu</tspan></text></g>
+<g><ellipse cx="404.0" cy="1022.1" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1030.6">Quản lý phiên đăng nhập</tspan></text></g>
+<g><ellipse cx="404.0" cy="1066.9" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1075.5">Quản lý xác thực hai lớp</tspan></text></g>
+<g><ellipse cx="404.0" cy="1111.8" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1120.3">Cấu hình email nhận tin</tspan></text></g>
+<g><ellipse cx="1146.0" cy="512.5" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="521.1">Quản lý thành viên dự án</tspan></text></g>
+<g><ellipse cx="1146.0" cy="556.3" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="564.8">Phân quyền dự án</tspan></text></g>
+<g><ellipse cx="1146.0" cy="425.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="433.5">Nhân bản dự án</tspan></text></g>
+<g><ellipse cx="1146.0" cy="468.8" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="477.3">Tạo dự án từ mẫu</tspan></text></g>
+<g><ellipse cx="1146.0" cy="790.5" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="799.0">Quản lý nhóm công việc</tspan></text></g>
+<g><ellipse cx="1146.0" cy="834.3" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:23.1px" text-anchor="middle"><tspan x="1146.0" y="842.2">Quản lý phụ thuộc công việc</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1028.5" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1037.0">Bàn giao hàng loạt dự án</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1116.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="1124.6">Quản lý ma trận kỹ năng</tspan></text></g>
+<g><ellipse cx="1146.0" cy="1310.2" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:23.3px" text-anchor="middle"><tspan x="1146.0" y="1318.1">Theo dõi năng suất nhân sự</tspan></text></g>
+<g><ellipse cx="404.0" cy="1643.3" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1651.8">Phân quyền người dùng</tspan></text></g>
+<g><ellipse cx="404.0" cy="1798.2" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1806.7">Xóa phòng ban</tspan></text></g>
+<g><ellipse cx="404.0" cy="1888.8" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1897.3">Tính lại tải toàn hệ thống</tspan></text></g>
+<g><ellipse cx="404.0" cy="2007.9" rx="171" ry="29" class="uc"/><text class="uct" style="font-size:23.1px" text-anchor="middle"><tspan x="404.0" y="2004.2">Xóa nhật ký hoạt động</tspan><tspan x="404.0" y="2027.3">công ty</tspan></text></g>
+<g><ellipse cx="1146.0" cy="2008.2" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="1146.0" y="2016.7">Cấp quyền đặc biệt</tspan></text></g>
+<g><ellipse cx="404.0" cy="1354.0" rx="171" ry="19.5" class="uc"/><text class="uct" style="font-size:25.0px" text-anchor="middle"><tspan x="404.0" y="1362.5">Đăng xuất</tspan></text></g>
+<polyline points="1490.0,1496.0 1537.0,1496.0 1537.0,14.0 118.0,14.0 118.0,651.0" class="gen" fill="none"/><polygon points="118.0,671.0 106.0,651.0 130.0,651.0" class="tri"/>
+<polyline points="90.0,1835.0 16.0,1835.0 16.0,2200.0 1537.0,2200.0 1537.0,1694.0 1462.0,1694.0 1462.0,1674.0" class="gen" fill="none"/><polygon points="1462.0,1654.0 1450.0,1674.0 1474.0,1674.0" class="tri"/>
+<polyline points="1452.0,2108.5 1452.0,2176.0 118.0,2176.0 118.0,1986.0" class="gen" fill="none"/><polygon points="118.0,1966.0 106.0,1986.0 130.0,1986.0" class="tri"/>
+<g class="actor" transform="translate(118.0,741.0)"><circle cx="0" cy="-48" r="14"/><path d="M0 -34V18M-28 -18H28M0 18L-23 56M0 18L23 56"/></g><text x="118.0" y="821.0" class="al st" text-anchor="middle">«primary»</text><text x="118.0" y="848.0" class="al" text-anchor="middle">Thành viên</text>
+<g class="actor" transform="translate(118.0,1474.0)"><circle cx="0" cy="-48" r="14"/><path d="M0 -34V18M-28 -18H28M0 18L-23 56M0 18L23 56"/></g><text x="118.0" y="1554.0" class="al st" text-anchor="middle">«primary»</text><text x="118.0" y="1581.0" class="al" text-anchor="middle">Người chưa</text><text x="118.0" y="1608.0" class="al" text-anchor="middle">đăng nhập</text>
+<g class="actor" transform="translate(118.0,1853.0)"><circle cx="0" cy="-48" r="14"/><path d="M0 -34V18M-28 -18H28M0 18L-23 56M0 18L23 56"/></g><text x="118.0" y="1933.0" class="al st" text-anchor="middle">«primary»</text><text x="118.0" y="1960.0" class="al" text-anchor="middle">Quản trị viên</text>
+<g class="actor" transform="translate(1452.0,1995.5)"><circle cx="0" cy="-48" r="14"/><path d="M0 -34V18M-28 -18H28M0 18L-23 56M0 18L23 56"/></g><text x="1452.0" y="2075.5" class="al st" text-anchor="middle">«primary»</text><text x="1452.0" y="2102.5" class="al" text-anchor="middle">Chủ sở hữu</text>
+<g class="actor" transform="translate(1450.0,195.3)"><circle cx="0" cy="-48" r="14"/><path d="M0 -34V18M-28 -18H28M0 18L-23 56M0 18L23 56"/></g><text x="1450.0" y="275.3" class="al st" text-anchor="middle">«secondary»</text><text x="1450.0" y="302.3" class="al" text-anchor="middle">Bộ lập lịch</text><text x="1450.0" y="329.3" class="al" text-anchor="middle">(job định kỳ)</text>
+<g class="actor" transform="translate(1470.0,968.5)"><circle cx="0" cy="-48" r="14"/><path d="M0 -34V18M-28 -18H28M0 18L-23 56M0 18L23 56"/></g><text x="1470.0" y="1048.5" class="al st" text-anchor="middle">«secondary»</text><text x="1470.0" y="1075.5" class="al" text-anchor="middle">Dịch vụ</text><text x="1470.0" y="1102.5" class="al" text-anchor="middle">email</text>
+<g class="actor" transform="translate(1462.0,1514.0)"><circle cx="0" cy="-48" r="14"/><path d="M0 -34V18M-28 -18H28M0 18L-23 56M0 18L23 56"/></g><text x="1462.0" y="1594.0" class="al st" text-anchor="middle">«primary»</text><text x="1462.0" y="1621.0" class="al" text-anchor="middle">Quản lý</text><text x="1462.0" y="1648.0" class="al" text-anchor="middle">dự án</text>
+</svg>

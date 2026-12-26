@@ -348,3 +348,13 @@ Câu hỏi về bài toán vô nghiệm: `CSPSolver._explainFailure` nay nêu đ
 Nộp lại Turnitin ngày 26/12/2026 (link 1, mã `trn:oid:::1:3744942942`, 169 trang, 53.162 từ): 4% (Internet 3%, ấn phẩm 4%, bài sinh viên 4%); nguồn lớn nhất là cntt.ntt.edu.vn 2%, không trùng với bài nộp ngày 08/12. Phụ lục D và Hình PL-1 đã cập nhật.
 
 Đối chiếu lại với mẫu của khoa ngày 27/12/2026: đổi số hình và bảng sang dạng "Hình 3.4", bổ sung tiểu mục 3.1, 4.1, 9.1 ở phụ lục C, đưa trọn Bảng 3.4 sang một trang, thêm JSON, SQL, URL vào danh mục viết tắt, bỏ in nghiêng ở Abstract và Keywords.
+
+## 15. Gộp sơ đồ use case và rút gọn báo cáo (27/12/2026)
+
+Báo cáo còn 134 trang (trước: 169 trang). Bản đã nộp Turnitin là bản 169 trang; phụ lục D ghi rõ điều này.
+
+- Chỉ còn một sơ đồ use case (Hình 3.1), giữ dạng lúc đầu: Đăng nhập ở giữa, hai cột use case, mỗi use case một mũi tên «include». Chữ tăng từ khoảng 3,5 pt lên khoảng 7 pt (nhãn dài nhất 6,1 pt); Chủ sở hữu chuyển xuống góc phải dưới để dùng khoảng trống. Bỏ năm sơ đồ `uc-a` đến `uc-e` (còn trong lịch sử git; bảng đối chiếu ở mục 11 làm trên năm sơ đồ này). Thêm «extend» UC-04 → UC-01 và quan hệ Dịch vụ email với UC-26, UC-27, bỏ quan hệ với UC-05, theo Bảng 3.2.
+- Bảng 3.2 gom 76 dòng thành 11 nhóm, đủ 76 mã và tên.
+- Bảng 4.4 đến 4.9 giữ đủ 45 ca, bỏ cột "Dữ liệu đầu vào" và "Kết quả thực tế".
+- Phụ lục A chỉ giữ thông tin chung và kế hoạch; các phần trùng Lời mở đầu, Chương 1, 2, 4 đã bỏ. Nhật ký không đổi.
+- Viết gọn mục 1.4, 2.9.5, 3.4, 3.11, 3.12, 4.2 đến 4.6, Chương 5 và phần mở đầu, kết luận của phụ lục C. Vài số đo phụ ở mục 4.6 không còn nêu (thời gian ở cỡ 100 × 50, fitness khi chạy cấu hình mặc định của API, bộ nhớ, số người quá tải trung bình của GA).
